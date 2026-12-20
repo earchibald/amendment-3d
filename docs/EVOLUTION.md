@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.37.0**
-- Current world: **37**
+- Current version: **0.38.0**
+- Current world: **38**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 37)
+## The world in force (world 38)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -177,10 +177,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W148 | A tally of the builders is cut into the west wall of the entrance passage, flat on the wall. It is 1.2 m south of the doorway of the first room and 1.4 m above the floor. At the start of a run it has one upright stroke: a dark cut with a light edge, exactly straight, 0.08 m high, with no colour and no glow. It takes light from lamps only, as the tally of the shaft (W104): the daylight lamp lights it. It makes no shadow, and it is not solid. | Improvement 16 |
 | W149 | 2 seconds after a run starts, a second stroke is cut 0.03 m north of the first one, with the same size. As the adventurer looks at the wall, it is to the right of the first stroke. It appears from top to foot in 0.2 seconds. At the same moment, the chisel tap with the small scrape of W130 plays one time, at 60 % of its level. Six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and the view does not shake. No hand and no tool is at the wall. The adventurer looks north at that moment, so the cut is behind. The cut also comes when a panel is open or when the adventurer moves. | Improvement 16 |
 | W150 | The second stroke stays for the rest of the run. The tally then has two strokes, with no stroke across them. A new run starts again with one stroke. The tally has no text for F and no line on the end screen. No other rule changes: the Listener, the exit, the text "F: Leave the dungeon" and the start line are as before. The world does not show who cuts. | Improvement 16 |
+| W151 | Each heavy stone step of the Listener (W26) has a direction. It comes from the place of the Listener, the place of the adventurer and the compass direction of the look, at the moment of the step. The look up or down does not count. A Listener at the right plays in the right ear, and a Listener at the left plays in the left ear: the pan is 0.85 times the sine of its bearing from the look. In front or behind, the step is in the middle. | Improvement 17 |
+| W152 | A step in front, with a bearing of 90 degrees or less, plays through a low-pass filter at 3500 Hz. A step behind plays through the filter at 700 Hz: it is dull and low. If a wall hides the eye of the Listener at the moment of the step, the step has 60 % of its usual level: a step around a corner is more quiet than a step in the open. Each step has its own values: they do not glide between two steps. | Improvement 17 |
+| W153 | A nearer step is louder, as before. The listening at the bore still puts the steps to 30 %. If the browser has no stereo panner, the steps play as in world 37. No other sound has a direction. No rule of the Listener changes: its speed, the 0.8 m, the 0.25 seconds, the plate and the field of view are as before. No text shows, and the HUD does not change. | Improvement 17 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 37)
+## Defaults (world 38)
 
 | No. | Default |
 |-----|---------|
@@ -214,7 +217,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 37 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 38 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -433,11 +436,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D247 | The source of world 37 is Improvement 16 of the autonomous improvement. Claude gave the idea. Two advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
 | D248 | The place in the text (1.2 m south of the doorway, 1.4 m high) is the centre of the first stroke. The second stroke is 0.03 m north of it. Each stroke is 0.004 m in front of the wall. |
 | D249 | The 2 seconds are time of the run: the clock starts with the first moment of the simulation. A browser gives no sound before the first click or key. If the player did not click before the cut, the stroke is cut with no sound. |
-| D250 | The tap has no direction, as each sound of the world. It is only more quiet than at the shaft. The player knows that it is behind only when the player finds the cut. |
+| D250 | The tap has no direction, as each sound of the world apart from the steps of the Listener (world 38). It is only more quiet than at the shaft. The player knows that it is behind only when the player finds the cut. |
 | D251 | "Lamps only" is each lamp of the world: the daylight lamp is the nearest one, and a lantern in the hand lights the tally also. The six chips fall along the height of the cut, 0.03 m in front of the wall. If a run ends before 2 seconds, no stroke is cut. |
 | D252 | The world does not say in words whom the first stroke counts. The reading of the text, not canon: one stroke for Orla Venn and one for the adventurer. The reviewers saw two tensions. One earlier stroke means that only one person came in before. And a stroke that counts a person does not agree fully with the numbers on the plinths and on the back of the Listener. The world leaves the two open. |
+| D253 | The source of world 38 is Improvement 17 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D254 | Before world 38, the step was noise below 240 Hz. A filter at 3500 Hz or at 700 Hz changes such a sound very little, so the front and the back would sound the same. Thus the step now has a quiet rough part above 600 Hz, at 35 % of the level of the noise, together with its heavy body. In front, the filter keeps that part. Behind, the filter removes it. The step in front is thus a little more rough than in world 37. |
+| D255 | The simulation computes the three values with the function `stepSound` and puts them in the event of the step. They change no state. "A wall hides the eye" is the line of D47 only: the field of view does not count for the level. Each solid that can hide the eye counts as a wall, also a slab that is not fully open. |
+| D256 | A bearing of exactly 90 degrees is "in front". A bearing of 180 degrees is behind, in the middle. The pan is at most 0.85, so each step plays a little in the two ears. |
+| D257 | The idea adds no lore. With one speaker, or with a mono output, the player hears only the dull step behind and the quiet step behind a wall. |
 
-## Known properties (world 37)
+## Known properties (world 38)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 37.
+- A test checks the four cases of the text with a look north. East: pan 0.85, 3500 Hz. West: pan -0.85. South: pan 0, 700 Hz. North behind a wall: pan 0, 3500 Hz, level 0.6.
+- The look counts: with a look east, a Listener to the north has a pan of -0.85. The distance does not change the three values.
+- After a take of the lantern with a look north, the first step has a pan below -0.4 and the full level: the Listener comes from the left.
+- With the adventurer in the first room and the Listener in the chamber, each step has the level 0.6. With the back to the north, each of these steps has 700 Hz.
+- The same inputs give the same state as in world 37, and the same events apart from the new values of the step: three hunts with different looks, and a chase of 400 steps.
+- No check heard a step. A test in Node has no sound. The ear must judge the pan, the dull step behind and the rough part of the step in front (D254).
+
+The properties below are from world 37.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 36.
 - A test checks the place and the numbers of the tally: it is on the east face of the west wall of the entrance passage, 1.2 m from the doorway, in the reach of the daylight lamp. Its numbers agree with the tally of the shaft.
@@ -722,6 +740,7 @@ The properties below are from world 17.
 | Improvement 14 | - | (no player) | The source is Improvement 14 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the player turn the brass theodolite while the look is open. The mouse and the arrow keys left and right turn the glass, with a pan from -1 to 1, a creak of brass, and a click at each limit. The picture is a part of a strip that is 3 pictures wide. Before the lowering, the strip is black. After it: in the middle the plinth with seven strokes; to the left a second, dimmer plinth with six strokes; to the right her lantern, her empty bedroll, and a chalk eye with two strokes that looks up at the glass. The glass does not show Orla Venn. No other rule changes. This row is a short form of the text. | 35 |
 | Improvement 15 | - | (no player) | The source is Improvement 15 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Add a listening bore of the builders in the floor of the Listening Chamber, under the first place of the Listener: a square of lighter stone of 0.5 m, a black bore of 0.06 m, twelve short cuts in a ring, and dust that rises. Within 1.5 m, with the Listener more than 1 m away, "F: Listen" makes the other sounds drop to 30 %. From below come a breath of air and a cycle of 7 seconds: four soft steps and a scratch of coal. After the lantern is below, a clink of brass follows each scratch. F or a step ends the listening. The Listener hunts as before. No other rule changes. This row is a short form of the text. | 36 |
 | Improvement 16 | - | (no player) | The source is Improvement 16 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Cut a tally of the builders into the west wall of the entrance passage, 1.2 m south of the doorway and 1.4 m high. It has one upright stroke of 0.08 m at the start of a run. 2 seconds after the start, a second stroke is cut 0.03 m north of it, from top to foot in 0.2 seconds, with the chisel tap of W130 at 60 % and six stone chips. It stays for the run, and a new run starts with one stroke. The tally has no text, no line on the end screen and no effect on a rule. This row is a short form of the text. | 37 |
+| Improvement 17 | - | (no player) | The source is Improvement 17 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the stone steps of the Listener a direction. Each step plays through one stereo panner and one low-pass filter, with values from the moment of the step. The pan is 0.85 times the sine of the bearing of the Listener from the look. The filter is at 3500 Hz in front and at 700 Hz behind. A step whose Listener is behind a wall has 60 % of its level. A pure function `stepSound` gives the values, with four test cases. No other sound and no rule of the Listener changes. This row is a short form of the text. | 38 |
 
 ## Technical changes
 
@@ -802,3 +821,4 @@ The properties below are from world 17.
 | 0.35.0 | 35 | 1.7.0 | 2026-12-20 | Improvement 14 of the autonomous improvement (an idea of Claude): the glass of the theodolite turns with the mouse and the arrow keys. After the lantern is below, it shows a second plinth with six strokes, and her lamp, her empty bedroll and a chalk eye. |
 | 0.36.0 | 36 | 1.7.0 | 2026-12-20 | Improvement 15 of the autonomous improvement (an idea of Claude): a listening bore in the floor of the Listening Chamber, at the first place of the Listener. The adventurer listens there to soft steps and a scratch of coal from below. |
 | 0.37.0 | 37 | 1.7.0 | 2026-12-20 | Improvement 16 of the autonomous improvement (an idea of Claude): a tally of the builders on the west wall of the entrance passage. It has one stroke at the start of a run, and a second stroke is cut 2 seconds later, with a quiet chisel tap. |
+| 0.38.0 | 38 | 1.7.0 | 2026-12-20 | Improvement 17 of the autonomous improvement (an idea of Claude): each stone step of the Listener has a direction. It plays in the ear of its side, it is dull behind the adventurer, and it is more quiet behind a wall. |

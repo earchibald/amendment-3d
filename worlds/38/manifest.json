@@ -1,0 +1,1 @@
+{ "world": 38, "version": "0.38.0", "title": "The steps have a direction", "change": "Each stone step of the Listener now has a direction. A Listener at your right plays in the right ear, and one at your left plays in the left ear. A step behind you is dull and low. A step behind a wall has 60 % of its level. No rule of the Listener changes, and no other sound changes." }

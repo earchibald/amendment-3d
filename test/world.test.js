@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3089,4 +3089,72 @@ test('world 37: the tally of the threshold has one stroke at the start, and a se
     return same(T);
   };
   assert.equal(first(W), first(O));
+});
+
+test('world 38: each step of the Listener has a pan, a filter and a level from the places, the look and the wall', async () => {
+  const W = await import('../worlds/38/core.js'), O = await import('../worlds/37/core.js');
+  const { run, face, take, toLantern } = w5(W);
+  const actor = W.MAP.actors[0], me = { x: 0, z: 0 };
+  assert.deepEqual(actor.sound, { pan: 0.85, front: 3500, back: 700, hidden: 0.6 });
+  // The four cases of the text, with a look north. East: the right ear. West: the left ear. South: the middle, dull. North behind a wall: the middle, 60 %.
+  assert.deepEqual(W.stepSound(me, 0, { x: 3, z: 0 }, false), { bearing: 90, pan: 0.85, filter: 3500, level: 1 });
+  assert.deepEqual(W.stepSound(me, 0, { x: -3, z: 0 }, false), { bearing: -90, pan: -0.85, filter: 3500, level: 1 });
+  assert.deepEqual(W.stepSound(me, 0, { x: 0, z: 3 }, false), { bearing: 180, pan: 0, filter: 700, level: 1 });
+  assert.deepEqual(W.stepSound(me, 0, { x: 0, z: -3 }, true), { bearing: 0, pan: 0, filter: 3500, level: 0.6 });
+  // The look counts: with a look east, a Listener to the north is at the left. With a look of 350 degrees, a Listener to the north-east is 55 degrees to the right.
+  assert.deepEqual(W.stepSound(me, 90, { x: 0, z: -3 }, false), { bearing: -90, pan: -0.85, filter: 3500, level: 1 });
+  assert.deepEqual(W.stepSound(me, 350, { x: 2, z: -2 }, false).bearing, 55);
+  // A little more than 90 degrees is behind. The pan is never more than 0.85. The distance does not count here: the level of W26 has it.
+  assert.equal(W.stepSound(me, 0, { x: 3, z: 0.1 }, false).filter, 700);
+  assert.deepEqual(W.stepSound(me, 0, { x: 30, z: 0 }, false), W.stepSound(me, 0, { x: 3, z: 0 }, false));
+  for (let d = -180; d <= 180; d += 15) assert.ok(Math.abs(W.stepSound(me, d, { x: 2, z: 1 }, false).pan) <= 0.85);
+  // The take of the lantern with a look north: the Listener is in the north-west corner, so the first step is in the left ear, in the open.
+  const S = W.create(3);
+  toLantern(S);
+  face(S, 0);
+  run(S, {}); run(S, { use: true });
+  assert.ok(S.carried.includes('lantern'));
+  take();
+  // The values of the event are those of stepSound() for the places at the moment of the step.
+  let heard = [];
+  for (let i = 0; i < 120 && !S.over && !heard.length; i++) { run(S, {}); heard = take('step'); }
+  assert.equal(heard.length, 1, 'the Listener made a step');
+  assert.ok(heard[0].pan < -0.4 && heard[0].level === 1, `the first step is at the left: ${JSON.stringify(heard[0])}`);
+  assert.deepEqual({ bearing: heard[0].bearing, pan: heard[0].pan, filter: heard[0].filter, level: heard[0].level }, W.stepSound(S, 0, { x: S.listener.x, z: S.listener.z }, false));
+  // A wall: the adventurer is in the first room with the back to the north, and the Listener walks in the chamber. Each step there is dull, and it has 60 % of its level.
+  const hunt = (C, look) => {
+    const T = C.create(41), got = [];
+    Object.assign(T, { x: 3, z: 1 });
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25, x: 0, z: -9 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    T.yaw = -look * Math.PI / 180;
+    for (let i = 0; i < 12 && !T.over; i++) got.push(...C.step(T, {}, DT));
+    return { T, got };
+  };
+  const back = hunt(W, 180).got.filter(e => e.t === 'step');
+  assert.ok(back.length >= 2);
+  for (const e of back) assert.deepEqual([e.filter, e.level, Math.abs(e.pan) < 0.6], [700, 0.6, true]);
+  // The direction changes no rule: the same inputs give the same state as in world 37, and the same events apart from the new values.
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const bare = list => JSON.stringify(list.map(e => e.t === 'step' ? { t: e.t, id: e.id, d: e.d } : e));
+  for (const look of [180, 90, 0]) {
+    const a = hunt(W, look), b = hunt(O, look);
+    assert.equal(same(a.T), same(b.T));
+    assert.equal(bare(a.got), bare(b.got));
+  }
+  const chase = C => {
+    const T = C.create(41), got = [];
+    Object.assign(T, { x: 0, z: -8 });
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 400 && !T.over; i++) got.push(...C.step(T, { f: 1, turn: Math.sin(i / 20) }, DT));
+    return [same(T), bare(got)];
+  };
+  assert.deepEqual(chase(W), chase(O));
+  // Each step event has valid values, for each look.
+  const steps = [0, 45, 90, 135, 180, 225, 270, 315].flatMap(look => hunt(W, look).got.filter(e => e.t === 'step'));
+  assert.ok(steps.length > 3);
+  for (const e of steps) assert.ok(Math.abs(e.pan) <= 0.85 && [700, 3500].includes(e.filter) && [0.6, 1].includes(e.level) && (Math.abs(e.bearing) <= 90) === (e.filter === 3500));
 });

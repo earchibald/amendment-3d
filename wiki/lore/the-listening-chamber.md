@@ -15,6 +15,7 @@ sources:
   - { id: notes28, resource: amendment-3d/worlds/28/notes.json }
   - { id: notes30, resource: amendment-3d/worlds/30/notes.json }
   - { id: notes36, resource: amendment-3d/worlds/36/notes.json }
+  - { id: notes38, resource: amendment-3d/worlds/38/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -47,6 +48,7 @@ canon_since: world 5
 - In worlds 5 and 6, the rule was different: the compass pointer had to be within 30 degrees of the direction to it. Change 8 of the player removed that rule.[^notes5]
 - A look at the floor or at the roof can take the eye out of the view. The eye is 1.9 m above the floor.[^notes7]
 - While its eye is not in view, it walks to the adventurer at 6 m/s, with one heavy stone step each 0.5 m. This is faster than the run of the adventurer.[^notes5]
+- Since world 38, each step has a direction. A Listener at the right of the look plays in the right ear, and one at the left plays in the left ear. A step behind the adventurer is dull and low. A step behind a wall has 60 % of its level. The steps tell where it is, and not more. No rule of the Listener changed.[^notes38]
 - If it is 0.8 m or less from the adventurer while its eye is not in view, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
 - It follows through the dark passage and the stone room. It cannot go into the entrance passage.[^notes5]
 - Since world 12, a stone plate in [the stone room](/lore/the-stone-room.md) can lock it. When its centre comes within 0.5 m of the centre of the plate, the plate sinks and iron bolts hold it. Its eye changes from pale blue to dim amber. It then stands still: it does not walk, and it cannot end the run. It stays solid.[^notes12]
@@ -131,6 +133,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes38]: `worlds/38/notes.json`, features W151 to W153 and defaults D253 to D257. The source is Improvement 17 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes36]: `worlds/36/notes.json`, features W144 to W147 and defaults D241 to D246.
 [^notes30]: `worlds/30/notes.json`, features W122 to W125 and defaults D205 to D210.
 [^notes28]: `worlds/28/notes.json`, features W110 to W115 and defaults D190 to D197.

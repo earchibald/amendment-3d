@@ -36,7 +36,7 @@ sources:
 | Grind | The north slab sinks; a door slides | Noise, low pass at 340 Hz, quiet | world 4, quiet since version 0.5.1 |
 | Clink | The adventurer takes the lantern or sets it down | Two tones, 1480 and 2210 Hz, 0.4 s | world 5 |
 | Wake tone | The Listener wakes | Two tones of 46 and 47 Hz with a slow beat, 2.5 s | world 5 |
-| Stone step | The Listener walks 0.5 m | Noise of 0.16 s, low pass at 240 Hz. A nearer step is louder. | world 5 |
+| Stone step | The Listener walks 0.5 m | Noise of 0.16 s, low pass at 240 Hz. A nearer step is louder. Since world 38 it has a direction: see "Direction" below. | world 5, direction in world 38 |
 | Caught | The Listener reaches the adventurer | Noise of 0.9 s, low pass at 120 Hz | world 5 |
 | Scrape | The adventurer steps on the plate | Noise of 0.22 s, low pass at 1100 Hz | world 12 |
 | Clunk and bolts | The plate locks | A heavy noise at 110 Hz, then two short high sounds | world 12 |
@@ -71,6 +71,18 @@ sources:
 | Paper, at the tube | The panel of the note opens | The paper sound of the journal | world 25 |
 | Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
 
+# Direction
+
+Only the stone step of the Listener has a direction (world 38). Each other sound has the same level in the two ears.
+
+- The simulation gives three values for each step, with the function `stepSound`: a pan, a filter frequency and a level factor.
+- The pan is 0.85 times the sine of the bearing of the Listener from the look. It is never 1: each step plays a little in the two ears.
+- In front (a bearing of 90 degrees or less), a low-pass filter is at 3500 Hz. Behind, it is at 700 Hz: dull and low.
+- If a wall hides the eye of the Listener, the step has 60 % of its level.
+- The step has two parts: the heavy body below 240 Hz, and a quiet rough part above 600 Hz at 35 %. The filter at 700 Hz removes the rough part. Without that part, the front and the back would sound the same.
+- The values do not glide between two steps. A browser with no stereo panner plays the old step.
+- A direction is a signal, not the answer: it says where the Listener is, and the player must still turn and see its eye.
+
 # The character
 
 - The rooms are quiet. A sound is an answer to an action or a sign of danger.
@@ -78,6 +90,7 @@ sources:
 - A refused action has an answer too: the dull sound, the clack.
 - Sounds in a row can rise: the three stone tones go up, so the player hears progress.
 - A far thing is quiet and low. A near thing is louder.
+- A thing behind the adventurer is dull, and a thing behind a wall is more quiet (the steps of the Listener, world 38).
 
 # Rules for a new sound
 

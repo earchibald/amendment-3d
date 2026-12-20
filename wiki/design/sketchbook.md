@@ -108,6 +108,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The bore is under the first place of the Listener. | The figure hides it at the start, so the player finds it only after the lock. The ring of twelve cuts has the number of the plinths. | 36 |
 | A clink of brass after the scratch, only after the lowering. | The gift of the lantern gets an answer that the player can hear. | 36 |
 | A tally at the threshold that counts the player, behind the back, in the first 2 seconds. | Each run meets it, at the one place that each run passes two times. It tells with no word what a stroke counts, and the player knows the tap before the shaft. | 37 |
+| Steps of the Listener with a direction: the ear of its side, dull behind, quiet behind a wall. | The steps said that it walks, and not where. Now they are a signal that the player can read: a direction, not the answer. It pays most on the way out with no lamp. | 38 |
+| A step with a heavy body and a quiet rough part. | A filter can only remove what is in the sound. The rough part is the difference between the front and the back. | 38 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -168,6 +170,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | Listening while the adventurer walks. | A step ends the listening. The player must select: to listen, or to move. | Not built (36) |
 | A cue that turns the player to the cut at the threshold. | The text asks for no text and no shake. Two reviewers saw that a player can miss the cut until the walk out. The tap is the one cue. | Not built (37) |
 | A tap at the threshold that has a direction. | No sound of the world has a direction. The tap is only more quiet. The idea is free for a later change. | Not built (37) |
+| A direction for each sound of the world. | The text gives a direction to the steps only. The other sounds are answers to an action or come from far away. | Not built (38) |
+| A mark on the compass or the screen for the place of the Listener. | The text says that the HUD does not change. The ear has the signal, and the eye has the rule. | Not built (38) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -186,6 +190,7 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | The one who cuts the tally, and the next stroke of the top row. | The tally in the shaft (world 27) |
 | What she writes below with coal, again and again, and a sound at the bore that changes with more states. | The listening bore (world 36) |
 | Whom the first stroke at the threshold counts, and a tally there that remembers earlier runs (this needs a change to the server). | The tally of the threshold (world 37) |
+| A direction for one more sound: the tap at the threshold, or the rope. | The steps of the Listener (world 38) |
 | The place above the hole in the roof of the Shaft Head. | The Shaft Head (world 24) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |
