@@ -12,6 +12,7 @@ sources:
   - { id: notes8, resource: amendment-3d/worlds/8/notes.json }
   - { id: notes9, resource: amendment-3d/worlds/9/notes.json }
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
+  - { id: notes28, resource: amendment-3d/worlds/28/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -46,7 +47,11 @@ canon_since: world 5
 - While its eye is not in view, it walks to the adventurer at 6 m/s, with one heavy stone step each 0.5 m. This is faster than the run of the adventurer.[^notes5]
 - If it is 0.8 m or less from the adventurer while its eye is not in view, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
 - It follows through the dark passage and the stone room. It cannot go into the entrance passage.[^notes5]
-- Since world 12, a stone plate in [the stone room](/lore/the-stone-room.md) can lock it. When its centre comes within 0.5 m of the centre of the plate, the plate sinks and iron bolts hold it. Its eye changes from pale blue to dim amber. It then stands still for the rest of the run: it does not walk, and it cannot end the run. It stays solid.[^notes12]
+- Since world 12, a stone plate in [the stone room](/lore/the-stone-room.md) can lock it. When its centre comes within 0.5 m of the centre of the plate, the plate sinks and iron bolts hold it. Its eye changes from pale blue to dim amber. It then stands still: it does not walk, and it cannot end the run. It stays solid.[^notes12]
+- Since world 28, the plate lets it go in one case. When the adventurer lowers the lantern down the shaft of [the Shaft Head](/lore/the-shaft-head.md), and the lantern is out of view, two far bolts draw back 2 seconds later. The plate comes up, with no bolts, and it does not lock again in that run. The eye of the Listener is pale blue again.[^notes28]
+- From then it hunts again, with two limits. It hunts only while the adventurer is on the floor of the stone room. And it stays in the stone room, 0.4 m from each wall: it does not go through a doorway. In each passage, the adventurer is safe.[^notes28]
+- It turns its eye to the adventurer at each time, also while it stands. The first time that the adventurer comes within 3 m of the service door or of the north doorway from outside, the low tone of the waking plays.[^notes28]
+- If it reaches the adventurer after the read of the note of Orla Venn, the end screen says: "The word of Orla Venn stays below."[^notes28]
 - Since world 12, the lock of the plate opens a slab in the middle of the east wall of the chamber. The slab is 1.2 m wide and 2.2 m high, and it rises into the roof. Behind it, a passage goes east to [the Draught Room](/lore/the-draught-room.md).[^notes12]
 - Since world 12, the lantern can stand on a shelf in the Draught Room. It cannot go back to its first place.[^notes12]
 - A new run starts with the lantern in its place and the Listener asleep in its corner.[^notes5]
@@ -63,6 +68,7 @@ The server cut the change text of world 5 at 1500 characters, after the words "W
 | The chalk sign | Change 9 of the player asked for a hint in the message (world 8). Claude Code made the drawing: defaults D41 to D44 |
 | The wait of 0.25 seconds, and the line of sight | Change 10 of the player (world 9). Claude Code filled the gaps: defaults D45 to D49 |
 | The plate that locks the Listener, the amber eye, the east slab | Change 12 of the player (world 12), from a suggestion of Antigravity. Claude Code filled the gaps: defaults D58 to D61 |
+| The plate that lets the Listener go after the lowering, the two limits, the low tone at the doorways, the sentence of the end screen | Improvement 7 of the autonomous improvement (world 28). Claude gave the idea, and three advisors ranked it first. No player wrote it. Claude Code filled the gaps: defaults D190 to D197 |
 
 A later change can replace the second part.
 
@@ -73,6 +79,9 @@ A later change can replace the second part.
 - The chalk words show that Orla Venn met the Listener and had time to write. Thus she did not take the lantern, or she took it and put it back.
 - The best way out with the lantern is to walk backward and keep the eye of the Listener on the screen. The lectern is in the way. Since world 9, the Listener follows each time that a wall hides it.
 - The rule of world 7 is nearer to the chalk words: "It walks when you do not look."
+- The improvement text of world 28 gives one reading for the bolts: the Listener does not move while the lantern is in its place, and after the lowering the lantern has left the rooms above. Then the plate did not hold the Listener by force: the lantern did, and the plate was only the place where it agreed to stand. The world does not say this.
+- After the plate lets it go, the Listener does not leave the stone room, and it does not go back to its corner. Possibly it now guards the way out and not the lantern: the one who carries her word must pass it.
+- Her note says "you are no stone". The Listener is stone. Possibly the thing below and the Listener are of one kind, and the lowering told the one below that the lantern is there.
 
 # Open questions
 
@@ -81,6 +90,8 @@ A later change can replace the second part.
 - Who rubbed the eye into the soot of the lantern, and why? It is the same open eye as in her chalk sign beside the words (world 18).
 - Is the Listener the thing that was in the room when she arrived?
 - What does the amber eye mean? Is the Listener asleep, held, or at rest?
+- Why do the bolts let go when the lantern is at the foot of the shaft? Who draws them back?
+- Why does the Listener stay in the stone room after that?
 
 # Answered questions
 
@@ -89,15 +100,18 @@ A later change can replace the second part.
 | Does a way go on from the chamber? | Yes. A slab in the east wall opens when the plate locks the Listener. | 12 |
 | What does the lantern do outside the chamber? | Its light shows the chalk marks in the Draught Room, and its absence shows the coal. | 12 |
 | Can a thing other than a look stop the Listener? | Yes. The plate in the stone room locks it for the rest of the run. | 12 |
+| Does the lock of the plate hold in each case? | No. After the lantern goes down the shaft, the plate lets the Listener go. | 28 |
 
 # A change must not contradict
 
 - The words on the wall are final. The chalk sign is a drawing, and it must stay true: its arrow points to the place where the Listener sleeps.
 - The Listener sleeps while the lantern is in its place, and a look stops it. A change can make the look harder, but the look must stay the defence.
-- A locked Listener stays locked until the run ends. Only the plate locks it.
+- A locked Listener stays locked until the run ends, with one exception: the lowering of the lantern down the shaft (world 28). Only the plate locks it, and the plate locks it one time in a run.
+- After the plate lets it go, the Listener hunts only in the stone room, and each passage is safe. The look stays the defence. A change must not make the way from the service door to the entrance impossible.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes28]: `worlds/28/notes.json`, features W110 to W115 and defaults D190 to D197.
 [^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.
 [^core5]: `worlds/5/core.js`, `MAP.actors`, `MAP.texts`, `MAP.objects` and `ENDINGS`.
 [^notes18]: `worlds/18/notes.json`, features W20, W23, W48 and W57 and defaults D101 to D109.

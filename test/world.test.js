@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2219,4 +2219,150 @@ test('world 27: the lantern goes down the shaft, the rope jerks two times, a wea
   Object.assign(D, { x: 10, z: -9.8 });
   run(D, {});
   assert.deepEqual([D.lamp.lit, D.lamp.down.phase, D.dark], [true, 'going', true]);
+});
+
+// World 28: the adventurer at the ring after the sheet, with the Listener locked on the plate. The lantern goes down, and the run goes on until the plate lets the Listener go.
+// "seen" gets the events of that time, each with the number of its step.
+function afterLowering(W, helpers, seen = []) {
+  const { run, take } = helpers;
+  const S = atGalleryDoor(W, 'hand');
+  Object.assign(S, { x: 26.2, z: -16.1 });
+  Object.assign(S.rope, { tube: 'up', load: 2, cargo: 'chalk', hauls: 4 });
+  Object.assign(S.flags, { word: true, map: true, sent: true });
+  assert.equal(W.audit(S), '');
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.lamp.down.phase, 'going');
+  take();
+  for (let i = 1; i <= 700 && !S.listener.again; i++) { run(S, {}); for (const e of take('lamp-gone', 'release', 'warn', 'step', 'over')) seen.push([i, e]); }
+  return S;
+}
+
+test('world 28: two seconds after the lantern is out of view, the plate lets the Listener go, and a run with no lowering is as in world 27', async () => {
+  const W = await import('../worlds/28/core.js'), O = await import('../worlds/27/core.js');
+  const helpers = w5(W), { run, stare, take } = helpers;
+  const actor = W.MAP.actors[0], rope = W.MAP.objects.find(o => o.id === 'rope'), room = W.MAP.floors.find(f => f.id === 'room'), plate = W.MAP.plates[0];
+  // The numbers: two seconds, the floor of the first room, 0.4 m from each wall, and the low tone within 3 m of the service door and of the north doorway.
+  assert.deepEqual(rope.frees, { actor: 'listener', after: 2 });
+  assert.deepEqual([actor.again.floor, actor.again.margin, actor.again.warn.within], ['room', 0.4, 3]);
+  const door = W.MAP.solids.find(s => s.id === 'service-door'), north = W.MAP.solids.find(s => s.id === 'door-north');
+  assert.deepEqual(actor.again.warn.at, [[door.x0, (door.z0 + door.z1) / 2], [(north.x0 + north.x1) / 2, north.z1]]);
+  assert.equal(+(room.z1 - actor.again.margin).toFixed(2), actor.zmax, 'the margin is that of the south doorway');
+  // The map is that of world 27, apart from the new values of the Listener and of the rope.
+  for (const k of ['floors', 'solids', 'texts', 'plates', 'zones', 'shafts']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  // A run with no lowering is the same as in world 27: the same inputs give the same state.
+  const same = S => JSON.stringify({ ...S, world: 0 });
+  const walk = C => {
+    const S = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(S, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return same(S);
+  };
+  assert.equal(walk(W), walk(O));
+  const hunt = C => {
+    const S = C.create(41);
+    Object.assign(S, { x: 0, z: -8 });
+    S.carried = ['lantern']; S.flags.took = true;
+    Object.assign(S.listener, { since: 2, awake: true, lit: 0.25 });
+    S.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 400 && !S.over; i++) C.step(S, { f: 1, turn: Math.sin(i / 20) }, DT);
+    return same(S);
+  };
+  assert.equal(hunt(W), hunt(O));
+  // The lantern goes down. Two seconds after it is out of view, the event "release" comes one time.
+  const seen = [], S = afterLowering(W, helpers, seen);
+  assert.deepEqual(seen.map(e => e[1].t), ['lamp-gone', 'release']);
+  assert.deepEqual(seen[1][1], { t: 'release', id: 'plate', actor: 'listener' });
+  assert.ok(Math.abs(seen[1][0] - seen[0][0] - Math.round(2 / DT)) <= 1, `the release comes ${seen[1][0] - seen[0][0]} steps after the lantern is gone`);
+  // The plate is up, and it does not lock again. The Listener is free, on the plate. The slab to the east stays open.
+  assert.deepEqual([S.plate.locked, S.plate.spent, S.plate.pressed, S.listener.locked, S.listener.again, S.listener.awake], [false, true, false, false, true, true]);
+  assert.deepEqual([S.listener.x, S.listener.z], [-2, 0.8]);
+  assert.ok(S.gates['slab-east'] > 0);
+  run(S, {}, 300);
+  assert.deepEqual(take('release', 'over', 'step'), [], 'at the shaft, the adventurer is safe, and no second release comes');
+  assert.deepEqual([S.listener.x, S.listener.z, S.over], [-2, 0.8, null]);
+  // The adventurer steps on the plate beside the Listener, with a look at its eye: the plate sinks with its scrape, and it does not lock.
+  Object.assign(S, { x: -1.5, z: 1.6 });
+  S.gates['service-door'] = 1.4;
+  stare(S); run(S, {});
+  assert.deepEqual(take('plate-down', 'lock'), [{ t: 'plate-down', id: 'plate' }]);
+  for (let i = 0; i < 60; i++) { stare(S); run(S, {}); }
+  assert.deepEqual([S.plate.pressed, S.plate.locked, S.listener.locked, S.over], [true, false, false, null]);
+  assert.ok(Math.hypot(S.listener.x - plate.x, S.listener.z - plate.z) <= plate.radius, 'the Listener stands on the plate until it walks');
+  // The end screen: the new sentence is the first one after the title, only with the note. The text does not name the lantern then.
+  const base = 'You did not look at it, and it walked. The run is complete. No player wins, and no player loses.';
+  assert.deepEqual(W.endingOf(S, 'caught'), { title: 'The Listener reached you.', text: 'The word of Orla Venn stays below. ' + base });
+  const noNote = JSON.parse(JSON.stringify(S)); noNote.flags.word = false;
+  assert.equal(W.endingOf(noNote, 'caught').text, base);
+  assert.deepEqual(W.endingOf(W.create(1), 'caught'), { title: O.ENDINGS.caught.title, text: O.ENDINGS.caught.text });
+  assert.ok(W.endingOf(S, 'exit').text.endsWith('You carry word and a map from Orla Venn. She has her light again.'));
+});
+
+test('world 28: with the look to the Listener, the adventurer walks from the service door to the exit; with the back to it, the run ends with the new sentence', async () => {
+  const W = await import('../worlds/28/core.js');
+  const helpers = w5(W), { run, face, stare, go, take } = helpers;
+  const BACK = [[27.3, -16.1], [27.3, -9.8], [24.5, -9.8], [24.3, -9.1], [21.5, -9.1], [21.2, -9.8], [17.2, -9.8], [16.2, -8.9], [13.8, -8.9], [13.8, 1.8], [9, 1.8]];
+  // Back from the shaft and through the service passage. Far from the room, no tone plays. Within 3 m of the service door, the low tone plays one time.
+  const S = afterLowering(W, helpers);
+  for (const [x, z] of BACK) go(S, x, z);
+  assert.deepEqual(take('warn', 'step', 'over'), []);
+  go(S, 5.5, 1.8); go(S, 5.2, 1.5);
+  assert.deepEqual(take('warn'), [{ t: 'warn', id: 'listener' }]);
+  // The bar, and the open door. From the passage, the adventurer is safe, also with the back to the room. The Listener turns its eye to the adventurer.
+  run(S, { use: true }); run(S, {}, 50);
+  assert.equal(W.blocked(4.05, 1.5, W.PLAYER.radius, S), false);
+  go(S, 4.6, 1.5);
+  face(S, 90); run(S, {}, 300);
+  assert.deepEqual([S.over, S.listener.x, S.listener.z], [null, -2, 0.8]);
+  assert.ok(Math.abs(S.listener.yaw - Math.atan2(S.listener.x - S.x, S.listener.z - S.z)) < 1e-9);
+  assert.deepEqual(take('warn', 'step'), [], 'the tone plays one time in the run');
+  // Into the room with the eye on the screen, sideways along the south wall, and backward into the entrance passage. The Listener does not move.
+  const T = JSON.parse(JSON.stringify(S)), U = JSON.parse(JSON.stringify(S));
+  for (const [x, z] of [[3.4, 1.5], [2.5, 2.4], [0.2, 2.5], [0, 3.4]]) {
+    go(S, x, z, stare);
+    assert.deepEqual([S.over, S.listener.x, S.listener.z, S.listener.seen], [null, -2, 0.8, true], `the Listener stands while the adventurer goes to ${x}, ${z}`);
+  }
+  // In the entrance passage, the adventurer is safe, also with the back to the Listener. The exit works as before.
+  face(S, 180); run(S, {}, 60);
+  assert.deepEqual([S.over, S.listener.x, S.listener.z], [null, -2, 0.8]);
+  go(S, 0, 6);
+  assert.equal(S.leaving, 'exit');
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.ok(W.endingOf(S, S.over).text.endsWith('You carry word and a map from Orla Venn. She has her light again.'));
+  // The second run: in the first room, the adventurer turns the back to the Listener. It walks, and the run ends with the new sentence.
+  go(T, 3, 1.5, stare);
+  assert.equal(T.over, null);
+  face(T, 90);
+  take();
+  run(T, {}, 90);
+  assert.equal(T.over, 'caught');
+  assert.ok(take('step').length > 3, 'the Listener walks with its step sounds');
+  assert.equal(W.endingOf(T, T.over).title, 'The Listener reached you.');
+  assert.ok(W.endingOf(T, T.over).text.startsWith('The word of Orla Venn stays below. You did not look at it, and it walked.'));
+  assert.equal(W.audit(T), '');
+  // The third run: the Listener walks while the adventurer is in the room, and it stops when the adventurer steps out. It stays in the room, 0.4 m from each wall.
+  Object.assign(U, { x: 3.6, z: 1.5 }); face(U, 90);
+  run(U, {}, 5);
+  assert.equal(U.over, null);
+  assert.ok(U.listener.x > -1.9, 'the Listener walked');
+  Object.assign(U, { x: 4.6, z: 1.5 });
+  run(U, {});
+  const at = [U.listener.x, U.listener.z];
+  run(U, {}, 300);
+  assert.deepEqual([U.over, U.listener.x, U.listener.z], [null, ...at], 'it stands still while the adventurer is in the passage');
+  // In the doorway, below the lintel, the adventurer is still on the floor of the room: the Listener comes to its limit and reaches the adventurer.
+  const V = JSON.parse(JSON.stringify(U));
+  Object.assign(V, { x: 3.7, z: 1.5 }); face(V, 90);
+  run(V, {}, 90);
+  assert.equal(V.over, 'caught');
+  assert.ok(V.listener.x <= 3.6 + 1e-9 && Math.abs(V.listener.z) <= 2.6 + 1e-9, `the Listener is at x ${V.listener.x}`);
+  // From the north: in the dark passage, the adventurer is safe. One step into the room with the back to the Listener, and it walks.
+  Object.assign(U, { x: 0, z: -3.6 }); face(U, 0);
+  run(U, {});
+  const from = [U.listener.x, U.listener.z];
+  run(U, {}, 300);
+  assert.deepEqual([U.over, U.listener.x, U.listener.z], [null, ...from]);
+  Object.assign(U, { x: 0, z: -2.6 });
+  run(U, {}, 90);
+  assert.equal(U.over, 'caught');
+  assert.ok(U.listener.z >= -2.6 - 1e-9);
 });

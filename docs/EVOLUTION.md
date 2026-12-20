@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.27.0**
-- Current world: **27**
+- Current version: **0.28.0**
+- Current world: **28**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 27)
+## The world in force (world 28)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -61,7 +61,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
 | W34 | When the adventurer steps on the plate, it sinks 0.01 m with a brief stone scrape. When the adventurer steps off, it comes back. The adventurer is too light to lock it. | Change 12 |
-| W35 | When the centre of the Listener comes within 0.5 m of the centre of the plate, the plate sinks 0.08 m below the floor with a heavy stone clunk, and iron bolts lock it. The eye of the Listener changes from pale blue to dim amber. The Listener then stands still for the rest of the run: it does not hunt, it does not walk, and it cannot end the run. It stays solid. | Change 12 |
+| W35 | When the centre of the Listener comes within 0.5 m of the centre of the plate, the plate sinks 0.08 m below the floor with a heavy stone clunk, and iron bolts lock it. The eye of the Listener changes from pale blue to dim amber. The Listener then stands still: it does not hunt, it does not walk, and it cannot end the run. It stays solid. It stays so for the rest of the run, unless the adventurer lowers the lantern down the shaft (W110). | Change 12 |
 | W36 | One second after the clunk, a stone grind plays for 2.5 seconds, far away. In the middle of the east wall of the Listening Chamber, a slab of 1.2 m by 2.2 m rises into the roof. The view does not shake. | Change 12 |
 | W37 | Behind the slab is a dark east passage, 1.2 m wide, 1.5 m long and 3 m high. It goes into the Draught Room, the third room. The room is 6 m from west to east, 5 m from north to south and 3 m high. It is as dark as the Listening Chamber. The passage meets the middle of its west wall. | Change 12 |
 | W38 | A stone door with iron bands, 1.2 m wide and 2.2 m high, is in the middle of the east wall of the Draught Room. Chalk words are above it: "Lamp-light shows the chalk; only the dark shows the coal. O.V." | Change 12 |
@@ -136,10 +136,16 @@ A change can replace each part of the world, but not these three points. They ar
 | W107 | From then, a weak warm light stays in the shaft to the end of the run: at 6 m below the floor, with a reach of 6 m and one quarter of the strength of the lantern. The lowest rows stay dim in view from the curb, and the top row is dark again. The ring has "F: Pull the rope" again, and two pulls get two jerks. | Improvement 6 |
 | W108 | The lantern is gone for the rest of the run. No lamp-light shows chalk from then, and the adventurer walks back in the dim. The Draught Room is then "the dark" at each place, so the coal shows the pits. The entrance works as before. | Improvement 6 |
 | W109 | If the adventurer lowered the lantern and then leaves with F at the entrance, one sentence follows the line of the end screen: "You carry word and a map from Orla Venn. She has her light again." The run has no winner and no loser. A run with no lowering is the same as in world 26. The world does not show the foot of the shaft, and it does not say who cut the tally. | Improvement 6 |
+| W110 | Two seconds after the lowered lantern goes out of view in the shaft, a quiet, far sound plays: two iron bolts draw back, and then a short stone scrape. No text shows. In the first room, the plate comes up to 0.04 m above the floor, and its four bolts are gone. It does not lock again in this run. When the adventurer steps on it, it sinks 0.01 m with the scrape. | Improvement 7 |
+| W111 | The eye of the Listener changes from dim amber to pale blue. It stands on the plate until it walks. From then it walks when the adventurer does not see its eye, and its touch ends the run, as before the lock. It has two limits. It hunts only while the centre of the adventurer is on the floor of the first room: at each other place, it stands still and cannot end the run. And it stays in the first room: it stops 0.4 m from each wall, so it does not go through the north doorway, the service door or the south doorway. | Improvement 7 |
+| W112 | The adventurer is safe in the service passage, in the dark passage and in the entrance passage. The exit works as before. The Listener turns its eye to the adventurer at each time, also while it stands. | Improvement 7 |
+| W113 | From the open service door and from the north doorway, the first room shows in the light of its two torches: the plate is up, and the pale blue eye has its bloom. When the adventurer comes within 3 m of one of these two doorways from outside the room, the low tone of the waking plays one time in the run. | Improvement 7 |
+| W114 | The way out: from the service door, the Listener is 6 m to the west, and the entrance is 4 m to the south-west. The player keeps its eye on the screen, walks sideways along the south wall, and goes backward into the entrance passage, with no lantern in the hand. | Improvement 7 |
+| W115 | If the Listener reaches the adventurer after the read of the note, one sentence follows the title "The Listener reached you.": "The word of Orla Venn stays below." The run has no winner and no loser. With F at the entrance, the lines of the end screen are as before. A run with no lowering is the same as in world 27. | Improvement 7 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 27)
+## Defaults (world 28)
 
 | No. | Default |
 |-----|---------|
@@ -173,7 +179,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 27 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 28 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -332,8 +338,27 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D187 | With no lantern, "F: Strike the flint" in the camp still gives its flash, and the chalk of the camp shows weakly in it, as in world 23. No lamp-light shows chalk from then. |
 | D188 | The sentence "She has her light again." comes only after the line with the map. The lowering needs the read of the sheet, so the line with the map is always there. |
 | D189 | A reviewer saw a tension: the sheet has the four strokes beside the open eye of the round room, and this world has them on the wall of the shaft. The world does not explain it. One reading: she saw the top of this tally from below and drew it where she had room on the sheet. This is not canon. |
+| D190 | The source of world 28 is Improvement 7 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The sentence "The word of Orla Venn stays below." is from that text. |
+| D191 | The plate lets the Listener go only if the plate holds it at that moment. This is so in each run that gets to the shaft, because the slab to the east opens only with the lock. |
+| D192 | After the plate let it go, the Listener has no new wait of 0.25 seconds. It hunts from the first moment that the adventurer is on the floor of the first room and does not see its eye. The floor of the first room ends at the faces of its walls: in a doorway, below the lintel, the adventurer is still on that floor until the centre of the adventurer is past the room side of the wall. |
+| D193 | The Listener can reach the adventurer at 0.8 m, as before. It stops 0.4 m from each wall, so it can reach a place in a doorway of the first room. One step more, into a passage, and the adventurer is safe. |
+| D194 | The low tone needs a place within 3 m of the middle of the service door or of the north doorway, outside the first room. It plays also when the service door is closed, in the passage behind it. It does not play at the south doorway. |
+| D195 | The sentence "The word of Orla Venn stays below." is the first sentence of the text of the end screen, directly after the title. After the plate let the Listener go, that text does not say "Its stone hand closed on the lantern.", because the adventurer has no lantern then. The other words of that text are as before. |
+| D196 | The world does not say why the bolts let go. One reading is in the canon: the Listener does not move while the lantern is in its place, and now the lantern left the rooms above. The far sound of the bolts is a made sound, quiet, behind a low filter. |
+| D197 | The slab to the east and each other door stay open after the plate lets the Listener go. The Listener does not go back to the Listening Chamber. On the plate, it is a solid of 0.4 m, and the adventurer can step on the plate beside it. |
 
-## Known properties (world 27)
+## Known properties (world 28)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 27. The gate does not get to the shaft: the tests do.
+- A test plays two runs with the same inputs in world 27 and in world 28, with no lowering: a walk of 900 steps, and a hunt of the Listener before the lock. The states are the same, with no new value in them.
+- After the lowering, the event "release" comes one time, 2 seconds after the lantern is out of view. The plate is up and does not lock again, also when the adventurer stands on it beside the Listener. At the shaft, the adventurer is safe for 10 seconds with no look at the Listener.
+- The first test of the text: a test walks with inputs only from the shaft back through the service passage. The low tone comes one time, within 3 m of the service door. The test lifts the bar and stands in the open door with the back to the room for 10 seconds: the Listener does not move. Then it goes into the room with the look to the Listener, along the south wall and into the entrance passage, and it leaves with F. The Listener does not move in that time.
+- The second test of the text: in the first room, the adventurer turns the back to the Listener. The run ends with "caught" in less than 3 seconds, and the text of the end screen starts with "The word of Orla Venn stays below."
+- The Listener stops when the adventurer steps out of the room, and it stays 0.4 m from each wall. It reaches an adventurer who stands in the service doorway on the floor of the room. From the dark passage in the north, the same rules count.
+- The state of the adventurer at the ring is made by the test, not walked: the steps before it have their own tests in the worlds 26 and 27.
+- No check looked at the picture of world 28: the plate that is up with no bolts, and the pale blue eye from the two doorways.
+
+The properties below are from world 27.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 26. The gate does not get to the shaft: the tests do.
 - A test checks the numbers of the text: the 32 rows of the tally, the top row with three groups and four strokes, the width of a row, the numbers of the lowering, the weak light, and the four forms of the end text. The floors, the solids and the writings are those of world 26.
@@ -508,6 +533,7 @@ The properties below are from world 17.
 | Improvement 4 | - | (no player) | The source is Improvement 4 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the rope of the Shaft Head bring up a brass map tube with a note from Orla Venn. The first answer of two jerks in a run is the trigger: a third jerk comes, the rope stays tight, and "F: Haul the rope", four times, brings the tube onto the curb. "F: Open the tube" opens the panel "A note in coal": she is alive below, the rope is frayed, she made twenty-six sleeps above, and "Something below counts for me." An adventurer who read the note and leaves through the entrance gets one more line: "You carry word from Orla Venn." No other rule changes. This row is a short form of the text. | 25 |
 | Improvement 5 | - | (no player) | The source is Improvement 5 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the player send the chalk of Orla Venn down the shaft in the brass tube. "F: Take the chalk" at the stool in the service passage. A small coal drawing of a stool is below the note. After the note, with the chalk, "F: Send the chalk down" at the tube. 8 seconds later the rope jerks and goes tight, and four hauls bring the tube up again with "A sheet in chalk": a plan with no words of a round room below, with twelve eyes in a ring (one open), her bedroll in the middle, and four straight strokes that are not from her hand. With the sheet, the line of the end screen is "You carry word and a map from Orla Venn." No other rule changes. This row is a short form of the text. | 26 |
 | Improvement 6 | - | (no player) | The source is Improvement 6 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player lower the lit lantern of Orla Venn down the shaft on her rope. A tally in the style of the builders is cut into the north face of the shaft: rows of 7 groups of five straight strokes, from 1.2 m down to 6 m, and a top row that ends in four strokes. After the sheet, with the lit lantern, "F: Lower the lantern" at the ring. The lantern goes down at 0.5 m/s, stops at 5.5 m for 4 seconds, the rope jerks two times, and the lantern goes out of view. A weak light stays below. The lantern is gone for the run, and the Draught Room is the dark. At the exit, "She has her light again." follows the line with the map. No other rule changes. This row is a short form of the text. | 27 |
+| Improvement 7 | - | (no player) | The source is Improvement 7 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the Listener wake again when the lantern goes down the shaft. Two seconds after the lantern is out of view, two far bolts draw back. The plate comes up and does not lock again. The eye of the Listener is pale blue, and it hunts again, with two limits: only while the adventurer is on the floor of the first room, and it stays in that room, 0.4 m from each doorway. Within 3 m of the service door or the north doorway, the low tone plays one time. The player keeps its eye on the screen and goes backward into the entrance. If it reaches the adventurer after the note, the end screen says "The word of Orla Venn stays below." No other rule changes. This row is a short form of the text. | 28 |
 
 ## Technical changes
 
@@ -578,3 +604,4 @@ The properties below are from world 17.
 | 0.25.0 | 25 | 1.7.0 | 2026-12-20 | Improvement 4 of the autonomous improvement (an idea of Claude): the rope brings up a brass map tube with a note from Orla Venn, and the exit has one more line for an adventurer who read it. |
 | 0.26.0 | 26 | 1.7.0 | 2026-12-20 | Improvement 5 of the autonomous improvement (an idea of Claude): the adventurer takes the chalk from the stool and sends it down in the tube, and Orla Venn sends back a sheet in chalk that shows a round room with twelve eyes below. |
 | 0.27.0 | 27 | 1.7.0 | 2026-12-20 | Improvement 6 of the autonomous improvement (an idea of Claude): the adventurer lowers the lit lantern down the shaft on the rope, its light shows a tally that is cut into the north face, and the lantern does not come back. |
+| 0.28.0 | 28 | 1.7.0 | 2026-12-20 | Improvement 7 of the autonomous improvement (an idea of Claude): when the lowered lantern is out of view, the plate lets the Listener go, and it hunts again in the first room only. A catch after the note has one more sentence on the end screen. |

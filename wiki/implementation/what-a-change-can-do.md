@@ -33,7 +33,7 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 27)
+# Building blocks that exist (world 28)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -58,6 +58,7 @@ sources:
 | Second thing to carry | `objects`, with the use `take` | The lump of chalk. A carried thing with no model shows nothing in the hand. A thing that went down in the tube is gone (`S.rope.cargo`, world 26). |
 | Shaft | `shafts` | A square hole in the floor and in the roof of a floor, with stone sides and a black end, and dust that rises. Solids of the map close it (world 24). With `cuts`, one face has a tally of straight cuts that takes light from lamps only (`cutRows`, world 27). |
 | Thing that goes down on the rope | `objects` with `lowers`, and `S.lamp.down` | After a flag of the run, F at the rope puts the carried lit lantern on it. The state has its depth and its phase: going, hold, answer, sink, gone. Its light moves with it, and a weak light stays. The lantern is gone for the run (the events `lower`, `lamp-stop` and `lamp-gone`, world 27). |
+| Actor that is free again | `actors` with `again`, and `frees` at the rope | After a time, the plate lets the actor go: the event `release`. The actor then hunts only while the adventurer is on one floor, it stays on that floor with a margin from the walls, and the event `warn` comes one time near a doorway. An ending can have a first sentence for a flag of the run (`lead`, world 28). |
 | Thing to strike | `objects`, with the use `strike` | The flint. Its text depends on the hand (`promptOf`): with the unlit lantern, F lights it after the time of the sparks; with no lantern, F gives sparks and a flash in the view. With the lit lantern, it is not in range (world 23). |
 | Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core5] |
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core5] |

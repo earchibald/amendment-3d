@@ -90,6 +90,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The player gives the lantern away: it goes down the shaft and does not come back. | It is the first choice with a cost. The light that moves down the stone is the reveal, and the walk back in the dim is the price. | 27 |
 | A carving that shows only in the light of a lamp. | The tally is in the black of the shaft, and the player must bring light to it. The cuts have no light of their own. | 27 |
 | The four strokes of the sheet are the end of a long tally of the builders. | The sheet gets its answer in the world, and the count is much older than her month. The foot of the shaft stays out of view. | 27 |
+| The Listener wakes again after the lowering, in the first room only. | The lowering gets a second cost, and the walk out gets a danger that the player knows already. A sound, a tone and a lit doorway tell it before it hits. | 28 |
+| Each passage is safe, and the hunt needs the adventurer on the floor of the room. | The player can stop in a doorway, look, and plan. The entrance is always in reach. | 28 |
+| A sound from far away for a thing that the player cannot see. | The player hears the bolts at the shaft and sees the plate 30 m later. No text shows. | 28 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -131,6 +134,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | Eyes on the sheet that turn to the middle of the circle. | Upright eyes are simpler to draw with no look at the picture, and each eye reads as an eye. | Not built (26) |
 | Groups of the shaft tally that are 0.2 m apart from end to start. | A row of 7 groups is then 1.83 m wide, and the face is 1.6 m wide. The 0.2 m are the pitch of the groups. | Not built (27) |
 | A lantern that comes back up after the answer. | The text gives the lowering a cost. The lantern is gone for the run. | Not built (27) |
+| The new sentence of the catch as the last sentence of the end text. | The text asks that it follows the title. It is the first sentence. | Not built (28) |
+| A Listener that follows into the passages after the release. | The text gives it two limits. Without them, the long way back in the dim is not fair. | Not built (28) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

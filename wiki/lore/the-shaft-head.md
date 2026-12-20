@@ -73,6 +73,7 @@ canon_since: world 24
 - The lantern does not come back. The adventurer walks out with no lamp: no lamp-light shows chalk, and the Draught Room is "the dark" at each place.
 - An adventurer who lowered the lantern and leaves through the entrance gets one more sentence on the end screen: "She has her light again."
 - The world does not show the foot of the shaft, and it does not say who cut the tally.
+- Since world 28, the lowering has a second cost. Two seconds after the lantern is out of view, the plate in the stone room lets the Listener go, with a far sound of bolts. It hunts again in the stone room, on the way to the entrance: see [the Listening Chamber](/lore/the-listening-chamber.md). If it reaches the adventurer, the word of Orla Venn stays below.
 
 ## What the note answers
 

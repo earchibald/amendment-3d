@@ -71,6 +71,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 25 | 0.25.0 | The brass tube and the note of Orla Venn | A rope that goes tight and brings up an object after four hauls, an object that comes later, a text that changes after the first read, and an ending with one more line (`endingOf`). The source is Improvement 4 of the autonomous improvement. |
 | 26 | 0.26.0 | The chalk goes down, and a sheet comes up | A second thing to carry, a thing that goes down in the tube, a second load of the rope, a panel with a drawing (`pageOf`), and a second line for the exit. The source is Improvement 5 of the autonomous improvement. |
 | 27 | 0.27.0 | The lantern goes down the shaft | A lantern that moves on the rope with its light, a tally of cuts on a face of the shaft, a light that stays, a cost (no lamp for the rest of the run), and one more sentence for the exit. The source is Improvement 6 of the autonomous improvement. |
+| 28 | 0.28.0 | The Listener wakes again | A plate that lets the Listener go, a hunt that is limited to one floor, a warning tone near a doorway, and a first sentence for the ending "caught". The source is Improvement 7 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

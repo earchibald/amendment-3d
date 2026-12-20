@@ -39,6 +39,7 @@ canon_since: world 1
 | The adventurer is too light to lock the plate: it sinks 0.01 m and comes back.[^notes12] | world 12 |
 | The Listener locks the plate when it comes within 0.5 m of its centre. The plate sinks, and iron bolts hold it. The Listener then stands on it for the rest of the run, with a dim amber eye. It cannot walk, and it cannot end the run.[^notes12] | world 12 |
 | The lock of the plate opens a slab in the Listening Chamber, on the way to [the Draught Room](/lore/the-draught-room.md).[^notes12] | world 12 |
+| After the adventurer lowers the lantern down the shaft, the plate lets the Listener go: the bolts draw back, the plate comes up, and it does not lock again in that run. The Listener then hunts in this room only, and it does not go through a doorway. [The Listening Chamber](/lore/the-listening-chamber.md) has the rule. | world 28 |
 | A wooden door with two iron bands is in the east wall, 1.5 m north of the south wall, south of the eye and the torch. From the room, it is closed, and it has no text and no use.[^notes20] | world 20 |
 | The door is the south service door of the survey sheet. A bar holds it on the other side. The adventurer opens it from the service passage, which comes from [the Survey Gallery](/lore/the-survey-gallery.md). Then it stays open until the run ends.[^notes20] | world 20 |
 
