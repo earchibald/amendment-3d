@@ -50,6 +50,7 @@ sources:
 | Wind in leaves | The first time near the daylight | High noise of 2 s that rustles, very quiet | world 15 |
 | Hum | In the Survey Gallery | Low noise in a loop, below 150 Hz, without end | world 16 |
 | Hiss | The draught blows the lantern out | High noise of 0.4 s, above 3200 Hz | world 16 |
+| Hiss, soft | A torch of the first room dies, two times, 0.7 s apart | The hiss of the lantern at 50 % of its level (0.14), with no direction | world 42 |
 | Whoosh | A torch lights the lantern | Soft noise of 0.7 s that grows and goes | world 16 |
 | Bar and door | The adventurer lifts the bar of the service door | A scrape of wood of 0.3 s, a heavy clack at 300 Hz, and a low creak of 0.9 s while the door swings | world 20 |
 | Chalk | The chalk map shows for the first time in a run | Three short strokes of dry noise in 0.6 s, below 3200 Hz, quiet (level 0.07) | world 21 |

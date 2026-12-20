@@ -33,6 +33,7 @@ sources:
 | Lamp | Colour | Character | Since |
 |---|---|---|---|
 | Torch | `#ffa85c` | Strong and warm, on a wall at 2.3 m. A slow random flicker of 14 %. A flame sprite. Its halo is the bloom since world 19. | world 1, new light in world 17 |
+| Dead torch | Ember `#e23a12` | After the low tone at a doorway (world 42), each torch of the first room dies: the flame and the light go to 0 in 0.5 s. A red ember of 0.03 m stays, with its own light and no light on the room. Eight points of smoke rise 0.3 m. | world 42 |
 | Lantern | `#ffb060` | The light is at the flame, in the cage. A flicker of 7 %. It reaches 3 m when it stands and 5 m in the hand. | world 5, a real lamp in world 18 |
 | Lantern on the rope | `#ffb060` | The same model and the same light of 5 m, with a flicker of 20 %. It goes down the shaft and lights the faces as it goes. | world 27 |
 | Light that stays in the shaft | `#ffb060` | A point light with no shadow, 6 m below the floor of the Shaft Head, with a reach of 6 m and one quarter of the strength of the lantern. It is on only after a lantern went down. | world 27 |
@@ -57,6 +58,7 @@ sources:
 - No place is fully black. A dark room has a weak, cool fill light, so the adventurer sees its form (world 17).
 - The view adapts: it gets brighter in about 4 seconds in a dark place, and darker in about 1 second in a bright place.
 - "The dark" of the rules (`MAP.dark`) is a state of the simulation: the Draught Room with no lit lantern near, and the Survey Gallery. In that state, the coal shows.
+- Since world 42, the first room can become a dark place in a run: when its torches die, the weak light of its materials goes from warm (0.2) to cool (0.11) with the flames, and the exposure counts the room as a dark place. The entrance passage has the same stone and goes with it. This room is still not "the dark" of the rules. If the owner finds it too dark, raise the weak light of this room only.
 - The background and the fog are `#07080a`. The fog starts at 9 m and ends at 30 m.
 
 # Rules for light

@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3398,4 +3398,84 @@ test('world 41: the adventurer has footsteps, and each step has the kind of its 
     return [same(T), bare(got)];
   };
   assert.deepEqual(chase(W), chase(O));
+});
+
+test('world 42: the two torches of the first room die after the low tone at a doorway, and a dead torch lights no lantern', async () => {
+  const W = await import('../worlds/42/core.js'), O = await import('../worlds/41/core.js');
+  const D = W.MAP.dying, torches = W.MAP.lights.filter(l => l.kind === 'torch');
+  assert.deepEqual(D, { torches: [{ id: 'torch-west', after: 0.5 }, { id: 'torch-east', after: 1.2 }], fade: 0.5, hiss: 0.5, ember: 0.03, smoke: { points: 8, rise: 0.3, fade: 2 } });
+  assert.deepEqual(torches.map(l => l.id).sort(), D.torches.map(q => q.id).sort());
+  assert.ok(torches.find(l => l.id === 'torch-west').x < 0 && torches.find(l => l.id === 'torch-east').x > 0);
+  assert.equal(+(D.torches[1].after - D.torches[0].after).toFixed(2), 0.7);
+  // The map is that of world 41, with the rule of the torches as one more part.
+  for (const n of ['floors', 'solids', 'texts', 'props', 'plates', 'zones', 'shafts', 'lights', 'objects', 'tallies', 'puzzle', 'actors', 'pits', 'footsteps', 'dark']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  // At the start of a run, the two torches burn.
+  const N = W.create(2);
+  assert.deepEqual([N.torches, W.torchOut(N, 'torch-west'), W.torchOut(N, 'torch-east')], [{ since: null, dead: [] }, false, false]);
+  // After the lowering, the plate lets the Listener go. The torches still burn: the adventurer is at the shaft.
+  const S = afterLowering(W, w5(W));
+  assert.deepEqual([S.listener.again, S.flags.warned, S.torches], [true, undefined, { since: null, dead: [] }]);
+  // In the service passage, within 3 m of the service door, the low tone plays. The torches burn at that moment.
+  const step = (T, input, n = 1) => { const got = []; for (let i = 0; i < n && !T.over; i++) { got.push(...W.step(T, input, DT)); assert.equal(W.audit(T), ''); } return got.filter(e => e.t === 'warn' || e.t === 'torch-out'); };
+  Object.assign(S, { x: 7.5, z: 1.5 });
+  assert.deepEqual(step(S, {}, 30), [], 'more than 3 m from the door, no tone plays');
+  Object.assign(S, { x: 6.5, z: 1.5 });
+  assert.deepEqual(step(S, {}), [{ t: 'warn', id: 'listener' }]);
+  assert.deepEqual(S.torches, { since: 0, dead: [] });
+  // 0.5 seconds after the tone starts, the west torch dies. 0.7 seconds later, the east torch dies. Each has one event.
+  assert.deepEqual(step(S, {}, 14), []);
+  assert.deepEqual(step(S, {}), [{ t: 'torch-out', id: 'torch-west' }]);
+  assert.deepEqual([W.torchOut(S, 'torch-west'), W.torchOut(S, 'torch-east')], [true, false]);
+  assert.deepEqual(step(S, {}, 20), []);
+  assert.deepEqual(step(S, {}), [{ t: 'torch-out', id: 'torch-east' }]);
+  assert.deepEqual([W.torchOut(S, 'torch-west'), W.torchOut(S, 'torch-east'), +S.torches.since.toFixed(3)], [true, true, 1.2]);
+  // They stay dead to the end of the run, and no event comes again.
+  assert.deepEqual(step(S, { f: 1, turn: 0.3 }, 200), []);
+  assert.deepEqual(S.torches, { since: 1.2, dead: ['torch-west', 'torch-east'] });
+  // The same at the north doorway: the tone, and then the two torches.
+  const B = afterLowering(W, w5(W));
+  Object.assign(B, { x: 0, z: -5 });
+  assert.deepEqual(step(B, {}, 40).map(e => e.t === 'warn' ? 'warn' : e.id), ['warn', 'torch-west', 'torch-east']);
+  // The torches die also while the adventurer walks into the room: the time counts, and not the place.
+  const G = afterLowering(W, w5(W));
+  Object.assign(G, { x: 6.5, z: 1.5 });
+  G.yaw = Math.PI / 2;
+  const walked = step(G, { f: 1 }, 40);
+  assert.deepEqual(walked.map(e => e.t), ['warn', 'torch-out', 'torch-out']);
+  // No rule of the Listener changes: the same inputs after the lowering give the same state as in world 41, apart from the torches.
+  const same = T => { const U = { ...T, world: 0 }; delete U.torches; return JSON.stringify(U); };
+  const out = C => {
+    const T = afterLowering(C, w5(C)), got = [];
+    Object.assign(T, { x: 6.5, z: 1.5 });
+    T.yaw = Math.PI / 2;
+    for (let i = 0; i < 300 && !T.over; i++) got.push(...C.step(T, { f: i < 60 ? 1 : 0, s: i >= 60 ? -0.6 : 0, turn: Math.sin(i / 30) * 0.4 }, DT));
+    return [same(T), JSON.stringify(got.filter(e => e.t !== 'torch-out'))];
+  };
+  assert.deepEqual(out(W), out(O));
+  // A dead torch lights no lantern. A torch that burns lights it, as before.
+  const lamp = C => {
+    const T = atGalleryDoor(C, 'hand');
+    Object.assign(T, { x: -3.2, z: -0.6 });
+    T.lamp.lit = false;
+    return T;
+  };
+  const lit = lamp(W);
+  assert.ok(W.step(lit, {}, DT).some(e => e.t === 'relight'));
+  const dark = lamp(W);
+  dark.flags.warned = true;
+  dark.torches = { since: 1.2, dead: ['torch-west', 'torch-east'] };
+  assert.equal(W.audit(dark), '');
+  assert.equal(W.step(dark, {}, DT).some(e => e.t === 'relight'), false);
+  assert.equal(dark.lamp.lit, false);
+  // The first room is not "the dark" of the rules, also with dead torches.
+  assert.equal(S.dark, false);
+  // A run with no lowering is the same as in world 41: the torches burn to the end.
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return T;
+  };
+  const tw = tour(W);
+  assert.deepEqual(tw.torches, { since: null, dead: [] });
+  assert.equal(same(tw), same(tour(O)));
 });

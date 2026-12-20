@@ -114,6 +114,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The open eye of the Listener is a weak lamp with shadows: pale blue, and amber on the plate. | A Listener that came from behind showed nothing in the view. Now its light comes first: a signal with a direction and a strength, as its steps are for the ear. | 40 |
 | Footsteps that tell the kind of the place with an echo: open, tight, dry, the shaft, wood. | The player walks backward for much of a run and cannot see the way. The step is a band that the ear reads: it says "a narrow way", and not which one. | 41 |
 | The steps from below with the tap of a person. | The ear knows a step of a person from a step of stone, with no word. | 41 |
+| The two torches die when the Listener hunts again, and the last crossing is in the dark. | The last crossing was the easiest one: a bright room and 4 m. The change removes light and adds no thing. The eye lamp, the steps with a direction and the footsteps are then the tools that the player must read. | 42 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -183,6 +184,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | One dull footstep each 0.8 m, the same at each place. | It said that the adventurer walks, and nothing about the place. The step of world 41 replaces it. | 1 to 40, replaced in 41 |
 | A step in the exit only by the plain rule of 0.75 m. | The exit has 0.4 m for the centre, so a straight walk gave no dry step. The first step in the exit comes 0.3 m after the last step. | Not built (41) |
 | A reverb for each room. | The text asks for one echo, a copy of the tap. It is simple to make and clear to read. | Not built (41) |
+| A first room that is "the dark" of the rules after the torches die. | The text says that it is not. It is a dark place for the view only: dim and cool. | Not built (42) |
+| A reason in the world for the death of the torches. | The text says that the world does not say why. The lore has two readings, not canon. | Not built (42) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

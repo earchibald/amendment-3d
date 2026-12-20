@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.41.0**
-- Current world: **41**
+- Current version: **0.42.0**
+- Current world: **42**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 41)
+## The world in force (world 42)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -193,10 +193,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W164 | The exit (the last 0.7 m of the entrance passage): no echo. The step is dry, as in open air. The Shaft Head: two echoes, after 0.18 seconds at 40 % and after 0.36 seconds at 20 %. The shaft answers. Wood (the floor and the steps of a pit): the tap is a hollow knock, with the band filter at 220 Hz and 0.08 seconds long, with no echo. | Improvement 20 |
 | W165 | What the player hears on the way out with the lantern, backward: the steps get tight in the dark passage, they open in the first room, they get tight again in the entrance passage, where the Listener cannot come, and then they are dry in the exit. At the bore, the four soft steps of the person below now use this same tap with the echo of a room, behind their low filter at 700 Hz. Their times and their level are as before. The ear then knows a step of a person from a step of stone. | Improvement 20 |
 | W166 | No rule changes. The steps do not wake, call or slow the Listener. Its heavy steps, with their direction, are as before: much louder and lower. While the adventurer listens at the bore, the steps go to 30 % as each sound of the world, and a step ends the listening as before. The speed, the texts for F, the HUD and the endings are as before. No text shows. | Improvement 20 |
+| W167 | The two torches of the first room die when the Listener comes back to the hunt. The start is the moment of W113: after the plate lets the Listener go, the adventurer comes within 3 m of the service door or of the north doorway, from outside the room, and the low tone plays. 0.5 seconds after the tone starts, the west torch dies. 0.7 seconds later, the east torch dies. The adventurer stands in a safe passage and sees it. | Improvement 21 |
+| W168 | One torch dies so: its flame and its light go from full to 0 in 0.5 seconds. A soft hiss plays: the hiss of W48 at 50 % of its level, with no direction. A red ember of 0.03 m stays at the place of the flame to the end of the run, with a weak bloom and no light on the room. Eight grey points of smoke rise 0.3 m and fade in 2 seconds. The view does not shake, and no text shows. | Improvement 21 |
+| W169 | The room after that, to the end of the run: no torch lights it, and no torch makes a shadow. It is a dark place as in W55: dim and cool, not black. The view adapts in about 4 seconds. The eye lamp of the Listener (W158) is as before, and it is now the strongest light in the room: the player sees where the Listener is by its light on the floor and the walls. The open wall eyes stay orange with their small glow. With the two embers, they show where the walls are. The plane of daylight shows through the south doorway, as before. The tally on the back of the Listener and the plate are dark apart from the blue light. | Improvement 21 |
+| W170 | No rule of the Listener changes: its speed, the 0.8 m, the field of view, its limits of W111 and its steps with their direction are as before. The dark does not hide its eye. The first room is not "the dark" of the Draught Room rules. A dead torch lights no lantern. The exit and "F: Leave the dungeon" are as before. A run with no lowering is the same as in world 41: the torches burn to the end. The world does not say why the torches die. | Improvement 21 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 41)
+## Defaults (world 42)
 
 | No. | Default |
 |-----|---------|
@@ -230,7 +234,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 41 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 42 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -476,8 +480,27 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D274 | A doorway below its lintel is a part of a floor that is 1.2 m wide, so it is a narrow way with no rule of its own. The small floors before the camp and before the Shaft Head are 0.3 m long and 1.2 m wide: they are narrow too. The stair is narrow. |
 | D275 | A fall into a pit has no step, and the count starts again in the pit. The climb out of a pit has two knocks on wood, as the two steps before world 41. The tap is white noise with a fast end. An echo is the same tap again, so each echo has the same pitch. |
 | D276 | "Their level stays" for the steps from below is the level number of the old sound (0.5). The new tap is thinner than the old dull pat, so it can sound more quiet behind the filter at 700 Hz. The ear must judge it. |
+| D277 | The source of world 42 is Improvement 21 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. The server cut the text in its last part, "To confirm in the next run". The rules were complete before the cut. |
+| D278 | The state has one new part for the torches (`torches`): the time from the start of the tone, and the torches that are dead. Each torch has one event when it dies ("torch-out"). The torches die by the time only: they die also when the adventurer walks into the room at once after the tone. |
+| D279 | The entrance passage has the same stone as the first room, so its own weak light goes dim and cool with the room. The daylight lamp lights its last 2.5 m as before. The service passage and the dark passage were dark places already. |
+| D280 | The ember is a small red ball at the foot of the flame, 0.2 m from the wall. It has its own light. In a view that adapted to the dark it has a weak bloom. The smoke starts at the moment of the event. The flame gets small and low while it dies. |
+| D281 | A reviewer saw the risk that the room is too dark: the owner did not like a heavy dark. The room has the weak cool light of each dark place (W55), and the measure of the view takes the dead torches out, so the view gets brighter in about 4 seconds. The eye lamp does not count for the measure. If the room is too dark, a change can raise the weak light of this room only. |
+| D282 | "A dead torch lights no lantern" is a rule of the simulation now (`torchOut`). It has no effect in a run of this world: the lantern is below when the torches die. It is there for a later change. |
 
-## Known properties (world 41)
+## Known properties (world 42)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 41.
+- At the start of a run, and after the lowering while the adventurer is at the shaft, the two torches burn.
+- In the service passage, more than 3 m from the service door, no tone plays. Within 3 m, the tone plays, and the time of the torches starts at 0.
+- 15 moments of 1/30 second later, the west torch dies. 21 moments after that, the east torch dies. Each has one event, and no event comes again.
+- The same happens at the north doorway, and while the adventurer walks into the room after the tone.
+- After the lowering, the same inputs give the same state as in world 41, apart from the value `torches`, and the same events apart from "torch-out".
+- A torch that burns lights an unlit lantern in the hand. A dead torch does not.
+- A run with no lowering gives the same state as in world 41, and the torches burn.
+- The audit has checks for the torches: a dead torch must agree with the time from the tone, and the tone must be in the flags.
+- No check looked at the picture: the flame that dies, the ember, the smoke, and how dark the room is after the view adapted. A test in Node has no canvas and no sound.
+
+The properties below are from world 41.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 40.
 - A test checks the kind of 30 places with `groundOf`: six rooms, ten narrow ways, six doorways, the exit, the Shaft Head and the two pits.
@@ -809,6 +832,7 @@ The properties below are from world 17.
 | Improvement 18 | - | (no player) | The source is Improvement 18 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let a wall eye begin to open while the player holds a look at it. Near the lectern, a closed eye whose direction is in the look has a progress from 0 to 1 in the 1.5 seconds. A slit of orange grows between the lids, to 60 % of the height of the open eye and 35 % of its glow, with a stone rasp from 300 Hz to 600 Hz. A hold that ends early drops the lid in 0.2 seconds with a soft tick. A full wrong look with no open eye drops it with a lower tick. The order, the times, the tones and the slab do not change. This row is a short form of the text. | 39 |
 | Improvement 19 | - | (no player) | The source is Improvement 19 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Make the open eye of the Listener a weak lamp: one point light 0.15 m in front of the head at 1.9 m, with a reach of 3.5 m and 35 % of the strength of the lantern in the hand, with no flicker and with shadows of 512 points. The body and the head make no shadow from it. Off while asleep, pale blue while awake, dim amber at 40 % while the plate holds it. It grows in 0.25 seconds, and the colour changes in 0.3 seconds. It changes no rule, it is not lamp-light for chalk, and it has no effect on "the dark". On a slow graphics card it can have no shadow, and then it is on only with a free line to the adventurer. This row is a short form of the text. | 40 |
 | Improvement 20 | - | (no player) | The source is Improvement 20 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Give the adventurer footsteps, and let each step tell the kind of place. One soft tap for each 0.75 m of real motion (0.95 m in a run): noise of 0.05 seconds at 900 Hz, at 25 % of a Listener step at 1 m, with no direction, and each second step 8 % lower. A room gives one echo after 0.09 s at 30 %. A narrow way gives one echo after 0.03 s at 50 %, at 1400 Hz. The exit gives no echo. The Shaft Head gives two echoes. Wood in a pit is a hollow knock at 220 Hz. The four steps from below at the bore use the same tap with the echo of a room. No rule changes. This row is a short form of the text. | 41 |
+| Improvement 21 | - | (no player) | The source is Improvement 21 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the two torches of the first room die when the Listener comes back to the hunt. The start is the low tone of W113 at a doorway. The west torch dies 0.5 seconds after the tone starts, and the east torch 0.7 seconds later. Each flame and light goes to 0 in 0.5 seconds, with the hiss of W48 at 50 %, a red ember of 0.03 m that stays, and eight points of smoke. The room is then a dark place: dim and cool. The eye lamp of the Listener is the strongest light. No rule of the Listener changes. A dead torch lights no lantern. A run with no lowering is as before. One flag in the state and two events. This row is a short form of the text. | 42 |
 
 ## Technical changes
 
@@ -893,3 +917,4 @@ The properties below are from world 17.
 | 0.39.0 | 39 | 1.7.0 | 2026-12-20 | Improvement 18 of the autonomous improvement (an idea of Claude): the lid of a wall eye lifts while the adventurer holds a look at it, with a stone rasp. A hold that ends early, and a refused look, have a tick. |
 | 0.40.0 | 40 | 1.7.0 | 2026-12-20 | Improvement 19 of the autonomous improvement (an idea of Claude): the open eye of the Listener is a weak lamp with shadows, pale blue while it is awake and dim amber while the plate holds it. |
 | 0.41.0 | 41 | 1.7.0 | 2026-12-20 | Improvement 20 of the autonomous improvement (an idea of Claude): the footsteps of the adventurer tell the kind of the place with their echo: a room, a narrow way, the exit, the Shaft Head, or the wood of a pit. |
+| 0.42.0 | 42 | 1.7.0 | 2026-12-20 | Improvement 21 of the autonomous improvement (an idea of Claude): the two torches of the first room die after the low tone at a doorway, when the Listener hunts again. The last crossing is in the dark. |
