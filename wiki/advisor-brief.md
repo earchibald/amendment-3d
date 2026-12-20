@@ -4,30 +4,27 @@ title: Advisor brief
 description: The short digest for an advisor: the game, the canon, the limits, and the strongest lessons from the owner's earlier games.
 tags: [advisors, digest]
 status: stable
-generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
 ---
 
 # The game in six lines
 
-- Amendment 3D is a first-person 3D world in a web browser. W, A, S and D move the adventurer.
+- Amendment 3D is a first-person 3D world in a web browser.
 - After each run, the player proposes one change. Claude Code builds it as a new world.
-- Fixed point 1: first person, with W, A, S and D. Q turns 90 degrees to the left, and E turns 90 degrees to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
+- Fixed point 1: first person, with W, A, S and D. Q and E turn 90 degrees to the left and to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 20): an entrance passage that ends at a door frame with daylight; a stone room with a journal, a torn page, three stone eyes that open a slab, and a pressure plate; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; the Draught Room with two pits, a shelf, three pedestals and a door in its east wall; the Survey Gallery behind that door, with a draught, a survey table, a sealed shaft to the north and an archway to an undefined area in the east; a compass on the screen. Three endings exist: the entrance, the Listener reaches the adventurer, and the adventurer goes into the dark.
+- The world now (world 20) has an entrance passage with daylight, four rooms in a loop, and a compass on the screen. The canon below names the rooms. The run has three endings: the entrance, the Listener, and a step into the dark.
 
 # The canon in six lines
 
-- The adventurer is the apprentice of the mapmaker [Orla Venn](/lore/orla-venn.md).
-- She went into [the stone room](/lore/the-stone-room.md) one month ago to map it, and she did not come out.
-- Her journal says that the room was not empty, and that the north wall is a door.
-- A torn page gives the method: stand at the book, and look east, then west, then north. See [the three sightings](/lore/the-three-sightings.md).
-- Then three stone eyes open, and a slab in the north wall sinks. A dark passage goes to [the Listening Chamber](/lore/the-listening-chamber.md), with her lantern and her chalk words: "It walks when you do not look." The lantern is a brass lamp with a flame, and an open eye is rubbed into the soot of one pane. A chalk eye and arrow beside the words point to the Listener.
-- The Listener, a stone figure with one eye, wakes when the adventurer takes the lantern. It stands still only while the adventurer sees its eye: the eye is in the picture on the screen, and no wall hides it. It waits 0.25 seconds after it wakes. At other times, it walks at 6 m/s and ends the run at 0.8 m. A stone plate in the first room locks it for the rest of the run, and then a slab opens to [the Draught Room](/lore/the-draught-room.md).
-- In the Draught Room, her chalk says: "Lamp-light shows the chalk; only the dark shows the coal." The lantern shows chalk marks around two pits. With the lantern on a shelf, coal glows on the one pedestal that opens the door, and on the rims of the pits. A small chalk lantern is drawn above the shelf, with no arrow and no words.
-- In [the Survey Gallery](/lore/the-survey-gallery.md), a draught blows a carried lantern out, and a torch in the first room lights it again. Her survey sheet says: the draught comes from a deep shaft to the north, she will break its seal "tomorrow", and she will unbar "the south service door back to the entry hall". The seal is whole. The door still had its bar: the adventurer lifts it (world 20).
+- The adventurer is the apprentice of the mapmaker [Orla Venn](/lore/orla-venn.md). She went into the stone room one month ago to map it, and she did not come out.
+- [The stone room](/lore/the-stone-room.md), in the south: her journal says that the north wall is a door. The torn page gives the method: stand at the book, and look east, then west, then north ([the three sightings](/lore/the-three-sightings.md)). Then three stone eyes open, and a slab in the north wall sinks.
+- [The Listening Chamber](/lore/the-listening-chamber.md), 4 m north: her brass lantern, and her chalk words "It walks when you do not look." The Listener, a stone figure with one eye, wakes when the adventurer takes the lantern. It stands still only while the adventurer sees its eye. At other times it walks fast, and its touch ends the run. A stone plate in the stone room locks it for the rest of the run, and then a slab opens to the east.
+- [The Draught Room](/lore/the-draught-room.md), east of the chamber: two pits, a shelf, three pedestals, and her chalk words "Lamp-light shows the chalk; only the dark shows the coal." The carried lantern shows chalk marks around the pits. With the lantern on the shelf, coal glows on the rims of the pits and on the one pedestal that opens the east door.
+- [The Survey Gallery](/lore/the-survey-gallery.md), east of the Draught Room: a draught blows a carried lantern out, and a torch in the stone room lights it again. Her survey sheet says: the draught comes from a deep shaft to the north, she will break its seal "tomorrow", and she will unbar the south service door. The seal is whole.
+- A dark service passage goes from the south wall of the gallery to that door, in the east wall of the stone room. The bar was still on it. The adventurer lifts it, and then the rooms are a loop.
 - Open: where she is, why the Listener wakes, who made the plate, what is in the shaft, and what is behind the east archway of the gallery (an undefined area now).
-- The places: the first room is in the south. The Listening Chamber is 4 m north of it. The Draught Room is east of the chamber, and the Survey Gallery is east of the Draught Room. A dark service passage of 16.5 m goes from the south wall of the gallery to a wooden door in the east wall of the first room. The rooms are a loop.
 
 # Limits of a change
 

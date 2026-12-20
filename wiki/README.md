@@ -21,7 +21,7 @@ An advisor reads the wiki before it gives a suggestion for a change.
 
 # Where to start
 
-- An advisor with little space reads [the advisor brief](/advisor-brief.md) only.
+- An advisor with little space reads [the advisor brief](/advisor-brief.md) only. The server sends it to each advisor and limits its size: `node tools/brief.js` gives the size.
 - [index.md](/index.md) lists each page with one line.
 - [topics](/topics/) holds one page for each design subject. Each topic page gives the lessons and links to the evidence.
 

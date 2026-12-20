@@ -28,19 +28,22 @@ export async function createApp(overrides = {}) {
   const runs = new Runs({ db, worlds });
   const telemetry = new Telemetry({ db, worlds });
   const chat = new Chat({ db, cfg, hub });
-  const changes = new Changes({ db, worlds, agents, hub, chat, runs });
+  const changes = new Changes({ db, worlds, agents, hub, chat, runs, briefFile: cfg.briefFile });
   // A chat job that can change files can build a new world, as a change from the queue does. The server then runs the gate
   // and activates the newest new world. A job of the queue (kind "implement") does this in changes.js.
   chat.hooks.start = () => new Set(worlds.list().map(r => r.world));
   chat.hooks.end = async job => {
     const fresh = worlds.list().map(r => r.world).filter(n => !job.mark.has(n)).sort((x, y) => y - x)[0];
-    if (!fresh) return;
-    const act = await worlds.activate(fresh, job.userId, '');
-    if (act.ok) hub.all('world', { active: fresh, reload: false });
-    chat.post(job.userId, 'system', act.ok
-      ? `World ${fresh} passed the gate and is active now.`
-      : `World ${fresh} exists, but it is not active: ${act.error} ${(act.gate && act.gate.error) || ''}`.trim() + ` World ${worlds.active().world} stays active.`,
-      { job: job.id }, null, job.session);
+    if (fresh) {
+      const act = await worlds.activate(fresh, job.userId, '');
+      if (act.ok) hub.all('world', { active: fresh, reload: false });
+      chat.post(job.userId, 'system', act.ok
+        ? `World ${fresh} passed the gate and is active now.`
+        : `World ${fresh} exists, but it is not active: ${act.error} ${(act.gate && act.gate.error) || ''}`.trim() + ` World ${worlds.active().world} stays active.`,
+        { job: job.id }, null, job.session);
+    }
+    // Such a job can also make the advisor brief longer.
+    changes.autoBrief(job.userId);
   };
   worlds.active();
 
@@ -215,7 +218,7 @@ export async function createApp(overrides = {}) {
 
   /* ---------- Administration ---------- */
   on('GET', '/api/v1/admin', admin, () => ({
-    options: options(db), agents: agents.list(), worlds: worlds.list(), active: worlds.active().world, previous: getSetting(db, 'previous_world'),
+    options: options(db), agents: agents.list(), worlds: worlds.list(), active: worlds.active().world, previous: getSetting(db, 'previous_world'), brief: changes.briefState(),
     users: auth.listUsers(), system: systemInfo(),
     audit: db.prepare('SELECT a.at, a.action, a.detail, a.ip, u.username FROM audit a LEFT JOIN users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 60').all(),
     jobs: db.prepare('SELECT id, kind, state, change_id, error, created_at, ended_at FROM jobs ORDER BY id DESC LIMIT 20').all(),
@@ -226,6 +229,9 @@ export async function createApp(overrides = {}) {
     audit(db, c.s.user.id, 'options.set', JSON.stringify(r.options), c.ip);
     return r;
   });
+  // The advisor brief: an administrator starts a compaction, also with an API key. Claude Code does it as a job.
+  on('GET', '/api/v1/admin/brief', admin, () => ({ brief: changes.briefState() }));
+  on('POST', '/api/v1/admin/brief/compact', admin, c => { const r = changes.compactBrief(c.s.user.id); return r.ok ? r : { code: r.code || 400, error: r.error }; });
   on('POST', '/api/v1/admin/agents/:id/test', admin, async c => {
     const r = await agents.ask(c.params.id, 'This is a connection test. Reply with the one word: ok', { timeoutSec: 90 });
     audit(db, c.s.user.id, 'agent.test', `${c.params.id}: ${r.ok ? 'ok' : r.error}`, c.ip);

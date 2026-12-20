@@ -36,6 +36,7 @@ The colours are variables in `public/shell.css`.[^css] The [palette](/design/pal
 | Start panel and result panel | Ivory, 520 or 680 points wide, with a brass top edge of 5 points and round corners of 14 points. The title is in Bodoni Moda, 30 points. |
 | Sheet (World tab, Settings) | Ivory, with round corners of 14 points. |
 | Strip | A dark panel with a brass left edge of 4 points. It tells the state of the queue. |
+| Button that waits | A button whose action runs now stays in the tab order, with `aria-disabled` and half opacity. A second use gives a text that tells the state. A disabled button loses the keyboard focus, so the shell does not use one for this (version 0.20.1, the button "Compact the brief now"). |
 | Toast | Ivory, with a brass left edge of 5 points. |
 | Tooltip | Each control with `data-tip` shows a tip. A tip can have two lines. |
 | Crosshair | A small pale dot in the middle of the view. A preference turns it off. |
@@ -46,6 +47,7 @@ The colours are variables in `public/shell.css`.[^css] The [palette](/design/pal
 - On an ivory panel, the ring is ink, because brass does not show on ivory and on the brass button (version 0.15.1).
 - A tab has its ring inside its area.
 - A link "Skip to the content" is the first element of the page.
+- A part that an event of the server changes gets new texts in place. The shell does not draw the part again, because that removes the focus (version 0.20.1).
 
 # The keys
 

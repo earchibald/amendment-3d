@@ -6,6 +6,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { createApp } from '../server/index.js';
 import { historyChanges, shorten } from '../server/worlds.js';
+import { briefState, digest, BRIEF_MAX, BRIEF_HIGH, BRIEF_TARGET } from '../server/brief.js';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'amendment-3d-test-'));
 // A stand-in advisor: it reads the prompt and prints the text that the test sets.
@@ -34,8 +35,11 @@ process.stdin.on('data', d => s += d).on('end', () => {
 const replyFile = path.join(dir, 'reply.json'), promptFile = path.join(dir, 'prompt.txt'), jobsFile = path.join(dir, 'jobs.txt'), failFile = path.join(dir, 'fail'), askFile = path.join(dir, 'ask'), askOut = path.join(dir, 'ask-out.json');
 Object.assign(process.env, { FAKE_REPLY_FILE: replyFile, FAKE_PROMPT_FILE: promptFile, FAKE_JOBS_FILE: jobsFile, FAKE_FAIL_FILE: failFile, FAKE_ASK_FILE: askFile, FAKE_ASK_OUT: askOut, FAKE_ASK_TOOL: new URL('../tools/ask.js', import.meta.url).pathname });
 const agent = (label, cmdArgs) => ({ label, name: label, cmd: process.execPath, args: cmdArgs, prompt: 'stdin', output: 'text', roles: ['advisor'] });
+// The tests have their own advisor brief, so a test can make it large.
+const briefFile = path.join(dir, 'brief.md');
+fs.writeFileSync(briefFile, '---\ntype: Brief\n---\n\n# The canon in six lines\n\n- A short brief for the tests. See [the lore](/lore/x.md).\n');
 const app = await createApp({
-  dataDir: path.join(dir, 'data'), port: 0, firstUser: 'tester', staleMs: 40, lockFile: path.join(dir, 'job.lock'), // the tests must not touch the lock of the repository
+  dataDir: path.join(dir, 'data'), port: 0, firstUser: 'tester', staleMs: 40, lockFile: path.join(dir, 'job.lock'), briefFile, // the tests must not touch the lock of the repository
   agents: { fake: agent('Fake', [fake]), silent: agent('Silent', ['-e', '']) },
   implementor: { cmd: imp, readTools: 'Read', writeTools: 'Read,Edit', allowed: ['Read', 'Edit'], timeoutMin: 1 },
 });
@@ -618,4 +622,72 @@ test('a chat job that builds a new world gets the gate and the activation, as a 
     await chatJob('Change a text.', true);
     assert.deepEqual(calls, [9999, 9999]);
   } finally { app.worlds.list = list; app.worlds.activate = activate; }
+});
+
+test('the advisor brief of the repository is not cut, and its size has three states', () => {
+  // The brief of the repository: the advisors must get all of it.
+  const real = briefState();
+  assert.ok(real.length > 1000, 'the brief of the repository is missing');
+  assert.notEqual(real.state, 'cut', `wiki/advisor-brief.md gives ${real.length} characters, and the server sends ${BRIEF_MAX}. Compact it: see "The advisor brief" in CLAUDE.md.`);
+  assert.equal(real.sections.reduce((n, p) => n + p.length, 0), real.length);
+  // The count is the text that an advisor gets, not the file.
+  assert.equal(digest('---\ntype: Brief\n---\n\n# A\n\n| No. | Lesson | Read more |\n|---|---|---|\n| 1 | Text. | [x](/y.md) |\n\nSee [the lore](/lore/x.md).\n'), '# A\n\n| No. | Lesson | Read more |\n\n| 1 | Text. |\nSee the lore.');
+  const file = path.join(dir, 'brief-size.md');
+  const write = n => { fs.writeFileSync(file, '# A\n\n' + 'x'.repeat(n - 5)); fs.utimesSync(file, new Date(), new Date(Date.now() + n)); return briefState(file); };
+  assert.deepEqual([write(BRIEF_HIGH).state, write(BRIEF_HIGH + 1).state, write(BRIEF_MAX).state, write(BRIEF_MAX + 1).state], ['ok', 'large', 'large', 'cut']);
+  assert.equal(write(BRIEF_MAX + 1).length, BRIEF_MAX + 1);
+  assert.ok(BRIEF_TARGET < BRIEF_HIGH && BRIEF_HIGH < BRIEF_MAX);
+  assert.equal(briefState(path.join(dir, 'no-such-file.md')).length, 0);
+});
+
+test('an administrator starts a compaction of the brief; the server starts one after a job when the brief is large', async () => {
+  const jobs = () => fs.readFileSync(jobsFile, 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  const idle = () => until(async () => { const s = (await req('GET', '/api/v1/chat')).status; return !s.busy && !s.queued; }, 30000);
+  const state = async () => (await req('GET', '/api/v1/admin')).brief;
+  await idle();
+  assert.equal((await state()).state, 'ok');
+  assert.equal((await req('GET', '/api/v1/admin')).options.autoBrief, true);
+  // By hand: the job has the kind "brief", it can change files, and its prompt has the sizes.
+  const count = jobs().length;
+  const go = await req('POST', '/api/v1/admin/brief/compact');
+  assert.equal(go.status, 200);
+  assert.equal(go.brief.job, go.job);
+  assert.equal((await req('POST', '/api/v1/admin/brief/compact')).status, 409); // one at a time
+  await idle();
+  await until(async () => !(await state()).job);
+  assert.equal(jobs().length, count + 1);
+  const job = jobs().pop();
+  assert.match(job.prompt, /^COMPACT THE ADVISOR BRIEF/);
+  assert.match(job.prompt, new RegExp(`Make the brief ${BRIEF_TARGET} characters or shorter`));
+  assert.ok(job.args.includes('acceptEdits'));
+  assert.equal((await req('GET', `/api/v1/jobs/${go.job}`)).job.kind, 'brief');
+  const said = (await req('GET', '/api/v1/chat')).messages.map(m => m.text);
+  assert.ok(said.some(t => /^Compact the advisor brief: \d+ characters now/.test(t)));
+  assert.ok(said.some(t => /^The advisor brief has \d+ characters now\. It had \d+\.$/.test(t)));
+  // A chat job that cannot change files starts no compaction, also with a large brief.
+  fs.writeFileSync(briefFile, '# The game\n\n' + 'x'.repeat(BRIEF_HIGH)); fs.utimesSync(briefFile, new Date(), new Date(Date.now() + 5000));
+  assert.equal((await state()).state, 'large');
+  await req('POST', '/api/v1/chat', { text: 'A question.' });
+  await idle();
+  assert.equal(jobs().length, count + 2);
+  // The option is off: a job that can change files starts no compaction.
+  assert.equal((await req('PUT', '/api/v1/admin/options', { autoBrief: false })).options.autoBrief, false);
+  await req('POST', '/api/v1/chat', { text: 'Change a text.', write: true });
+  await idle();
+  assert.equal(jobs().length, count + 3);
+  // The option is on: the compaction goes into the line behind the job, and the Chat tab says who started it.
+  await req('PUT', '/api/v1/admin/options', { autoBrief: true });
+  await req('POST', '/api/v1/chat', { text: 'Change a text again.', write: true });
+  await until(async () => jobs().length === count + 5, 30000);
+  assert.match(jobs().pop().prompt, /^COMPACT THE ADVISOR BRIEF/);
+  await idle();
+  await until(async () => !(await state()).job);
+  const after = (await req('GET', '/api/v1/chat')).messages.map(m => m.text);
+  assert.ok(after.some(t => /The server started this, because the brief is large\./.test(t)));
+  // The stand-in implementor changed no file, and the message says that the aim was not reached. No second compaction starts by itself.
+  assert.ok(after.some(t => new RegExp(`The aim was ${BRIEF_TARGET} or fewer\\.$`).test(t)));
+  await req('POST', '/api/v1/chat', { text: 'Change one more text.', write: true });
+  await idle();
+  assert.equal(jobs().length, count + 6);
+  fs.writeFileSync(briefFile, '# The game\n\n- Short again.\n'); fs.utimesSync(briefFile, new Date(), new Date(Date.now() + 9000));
 });

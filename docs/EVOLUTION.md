@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.20.0**
+- Current version: **0.20.1**
 - Current world: **20**
 
 ## Version scheme
@@ -345,6 +345,7 @@ The properties below are from world 17.
 | T12 | A new world from a chat job: when a job of the Chat tab or of an orchestrator session can change files and adds a world directory, the server runs the gate and activates the newest new world after the job, as it does for a change from the queue. A system message in the conversation gives the result. If the gate fails, the active world stays. | 0.14.1 |
 | T13 | Keys of the shell. Enter enters the world from the start panel, as the button "Enter the world" does. From the result panel, Enter starts a new run only when no change can get lost. The digits 1, 2, 3 and 4 select the tabs Play, World, Settings and Chat. A key of the shell does nothing in a text field, in a dialog and during a run, and Enter does nothing on another button or link. Each tab shows its key in its tip and has `aria-keyshortcuts`. The start button gets the focus when the start panel shows, and the focus ring on the light panel is dark. The rules are in `public/keys.js`, with tests in `test/shell.test.js`. A standing rule of the owner is in `CLAUDE.md`: each part of the shell that a change touches must be operable with the keyboard. | 0.15.1 |
 | T14 | The design guide in `wiki/design/`: the line art, the palette, the materials, the light, the sound, the texts, the shell, the geometry and the taste of the owner, with a sketchbook of ideas that we kept and did not keep, and six SVG sheets. `CLAUDE.md` says that a change to a design updates the guide. The advisor brief has the style rules in short form. This is documentation: no file of a world, the server or the shell changed, so no version changed. | No new version |
+| T15 | The size of the advisor brief, and its compaction (`server/brief.js`, `tools/brief.js`). The server counts the text that an advisor gets and gives it a state: ok, large (more than 7800 characters) or cut (more than 9000). Settings, section "Advisors", shows the size of each part and has the button "Compact the brief now": Claude Code makes the brief 6500 characters or shorter as a job of the kind `brief`, by the rules in CLAUDE.md. After a job that can change files, the server starts a compaction when the brief is not ok (option `autoBrief`, on by default). `npm test` fails when the brief is cut. New in the API: `GET /api/v1/admin/brief`, `POST /api/v1/admin/brief/compact`, the field `brief` of `GET /api/v1/admin`, and the event `brief`. The brief was compacted by hand from 7463 to 6500 characters. | 0.20.1 |
 
 ## Version history
 
@@ -384,3 +385,4 @@ The properties below are from world 17.
 | 0.18.0 | 18 | 1.5.2 | 2026-12-19 | Change 17: the lantern is a real lamp in the view, with a flame, shadows of its posts, a place at the hand in the world, and an ember and smoke when the draught blows it out. |
 | 0.19.0 | 19 | 1.5.2 | 2026-12-19 | Requests of the owner: a bloom around each bright thing (`bloom.js`, three.js only); faint, soft shadows of the posts of the lantern, and no shadow of its base; the glow of an open eye flat on its wall, so that the wall does not cut it. The map and the rules are those of world 18. |
 | 0.20.0 | 20 | 1.5.2 | 2026-12-19 | Change 18: the south service door. A dark passage of 16.5 m goes from the Survey Gallery to a barred wooden door in the east wall of the first room, and "F: Lift bar" opens it. |
+| 0.20.1 | 20 | 1.6.0 | 2026-12-19 | T15: the size of the advisor brief in Settings, a compaction by Claude Code from a button, and an automatic compaction after a job when the brief is large. |

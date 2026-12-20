@@ -20,6 +20,7 @@ Write all prose in the style of ASD-STE100 Simplified Technical English: one ide
 | `worlds/<n>/` | One world: definition, simulation, view, notes. A dynamic asset. | Each change to the world adds one directory |
 | `tools/check.js` | Headless check of a world. It is also the activation gate. | Seldom |
 | `tools/ask.js` | It asks an advisor for text, from a job of the server. It uses the token of the job. | Rare |
+| `tools/brief.js` | It prints the size of the advisor brief as the server counts it. With `--compact` and an API key, it asks the server for a compaction. | Rare |
 | `tools/admin.js` | Admin commands for a Claude Code session in a terminal. It uses an API key. | Rare |
 | `tools/session.js` | An orchestrator session talks to an implementor session by its name. It uses an API key. | Rare |
 | `tools/replay.js` | It plays the input record of a run again in Node and prints an analysis of the run. It uses an API key. | Rare |
@@ -85,7 +86,7 @@ A change can replace each part of the world, but not these points. If a change t
 5. Change `core.js` and `view.js`. Keep the contracts and the fixed points. Keep what the earlier changes added, unless this change removes it.
 6. Update `notes.json`: add or change a feature (`W` numbers) for each thing that a player can find, add or change defaults (`D` numbers) for each gap that you had to fill, and update `summary` and `controls`. The advisors read this file, so it must tell the truth about the world.
 7. Update `docs/EVOLUTION.md`: the current version and world, the table of the world in force, the defaults, the known properties (from the check), a row in the change log and a row in the version history.
-8. Update the wiki when the change adds, answers or changes lore. Change the pages in `wiki/lore/` (a fact is canon only when a built world shows it; name the world), and the two parts "The canon in six lines" and "The game in six lines" of `wiki/advisor-brief.md`. The server puts that brief in the prompt of each advisor, so it must be true and short. Update `wiki/implementation/` when the building blocks change. Add a line to `wiki/log.md`, and run `python3 wiki/tools/reindex.py`. It must print `OK`. Do not change `wiki/experiments/`, `wiki/references/` or `wiki/topics/`.
+8. Update the wiki when the change adds, answers or changes lore. Change the pages in `wiki/lore/` (a fact is canon only when a built world shows it; name the world), and the two parts "The canon in six lines" and "The game in six lines" of `wiki/advisor-brief.md`. The server puts that brief in the prompt of each advisor, so it must be true and short: see the section "The advisor brief". Update `wiki/implementation/` when the building blocks change. Add a line to `wiki/log.md`, and run `python3 wiki/tools/reindex.py`. It must print `OK`. Do not change `wiki/experiments/`, `wiki/references/` or `wiki/topics/`.
    - Read `wiki/design/` before you design a thing: the line art, the palette, the materials, the light, the sound, the texts and the geometry. A new design must agree with its rules, or the change must say why not.
    - Update the design guide when the change adds or changes a visual design, a sound, a text style or a size that repeats. Change the page for the subject, and the image sheet in `wiki/design/images/` if the design is on one.
    - An option that you did not select, or that the change removes, goes into `wiki/design/sketchbook.md`, in the table "Ideas that we did not keep", with the reason and the world. A new idea that the change keeps goes into "Ideas that we kept".
@@ -110,6 +111,28 @@ You cannot see the 3D view. Thus keep the geometry simple, calculate positions f
 A standing rule of the owner: each part of the shell that a change touches must be operable with the keyboard, if that is possible, with a focus that the user can see. The mouse look in the 3D view is the exception. A hotkey must not operate in a text field or a dialog, must show at its control, and must have `aria-keyshortcuts`.
 
 A change to the look of the shell (a colour, a font, a panel, a key) updates `wiki/design/shell.md`, and a rejected option goes into `wiki/design/sketchbook.md`. Run `python3 wiki/tools/reindex.py` after that.
+
+## The advisor brief
+
+`wiki/advisor-brief.md` is all that an advisor knows about the world: an advisor cannot read a file. The server sends 9000 characters of it at most. It counts the text that an advisor gets (no front matter, no link addresses), so the count is smaller than the file.
+
+```bash
+node tools/brief.js             # the size of each part, and the state: ok, large or cut
+node tools/brief.js --compact   # ask the server for a compaction job (this needs the API key)
+```
+
+- The state `large` (more than 7800 characters) means that a compaction is due. The state `cut` (more than 9000) means that the advisors do not get the end of the brief. `npm test` fails then.
+- The server starts a compaction after a job that can change files, when the state is not `ok` and the option "Compact the brief after a change when it is large" is on. An administrator starts one in Settings, section "Advisors".
+- When you add a world, change the brief as step 8 says, and run `node tools/brief.js`. If the state is not `ok`, compact the brief in the same change.
+
+A compaction makes the brief 6500 characters or shorter. Its rules:
+
+1. Change only the two parts that grow: "The game in six lines" and "The canon in six lines". The other parts change only when their subject changes.
+2. Before you remove a fact from the brief, make sure that a page in `wiki/lore/` holds it. If no page holds it, add it there first. The lore keeps each detail, and the brief is the digest.
+3. Keep what an advisor needs for a good idea: each place and where it is, each thing that the adventurer can use, each rule of a danger, the exact words of Orla Venn, the fixed points, and the open questions.
+4. Remove first: a number that the lore page holds (a speed, a time, a length), the world number of a fact, how a thing looks when the look is no hint, and a fact that a newer fact replaced.
+5. Write one line for one place. Say each fact one time.
+6. Add a line to `wiki/log.md` and run `python3 wiki/tools/reindex.py`. Run `node tools/brief.js` and `npm test`. Commit with the message `Advisor brief: compaction from <n> to <m> characters`. A compaction makes no new world and raises no version.
 
 ## Text from an advisor during a job
 

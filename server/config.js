@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const SERVER_VERSION = '1.5.2';
+export const SERVER_VERSION = '1.6.0';
 export const API_VERSION = 1;
 
 const defaults = {
@@ -33,7 +33,7 @@ const defaults = {
     cmd: 'claude',
     readTools: 'Read,Glob,Grep',
     writeTools: 'Read,Glob,Grep,Edit,Write,Bash',
-    allowed: ['Read', 'Glob', 'Grep', 'Edit', 'Write', 'Bash(node tools/check.js:*)', 'Bash(node tools/ask.js:*)', 'Bash(python3 wiki/tools/reindex.py:*)', 'Bash(node --check:*)', 'Bash(node --test:*)', 'Bash(npm test:*)', 'Bash(npm run check:*)', 'Bash(git status:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)', 'Bash(mkdir:*)', 'Bash(cp -r worlds/:*)', 'Bash(cp -R worlds/:*)'],
+    allowed: ['Read', 'Glob', 'Grep', 'Edit', 'Write', 'Bash(node tools/check.js:*)', 'Bash(node tools/ask.js:*)', 'Bash(node tools/brief.js:*)', 'Bash(python3 wiki/tools/reindex.py:*)', 'Bash(node --check:*)', 'Bash(node --test:*)', 'Bash(npm test:*)', 'Bash(npm run check:*)', 'Bash(git status:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)', 'Bash(mkdir:*)', 'Bash(cp -r worlds/:*)', 'Bash(cp -R worlds/:*)'],
     timeoutMin: 45,
   },
   agentTimeoutSec: 120,

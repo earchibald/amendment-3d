@@ -23,7 +23,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn:hover { border-color: var(--text); background: rgba(255,255,255,.06); }
 .btn.primary { background: var(--brass); border-color: var(--brass); color: var(--ink); font-weight: 700; }
 .btn.primary:hover { background: #f0c869; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn:disabled, .btn[aria-disabled=true] { opacity: .5; cursor: not-allowed; }
 .btn.danger { border-color: #e58a92; color: #ffc9ce; }
 
 /* Sign-in */

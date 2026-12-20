@@ -708,6 +708,7 @@ function connect() {
     if (tab === 'world') loadWorld();
   });
   on('notice', d => toast(d.text));
+  on('brief', b => { if (briefFill) briefFill(b); });
   on('prefs', p => { me.user.prefs = p; if (view) view.prefs(p); showReticle(); });
   on('world', d => {
     const newer = d.active !== mounted || d.reload;
@@ -779,6 +780,8 @@ async function loadWorld() {
 }
 
 /* ---------- Settings tab ---------- */
+// The function that draws the size of the advisor brief in the Settings tab, when an administrator has that tab.
+let briefFill = null;
 async function loadSettings() {
   const host = $('p-settings');
   if (dropKey) dropKey();
@@ -822,6 +825,43 @@ async function loadSettings() {
     h('p', { class: 'muted' }, 'The game records the play of each run: the keys, the mouse movements and the time of each step. An administrator can play a run again from this record. It holds nothing about your device, and it stays on this server.')));
 
   if (A && A.ok) {
+    // The advisor brief: its size, the compaction by Claude Code, and the option for the automatic compaction.
+    // The event "brief" changes the texts in place, so the focus stays on its control.
+    const briefPart = A => {
+      const bm = msg(), line = h('p', {}), parts = h('div', { class: 'scroll' });
+      const autoB = h('input', { type: 'checkbox' }); autoB.checked = A.options.autoBrief !== false;
+      autoB.onchange = async () => { const r = await put('/admin/options', { autoBrief: autoB.checked }); bm.className = 'form-msg' + (r.ok ? ' ok' : ''); bm.textContent = r.ok ? 'Saved.' : r.error; if (r.ok) boot.options = r.options; };
+      const say = (ok, text) => { bm.className = 'form-msg' + (ok ? ' ok' : ''); bm.textContent = text; };
+      // While a compaction waits or runs, the button stays in the tab order and tells the state. A disabled button loses the focus.
+      const go = h('button', { class: 'btn', type: 'button', onclick: async () => {
+        if (go.getAttribute('aria-disabled') === 'true') return say(false, 'A compaction of the brief waits or runs already.');
+        go.setAttribute('aria-disabled', 'true');
+        const r = await post('/admin/brief/compact');
+        say(r.ok, r.ok ? `Job ${r.job} compacts the brief. The Chat tab shows its progress.` : r.error);
+        if (r.ok) fill(r.brief); else go.setAttribute('aria-disabled', 'false');
+      } }, 'Compact the brief now');
+      const auto = h('label', { class: 'check', style: 'margin-top:10px' }, autoB, 'Compact the brief after a change when it is large');
+      let job = 0;
+      const fill = b => {
+        if (!b || !b.length) { line.replaceChildren('The file wiki/advisor-brief.md is empty or missing. The advisors get no background.'); parts.replaceChildren(); go.setAttribute('aria-disabled', 'true'); return; }
+        const words = { ok: 'The size is correct.', large: 'It is large. A compaction is due.', cut: `It is too long. The advisors do not get the last ${b.length - b.max} characters.` }[b.state];
+        line.replaceChildren(h('span', { class: 'tag ' + (b.state === 'ok' ? 'ok' : b.state === 'large' ? 'wait' : 'bad') }, b.state), ` ${b.length} of ${b.max} characters. ${words}`, b.job ? ` Job ${b.job} compacts it now.` : '');
+        parts.replaceChildren(h('table', {}, h('tr', {}, ['Part', 'Characters'].map(x => h('th', {}, x))), b.sections.map(p => h('tr', {}, h('td', {}, p.title), h('td', {}, String(p.length))))));
+        go.setAttribute('aria-disabled', String(!!b.job));
+        go.setAttribute('data-tip', `Claude Code makes the brief ${b.target} characters or shorter.\nThe facts that it removes stay in the lore pages of the wiki.`);
+        auto.setAttribute('data-tip', `On: after a job of Claude Code, the server starts a compaction when the brief has more than ${b.high} characters.\nOff: an administrator starts each compaction here.`);
+        if (job && !b.job) say(true, `The compaction ended. The brief has ${b.length} characters now.`);
+        job = b.job || 0;
+      };
+      fill(A.brief);
+      briefFill = fill;
+      return h('div', {},
+        h('h3', {}, 'The advisor brief'),
+        h('p', { class: 'sub' }, 'The server gives each advisor a short digest of the wiki: the game, the canon, the limits and the style. The digest grows with each world.'),
+        line,
+        h('details', {}, h('summary', {}, 'The size of each part'), parts),
+        h('div', { class: 'row', style: 'margin-top:10px' }, go), auto, bm);
+    };
     // Advisors and the implementor
     const off = A.options.advisorsOff || [];
     const am = msg();
@@ -841,7 +881,8 @@ async function loadSettings() {
     sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Advisors'), h('p', { class: 'sub' }, 'Each advisor is a command line on this computer. An advisor gives a suggestion for a change. Claude Code is the only agent that changes code.'),
       h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['Advisor', 'Allowed', 'Connection'].map(x => h('th', {}, x))), A.agents.filter(a => a.roles.includes('advisor')).map(row))),
       h('label', { class: 'check', style: 'margin-top:10px', 'data-tip': 'On: Claude Code starts when an administrator puts a change in the queue.\nOff: an administrator starts each build in the World tab.' }, auto, 'Start Claude Code when a change enters the queue'),
-      am));
+      am,
+      briefPart(A)));
 
     // Users
     const um = msg(), uname = h('input', { type: 'text', maxlength: '64', autocapitalize: 'none', spellcheck: 'false', autocomplete: 'off' }), uadmin = h('input', { type: 'checkbox' });
