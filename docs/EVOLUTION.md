@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.50.0**
-- Current world: **50**
+- Current version: **0.51.0**
+- Current world: **51**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 50)
+## The world in force (world 51)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -226,10 +226,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W197 | The catch has a moment. The condition of the catch does not change: the Listener is 0.8 m or less from the adventurer while the adventurer does not see its eye. When it is true, a state starts and stays for 1.2 seconds. Then the run ends as before, with the same title and the same lines. The time and the distance of the end screen stop at the start of the state. In the state, the keys and the mouse do nothing, and no text for F shows. An open panel, the look through the glass and the listening at the bore close at once. The Listener does not walk and does not turn. A catch is not undone: no key saves the run. | Improvement 29 |
 | W198 | The turn: in the first 0.4 seconds, the view turns by itself to the eye of the Listener, on the shortest way, left or right, and up or down. The motion is smooth: slow, fast, slow. At 0.4 seconds the centre of the eye is in the middle of the screen. The eye is at 1.9 m and the eye of the adventurer is at 1.6 m, so the view looks up a little. The view does not shake. The side of the turn tells where the Listener was. | Improvement 29 |
 | W199 | At the start of the state, one heavy stone step plays, at the level of a step at 1 m, in the middle of both ears. From then, each other sound of the world goes to 0 in 0.4 seconds. If the adventurer carries the lit lantern, its flame dies at 0.4 seconds, with the hiss at 50 % of its level, the red wick and the smoke. Then the pale blue lamp of the eye is the light on the view. After the hiss, no sound plays. From 0.7 to 1.2 seconds the picture fades to black, and the glow of the eye is the last thing that shows. Then the end screen shows, with no field sheet. A run with no catch is the same as in world 49. | Improvement 29 |
+| W200 | The far grind of the east slab (W36) has a direction. Its source is one point in the middle of the east slab of the Listening Chamber, at the height of the eye. The bearing is the angle on the floor plan from the compass direction of the look to the line from the centre of the adventurer to the source. The look up or down does not count. The pan is 0.85 times the sine of the bearing: a source at the right plays in the right ear. In front or behind, it is in the middle. With a bearing of 90 degrees or less, the grind goes through a low-pass filter at 1800 Hz. Behind the adventurer, the filter is at 500 Hz: dull and low. | Improvement 30 |
+| W201 | The grind follows the adventurer. It lasts 2.5 seconds, and in that time the pan and the filter follow the look and the place, and they glide to each new value in 0.1 seconds. With a turn of the head, the sound moves across the ears. When it is in the middle and clear, the adventurer faces the slab. The level is as before at 8 m or more from the source. Nearer than 8 m it grows in a straight line, up to 2 times that level at 1 m. | Improvement 30 |
+| W202 | The heavy clunk of the lock stays in the middle of both ears: the plate is at the feet of the adventurer. The delay of 1 second, the 2.5 seconds and the view with no shake are as before. No rule changes: the grind does not wake, call or free the Listener. No text shows. The listening at the bore still puts the grind to 30 %. If the browser has no stereo panner, the grind plays as in world 50. | Improvement 30 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 50)
+## Defaults (world 51)
 
 | No. | Default |
 |-----|---------|
@@ -263,7 +266,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 50 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 51 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -558,8 +561,24 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D323 | The Listener turns its face to the adventurer in the moment of the catch, and not after it. The look turns to the centre of its eye. If a panel was open, it closes before the event of the catch. The flame of the lantern dies with the event of the draught, with one more value for the level. The world does not say why the flame dies: a reviewer saw this. |
 | D324 | The heavy sound of the end of a catch, from world 5, does not play from world 50: the text says that no sound plays after the hiss. The hiss does not go through the level of the world, because that level goes to 0. A new run has each level at its full value again. |
 | D325 | The fade to black is in the light of the view: the exposure goes to 0 as the square of the part that is left. So the most bright thing, the glow of the eye, goes last. The compass stays to the end. A reviewer saw a risk: the owner prefers restraint, and a locked moment of 1.2 seconds with a turn and a fade is more than the clean rule of before. If it is too much, a change can make the time shorter. |
+| D326 | The source of world 51 is Improvement 30 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D327 | The function `grindSound` of the simulation gives the source, the distance, the bearing, the pan, the filter and the level from the place and the look. It adds no state and no event. The view calls it at the start of the grind and in each picture while the grind plays. |
+| D328 | Before world 51, the grind was noise below 170 Hz. A filter at 1800 Hz or at 500 Hz changes such a sound very little, so the front and the back would sound the same. Thus the grind now has a quiet rough part above 400 Hz, at 35 % of the level of the noise, together with its heavy body, as the step of the Listener has since world 38 (D254). In front, the filter keeps that part. Behind, the filter removes most of it. The grind in front is thus a little more rough than in world 50. |
+| D329 | A bearing of exactly 90 degrees is "in front". The level is 2 also nearer than 1 m. A wall between the adventurer and the slab does not change the sound: the text gives no rule for a wall here. Only this slab has a direction: the slab of the north wall and the door of the Draught Room open near the adventurer, and they sound as before. |
+| D330 | With one speaker, or with a mono output, the player hears only the dull grind behind, the clear grind in front, and the level. The idea adds no lore. |
 
-## Known properties (world 50)
+## Known properties (world 51)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 50.
+- A test reads `grindSound`. The source is at x 3.15, z -9.8: the middle of the slab in the east wall of the chamber.
+- With the source 5 m to the east: a look north gives pan 0.85 and 1800 Hz, a look south gives pan -0.85 and 1800 Hz, a look east gives pan 0 and 1800 Hz, and a look west gives pan 0 and 500 Hz. The level there is 1.4286.
+- South of the plate with a look south, the source is more than 8 m away: the level is 1, the filter is 500 Hz, and the pan is between -0.5 and -0.2. In a turn to the left, the filter goes to 1800 Hz at a look east, and the pan is 0 at a look of 23 degrees.
+- The level is 1 at 12 m and at 8 m, 1.5 at 4.5 m, and 2 at 1 m and at 0.4 m.
+- The door of the Draught Room has no direction: the function gives no result for it.
+- A lock of the Listener on the plate gives the same state and the same events as in world 50. The grind starts 1 second after the lock, and the slab needs 2.5 seconds.
+- No check heard the grind. A test in Node has no sound. The ear must judge the pan, the difference between front and back, the rough part (D328) and the glide.
+
+The properties below are from world 50.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 49.
 - In a test, the Listener walks to an adventurer who looks north in the chamber. The state "caught" starts in the same moment, and at the same place, as the end of the run in world 49. The run is not over then.
@@ -1012,6 +1031,7 @@ The properties below are from world 17.
 | Improvement 27 | - | (no player) | The source is Improvement 27 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. The server cut the text in its last part. Let the tally of the entrance passage count the adventurer out. 0.5 seconds after the centre comes into the exit, a short level cut of 0.02 m strikes out the newest stroke of the adventurer, from south to north in 0.15 seconds, with the chisel tap at 60 % and six chips. The first stroke never gets a strike. After a strike, a way in to the floor of the first room cuts one new upright stroke, and the next time in the exit strikes it. The limit is four upright strokes. F in the exit ends the run at once. The simulation keeps the number of strokes and the strike, and gives one event for each cut. This row is a short form of the text. | 48 |
 | Improvement 28 | - | (no player) | The source is Improvement 28 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the apprentice a field sheet. After a run that ends with F in the exit, the end screen shows a parchment "Your field sheet" above the text: a plan of the floors where the centre of the adventurer was, 640 by 440 points, north up, in dark brown ink of 2 points, with one scale for the full map. An open opening is a gap. A closed door is a short thick line. A slab that did not open is plain wall. A floor that was not walked is empty parchment. A small circle is at each thing that the adventurer used with F. The paper sound plays one time. A run that the Listener ended has no sheet. No state stays between runs. This row is a short form of the text. | 49 |
 | Improvement 29 | - | (no player) | The source is Improvement 29 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player see the Listener at the moment of the catch. The condition does not change. When it is true, a state "caught" starts and stays for 1.2 seconds, and then the run ends as before. In the state, no input has an effect. In the first 0.4 seconds the view turns by itself to the eye of the Listener, on the shortest way: slow, fast, slow. One heavy step plays, and each other sound goes to 0 in 0.4 seconds. A lit lantern in the hand dies at 0.4 seconds, with the hiss at 50 %. From 0.7 to 1.2 seconds the picture fades to black. One new value in the state, and one new event "caught" with the bearing. This row is a short form of the text. | 50 |
+| Improvement 30 | - | (no player) | The source is Improvement 30 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the far grind of the east slab (W36) a direction. The source is the middle of the east slab of the Listening Chamber. The pan is 0.85 times the sine of the bearing from the look. The filter is at 1800 Hz in front and at 500 Hz behind. In the 2.5 seconds of the grind, the pan and the filter follow the look and the place, with a glide of 0.1 seconds. The level is as before at 8 m or more, and it grows to 2 times at 1 m. The clunk of the lock stays in the middle. A function `grindSound` gives the values, with no new state. No rule changes. This row is a short form of the text. | 51 |
 
 ## Technical changes
 
@@ -1106,3 +1126,4 @@ The properties below are from world 17.
 | 0.48.0 | 48 | 1.7.0 | 2026-12-20 | Improvement 27 of the autonomous improvement (an idea of Claude): the tally of the entrance passage counts the adventurer out with a strike in the exit, and in again with a new stroke, to four strokes at most. |
 | 0.49.0 | 49 | 1.7.0 | 2026-12-20 | Improvement 28 of the autonomous improvement (an idea of Claude): the field sheet. After a run that ends at the exit, the end screen shows a plan in ink of the places where the adventurer walked. A run that the Listener ended has no sheet. With a small change to the shell (T18). |
 | 0.50.0 | 50 | 1.7.0 | 2026-12-20 | Improvement 29 of the autonomous improvement (an idea of Claude): the catch has a moment of 1.2 seconds. The look turns by itself to the eye of the Listener, the lantern dies, the picture goes black, and then the run ends as before. |
+| 0.51.0 | 51 | 1.7.0 | 2026-12-20 | Improvement 30 of the autonomous improvement (an idea of Claude): the grind of the east slab of the Listening Chamber has a direction. It plays in the ear of its side, it is dull behind and clear in front, it is louder near the slab, and it follows the look while it plays. |

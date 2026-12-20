@@ -46,7 +46,7 @@ sources:
 | Caught | The Listener reaches the adventurer | Since world 50: one stone step at the level of a step at 1 m, in the middle of the two ears, at 3500 Hz. Then each sound of the world, and each sound from below, goes to 0 in 0.4 s. A lit lantern dies at 0.4 s with the hiss at 50 %, which does not go through the level of the world. After it, no sound plays. Before world 50: noise of 0.9 s, low pass at 120 Hz, at the end of the run | world 5, new in world 50 |
 | Scrape | The adventurer steps on the plate | Noise of 0.22 s, low pass at 1100 Hz | world 12 |
 | Clunk and bolts | The plate locks | A heavy noise at 110 Hz, then two short high sounds | world 12 |
-| Far grind | The east slab rises | Noise of 2.5 s, low pass at 170 Hz, very quiet | world 12 |
+| Far grind | The east slab rises | Noise of 2.5 s, low pass at 170 Hz, very quiet. Since world 51 it has a direction, a level that grows near the slab, and a quiet rough part: see "Direction" below | world 12, direction in world 51 |
 | Latch | The south pedestal | Two short clicks | world 12 |
 | Clack | A pedestal with no latch | A hollow noise of 0.14 s at 420 Hz | world 12 |
 | Fall | The adventurer falls into a pit | Noise of 0.32 s at 190 Hz | world 12 |
@@ -102,7 +102,13 @@ Since world 41, the step of the adventurer tells the kind of the place. The simu
 
 # Direction
 
-Only the stone step of the Listener has a direction (world 38). Each other sound has the same level in the two ears.
+Two sounds have a direction: the stone step of the Listener (world 38), and the far grind of the east slab of the Listening Chamber (world 51). Each other sound has the same level in the two ears.
+
+- The grind of the east slab has its source in the middle of the slab. The function `grindSound` gives its pan (0.85 times the sine of the bearing), its filter (1800 Hz in front, 500 Hz behind) and its level (1 at 8 m or more, to 2 at 1 m).
+- The grind lasts 2.5 seconds, so it follows the look and the place while it plays. Each value glides to its new value in 0.1 seconds. A short sound, as a step, has one value and no glide.
+- The grind has the heavy body below 170 Hz and a quiet rough part above 400 Hz at 35 %, for the same reason as the step.
+
+The rules of the step:
 
 - The simulation gives three values for each step, with the function `stepSound`: a pan, a filter frequency and a level factor.
 - The pan is 0.85 times the sine of the bearing of the Listener from the look. It is never 1: each step plays a little in the two ears.

@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4152,3 +4152,55 @@ test('world 50: the catch has a moment of 1.2 seconds: the look turns to the eye
   };
   assert.deepEqual(tour(W), tour(O));
 });
+
+test('world 51: the grind of the east slab has a pan, a filter and a level from the place and the look of the adventurer', async () => {
+  const W = await import('../worlds/51/core.js'), O = await import('../worlds/50/core.js');
+  const gate = W.MAP.gates.find(g => g.id === 'slab-east'), slab = W.MAP.solids.find(s => s.id === 'slab-east'), chamber = W.MAP.floors.find(f => f.id === 'chamber');
+  assert.deepEqual(gate.sound, { pan: 0.85, front: 1800, back: 500, glide: 0.1, far: 8, near: 1, most: 2 });
+  assert.deepEqual({ ...gate, sound: undefined }, { ...O.MAP.gates.find(g => g.id === 'slab-east'), sound: undefined });
+  assert.deepEqual([gate.delay, gate.time], [1, 2.5]);
+  assert.deepEqual([actorSound(W).pan], [gate.sound.pan], 'the pan is that of the steps of the Listener');
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'objects', 'puzzle', 'pits', 'footsteps', 'dying', 'draught', 'plates', 'rests', 'tallies', 'sheet', 'actors']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  // The source: the middle of the slab in the east wall of the Listening Chamber.
+  const src = W.grindSound({ x: 0, z: 0 }, 0);
+  assert.deepEqual([src.id, +src.x.toFixed(2), +src.z.toFixed(2)], ['slab-east', 3.15, -9.8]);
+  assert.ok(Math.abs(slab.x0 - chamber.x1) < 1e-9 && src.z > chamber.z0 && src.z < chamber.z1);
+  const at = (x, z, look) => { const r = W.grindSound({ x, z }, look); return [r.bearing, r.pan, r.filter, +r.level.toFixed(4)]; };
+  // With the source 5 m to the east and a look north: the right ear, clear. With a look south: the left ear, clear. A bearing of exactly 90 degrees is in front.
+  assert.deepEqual(at(-1.85, -9.8, 0), [90, 0.85, 1800, 1.4286]);
+  assert.deepEqual(at(-1.85, -9.8, 180), [-90, -0.85, 1800, 1.4286]);
+  // With a look at the source: the middle, clear. With the back to it: the middle, dull.
+  assert.deepEqual(at(-1.85, -9.8, 90), [0, 0, 1800, 1.4286]);
+  assert.deepEqual(at(-1.85, -9.8, 270), [180, 0, 500, 1.4286]);
+  // South of the plate, with the back to the room: the slab is behind and a little to the left. The grind is dull, and the level is that of before.
+  const far = W.grindSound({ x: -2, z: 2.4 }, 180);
+  assert.ok(far.d > 8 && far.level === 1 && far.filter === 500 && far.pan < -0.2 && far.pan > -0.5, JSON.stringify(far));
+  // A turn to the left, by the east and to the north: the sound goes to the left ear, and then to the middle. In front it is clear.
+  const turn = [180, 135, 90, 45, 23].map(look => W.grindSound({ x: -2, z: 2.4 }, look));
+  assert.deepEqual(turn.map(r => r.filter), [500, 500, 1800, 1800, 1800]);
+  assert.ok(turn[1].pan < turn[0].pan && turn[2].pan < 0 && Math.abs(turn[4].pan) < 0.01, turn.map(r => r.pan).join(' '));
+  // The level: 1 at 8 m or more, a straight line to 2 at 1 m, and 2 nearer than 1 m. The look does not change it.
+  const lev = d => +W.grindSound({ x: 3.15 - d, z: -9.8 }, 37).level.toFixed(4);
+  assert.deepEqual([12, 8, 4.5, 1, 0.4].map(lev), [1, 1, 1.5, 2, 2]);
+  // The look up or down does not count: the function has no value for it. The function adds no state, and it gives the same result for the same values.
+  assert.deepEqual(W.grindSound({ x: 1, z: 2 }, 50), W.grindSound({ x: 1, z: 2, pitch: 1 }, 50));
+  assert.deepEqual(W.grindSound({ x: 1, z: 2 }, 50, 'slab-east'), W.grindSound({ x: 1, z: 2 }, 410));
+  assert.equal(W.grindSound({ x: 1, z: 2 }, 50, 'door-draught'), null, 'the door of the Draught Room has no direction');
+  // No rule changes: the lock, the delay of 1 second and the event of the slab are as in world 50, with the same state.
+  const lock = C => {
+    const T = C.create(8), got = [];
+    Object.assign(T, { x: -2, z: 2.6, yaw: Math.PI, pitch: -1.2 });
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25, x: -2, z: -1.8 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 200 && !T.over; i++) for (const e of C.step(T, { turn: Math.sin(i / 30) * 0.5 }, DT)) got.push([i, e.t, e.id]);
+    return [JSON.stringify({ ...T, world: 0 }), got.filter(e => ['lock', 'gate', 'gate-move', 'gate-open'].includes(e[1]))];
+  };
+  const a = lock(W), b = lock(O);
+  assert.deepEqual(a, b);
+  const steps = Object.fromEntries(a[1].map(e => [e[1], e[0]]));
+  assert.ok(steps.lock !== undefined && steps['gate-move'] - steps.lock >= 29 && steps['gate-move'] - steps.lock <= 31, 'the grind starts 1 second after the clunk');
+  assert.ok(steps['gate-open'] - steps['gate-move'] >= 74 && steps['gate-open'] - steps['gate-move'] <= 76, 'the slab needs 2.5 seconds');
+});
+// The numbers of the direction of the steps of the Listener in a world.
+function actorSound(W) { return W.MAP.actors[0].sound; }

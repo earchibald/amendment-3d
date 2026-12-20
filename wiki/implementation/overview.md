@@ -94,6 +94,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 48 | 0.48.0 | The tally counts you out | A wall tally that strikes a stroke out in a zone and adds a stroke on a floor (`out` and `again` of the tally, `strikesOf`, the event `strike`), with a limit for the strokes. No rule changes. The source is Improvement 27 of the autonomous improvement. |
 | 49 | 0.49.0 | The field sheet | A record of the floors and of the used things in the state (`seen`, `used`), a plan from them (`sheet`, `sheetOf`), and one part of the world in the result panel of the shell (the function `result` of the view). It has a small change to the shell. The source is Improvement 28 of the autonomous improvement. |
 | 50 | 0.50.0 | The moment of the catch | A state before an ending (`catch` of the actor, `caught`, `fadeOf`, the event `caught`): the world stands still, the simulation turns the look to a point, a lantern dies, and the view fades to black. The source is Improvement 29 of the autonomous improvement. |
+| 51 | 0.51.0 | The grind has a direction | A sound with a direction that follows the look while it plays (`sound` of a gate, `grindSound`): a pan, a filter for front and back, a level that grows near the source, and a glide. No rule changes. The source is Improvement 30 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

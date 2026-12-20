@@ -20,6 +20,7 @@ sources:
   - { id: notes41, resource: amendment-3d/worlds/41/notes.json }
   - { id: notes46, resource: amendment-3d/worlds/46/notes.json }
   - { id: notes50, resource: amendment-3d/worlds/50/notes.json }
+  - { id: notes51, resource: amendment-3d/worlds/51/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -45,6 +46,7 @@ canon_since: world 5
 
 - The Listener is a stone figure in the north-west corner: a box 1.7 m high with a stone ball as its head. One closed eye is carved on the head. It is the same eye as on the walls of [the stone room](/lore/the-stone-room.md).[^notes5]
 - It does not move while the lantern is in its place.[^notes5]
+- Since world 51 the grind of the slab in the east wall, which rises 1 second after the plate locks the Listener, has a direction. It plays in the ear of its side, it is dull behind the adventurer and clear in front, and it is louder near the slab. It follows the look for its 2.5 seconds, so the ear can find the slab from the stone room.[^notes51]
 - Since world 50 the catch has a moment of 1.2 seconds before the run ends. The adventurer cannot move. The look turns by itself to the eye of the Listener, on the shortest way, so the adventurer sees where the Listener was. One heavy step plays, and each other sound goes quiet. A lit lantern in the hand dies with a soft hiss, and the pale blue eye is the last light. Then the picture goes black. No key saves the run.[^notes50]
 - Since world 46, the lantern stands on a small plate of the builders: 0.4 m square, of the lighter stone of the plate in the stone room, level with the floor in a dark groove. A closed eye, 0.3 m wide, is carved on it. The base of the lantern hides its middle.[^notes46]
 - At the take, this plate rises 0.02 m in 2 seconds. In that time the lid of its carved eye lifts, as on a wall eye, and a stone rasp plays. Then the Listener wakes, and the eye on the plate is fully open and orange. The plate stays up, with its eye open, to the end of the run.[^notes46]
@@ -147,6 +149,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes51]: `worlds/51/notes.json`, features W200 to W202 and defaults D326 to D330. The source is Improvement 30 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes50]: `worlds/50/notes.json`, features W197 to W199 and defaults D321 to D325. The source is Improvement 29 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes46]: `worlds/46/notes.json`, features W183 to W185 and defaults D300 to D304. The source is Improvement 25 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes41]: `worlds/41/notes.json`, features W162 to W166 and defaults D270 to D276. The source is Improvement 20 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
