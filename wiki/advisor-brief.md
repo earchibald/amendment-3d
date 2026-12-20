@@ -4,33 +4,28 @@ title: Advisor brief
 description: The short digest for an advisor: the game, the canon, the limits, and the strongest lessons from the owner's earlier games.
 tags: [advisors, digest]
 status: stable
-generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T18:00:00Z }
 ---
 
 # The game in six lines
 
-- Amendment 3D is a first-person 3D world in a web browser.
-- After each run, the player proposes one change. Claude Code builds it as a new world.
-- Fixed point 1: first person, with W, A, S and D. Q and E turn 90 degrees to the left and to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
-- Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
+- Amendment 3D is a first-person 3D world in a web browser. After each run, the player proposes one change, and Claude Code builds it.
+- Fixed point 1: first person, with W, A, S, D, Q and E. F is "use": a text such as "F: Read" shows when it has an effect.
+- Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 35) has an entrance with daylight, four rooms in a loop, a camp and a shaft room below, and a compass. The run has two endings: the entrance and the Listener.
 
 # The canon in six lines
 
-- The adventurer is the apprentice of the mapmaker [Orla Venn](/lore/orla-venn.md). She went into the stone room one month ago to map it, and she did not come out.
-- [The stone room](/lore/the-stone-room.md): her journal says that the north wall is a door. The torn page gives the method: at the book, look east, west, then north. Three eyes open, and the north slab sinks.
-- [The Listening Chamber](/lore/the-listening-chamber.md), north: her brass lantern, and her chalk words "It walks when you do not look." The Listener, a stone figure with one eye, wakes when the adventurer takes the lantern. It stands still only while the adventurer sees its eye. Its touch ends the run. A plate in the stone room locks it and opens a slab to the east; her chalk there shows the method. A held Listener does not turn: its back has a cut tally of twelve strokes.
-- [The Draught Room](/lore/the-draught-room.md), east of the chamber: pits, a shelf, pedestals, and her chalk words "Lamp-light shows the chalk; only the dark shows the coal." With the lantern on the shelf, coal shows the pits and the pedestal that opens the east door.
-- [The Survey Gallery](/lore/the-survey-gallery.md), east of it: a draught blows a carried lantern out, and a torch lights it again. Her survey sheet says: the draught comes from a deep shaft to the north, and she will break its seal "tomorrow". The plug is whole, apart from a small bore that she drilled.
-- A service passage goes from the gallery to a barred door of the stone room: with the bar up, the rooms are a loop. There, the lit lantern shows her chalk map: its dashes end on a stair behind the gallery.
-- [Her camp](/lore/the-camp.md) is at the foot of that stair: a coal dish, a bedroll, and a tally of 26 coal strokes (the player can add one). Her flint lights the lantern there. Her chalk there: a closed eye at the tally (a stroke is a sleep), and a plan with dashes to the shaft.
-- [The Shaft Head](/lore/the-shaft-head.md) is at the end of that way: a shaft, and her rope into it. Her chalk there: a ring, a rope, two strokes, and an open eye at the foot. Two pulls get two jerks from below, and four hauls then bring up her note in coal: "I am alive. The rope took me down and will not take me up... Do not climb... Something below counts for me. Tell them I am mapping."
-- The player can send her chalk down in the tube. She sends back a sheet: a round room below, a ring of twelve eyes with the north one open, and four exactly straight strokes that are not from her hand.
-- After the sheet, the player can lower the lit lantern on the rope. It does not come back. Its light shows a tally cut into the shaft, 32 rows, ending in those four strokes. As it passes, a fifth is cut. Then the plate lets the Listener go: it hunts again, in the stone room only. A catch then loses her word.
-- If the player waits at the shaft, the rope brings up her last sheet: twelve plinths in the round room, eleven Listeners asleep on them, and the north plinth empty.
-- Her theodolite in the gallery points down the bore, and the player can turn its glass. After the lantern is below, it shows two plinths with sleepers, with six and seven cut strokes, and her lamp, her empty bedroll and a chalk eye with two strokes. It does not show her.
-- Open: who cuts the tallies and what a stroke counts, who "them" are, why the Listener wakes, and why the plate lets it go. No world shows the round room as a whole.
+- The adventurer is the apprentice of the mapmaker [Orla Venn](/lore/orla-venn.md). She went in one month ago and did not come out.
+- [The stone room](/lore/the-stone-room.md), at the entrance: a torn page with the method for the north wall: look east, west, north. A plate in its floor can lock the Listener and open the way east. Her chalk there shows how.
+- [The Listening Chamber](/lore/the-listening-chamber.md), north: her lantern, and her chalk words "It walks when you do not look." The Listener, with one eye, wakes when the lantern is taken. It walks only while the adventurer does not see its eye, and its touch ends the run. Twelve strokes are cut into its back.
+- [The Draught Room](/lore/the-draught-room.md), east: her chalk words "Lamp-light shows the chalk; only the dark shows the coal." With the lantern on a shelf, coal shows the pits and the latch of the east door.
+- [The Survey Gallery](/lore/the-survey-gallery.md), east again: a draught blows the lantern out. Her survey sheet: she will break the seal of a deep shaft "tomorrow". She only drilled a bore in its plug. A service passage with her chalk map goes back to the stone room: a loop.
+- [Her camp](/lore/the-camp.md), below the gallery: a tally of 26 coal strokes, one for each sleep (the player can add one), and her flint, which lights the lantern.
+- [The Shaft Head](/lore/the-shaft-head.md), behind the camp: her rope goes down a shaft. Two pulls get two jerks from below, and hauls then bring up her note: "I am alive. The rope took me down and will not take me up... Do not climb... Something below counts for me. Tell them I am mapping."
+- Her chalk can go down, and her sheet comes up: a round room below. The lit lantern can go down to her, and it does not come back. Its light shows a tally of straight cuts in the shaft, not from her hand; one stroke is cut as it passes. Then the plate lets the Listener go: it hunts again, in the stone room only.
+- Her last sheet then comes up: twelve plinths, eleven Listeners asleep, the north plinth empty. Her theodolite in the gallery looks down the bore: with the lantern below, its glass shows two sleepers on plinths with six and seven cut strokes, her lamp, and a chalk eye that looks up. It does not show her.
+- Open: who cuts the tallies, what a stroke counts, who "them" are, why the Listener wakes, why the plate lets it go. No world shows the round room.
 
 # Limits of a change
 
