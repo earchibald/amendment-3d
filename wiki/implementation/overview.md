@@ -30,6 +30,10 @@ sources:
 4. The gate checks the new world. Only a world that passes becomes the active world.
 5. Each earlier world stays. The administrator can go back to it.
 
+# The autonomous improvement
+
+A second path makes a world with no player (version 0.21.1). An administrator starts a loop. In each cycle, each advisor gives one idea, the advisors rank the ideas with no names on them, and Claude Code builds the idea with the most points. The gate decides as for each change. The record of each cycle is in the World tab, panel "Autonomous improvement". An administrator can pause the loop and give feedback, and the feedback goes into the next steps.[^guide]
+
 # Fixed points
 
 1. First person. W, A, S and D move the adventurer.

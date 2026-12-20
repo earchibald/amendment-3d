@@ -288,3 +288,24 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* The tabs have the flex basis 0. Without a minimum width, the selector would cover them before the top bar wraps. */
 @media (min-width: 641px) { .tabs { min-width: max-content; } }
 @media (max-width: 640px) { .wsel { flex-basis: 100%; } }
+
+/* The autonomous improvement (World tab) */
+.loop-doc { padding-bottom: 0; }
+.loop-line { font-size: 15px; }
+.loop-steps { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; padding: 0; counter-reset: step; }
+.loop-steps li { counter-increment: step; border: 1.5px solid #b9b2a0; border-radius: 999px; padding: 2px 12px; font-size: 13px; color: #5a5f63; }
+.loop-steps li::before { content: counter(step) " "; font-weight: 700; }
+.loop-steps li.at { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.loop-steps li.at.live { background: var(--ink); color: var(--ivory); }
+.loop-form { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border: 1.5px solid #b9b2a0; border-radius: 10px; }
+.loop-form textarea { min-height: 72px; resize: vertical; }
+.loop-notes, .loop-pool, .loop-said { margin: 4px 0; padding-left: 20px; font-size: 14px; }
+.loop-notes li { margin: 4px 0; }
+.loop-cycle { border-top: 1px solid #d5cfbf; padding: 6px 0; }
+.loop-cycle summary { cursor: pointer; }
+.loop-ideas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.loop-ideas li { border-left: 4px solid #d5cfbf; padding: 2px 0 2px 12px; }
+.loop-ideas li.won { border-left-color: var(--brass); }
+.loop-ideas .loop-said li { border: 0; padding: 0; }
+
+#loop-limit { border: 1.5px solid #59606a; border-radius: 999px; padding: 6px 12px; background: transparent; }

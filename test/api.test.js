@@ -6,6 +6,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { createApp } from '../server/index.js';
 import { historyChanges, shorten } from '../server/worlds.js';
+import { localEnv } from '../server/config.js';
 import { briefState, digest, BRIEF_MAX, BRIEF_HIGH, BRIEF_TARGET } from '../server/brief.js';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'amendment-3d-test-'));
@@ -690,4 +691,11 @@ test('an administrator starts a compaction of the brief; the server starts one a
   await idle();
   assert.equal(jobs().length, count + 6);
   fs.writeFileSync(briefFile, '# The game\n\n- Short again.\n'); fs.utimesSync(briefFile, new Date(), new Date(Date.now() + 9000));
+});
+
+test('the server reads only the four network variables from the file .env', () => {
+  const file = path.join(dir, 'env-test');
+  fs.writeFileSync(file, 'A3D_API_KEY=a3d_secret\nA3D_HOST=0.0.0.0\nexport A3D_PORT = "8801"\n# A3D_SECURE_COOKIE=1\nA3D_ALLOWED_HOSTS=\'game.example\'\nA3D_DATA=/tmp/x\nPATH=/bin\n');
+  assert.deepEqual(localEnv(file), { A3D_HOST: '0.0.0.0', A3D_PORT: '8801', A3D_ALLOWED_HOSTS: 'game.example' });
+  assert.deepEqual(localEnv(path.join(dir, 'no-such-env')), {});
 });

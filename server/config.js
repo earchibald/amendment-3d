@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const SERVER_VERSION = '1.6.0';
+export const SERVER_VERSION = '1.7.0';
 export const API_VERSION = 1;
 
 const defaults = {
@@ -39,6 +39,18 @@ const defaults = {
   agentTimeoutSec: 120,
 };
 
+const NETWORK = ['A3D_HOST', 'A3D_PORT', 'A3D_ALLOWED_HOSTS', 'A3D_SECURE_COOKIE'];
+export function localEnv(file = path.join(ROOT, '.env')) {
+  const out = {};
+  let text = '';
+  try { text = fs.readFileSync(file, 'utf8'); } catch { return out; }
+  for (const line of text.split('\n')) {
+    const m = line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m && NETWORK.includes(m[1])) out[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+  }
+  return out;
+}
+
 export function loadConfig() {
   const cfg = structuredClone(defaults);
   if (process.env.A3D_DATA) cfg.dataDir = path.resolve(process.env.A3D_DATA);
@@ -51,10 +63,13 @@ export function loadConfig() {
       else cfg[k] = extra[k];
     }
   }
-  if (process.env.A3D_HOST) cfg.host = process.env.A3D_HOST;
-  if (process.env.A3D_PORT) cfg.port = +process.env.A3D_PORT;
-  if (process.env.A3D_ALLOWED_HOSTS) cfg.allowedHosts = process.env.A3D_ALLOWED_HOSTS.split(',').map(s => s.trim()).filter(Boolean);
-  if (process.env.A3D_SECURE_COOKIE) cfg.secureCookie = process.env.A3D_SECURE_COOKIE === '1';
+  // The file .env in the repository can hold the four network variables. It is not in git. A variable of the process wins.
+  // The server reads no other name from the file: an API key in it must not get into the environment of the server and its jobs.
+  const env = { ...localEnv(), ...process.env };
+  if (env.A3D_HOST) cfg.host = env.A3D_HOST;
+  if (env.A3D_PORT) cfg.port = +env.A3D_PORT;
+  if (env.A3D_ALLOWED_HOSTS) cfg.allowedHosts = env.A3D_ALLOWED_HOSTS.split(',').map(s => s.trim()).filter(Boolean);
+  if (env.A3D_SECURE_COOKIE) cfg.secureCookie = env.A3D_SECURE_COOKIE === '1';
   if (process.env.A3D_ADMIN) cfg.firstUser = process.env.A3D_ADMIN;
   return cfg;
 }

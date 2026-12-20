@@ -76,6 +76,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 
 | Idea | Why not | World |
 |---|---|---|
+| A fifth tab for the autonomous improvement | The tabs have the keys 1 to 4, and the loop is a part of how the world changes. Thus it is a panel at the top of the World tab, and the strip above the view shows it in the Play tab. | version 0.21.1 |
+| One vote for one idea in the review | With three reviewers and three ideas, each idea can get one vote. A ranking with points gives a result more often, and the comments on each idea stay in the record. | version 0.21.1 |
+| Three buttons Start, Pause and Resume that show and hide | A button that hides loses the keyboard focus. One button changes its text. | version 0.21.1 |
 | An arrow in the chalk drawing above the shelf, which points down to the shelf. | The owner: it is too explicit. A small lantern alone is the hint. | Built in 13, removed in 14 |
 | A ring of soot and wax on the shelf, in the place of the drawing. | The owner selected the smaller change: the drawing with no arrow. The idea is free for a later use. | Not built (14) |
 | AgX tone mapping. | The picture was pale and flat. ACES stays. | Tried in 17 |

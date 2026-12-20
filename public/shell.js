@@ -171,6 +171,7 @@ addEventListener('resize', fitTop);
 const isAdmin = () => me.user.roles.includes('admin');
 async function start() {
   boot = await get('/bootstrap');
+  loop = boot.loop || null;
   if (!boot.ok) return showGate('login');
   $('gate').hidden = true; $('shell').hidden = false;
   $('who').textContent = me.user.username;
@@ -330,6 +331,8 @@ function showResult(ending) {
 
 /* ---------- The change procedure: one run gives one change ---------- */
 let changes = [];
+// The state of the autonomous improvement, from the server (the event "loop").
+let loop = null;
 async function loadChanges() { const r = await get('/changes'); if (r.ok) changes = r.changes; strip(); }
 const inQueue = a => ['queued', 'implementing', 'failed'].includes(a.state);
 const ownText = a => (a.user === me.user.username ? 'your change' : `the change of ${a.user}`);
@@ -339,6 +342,11 @@ function strip() {
   if (boot && boot.system.stale) {
     parts.push(h('span', {}, 'The files of the server changed after its start. Restart the server to use them.'));
     if (boot.system.canRestart) parts.push(h('button', { class: 'btn', type: 'button', onclick: restartServer }, 'Restart the server'));
+  }
+  if (loop && loop.on) {
+    parts.push(h('span', {}, loop.paused ? null : h('i', { class: 'spin' }), `Autonomous improvement: ${loopWords(loop)}`));
+    parts.push(h('button', { class: 'btn', type: 'button', onclick: () => openLoop(false) }, 'Open'));
+    if (isAdmin()) parts.push(h('button', { class: 'btn', type: 'button', 'data-tip': 'Write a note for the advisors and for Claude Code.\nIt goes into the next steps of the loop.', onclick: () => openLoop(true) }, 'Give feedback'));
   }
   const now = changes.find(a => a.state === 'implementing'), wait = changes.filter(a => a.state === 'queued'), bad = changes.filter(a => a.state === 'failed');
   if (now) {
@@ -709,6 +717,7 @@ function connect() {
   });
   on('notice', d => toast(d.text));
   on('brief', b => { if (briefFill) briefFill(b); });
+  on('loop', s => { loop = s; loopFill(); strip(); });
   on('prefs', p => { me.user.prefs = p; if (view) view.prefs(p); showReticle(); });
   on('world', d => {
     const newer = d.active !== mounted || d.reload;
@@ -746,7 +755,9 @@ async function loadWorld() {
     isAdmin() && !a.lined && a.state !== 'implementing' ? h('button', { class: 'btn', type: 'button', 'data-tip': 'Use this when the change was made by another way, for example in a Claude Code session.', onclick: e => act(a, 'resolve', e.target) }, 'Mark as done') : null, ' ',
     mineOrAdmin(a) && !a.lined && a.state !== 'implementing' ? h('button', { class: 'btn', type: 'button', 'data-tip': 'Take this change out of the queue. The world does not get it.', onclick: e => act(a, 'waive', e.target) }, 'Remove') : null,
     a.state === 'implementing' && isAdmin() ? h('button', { class: 'btn', type: 'button', onclick: () => selectTab('chat') }, 'Watch in the chat') : null);
-  host.replaceChildren(h('div', { class: 'doc' },
+  if (!host.firstChild) host.append(h('div', { class: 'doc loop-doc' }, loopSheet()), h('div', { class: 'doc' }));
+  loopFill();
+  host.lastChild.replaceChildren(
     h('article', { class: 'sheet' },
       h('h2', {}, 'The world now'),
       h('p', { class: 'sub' }, `World ${N.world}, version ${N.version}: ${N.title}. Each run can change this page.${mounted && mounted !== N.world ? ` This page still shows world ${mounted}. Load the page again.` : ''}`),
@@ -775,8 +786,123 @@ async function loadWorld() {
         : h('p', { class: 'muted' }, 'No change is in the world yet.'),
       h('h3', {}, 'Installed worlds'),
       h('p', {}, r.worlds.map(x => `${x.world} (version ${x.version}, "${x.title}")${x.world === r.active.world ? ', active' : ''}`).join('; ') + '.')),
-    h('article', { class: 'sheet wide' }, h('h2', {}, 'Evolution record'), h('div', { html: markdown(r.evolution.replace(/^# .*\n/, '')) }))));
+    h('article', { class: 'sheet wide' }, h('h2', {}, 'Evolution record'), h('div', { html: markdown(r.evolution.replace(/^# .*\n/, '')) })));
   strip();
+}
+
+/* ---------- The autonomous improvement (World tab) ---------- */
+// The panel is made one time. The event "loop" changes its texts in place, so the focus and a text that the user writes stay.
+const LOOP_STEPS = [['ideas', 'Ideas', 'Each advisor gives one idea. No advisor sees the idea of another one.'], ['review', 'Review', 'The advisors rank the ideas. The ideas have no names and a random order.'], ['build', 'Build', 'Claude Code builds the idea with the best rank. The check must pass.']];
+function loopWords(s) {
+  const c = s.current;
+  if (!s.on) return s.reason || 'The loop is off.';
+  if (s.paused) return `Paused. ${s.reason || ''}`.trim();
+  if (!c) return s.made ? 'The next cycle starts soon.' : 'The first cycle starts.';
+  if (c.state === 'ideas') return `Cycle ${c.id}: the advisors write their ideas.`;
+  if (c.state === 'review') return `Cycle ${c.id}: the advisors rank ${c.ideas.length} ideas.`;
+  return `Cycle ${c.id}: Claude Code builds idea ${c.winner}.`;
+}
+let loopEl = null, loopDrawn = '';
+const loopOpen = new Set();
+function loopSheet() {
+  if (loopEl) return loopEl.sheet;
+  const say = (ok, text) => { E.msg.className = 'form-msg' + (ok ? ' ok' : ''); E.msg.textContent = text; };
+  const act = async (path, body, done) => { const r = await post(`/admin/loop/${path}`, body); if (r.ok) { loop = r.loop; loopFill(); strip(); } say(r.ok, r.ok ? done : r.error || 'The request failed.'); return r.ok; };
+  const off = b => b.getAttribute('aria-disabled') === 'true';
+  const E = {
+    line: h('p', { class: 'loop-line', role: 'status' }),
+    steps: h('ol', { class: 'loop-steps', 'aria-label': 'The steps of a cycle' }, LOOP_STEPS.map(([id, name, tip]) => h('li', { 'data-step': id, 'data-tip': tip }, name))),
+    limit: h('select', { 'data-tip': 'The number of cycles that the loop makes after a start.\nOne cycle makes one new world.' }, [['1', '1 cycle'], ['3', '3 cycles'], ['5', '5 cycles'], ['10', '10 cycles'], ['0', 'No limit']].map(([v, t]) => h('option', { value: v }, t))),
+    main: h('button', { class: 'btn primary', type: 'button', onclick: () => {
+      if (!loop.on) return act('start', { limit: +E.limit.value }, 'The loop runs.');
+      return loop.paused ? act('resume', {}, 'The loop goes on.') : act('pause', {}, 'The loop stops after the step that runs now.');
+    } }),
+    stop: h('button', { class: 'btn', type: 'button', 'data-tip': 'Turn the loop off. A build that runs goes to its end.\nThe ideas of a cycle that stops stay in the record.', onclick: () => (off(E.stop) ? say(false, 'The loop is off.') : act('stop', {}, 'The loop is off.')) }, 'Stop'),
+    talk: h('button', { class: 'btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'loop-form', 'data-tip': 'Write a note for the advisors and for Claude Code.\nIt goes into the next steps of the loop.', onclick: () => loopForm(E.form.hidden) }, 'Give feedback'),
+    text: h('textarea', { id: 'loop-text', rows: '3', maxlength: '2000', placeholder: 'For example: "No new danger for some steps. Make the rooms that exist more interesting."' }),
+    keep: h('input', { type: 'checkbox' }),
+    msg: h('p', { class: 'form-msg', role: 'status' }),
+    notes: h('div', {}), cycles: h('div', {}), pool: h('div', {}),
+  };
+  E.form = h('form', { id: 'loop-form', class: 'loop-form', hidden: true, onsubmit: async e => {
+    e.preventDefault();
+    if (await act('feedback', { text: E.text.value, keep: E.keep.checked }, 'The note is in force. The next step of the loop reads it.')) { E.text.value = ''; E.keep.checked = false; }
+  } },
+    h('label', { class: 'field' }, 'Your feedback to the loop', E.text),
+    h('label', { class: 'check', 'data-tip': 'Off: the note is for the cycle that runs and for the next cycle.\nOn: the note is for each cycle, until you remove it.' }, E.keep, 'Keep this note for each cycle'),
+    h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'submit' }, 'Send the feedback'), h('button', { class: 'btn', type: 'button', onclick: () => { loopForm(false); E.talk.focus(); } }, 'Close')));
+  E.text.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); E.form.requestSubmit(); } });
+  E.act = act;
+  E.sheet = h('article', { class: 'sheet wide', id: 'loop-sheet', 'aria-labelledby': 'loop-title' },
+    h('h2', { id: 'loop-title' }, 'Autonomous improvement'),
+    h('p', { class: 'sub' }, 'The game makes itself larger and better with no person in the loop. In each cycle, each advisor gives one idea, the advisors rank the ideas with no names on them, and Claude Code builds the idea with the best rank. Then the next cycle starts.'),
+    E.line, E.steps,
+    isAdmin() ? h('div', { class: 'row' }, E.main, h('label', { class: 'sr', for: 'loop-limit' }, 'Number of cycles'), E.limit, E.stop, E.talk) : null,
+    isAdmin() ? E.form : null, isAdmin() ? E.msg : null,
+    E.notes, E.cycles, E.pool);
+  E.limit.id = 'loop-limit'; E.limit.value = '3';
+  loopEl = E;
+  return E.sheet;
+}
+function loopForm(open) {
+  const E = loopEl;
+  E.form.hidden = !open; E.talk.setAttribute('aria-expanded', String(open));
+  if (open) E.text.focus();
+}
+// From the strip: show the panel, and for feedback open the form with the focus in its text field.
+function openLoop(talk) {
+  selectTab('world');
+  const go = () => { if (!loopEl || !loopEl.sheet.isConnected) return setTimeout(go, 60); loopEl.sheet.scrollIntoView({ block: 'start' }); if (talk && isAdmin()) loopForm(true); else loopEl.sheet.querySelector('button, summary')?.focus(); };
+  go();
+}
+function loopCycle(c) {
+  const win = c.ideas.find(i => i.label === c.winner);
+  const points = l => ((c.tally || []).find(t => t.label === l) || {}).points;
+  const head = c.state === 'done' ? `built the idea of ${win ? win.name : '?'}. ${c.result ? c.result.summary : ''}` : c.state === 'failed' ? c.notes[c.notes.length - 1] || 'failed.' : c.state === 'stopped' ? 'stopped before the build.' : { ideas: 'the advisors write their ideas.', review: 'the advisors rank the ideas.', build: `Claude Code builds idea ${c.winner}.` }[c.state];
+  const d = h('details', { class: 'loop-cycle', 'data-id': String(c.id) },
+    h('summary', {}, h('b', {}, `Cycle ${c.id}`), ' ', stateTag(c.state), ` ${short(head, 160)}`),
+    c.ideas.length ? h('ol', { class: 'loop-ideas' }, c.ideas.map(i => h('li', { class: i.label === c.winner ? 'won' : '' },
+      h('div', { class: 'loop-idea-head' }, h('b', {}, `Idea ${i.label}`), i.kind ? h('span', { class: 'muted' }, ` ${i.kind}`) : null, i.name ? h('span', { class: 'muted' }, ` · from ${i.name}`) : h('span', { class: 'muted' }, ' · the author shows after the review'),
+        points(i.label) !== undefined ? h('span', { class: 'muted' }, ` · ${points(i.label)} ${points(i.label) === 1 ? 'point' : 'points'}`) : null, i.label === c.winner ? h('span', { class: 'tag ok' }, c.tie ? 'best rank, by a draw' : 'best rank') : null),
+      h('p', {}, i.text),
+      i.reason ? h('p', { class: 'muted' }, `Reason of the author: ${i.reason}`) : null,
+      c.reviews.filter(r => r.comments && r.comments[i.label]).length ? h('ul', { class: 'loop-said' }, c.reviews.filter(r => r.comments && r.comments[i.label]).map(r => h('li', {}, h('b', {}, `${r.name}, place ${r.ranking.indexOf(i.label) + 1}: `), r.comments[i.label]))) : null))) : h('p', { class: 'muted' }, 'No idea is here yet.'),
+    c.reviews.length ? h('p', { class: 'muted' }, 'The rankings: ' + c.reviews.map(r => `${r.name}: ${r.ranking.length ? r.ranking.join(', ') : `no ranking (${r.error})`}`).join('; ') + '.') : null,
+    c.reviews.filter(r => r.reason).map(r => h('p', { class: 'muted' }, `${r.name} about the first place: ${r.reason}`)),
+    c.silent.length ? h('p', { class: 'muted' }, `No idea from: ${c.silent.join(' ')}`) : null,
+    c.feedback.length ? h('p', { class: 'muted' }, `Feedback in this cycle: ${c.feedback.map(t => `"${t}"`).join(' ')}`) : null,
+    c.notes.map(n => h('p', { class: 'muted' }, n)));
+  d.open = loopOpen.has(c.id);
+  d.addEventListener('toggle', () => { if (d.open) loopOpen.add(c.id); else loopOpen.delete(c.id); });
+  return d;
+}
+function loopFill() {
+  if (!loopEl || !loop) return;
+  const E = loopEl, s = loop, c = s.current;
+  E.line.replaceChildren(h('span', { class: 'tag ' + (!s.on ? '' : s.paused ? 'wait' : 'ok') }, !s.on ? 'off' : s.paused ? 'paused' : 'runs'), ` ${loopWords(s)}`,
+    s.on ? ` ${s.made} ${s.made === 1 ? 'cycle' : 'cycles'} made${s.limit ? ` of ${s.limit}` : ''}, started by ${s.by}.` : '', ` Advisors: ${s.advisors.join(', ') || 'none'}.`);
+  for (const li of E.steps.children) {
+    const at = c && c.state === li.dataset.step;
+    li.className = at ? (s.paused || !s.on ? 'at' : 'at live') : '';
+    if (at) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  }
+  E.main.textContent = !s.on ? 'Start the loop' : s.paused ? 'Resume' : 'Pause';
+  E.main.setAttribute('data-tip', !s.on ? 'The advisors start with their ideas now.\nNo person must do a thing until you pause or stop the loop.' : s.paused ? 'The loop goes on at the step where it stopped.' : 'The loop stops after the step that runs now.\nA step that runs goes to its end.');
+  E.limit.disabled = s.on;
+  if (s.on && s.limit !== undefined) E.limit.value = String([1, 3, 5, 10].includes(s.limit) ? s.limit : 0);
+  E.stop.setAttribute('aria-disabled', String(!s.on));
+  // The notes, the cycles and the pool are drawn again only when their data changed.
+  const key = JSON.stringify([s.feedback, s.cycles, s.pool]);
+  if (key === loopDrawn) return;
+  loopDrawn = key;
+  const had = document.activeElement && E.cycles.contains(document.activeElement) ? document.activeElement.closest('details')?.dataset.id : null;
+  E.notes.replaceChildren(...(s.feedback.length ? [h('h3', {}, 'Your notes in force'), h('ul', { class: 'loop-notes' }, s.feedback.map(f => h('li', {}, h('span', {}, `"${f.text}" `, h('span', { class: 'muted' }, `${f.by}, ${f.keep ? 'for each cycle' : 'for one full cycle'}`)), ' ',
+    isAdmin() ? h('button', { class: 'btn', type: 'button', 'aria-label': `Remove the note: ${short(f.text, 60)}`, onclick: async () => { const r = await call('DELETE', `/admin/loop/feedback/${f.id}`); if (r.ok) { loop = r.loop; loopFill(); E.talk.focus(); } } }, 'Remove') : null)))] : []));
+  if (c) loopOpen.add(c.id);
+  E.cycles.replaceChildren(...(s.cycles.length ? [h('h3', {}, 'The cycles, newest first'), ...s.cycles.map(loopCycle)] : [h('p', { class: 'muted' }, 'No cycle ran yet.')]));
+  E.pool.replaceChildren(...(s.pool.length ? [h('h3', {}, 'Ideas for a later step'), h('p', { class: 'muted' }, 'These ideas did not get the best rank. The advisors get this list in the next cycle and can bring an idea again.'),
+    h('ul', { class: 'loop-pool' }, s.pool.map(p => h('li', {}, p.text, h('span', { class: 'muted' }, ` Cycle ${p.cycle}, from ${p.name}, ${p.points} ${p.points === 1 ? 'point' : 'points'}.`))))] : []));
+  if (had) E.cycles.querySelector(`details[data-id="${had}"] summary`)?.focus();
 }
 
 /* ---------- Settings tab ---------- */

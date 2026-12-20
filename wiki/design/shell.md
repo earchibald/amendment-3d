@@ -37,6 +37,8 @@ The colours are variables in `public/shell.css`.[^css] The [palette](/design/pal
 | Sheet (World tab, Settings) | Ivory, with round corners of 14 points. |
 | Strip | A dark panel with a brass left edge of 4 points. It tells the state of the queue. |
 | Button that waits | A button whose action runs now stays in the tab order, with `aria-disabled` and half opacity. A second use gives a text that tells the state. A disabled button loses the keyboard focus, so the shell does not use one for this (version 0.20.1, the button "Compact the brief now"). |
+| Panel "Autonomous improvement" | The first sheet of the World tab, full width. It has one status line with a tag (off, runs, paused), the three steps, the controls, the notes of the administrator, one row for each cycle, and the ideas for a later step. An idea is a block with a grey left edge of 4 points. The idea with the best rank has a brass edge and the tag "best rank". The name of an author shows only after the review (version 0.21.1). |
+| Step pill | A step of a cycle is a small pill with its number: "1 Ideas", "2 Review", "3 Build". The step that the cycle is at has an ink border and bold text. While it runs, the pill is ink with ivory text. |
 | Toast | Ivory, with a brass left edge of 5 points. |
 | Tooltip | Each control with `data-tip` shows a tip. A tip can have two lines. |
 | Crosshair | A small pale dot in the middle of the view. A preference turns it off. |

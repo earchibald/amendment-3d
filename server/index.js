@@ -14,6 +14,7 @@ import { Runs } from './runs.js';
 import { Telemetry } from './telemetry.js';
 import { Chat } from './chat.js';
 import { Changes, options } from './changes.js';
+import { Loop } from './loop.js';
 
 const PREFS = { sound: true, invertY: false, crosshair: true };
 
@@ -29,6 +30,7 @@ export async function createApp(overrides = {}) {
   const telemetry = new Telemetry({ db, worlds });
   const chat = new Chat({ db, cfg, hub });
   const changes = new Changes({ db, worlds, agents, hub, chat, runs, briefFile: cfg.briefFile });
+  const loop = new Loop({ db, cfg, worlds, agents, hub, chat, changes });
   // A chat job that can change files can build a new world, as a change from the queue does. The server then runs the gate
   // and activates the newest new world. A job of the queue (kind "implement") does this in changes.js.
   chat.hooks.start = () => new Set(worlds.list().map(r => r.world));
@@ -53,7 +55,21 @@ export async function createApp(overrides = {}) {
     'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
     'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Opener-Policy': 'same-origin',
   };
-  const hostsOk = new Set(['localhost', '127.0.0.1', '[::1]', os.hostname().toLowerCase(), ...cfg.allowedHosts.map(h => h.toLowerCase())]);
+  const hostsFixed = new Set(['localhost', '127.0.0.1', '[::1]', os.hostname().toLowerCase(), ...cfg.allowedHosts.map(h => h.toLowerCase())]);
+  // A service that is open to the network also accepts the addresses of this computer and its name in the local network ("<name>.local").
+  // A request with another host name stays refused, which stops an attack by DNS rebinding. The addresses can change, so the list is 10 s old at most.
+  const lan = !['127.0.0.1', 'localhost', '::1'].includes(cfg.host);
+  let ownAt = 0, own = new Set();
+  const hostsOk = { has: name => {
+    if (hostsFixed.has(name)) return true;
+    if (!lan) return false;
+    if (Date.now() - ownAt > 10000) {
+      ownAt = Date.now();
+      const short = os.hostname().toLowerCase().replace(/\.local$/, '');
+      own = new Set([`${short}.local`, ...Object.values(os.networkInterfaces()).flat().filter(Boolean).map(i => (i.family === 'IPv6' ? `[${i.address.replace(/%.*$/, '')}]` : i.address).toLowerCase())]);
+    }
+    return own.has(name);
+  } };
 
   const json = (res, code, body, extra = {}) => { res.writeHead(code, { ...HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra }); res.end(JSON.stringify(body)); };
   // The cookie has its own name. Cookies belong to a host and not to a port, so two services on 127.0.0.1 must not share a name.
@@ -126,7 +142,7 @@ export async function createApp(overrides = {}) {
   // "startedAt" tells the browser that the server process is a new one.
   const system = () => ({ server: SERVER_VERSION, api: API_VERSION, build: build(), startedAt: started });
   // "worlds" lets the top bar show the installed worlds and the newest one. Each user can read it. Only an administrator can activate a world.
-  on('GET', '/api/v1/bootstrap', {}, c => ({ ...me(c.s), active: worlds.active(), worlds: worlds.list(), options: options(db), agents: agents.list(), chat: chat.status(c.s.user.id), system: { ...system(), stale: isAdmin(c) && stale(), canRestart: isAdmin(c) && !!cfg.restart } }));
+  on('GET', '/api/v1/bootstrap', {}, c => ({ ...me(c.s), active: worlds.active(), worlds: worlds.list(), options: options(db), agents: agents.list(), loop: loop.state(), chat: chat.status(c.s.user.id), system: { ...system(), stale: isAdmin(c) && stale(), canRestart: isAdmin(c) && !!cfg.restart } }));
   // The stream also works with an API key: "node tools/session.js watch" reads the events "job", "job.tool", "change" and "world".
   // The first event, "hello", gives the state of the jobs at the time of the connection.
   // An administrator also gets "stale" in "hello", and the event "system" when the files of the server become newer than the process.
@@ -215,6 +231,17 @@ export async function createApp(overrides = {}) {
   on('POST', '/api/v1/agent-sessions/:name/reset', admin, c => fine(chat.reset(c.s.user.id, decodeURIComponent(c.params.name))));
   on('DELETE', '/api/v1/agent-sessions/:name', admin, c => fine(chat.remove(c.s.user.id, decodeURIComponent(c.params.name))));
   on('GET', '/api/v1/jobs/:id', admin, c => { const job = chat.job(c.s.user.id, +c.params.id); return job ? { job } : { code: 404, error: 'There is no job with this number.' }; });
+
+  /* ---------- The autonomous improvement (server/loop.js) ---------- */
+  // Each user reads the state. Only an administrator, also with an API key, controls the loop and gives feedback.
+  const loopAct = r => (r.ok ? r : { code: r.code || 400, error: r.error });
+  on('GET', '/api/v1/loop', {}, () => ({ loop: loop.state() }));
+  on('POST', '/api/v1/admin/loop/start', admin, c => loopAct(loop.start(c.s.user.id, c.body.limit)));
+  on('POST', '/api/v1/admin/loop/pause', admin, c => loopAct(loop.pause(c.s.user.id)));
+  on('POST', '/api/v1/admin/loop/resume', admin, c => loopAct(loop.resume(c.s.user.id)));
+  on('POST', '/api/v1/admin/loop/stop', admin, c => loopAct(loop.stop(c.s.user.id)));
+  on('POST', '/api/v1/admin/loop/feedback', admin, c => loopAct(loop.addFeedback(c.s.user.id, c.body.text, c.body.keep)));
+  on('DELETE', '/api/v1/admin/loop/feedback/:id', admin, c => loopAct(loop.removeFeedback(c.s.user.id, +c.params.id)));
 
   /* ---------- Administration ---------- */
   on('GET', '/api/v1/admin', admin, () => ({
@@ -369,7 +396,7 @@ export async function createApp(overrides = {}) {
   });
   server.headersTimeout = 15e3;
   chat.url = () => { const at = server.address(); return `http://127.0.0.1:${at && at.port ? at.port : cfg.port}`; };
-  return { server, cfg, db, auth, runs, telemetry, worlds, agents, chat, changes, hub };
+  return { server, cfg, db, auth, runs, telemetry, worlds, agents, chat, changes, loop, hub };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -378,6 +405,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   app.server.listen(cfg.port, cfg.host, () => {
     const w = app.worlds.active();
     console.log(`Amendment 3D ${SERVER_VERSION} listens on http://${cfg.host === '0.0.0.0' || cfg.host === '127.0.0.1' ? 'localhost' : cfg.host}:${cfg.port}  (world ${w.world}, version ${w.version}, data in ${cfg.dataDir})`);
+    if (!['127.0.0.1', 'localhost', '::1'].includes(cfg.host)) console.log(`In the local network: ${Object.values(os.networkInterfaces()).flat().filter(i => i && i.family === 'IPv4' && !i.internal).map(i => `http://${i.address}:${app.server.address().port}`).join(', ') || 'no address found'}`);
     if (cfg.host !== '127.0.0.1' && cfg.host !== 'localhost') console.log('WARNING: the service is open to the network and uses plain HTTP. Use a private network or an HTTPS proxy, and set A3D_SECURE_COOKIE=1 behind HTTPS.');
   });
   const stop = (code = 0) => { app.server.close(); app.server.closeAllConnections(); try { app.db.close(); } catch { /* closed */ } process.exit(code); };

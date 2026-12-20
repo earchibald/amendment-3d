@@ -21,6 +21,7 @@ Write all prose in the style of ASD-STE100 Simplified Technical English: one ide
 | `tools/check.js` | Headless check of a world. It is also the activation gate. | Seldom |
 | `tools/ask.js` | It asks an advisor for text, from a job of the server. It uses the token of the job. | Rare |
 | `tools/brief.js` | It prints the size of the advisor brief as the server counts it. With `--compact` and an API key, it asks the server for a compaction. | Rare |
+| `tools/loop.js` | The autonomous improvement from a terminal: status, start, pause, resume, stop, feedback, and the record of a cycle. It uses an API key. | Rare |
 | `tools/admin.js` | Admin commands for a Claude Code session in a terminal. It uses an API key. | Rare |
 | `tools/session.js` | An orchestrator session talks to an implementor session by its name. It uses an API key. | Rare |
 | `tools/replay.js` | It plays the input record of a run again in Node and prints an analysis of the run. It uses an API key. | Rare |
@@ -111,6 +112,39 @@ You cannot see the 3D view. Thus keep the geometry simple, calculate positions f
 A standing rule of the owner: each part of the shell that a change touches must be operable with the keyboard, if that is possible, with a focus that the user can see. The mouse look in the 3D view is the exception. A hotkey must not operate in a text field or a dialog, must show at its control, and must have `aria-keyshortcuts`.
 
 A change to the look of the shell (a colour, a font, a panel, a key) updates `wiki/design/shell.md`, and a rejected option goes into `wiki/design/sketchbook.md`. Run `python3 wiki/tools/reindex.py` after that.
+
+## The autonomous improvement
+
+The server can improve the game with no person in the loop (`server/loop.js`). An administrator starts the loop in the World tab, panel "Autonomous improvement", or with `node tools/loop.js start [cycles]`. One cycle has three steps:
+
+1. **Ideas.** Each advisor that is on gives one idea for the next step. No advisor sees the idea of another one.
+2. **Review.** The server removes the names, puts the ideas in a random order with the labels A, B and C, and each advisor ranks them and comments on each. The first place of k ideas gives k - 1 points. With equal points, the idea with more first places wins, and then a draw decides.
+3. **Build.** Claude Code gets the idea with the best rank in a message that starts with "IMPLEMENT IMPROVEMENT <n>". The server runs the gate and activates the new world, as for a change from the queue. After a failed gate, a message "CORRECT IMPROVEMENT <n>" asks for one correction.
+
+Then the next cycle starts. The server keeps each idea, each ranking and each comment (table `loop_cycles`). The ideas that did not win go to the advisors of the next cycle as a list.
+
+If you are the implementor and you get such a message:
+
+- The text is a change text. Follow "How to implement a change". In `docs/EVOLUTION.md` and in the notes, its source is "Improvement <n>" of the autonomous improvement, with the name of the advisor.
+- No person reads your answer before the next cycle starts. Thus do not ask a question. Where the text permits two readings, select the smaller one, record it as a default, and build.
+- A line "The owner of the game gives this guidance" is feedback of an administrator to the loop. It has the weight of a wish of the administrator.
+- The comments of the reviewers are advice. Use what helps.
+
+The rules of the loop:
+
+- A pause and a stop take effect between two steps. A step that runs goes to its end.
+- A cycle that fails pauses the loop, and the panel tells the cause. A person must resume it.
+- The feedback of an administrator goes into each later step of the cycle that runs, and into the next cycle. With "keep", it stays until an administrator removes it.
+- After a restart of the server, a loop that ran goes on. If the restart came during a build, the loop is paused: read `git status` first.
+
+```bash
+node tools/loop.js status                      # the state, the last cycles, the ideas for a later step
+node tools/loop.js start 3                     # three cycles. With no number: no limit.
+node tools/loop.js pause | resume | stop
+node tools/loop.js feedback [--keep] "<text>"  # a note for the advisors and for Claude Code
+node tools/loop.js cycle <n>                   # each idea, each ranking and each comment of one cycle
+node tools/loop.js watch --once                # wait for the end of a cycle: code 0 for "done", code 2 for each other end
+```
 
 ## The advisor brief
 

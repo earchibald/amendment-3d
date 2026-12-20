@@ -81,6 +81,14 @@ Caution: the service uses plain HTTP. To use it from another device, use a priva
 | `A3D_DATA` | Data folder. Default `data/`. |
 | `A3D_ADMIN` | Name of the first account. Used at the first start only. |
 
+The file `.env` in the folder of the game can hold `A3D_HOST`, `A3D_PORT`, `A3D_ALLOWED_HOSTS` and `A3D_SECURE_COOKIE`. The server reads these four names from it and no other name. Git ignores the file. A variable of the shell wins over the file.
+
+With `A3D_HOST=0.0.0.0`, each device in the local network can open the game: the server prints its addresses at the start, for example `http://192.168.1.20:8800`. The server accepts its own addresses and the name `<computer>.local`. For each other host name, set `A3D_ALLOWED_HOSTS`. The firewall of the computer must permit incoming connections for `node`.
+
+## The autonomous improvement
+
+The game can improve itself with no person in the loop. An administrator starts the loop in the World tab, panel "Autonomous improvement". In each cycle, each advisor gives one idea, the advisors rank the ideas with no names on them, and Claude Code builds the idea with the best rank. The panel shows each step and keeps the record. The button "Give feedback" sends a note to the next steps. `node tools/loop.js` does the same from a terminal.
+
 ## Data
 
 The folder `data/` holds the SQLite database `world.db`, the backups and the optional `config.json`. It is not in git. The server applies numbered migrations from `server/migrations/` at each start, and it copies the database before a migration.
