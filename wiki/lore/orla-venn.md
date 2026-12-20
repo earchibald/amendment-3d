@@ -50,6 +50,7 @@ The full text is: "It walks when you do not look. Do not turn your back. O.V."[^
 
 - The words are final. They come from the change text of the player.
 - They show that she got through the north wall and met [the Listener](/lore/the-listening-chamber.md).
+- Since world 8, a chalk sign is beside the words: an open eye, and an arrow that points to the corner of the Listener. Thus she knew where it stands, and she left a warning for the next person.
 
 # Open questions
 

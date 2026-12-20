@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.7.0**
-- Current world: **7**
+- Current version: **0.8.0**
+- Current world: **8**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with E. That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 7)
+## The world in force (world 8)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -47,7 +47,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W18 | Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into the Listening Chamber. | Change 4, change 5 |
 | W19 | The Listening Chamber is the second room. It is 6 m wide, 5 m long and 3 m high. The dark passage meets the middle of its south wall. The chamber has no torch. | Change 5 |
 | W20 | The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a small box of 0.2 m, and its warm light reaches 3 m. | Change 5 |
-| W21 | Chalk words are on the north wall above the lantern, at a height of 1.4 m: "It walks when you do not look. Do not turn your back. O.V." | Change 5 |
+| W21 | Chalk words are on the north wall above the lantern, at a height of 1.4 m: "It walks when you do not look. Do not turn your back. O.V." To the left of the words is a chalk sign: an open eye, and an arrow that points left, to the corner where the Listener stands. It tells where to look when you take the lantern. | Change 5, change 9 |
 | W22 | The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It is a stone figure, 1.7 m high, with a stone ball as its head. One closed eye is carved on the head. It does not move while the lantern is in its place. | Change 5 |
 | W23 | Within 1.5 m of the lantern, the text "E: Take the lantern" shows. E takes it. The adventurer now carries it: a small lantern shows at the lower right of the view, and its light reaches 5 m around you. It is the first thing that you can carry. | Change 5 |
 | W24 | Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue. | Change 5 |
@@ -56,11 +56,11 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while its eye is not in your field of view, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. The lectern is in your way. | Change 5, change 8 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "E: Leave the dungeon" shows. E ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "E: Go into the dark" shows, and E ends the run with "You went into the dark." This ending has no winner and no loser. World 7 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "E: Go into the dark" shows, and E ends the run with "You went into the dark." This ending has no winner and no loser. World 8 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 7)
+## Defaults (world 8)
 
 | No. | Default |
 |-----|---------|
@@ -94,7 +94,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: E then uses the object. No exit of world 7 has an object in range. |
+| D31 | An object in range wins over the exit: E then uses the object. No exit of world 8 has an object in range. |
 | D32 | E confirms an exit only when the text already showed before the key press. E in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and E. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "E: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -104,8 +104,15 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D38 | The eye is in view when its centre is in the picture. The eye is on the front of the head of the Listener, 1.9 m above the floor. |
 | D39 | Walls, the lectern and the dark do not hide the eye, as before (W25). The body of the Listener does not hide it: if you are behind the figure and its head is on your screen, the eye is in view. |
 | D40 | The compass pointer has no effect on the Listener now. The rule of 30 degrees of world 5 and world 6 is removed. |
+| D41 | The player asked for one of two things: a Listener that is easier to notice, or a hint in the message. World 8 has the hint. The Listener looks the same as before. |
+| D42 | The hint is a drawing with no words, because the chalk words of Orla Venn are final. Claude Code made the drawing: an arrow that points west and an open eye whose pupil looks along the arrow. |
+| D43 | The sign is 1.2 m wide and 0.3 m high, at a height of 1.4 m. It starts 0.15 m to the left of the words. The point of the arrow is 0.7 m from the west wall, above the place of the Listener. |
+| D44 | The rules of the Listener and of the lantern did not change. A take with a look to the north still ends the run less than 3 seconds later. A take with the eye of the Listener on the screen is safe. The adventurer can take the lantern from 1.5 m with a look at the Listener. |
 
-## Known properties (world 7)
+## Known properties (world 8)
+
+- From the usual place in front of the lantern, the Listener is 68 degrees to the left of north. A view of 16 to 9 shows 52 degrees to each side. Thus a look at the words does not show the Listener. The chalk sign is between the words and the Listener.
+- A test in `test/world.test.js` checks the two takes in world 8: a take with a look to the north ends with "caught", and a take with a look along the arrow leaves the Listener awake and still.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. It uses the path search. It does not solve the puzzle, and it does not meet the Listener. It presses E in the exit zone to confirm.
 - In 200 random walks of 30 s, 46 leave through the entrance. A random walk presses E in about one step of five, so some walks confirm the exit. No random walk gets to the chamber.
@@ -131,6 +138,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 5 | 5 | earchibald | Add the next room, the Listening Chamber, with the lantern of Orla Venn and one adversary, the Listener. The chamber is 6 m wide and 5 m long, at the end of the dark passage. The lantern stands at the north wall, below chalk words of Orla Venn. E takes the lantern. Two seconds later, the Listener wakes. It stands still while the compass pointer is within 30 degrees of it. The server cut the text at this point (1500 characters). Claude Code wrote the rest of the rule: see D22. | 5 |
 | Issue 1 | - | earchibald | The source is GitHub issue 1, not a change of the queue. An undefined area (a way into a place that no change has built) is a dungeon exit for now. Each exit asks for a confirmation, so that a player does not leave by accident. | 6 |
 | 8 | 14 | earchibald | The Listener should only move closer when its eye is not in your field of view | 7 |
+| 9 | 15 | earchibald | When the adventurer takes the lantern, the Listener is not in the field of view, and the run ends with no warning. The player needs a way to notice the Listener more clearly, or a hint in the message, which can be cryptic, about the safe direction of the look for the take. | 8 |
 
 ## Technical changes
 
@@ -161,3 +169,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.6.0 | 6 | 1.2.1 | 2026-12-19 | Issue 1: each exit asks for a confirmation (a prompt and E). An undefined area is an exit with its own ending, "unknown". The gate bot confirms the exit. |
 | 0.6.1 | 6 | 1.2.1 | 2026-12-19 | T6 in world 6: the quieter sound for the slab. |
 | 0.7.0 | 7 | 1.2.1 | 2026-12-19 | Change 8: the Listener stands still only while its eye is in the field of view of the adventurer. The rule of 30 degrees on the compass is removed. |
+| 0.8.0 | 8 | 1.2.1 | 2026-12-19 | Change 9: a chalk sign beside the words of Orla Venn, an eye and an arrow, points to the Listener. |

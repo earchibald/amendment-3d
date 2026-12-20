@@ -541,3 +541,40 @@ test('world 7: with the eye in view, the adventurer gets out, and the entrance p
   P.pitch = 0.3;
   assert.equal(W.inView(P, { x: 0, y: 3.3, z: 0.1 }), true, 'a look up brings the point into view');
 });
+
+test('world 8: a chalk sign points to the Listener, and a take with a look along the sign is safe', async () => {
+  const W = await import('../worlds/8/core.js');
+  const { run, face, take, toLantern } = w5(W);
+  const words = W.MAP.texts.find(t => t.id === 'chalk'), sign = W.MAP.texts.find(t => t.id === 'chalk-sign'), L = W.MAP.actors[0];
+  // The words of Orla Venn are the same.
+  assert.deepEqual(words.lines, ['It walks when you do not look.', 'Do not turn your back.', 'O.V.']);
+  // The sign is on the same wall, at the same height, to the west of the words, and it does not cover them.
+  assert.deepEqual([sign.z, sign.y, sign.face], [words.z, words.y, words.face]);
+  assert.ok(sign.x + sign.width / 2 <= words.x - words.width / 2);
+  assert.deepEqual(sign.signs, ['arrow-west', 'eye']);
+  // The sign is between the words and the Listener: its west end is near the place of the Listener, and it is on the wall of the chamber.
+  const west = sign.x - sign.width / 2;
+  assert.ok(Math.abs(west - L.x) < 0.3 && west > -3);
+  // The usual take: the adventurer stands in front of the lantern and looks north, at the words. The eye of the Listener is not in view.
+  const A = W.create(3);
+  toLantern(A);
+  face(A, 0);
+  assert.equal(W.inView(A, W.eyeOf(A.listener)), false);
+  run(A, { use: true }); run(A, {}, 120);
+  assert.equal(A.over, 'caught', 'a look to the north is not safe');
+  // The take that the sign shows: the adventurer turns west, along the arrow, until the Listener is in the middle of the view. Then E.
+  const B = W.create(3);
+  toLantern(B);
+  const to = W.heading(Math.atan2(-(L.x - B.x), -(L.z - B.z)));
+  assert.ok(to > 270 && to < 330, `the Listener is to the north-west, at ${to.toFixed(0)} degrees`);
+  face(B, to);
+  assert.equal(W.inView(B, W.eyeOf(B.listener)), true);
+  assert.equal(B.near, 'lantern');
+  take('take', 'wake', 'step', 'over');
+  run(B, { use: true }); run(B, {}, 300);
+  assert.deepEqual(B.carried, ['lantern']);
+  assert.equal(B.listener.awake, true);
+  assert.equal(B.over, null);
+  assert.deepEqual([B.listener.x, B.listener.z], [L.x, L.z]);
+  assert.deepEqual(take('take', 'wake', 'step', 'over'), [{ t: 'take', id: 'lantern' }, { t: 'wake', id: 'listener' }]);
+});

@@ -9,6 +9,7 @@ sources:
   - { id: notes5, resource: amendment-3d/worlds/5/notes.json }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
   - { id: notes7, resource: amendment-3d/worlds/7/notes.json }
+  - { id: notes8, resource: amendment-3d/worlds/8/notes.json }
 canon_since: world 5
 ---
 
@@ -23,6 +24,8 @@ canon_since: world 5
 
 - The lantern of [Orla Venn](/lore/orla-venn.md) stands on the floor at the middle of the north wall, 0.5 m from the wall. It is a small box of 0.2 m with a warm light that reaches 3 m.[^notes5]
 - Chalk words in her hand are on the north wall above it: "It walks when you do not look. Do not turn your back. O.V."[^core5]
+- Since world 8, a chalk sign is to the west of the words, at the same height: an open eye, and an arrow that points west, to the corner of the Listener. The sign has no words.[^notes8]
+- The sign shows the safe look for the take: the adventurer turns to the Listener first, and then takes the lantern.[^notes8]
 - The adventurer can take the lantern with E. It is the first thing that the adventurer can carry. Its light then reaches 5 m around the adventurer.[^notes5]
 
 ## The Listener
@@ -47,6 +50,7 @@ The server cut the change text of world 5 at 1500 characters, after the words "W
 | The chamber, the lantern, the chalk words, the figure, the take, the wake after 2 seconds, the look of 30 degrees, "stands still and is silent" | The change text of the player (an advisor wrote it) |
 | The walk at 6 m/s, the step sounds, the ending at 0.8 m, the way that it follows, the safe entrance passage | Claude Code, in the terminal session that built world 5 (default D22) |
 | The eye in the field of view in place of the look of 30 degrees | Change 8 of the player (world 7). Claude Code filled the gaps: defaults D37 to D40 |
+| The chalk sign | Change 9 of the player asked for a hint in the message (world 8). Claude Code made the drawing: defaults D41 to D44 |
 
 A later change can replace the second part.
 
@@ -68,11 +72,12 @@ A later change can replace the second part.
 
 # A change must not contradict
 
-- The words on the wall are final.
+- The words on the wall are final. The chalk sign is a drawing, and it must stay true: its arrow points to the place where the Listener sleeps.
 - The Listener sleeps while the lantern is in its place, and a look stops it. A change can make the look harder, but the look must stay the defence.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
 [^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.
 [^core5]: `worlds/5/core.js`, `MAP.actors`, `MAP.texts`, `MAP.objects` and `ENDINGS`.
+[^notes8]: `worlds/8/notes.json`, feature W21 and defaults D41 to D44.
 [^notes7]: `worlds/7/notes.json`, features W25 to W28 and defaults D25, D29 and D37 to D40.

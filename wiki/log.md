@@ -1,6 +1,7 @@
 # Wiki update log
 
 ## 2026-12-19
+* **Update**: World 8, from change 9. A chalk sign beside the words of Orla Venn points to the Listener. [The Listening Chamber](/lore/the-listening-chamber.md), [Orla Venn](/lore/orla-venn.md), the [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 7, from change 8. The Listener stands still only while its eye is in the field of view. [The Listening Chamber](/lore/the-listening-chamber.md), the [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 6, from GitHub issue 1. Each exit asks for a confirmation, and an undefined area is an exit with the ending "unknown". [The stone room](/lore/the-stone-room.md), the [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Creation**: [The Listening Chamber](/lore/the-listening-chamber.md), for world 5: the chamber, the lantern, the chalk words and the Listener. The page says which part of the rule comes from the cut change text and which part Claude Code wrote.
