@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.6.0**
+- Current version: **0.6.1**
 - Current world: **6**
 
 ## Version scheme
@@ -133,6 +133,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | T3 | The text of a change can have 6000 characters (before: 1500) and keeps its paragraphs. A suggestion is no longer cut in the middle of a word, and the advisors know the limit of 3000 characters. Each advisor prompt asks for text only, with one more attempt when an advisor tried to use a tool. | 0.4.1 |
 | T4 | An administrator restarts the server in the browser: Settings, section System, or the strip when the files of the server changed. `npm start` runs a supervisor (`server/start.js`) that starts the server again. The page continues by itself and says which version runs. The header shows the server version and the build. | 0.4.2 |
 | T5 | A crosshair in the middle of the view shows the exact point that the adventurer looks at. The shell draws it, so each world has it. The preference "Crosshair" in Settings turns it off. A panel of the world covers it. | 0.4.3 |
+| T6 | The grinding sound of the slab is quieter (GitHub issue 2). Its gain is 0.1 (before: 0.5), and its level changes less. Before, the sound clipped. Now its level is below the stone tones of the eyes. This is a fix in world 5, with no new world. | 0.5.1, 0.6.1 |
 
 ## Version history
 
@@ -148,4 +149,6 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.4.2 | 4 | 1.2.0 | 2026-12-19 | T4: the restart in the browser, and the version in the header. |
 | 0.4.3 | 4 | 1.2.1 | 2026-12-19 | T5: the crosshair and its preference. |
 | 0.5.0 | 5 | 1.2.1 | 2026-12-19 | Change 5: the Listening Chamber, the lantern of Orla Venn (the first carried thing), and the Listener (the first adversary and the second ending). |
+| 0.5.1 | 5 | 1.2.1 | 2026-12-19 | T6: a quieter sound for the slab. |
 | 0.6.0 | 6 | 1.2.1 | 2026-12-19 | Issue 1: each exit asks for a confirmation (a prompt and E). An undefined area is an exit with its own ending, "unknown". The gate bot confirms the exit. |
+| 0.6.1 | 6 | 1.2.1 | 2026-12-19 | T6 in world 6: the quieter sound for the slab. |

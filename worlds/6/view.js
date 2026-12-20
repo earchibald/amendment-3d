@@ -588,8 +588,8 @@ export function mount(root, api) {
   }
   // A dull sound for the eyes that close.
   const dullSound = () => noiseSound(0.35, 150, 0.6, t => (1 - t) ** 3);
-  // Stone that grinds on stone, for the slab that sinks. The level goes up and down many times each second.
-  const grindSound = seconds => noiseSound(seconds, 340, 0.5, t => Math.min(1, t * 12, (1 - t) * 6) * (0.6 + 0.25 * Math.sin(t * seconds * 57) + 0.15 * Math.sin(t * seconds * 131)));
+  // Stone that grinds on stone, for the slab that sinks. The level goes up and down a little, many times each second. It stays below the stone tones.
+  const grindSound = seconds => noiseSound(seconds, 340, 0.1, t => Math.min(1, t * 12, (1 - t) * 6) * (0.6 + 0.12 * Math.sin(t * seconds * 57) + 0.06 * Math.sin(t * seconds * 131)));
 
   // A short metal sound for the take of the lantern: two high tones that go away fast.
   function clink() {
