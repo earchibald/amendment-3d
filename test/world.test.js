@@ -672,3 +672,73 @@ test('world 9: a wall hides the eye of the Listener, and then the Listener walks
   run(S, { use: true });
   assert.equal(S.over, 'exit');
 });
+
+test('world 10: Q makes a quarter turn to the left, and E makes one to the right when it has no other use', async () => {
+  const W = await import('../worlds/10/core.js');
+  const { run, face, go, take } = w5(W);
+  const near = (a, b) => Math.abs(((a - b + 540) % 360) - 180) < 1e-6;
+  const turnSteps = Math.ceil(W.PLAYER.quarter / DT) + 1;
+  const S = W.create(3);
+  // At the start, no object is in range. The look is to the north.
+  assert.equal(S.near, null);
+  assert.equal(S.spin, 0);
+  // Q: 90 degrees to the left, from north to west. The turn needs 0.2 seconds and is not a jump.
+  run(S, { quarter: 1 });
+  assert.deepEqual(take('quarter'), [{ t: 'quarter', dir: 1 }]);
+  run(S, {}, 3);
+  const mid = W.heading(S.yaw);
+  assert.ok(mid > 270 && mid < 360, `in the middle of the turn, the heading is ${mid}`);
+  run(S, {}, turnSteps);
+  assert.ok(near(W.heading(S.yaw), 270));
+  assert.equal(S.spin, 0);
+  // E with no prompt: 90 degrees to the right, back to north.
+  run(S, { use: true });
+  assert.deepEqual(take('quarter', 'open', 'take', 'over'), [{ t: 'quarter', dir: -1 }]);
+  run(S, {}, turnSteps);
+  assert.ok(near(W.heading(S.yaw), 0));
+  // The turn is 90 degrees from the look, not to a compass point. The look up or down stays.
+  face(S, 30); S.pitch = 0.4;
+  run(S, { use: true }); run(S, {}, turnSteps);
+  assert.ok(near(W.heading(S.yaw), 120));
+  assert.equal(S.pitch, 0.4);
+  // Two presses in a turn give 180 degrees. More presses do not add more than a half turn.
+  face(S, 0); S.pitch = 0;
+  run(S, { quarter: 1 }); run(S, { quarter: 1 }); run(S, { quarter: 1 }); run(S, { quarter: 1 });
+  assert.ok(Math.abs(S.spin) <= Math.PI);
+  run(S, {}, 3 * turnSteps);
+  assert.equal(S.spin, 0);
+  // A key that the player holds is one press in the view. A wrong value does nothing or is one turn, and the state stays sound.
+  for (const quarter of [NaN, 'left', null, {}, 1e9, -Infinity]) run(S, { quarter });
+  run(S, {}, 3 * turnSteps);
+  assert.equal(W.audit(S), '');
+  // The adventurer walks during a turn.
+  face(S, 0);
+  const z0 = S.z;
+  run(S, { quarter: -1, f: 1 }); run(S, { f: 1 }, 3);
+  assert.ok(S.z < z0);
+  run(S, {}, turnSteps);
+  // Near the lectern, the prompt "E: Read" shows: E opens the journal and does not turn. Q turns, and the panel stays open.
+  go(S, 0, 0.6); face(S, 0); take('quarter', 'open', 'close');
+  assert.equal(S.near, 'journal');
+  run(S, { use: true });
+  assert.equal(S.reading, 'journal');
+  assert.deepEqual(take('quarter', 'open', 'close'), [{ t: 'open', id: 'journal' }]);
+  run(S, { quarter: 1 }); run(S, {}, turnSteps);
+  assert.ok(near(W.heading(S.yaw), 270));
+  assert.equal(S.reading, 'journal');
+  run(S, { use: true });
+  assert.equal(S.reading, null);
+  assert.ok(near(W.heading(S.yaw), 270), 'E closes the panel and does not turn');
+  assert.deepEqual(take('quarter', 'open', 'close'), [{ t: 'quarter', dir: 1 }, { t: 'close', id: 'journal' }]);
+  // In the exit, the prompt "E: Leave the dungeon" shows: E ends the run and does not turn. Also the step into the exit does not turn.
+  go(S, 0, 2.5); go(S, 0, 5.4); face(S, 0);
+  let entered = false;
+  for (let i = 0; i < 60 && !entered; i++) { run(S, { f: -1, use: true }); entered = S.leaving === 'exit'; }
+  assert.ok(entered);
+  assert.equal(S.over, null);
+  run(S, {}, turnSteps);
+  take('quarter', 'over');
+  run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.deepEqual(take('quarter', 'over'), [{ t: 'over', reason: 'exit' }]);
+});

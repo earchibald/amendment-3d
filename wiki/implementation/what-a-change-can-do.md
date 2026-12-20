@@ -24,7 +24,14 @@ sources:
 - The shell draws a crosshair in the middle of the view. A change can use "the point that the adventurer looks at" with that precision.
 - The server stores no state of the world between runs. Each run starts new. A thing that must stay from run to run needs a change to the server.
 
-# Building blocks that exist (world 9)
+# The keys (world 10)
+
+- W, A, S and D move. The mouse looks. Shift runs. The arrow keys turn slowly and move.
+- E is "use" when a text for E shows: read, take, leave. At each other place, E is a quarter turn to the right.
+- Q is a quarter turn to the left. A quarter turn is 90 degrees in 0.2 seconds.
+- A change that gives E a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E or Shift.
+
+# Building blocks that exist (world 10)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -41,7 +48,7 @@ sources:
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |
 | Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core5] |
 | Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "E: Leave the dungeon"), and E ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
-| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "E: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 9 has none.[^core6] |
+| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "E: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 10 has none.[^core6] |
 | Light | `lights` | A torch, daylight or a glow.[^core5] |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |

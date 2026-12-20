@@ -49,6 +49,7 @@ sources:
 | 7 | 0.7.0 | The eye in view | The Listener stands still only while its eye is in the field of view. The simulation knows the field of view of the adventurer. |
 | 8 | 0.8.0 | The chalk sign | A chalk drawing beside the words of Orla Venn, an eye and an arrow, points to the Listener. |
 | 9 | 0.9.0 | The line of sight | The Listener waits 0.25 seconds after it wakes. A wall hides its eye, and then it walks. The simulation knows the line of sight. |
+| 10 | 0.10.0 | Quarter turns | Q turns 90 degrees to the left. E turns 90 degrees to the right when no text for E shows. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

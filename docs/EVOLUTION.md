@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.9.2**
-- Current world: **9**
+- Current version: **0.10.0**
+- Current world: **10**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with E. That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 9)
+## The world in force (world 10)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -56,11 +56,12 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "E: Leave the dungeon" shows. E ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "E: Go into the dark" shows, and E ends the run with "You went into the dark." This ending has no winner and no loser. World 9 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "E: Go into the dark" shows, and E ends the run with "You went into the dark." This ending has no winner and no loser. World 10 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
+| W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise), but only when no text for E shows. When a text such as "E: Read" shows, E does what the text says. | Change 11 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 9)
+## Defaults (world 10)
 
 | No. | Default |
 |-----|---------|
@@ -94,7 +95,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: E then uses the object. No exit of world 9 has an object in range. |
+| D31 | An object in range wins over the exit: E then uses the object. No exit of world 10 has an object in range. |
 | D32 | E confirms an exit only when the text already showed before the key press. E in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and E. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "E: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -113,8 +114,17 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D47 | The line of sight is a straight line from the eye of the adventurer (1.6 m) to the centre of the eye of the Listener (1.9 m). Each wall, each lintel and the slab can block it. One point of the eye counts, so the edge of a wall hides the eye at once. |
 | D48 | When a wall hides the eye and the adventurer looks in its direction, the Listener walks only until the adventurer sees its eye again. Thus it follows from corner to corner. It can catch the adventurer if it comes around a corner 0.8 m or less away. |
 | D49 | The way from the chamber to the entrance has two places where a wall hides the eye: the dark passage, and the doorway of the entrance passage. A test walks this way backward with the look to the Listener, and the adventurer gets out. |
+| D50 | E was the key for "use" before this change, and each exit needs E for its confirmation. Thus E has two functions. Near the lectern, the torn page or the lantern, and in an exit, E is "use". At each other place, E is the quarter turn to the right. Q turns at each place, also while a panel is open. |
+| D51 | A quarter turn is 90 degrees from the direction of the look. It does not go to the nearest compass point. |
+| D52 | A quarter turn needs 0.2 seconds. It is not a jump. The adventurer can move and look with the mouse during the turn. A second key press during a turn adds 90 degrees, and the limit is a half turn to each side. A key that the player holds gives one turn. |
+| D53 | A quarter turn changes only the compass direction. The look up or down stays. The arrow keys left and right still turn slowly. |
+| D54 | A quarter turn has no sound. It can take the eye of the Listener out of the view, and then the Listener walks. |
 
-## Known properties (world 9)
+## Known properties (world 10)
+
+- In 200 random walks, 24 leave through the entrance. In world 9, the number was 46: a random walk presses E often, and E now turns the walker at most places.
+- A test in `test/world.test.js` checks the quarter turns of world 10: Q and E turn 90 degrees in 0.2 seconds, E does not turn near the journal or in the exit, and Q does not close a panel.
+- The input of a step has a new field, `quarter`. The input record of a run stores each field, so `tools/replay.js` needs no change.
 
 - Two tests in `test/world.test.js` check world 9. The Listener stands still for 0.25 seconds after it wakes, also with no look at it. In the dark passage, the wall of the chamber hides its eye, and it walks while the eye is in the field of view. The adventurer still gets to the exit.
 - The worlds 7 and 8 let the adventurer hold the Listener through each wall. World 9 does not. Thus the way out with the lantern is harder: the Listener follows the adventurer.
@@ -124,7 +134,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 - A test in `test/world.test.js` checks the two takes in world 8: a take with a look to the north ends with "caught", and a take with a look along the arrow leaves the Listener awake and still.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. It uses the path search. It does not solve the puzzle, and it does not meet the Listener. It presses E in the exit zone to confirm.
-- In 200 random walks of 30 s, 46 leave through the entrance. A random walk presses E in about one step of five, so some walks confirm the exit. No random walk gets to the chamber.
+- In 200 random walks of 30 s, 24 leave through the entrance. A random walk presses E in about one step of five, so some walks confirm the exit. No random walk gets to the chamber.
 - Three tests in `test/world.test.js` check the confirmation: an entry does not end the run, a step back removes the prompt, E ends the run, an undefined area ends with "unknown", and an object in range wins over an exit. The test adds the undefined areas to the map for its own time only.
 - With the Listener awake, the adventurer can wait in the exit with the back to the room. The Listener does not reach the exit.
 - Three tests in `test/world.test.js` open the wall, take the lantern and meet the Listener in world 5, with the old rule of 30 degrees: a constant look brings the adventurer out, a turned back ends the run with "caught", and the Listener stops before the entrance passage.
@@ -149,6 +159,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 8 | 14 | earchibald | The Listener should only move closer when its eye is not in your field of view | 7 |
 | 9 | 15 | earchibald | When the adventurer takes the lantern, the Listener is not in the field of view, and the run ends with no warning. The player needs a way to notice the Listener more clearly, or a hint in the message, which can be cryptic, about the safe direction of the look for the take. | 8 |
 | 10 | 16 | earchibald | the listener should not begin to hunt until 250ms after its eye has been lit. The listener can advance even if technically in your FOV if not in actual line of sight. | 9 |
+| 11 | 17 | earchibald | add Q and E controls to turn 90 degrees CCW and CW respectively. | 10 |
 
 ## Technical changes
 
@@ -187,3 +198,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.9.0 | 9 | 1.3.0 | 2026-12-19 | Change 10: the Listener does not hunt for 0.25 seconds after its eye opens. A wall hides its eye: with no line of sight, it walks. |
 | 0.9.1 | 9 | 1.3.1 | 2026-12-19 | T8: a world selector in the top bar, with a quick button to the newest world. |
 | 0.9.2 | 9 | 1.4.0 | 2026-12-19 | T9: input telemetry for each run, and the replay tool. |
+| 0.10.0 | 10 | 1.4.0 | 2026-12-19 | Change 11: Q turns 90 degrees to the left. E turns 90 degrees to the right when no text for E shows. |
