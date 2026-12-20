@@ -1,0 +1,537 @@
+{
+  "world": 14,
+  "version": "0.14.0",
+  "title": "A quieter hint",
+  "summary": "You are the apprentice of the mapmaker Orla Venn. She went into this stone room one month ago to map it, and she did not come out. Her field journal lies open on a lectern, and a torn page tells how to open the north wall. Behind the wall, a dark passage goes to the Listening Chamber. The lantern of Orla Venn stands there, and a stone figure with one closed eye stands in the corner. After it wakes, it stands still only while you see its eye: the eye is on your screen, and no wall hides it. A stone plate in the first room can lock it for the rest of the run. Then a slab opens in the east wall of the chamber, and a passage goes to the Draught Room, with two pits, three pedestals, a shelf for the lantern and a door to the dark. The entrance that you came through is to the south. At the end of its passage, the text \"F: Leave the dungeon\" shows, and F ends the run. No exit ends the run before you press F. A compass at the top of the view shows the direction of your look.",
+  "features": [
+    {
+      "id": "W1",
+      "html": "The world is one stone room. It is 8 m wide, 6 m long and 3 m high."
+    },
+    {
+      "id": "W2",
+      "html": "The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight."
+    },
+    {
+      "id": "W3",
+      "html": "A run starts just inside the doorway. You look into the room, and the entrance is behind you."
+    },
+    {
+      "id": "W4",
+      "html": "When you go out through the entrance and press <kbd>F</kbd>, the run ends. No player wins, and no player loses."
+    },
+    {
+      "id": "W5",
+      "html": "Two torches light the room. One is in the middle of the east wall, and one is in the middle of the west wall."
+    },
+    {
+      "id": "W6",
+      "html": "After each run, you can propose one addition or one change to the world."
+    },
+    {
+      "id": "W7",
+      "html": "A stone lectern stands in the middle of the room. It is 1.1 m high. An open book lies on it, and a small warm light glows over the book."
+    },
+    {
+      "id": "W8",
+      "html": "When you come within 2 m of the lectern, a soft paper sound plays and the text \"F: Read\" shows."
+    },
+    {
+      "id": "W9",
+      "html": "<kbd>F</kbd> opens a parchment panel in the middle of the screen. <kbd>F</kbd> again closes the panel, and a movement closes it."
+    },
+    {
+      "id": "W10",
+      "html": "The panel shows the last page of the field journal of Orla Venn. The page says that the room was not empty when she arrived, and that the north wall was a door. The page ends in the middle of a sentence."
+    },
+    {
+      "id": "W11",
+      "html": "At the start of each run, one line of text shows: \"Find out what happened to Orla Venn.\""
+    },
+    {
+      "id": "W12",
+      "html": "A compass is at the top of the view during a run. It is the first instrument of the head-up display (HUD). Its marks move when you turn, and the pointer in the middle shows the direction of your look. At the start of a run, you look north."
+    },
+    {
+      "id": "W13",
+      "html": "A torn journal page lies on the floor in the north-east corner, below a small warm glow. Within 1.5 m, the text \"F: Read\" shows, and <kbd>F</kbd> opens the parchment panel. The page says: \"Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you.\""
+    },
+    {
+      "id": "W14",
+      "html": "A stone eye is carved in the middle of the east wall, the west wall and the north wall, at a height of 1.6 m. Each eye is closed at the start of a run. On the east wall and the west wall, the eye is below the torch."
+    },
+    {
+      "id": "W15",
+      "html": "The first puzzle, the three sightings: stand within 2 m of the lectern. Keep the compass pointer within 10 degrees of E for 1.5 seconds. The east eye opens and glows orange, a low stone tone plays, and the E mark of the compass becomes orange. Then do the same for W, and then for N. Each tone is higher than the one before."
+    },
+    {
+      "id": "W16",
+      "html": "If you hold a wrong direction of the three for 1.5 seconds, or go more than 2 m from the lectern, all open eyes close with a dull sound, and the order starts again. Other directions do nothing."
+    },
+    {
+      "id": "W17",
+      "html": "When the north eye opens, the view shakes a little, a grinding sound plays for 3 seconds, and a slab in the middle of the north wall sinks into the floor. The slab is 1.2 m wide and 2.2 m high. It stays open until the run ends."
+    },
+    {
+      "id": "W18",
+      "html": "Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into the Listening Chamber."
+    },
+    {
+      "id": "W19",
+      "html": "The Listening Chamber is the second room. It is 6 m wide, 5 m long and 3 m high. The dark passage meets the middle of its south wall. The chamber has no torch."
+    },
+    {
+      "id": "W20",
+      "html": "The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a small box of 0.2 m, and its warm light reaches 3 m."
+    },
+    {
+      "id": "W21",
+      "html": "Chalk words are on the north wall above the lantern, at a height of 1.4 m: \"It walks when you do not look. Do not turn your back. O.V.\" To the left of the words is a chalk sign: an open eye, and an arrow that points left, to the corner where the Listener stands. It tells where to look when you take the lantern."
+    },
+    {
+      "id": "W22",
+      "html": "The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It is a stone figure, 1.7 m high, with a stone ball as its head. One closed eye is carved on the head. It does not move while the lantern is in its place."
+    },
+    {
+      "id": "W23",
+      "html": "Within 1.5 m of the lantern, the text \"F: Take the lantern\" shows. <kbd>F</kbd> takes it. You now carry it: a small lantern shows at the lower right of the view, and its light reaches 5 m around you. It is the first thing that you can carry."
+    },
+    {
+      "id": "W24",
+      "html": "Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue. For 0.25 seconds after its eye opens, the Listener does not hunt: it does not walk, and it does not end the run."
+    },
+    {
+      "id": "W25",
+      "html": "You see the Listener when its eye is in your field of view: the eye is in the picture on your screen, between the four edges, and no wall is between you and the eye. A wall hides it: then the Listener can walk, also when you look in its direction. While you see it, it stands still and makes no sound."
+    },
+    {
+      "id": "W26",
+      "html": "The Listener moves closer only while you do not see its eye: the eye is not in your field of view, or a wall hides it. Then it walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you."
+    },
+    {
+      "id": "W27",
+      "html": "If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with \"The Listener reached you.\" This ending has no winner and no loser."
+    },
+    {
+      "id": "W28",
+      "html": "The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way."
+    },
+    {
+      "id": "W29",
+      "html": "No exit ends the run at once. At the end of the entrance passage, the text \"F: Leave the dungeon\" shows. <kbd>F</kbd> ends the run. If you step back out of the exit, the text goes away and the run continues."
+    },
+    {
+      "id": "W30",
+      "html": "An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text \"F: Go into the dark\" shows, and <kbd>F</kbd> ends the run with \"You went into the dark.\" This ending has no winner and no loser. World 14 has one undefined area: the way behind the door of the Draught Room."
+    },
+    {
+      "id": "W31",
+      "html": "<kbd>Q</kbd> turns you 90 degrees to the left (counterclockwise). <kbd>E</kbd> turns you 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for <kbd>F</kbd> shows and while a panel is open."
+    },
+    {
+      "id": "W32",
+      "html": "<kbd>F</kbd> is the key for \"use\": it reads, it takes, and it confirms an exit. Each text for it starts with \"F:\", for example \"F: Read\". When no text shows, <kbd>F</kbd> does nothing."
+    },
+    {
+      "id": "W33",
+      "html": "A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it."
+    },
+    {
+      "id": "W34",
+      "html": "When you step on the plate, it sinks 0.01 m with a brief stone scrape. When you step off, it comes back. You are too light to lock it."
+    },
+    {
+      "id": "W35",
+      "html": "When the centre of the Listener comes within 0.5 m of the centre of the plate, the plate sinks 0.08 m below the floor with a heavy stone clunk, and iron bolts lock it. The eye of the Listener changes from pale blue to dim amber. The Listener then stands still for the rest of the run: it does not hunt, it does not walk, and it cannot end the run. It stays solid."
+    },
+    {
+      "id": "W36",
+      "html": "One second after the clunk, a stone grind plays for 2.5 seconds, far away. In the middle of the east wall of the Listening Chamber, a slab of 1.2 m by 2.2 m rises into the roof. The view does not shake."
+    },
+    {
+      "id": "W37",
+      "html": "Behind the slab is a dark east passage, 1.2 m wide, 1.5 m long and 3 m high. It goes into the Draught Room, the third room. The room is 6 m from west to east, 5 m from north to south and 3 m high. It is as dark as the Listening Chamber. The passage meets the middle of its west wall."
+    },
+    {
+      "id": "W38",
+      "html": "A stone door with iron bands, 1.2 m wide and 2.2 m high, is in the middle of the east wall of the Draught Room. Chalk words are above it: \"Lamp-light shows the chalk; only the dark shows the coal. O.V.\""
+    },
+    {
+      "id": "W39",
+      "html": "Three stone pedestals, 0.4 m square and 1 m high, stand in a line from north to south, 2 m from the east wall. Their centres are 1.5 m apart. In the light, the three look the same: plain grey."
+    },
+    {
+      "id": "W40",
+      "html": "The floor has two open pits, each 1.6 m by 1.6 m. The first is 1.8 m east and 1.2 m north of the west doorway. The second is 3.4 m east and 1.2 m south of it, in front of the south pedestal. If you fall in, your eye is 1.2 m lower. Wooden steps at the west edge bring you out."
+    },
+    {
+      "id": "W41",
+      "html": "Chalk marks on the floor show the way between the pits, to the pedestals and to the door. You see a mark only in the light of the lantern: within 5 m of you while you carry it, or within 3 m of the lantern while it stands."
+    },
+    {
+      "id": "W42",
+      "html": "A stone shelf, 0.5 m wide, 0.4 m deep and 1 m high, stands at the west wall, 1 m south of the passage. Within 1.5 m, while you carry the lantern, the text \"F: Set down lantern\" shows. <kbd>F</kbd> puts the lantern on the shelf, where its light reaches 3 m. Then the text \"F: Take the lantern\" shows, and <kbd>F</kbd> takes it again. A small chalk drawing of a lantern, 0.3 m wide, is on the wall directly above the shelf. It has no arrow and no words."
+    },
+    {
+      "id": "W43",
+      "html": "When the lantern stands on the shelf and you are more than 3 m from it in the Draught Room, you are in the dark. Then coal glows blue-green in two places. Thick veins glow on one pedestal only, the south one, with a soft halo that you see from each place in the room. They mark the latch. A thin seam of coal glows on the rim of each pit, so you see the outline of the two pits in the dark."
+    },
+    {
+      "id": "W44",
+      "html": "Within 1.5 m of a pedestal, the text \"F: Press\" shows. At the south pedestal, <kbd>F</kbd> clicks a latch, and the door slides open in 2 seconds. At the north or the middle pedestal, <kbd>F</kbd> gives a hollow clack and does nothing."
+    },
+    {
+      "id": "W45",
+      "html": "Behind the open door is an undefined area. The text \"F: Go into the dark\" shows there, and <kbd>F</kbd> ends the run with \"You went into the dark.\" This ending has no winner and no loser. The entrance in the first room works as before."
+    }
+  ],
+  "defaults": [
+    {
+      "id": "D1",
+      "html": "The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m."
+    },
+    {
+      "id": "D2",
+      "html": "The adventurer cannot go through a wall, the lectern or the Listener. The adventurer slides along them."
+    },
+    {
+      "id": "D3",
+      "html": "The exit starts 2.3 m after the doorway, in the passage. It is 0.9 m long, and the adventurer can stand in the first 0.6 m of it."
+    },
+    {
+      "id": "D4",
+      "html": "The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern."
+    },
+    {
+      "id": "D5",
+      "html": "The paper sound plays each time that the adventurer comes within 2 m of the lectern. It does not play when the panel opens, and it does not play at the torn page."
+    },
+    {
+      "id": "D6",
+      "html": "W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. <kbd>F</kbd> does not open the panel while the adventurer moves."
+    },
+    {
+      "id": "D7",
+      "html": "The start line shows for the first 8 seconds of a run, below the compass."
+    },
+    {
+      "id": "D8",
+      "html": "The north wall looks like a usual wall with a carved eye until the slab sinks."
+    },
+    {
+      "id": "D9",
+      "html": "The journal text on the lectern is a temporary text of 84 words. Claude Code wrote it from the outline, because the job could not run agy. Gemini must write the final text. The words of the torn page come from the change text of the player."
+    },
+    {
+      "id": "D10",
+      "html": "The compass is a strip, not a dial. It shows 120 degrees of the horizon, with a mark each 15 degrees and the names N, NE, E, SE, S, SW, W and NW. The mark for north is white. Orange is only for the mark of an open eye."
+    },
+    {
+      "id": "D11",
+      "html": "The compass shows always during a run, also when the journal panel is open. It does not show the entrance, the lectern or the torn page."
+    },
+    {
+      "id": "D12",
+      "html": "The HUD has only the compass. Each other instrument needs its own change."
+    },
+    {
+      "id": "D13",
+      "html": "The two torches moved to the middle of their walls, at a height of 2.3 m. Before, they were 1.2 m to the north of the middle, at 1.9 m. Thus each eye is in the middle of its wall and below its torch."
+    },
+    {
+      "id": "D14",
+      "html": "The north eye is on the slab. It sinks with the slab."
+    },
+    {
+      "id": "D15",
+      "html": "The torn page is 0.6 m from the east wall and 0.6 m from the north wall. Its glow is 0.4 m above the floor. The title of its panel is \"A torn page of the journal\"."
+    },
+    {
+      "id": "D16",
+      "html": "A look has one effect. After a sighting or a wrong look, the adventurer must look away before the same direction counts again. A direction whose eye is open does nothing."
+    },
+    {
+      "id": "D17",
+      "html": "A wrong look makes the dull sound only when an eye is open. With no open eye, a wrong look does nothing."
+    },
+    {
+      "id": "D18",
+      "html": "The puzzle also works while the adventurer moves and while a panel is open, if the adventurer is within 2 m of the lectern. Only the compass direction counts: a look up or down has no effect."
+    },
+    {
+      "id": "D19",
+      "html": "The slab blocks the adventurer until it is fully down, 3 seconds after the north eye opens. The view shakes 8 mm at most during these 3 seconds."
+    },
+    {
+      "id": "D20",
+      "html": "The passage starts behind the north wall, which is 0.3 m thick. Its walls, floor and roof are darker than the room, and it has no lamp. Its roof is 3 m high, and the opening in the wall is 2.2 m high."
+    },
+    {
+      "id": "D21",
+      "html": "After the slab opens, the three eyes stay open and the three compass marks stay orange until the run ends, also away from the lectern."
+    },
+    {
+      "id": "D22",
+      "html": "The server cut the change text of world 5 after the words \"While it is not look\". No copy of the full text exists. Claude Code wrote the rule for the time when you do not look (W26, W27, W28) and the defaults D23 to D30. An advisor wrote the part before the cut."
+    },
+    {
+      "id": "D23",
+      "html": "The Listener walks at 6 m/s. The adventurer walks at 3.2 m/s and runs at 5.2 m/s. Thus its eye in your view is the only defence when the Listener is near."
+    },
+    {
+      "id": "D24",
+      "html": "The Listener goes around walls and the lectern on the shortest way. In the dark passage, it fills the way: you cannot go past it there."
+    },
+    {
+      "id": "D25",
+      "html": "A Listener whose eye you see is safe to touch. It is solid, and it catches you only while its eye is not in your view. Its eye is at 1.9 m, above your eye. Nearer than 0.6 m, with a level look, the eye is above the top of your screen: look up a little."
+    },
+    {
+      "id": "D26",
+      "html": "The lantern cannot go back to its first place. It can stand only on the shelf in the Draught Room. No action puts the Listener to sleep again, but the plate can lock it. A new run starts with the lantern in its place and the Listener asleep in its corner."
+    },
+    {
+      "id": "D27",
+      "html": "The Listener stops 0.4 m north of the south doorway of the stone room. In the entrance passage, 0.8 m or more from the doorway, you are safe."
+    },
+    {
+      "id": "D28",
+      "html": "The use of the lantern is its light: it shows the chalk marks on the floor of the Draught Room, and its absence shows the veins of coal. The run ends in the same way with the lantern and without it."
+    },
+    {
+      "id": "D29",
+      "html": "A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye."
+    },
+    {
+      "id": "D30",
+      "html": "The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound."
+    },
+    {
+      "id": "D31",
+      "html": "An object in range wins over the exit: <kbd>F</kbd> then uses the object. No exit of world 14 has an object in range."
+    },
+    {
+      "id": "D32",
+      "html": "<kbd>F</kbd> confirms an exit only when the text already showed before the key press. <kbd>F</kbd> in the same moment as the step into the exit does nothing."
+    },
+    {
+      "id": "D33",
+      "html": "The confirmation is the text and <kbd>F</kbd>. No second question follows. The text has the same place and style as the text of an object."
+    },
+    {
+      "id": "D34",
+      "html": "An undefined area that has no text of its own shows \"F: Go into the dark\". It ends the run with the ending \"unknown\", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene."
+    },
+    {
+      "id": "D35",
+      "html": "The Listener stops 0.4 m north of the south doorway (D27). The exit starts 3 m south of that line. Thus the Listener cannot reach you while the text \"F: Leave the dungeon\" shows."
+    },
+    {
+      "id": "D36",
+      "html": "This change comes from GitHub issue 1 of the owner, not from a change in the queue. Claude Code wrote the texts \"F: Leave the dungeon\" and \"F: Go into the dark\", and the ending \"You went into the dark.\""
+    },
+    {
+      "id": "D37",
+      "html": "The field of view is the picture on the screen. From its top to its bottom, it is 72 degrees. Its width follows the shape of the window: 104 degrees for a window of 16 to 9. A wider window sees more to the left and to the right."
+    },
+    {
+      "id": "D38",
+      "html": "The eye is in view when its centre is in the picture. The eye is on the front of the head of the Listener, 1.9 m above the floor."
+    },
+    {
+      "id": "D39",
+      "html": "A wall hides the eye, and the slab hides it until it is down. The lectern is 1.1 m high and does not hide the eye, which is at 1.9 m. The dark does not hide the eye. The body of the Listener does not hide it: if you are behind the figure and its head is on your screen, you see the eye."
+    },
+    {
+      "id": "D40",
+      "html": "The compass pointer has no effect on the Listener now. The rule of 30 degrees of world 5 and world 6 is removed."
+    },
+    {
+      "id": "D41",
+      "html": "The player asked for one of two things: a Listener that is easier to notice, or a hint in the message. World 8 has the hint. The Listener looks the same as before."
+    },
+    {
+      "id": "D42",
+      "html": "The hint is a drawing with no words, because the chalk words of Orla Venn are final. Claude Code made the drawing: an arrow that points west and an open eye whose pupil looks along the arrow."
+    },
+    {
+      "id": "D43",
+      "html": "The sign is 1.2 m wide and 0.3 m high, at a height of 1.4 m. It starts 0.15 m to the left of the words. The point of the arrow is 0.7 m from the west wall, above the place of the Listener."
+    },
+    {
+      "id": "D44",
+      "html": "A take with a look to the north still ends the run less than 3 seconds later, if you do not turn to the Listener. A take with the eye of the Listener on your screen is safe. You can take the lantern from 1.5 m while you look at the Listener."
+    },
+    {
+      "id": "D45",
+      "html": "\"Its eye has been lit\" is the moment when the Listener wakes: the low tone starts, and the eye opens. The 0.25 seconds start then. They also run while you look at the Listener."
+    },
+    {
+      "id": "D46",
+      "html": "\"Hunt\" is to walk and to end the run. In the 0.25 seconds, the Listener does not do the one or the other. After them, the rules are as before."
+    },
+    {
+      "id": "D47",
+      "html": "The line of sight is a straight line from your eye (1.6 m) to the centre of the eye of the Listener (1.9 m). Each wall, each lintel and the slab can block it. One point of the eye counts, so the edge of a wall hides the eye at once."
+    },
+    {
+      "id": "D48",
+      "html": "When a wall hides the eye and you look in its direction, the Listener walks only until you see its eye again. Thus it follows you from corner to corner. It can catch you if it comes around a corner 0.8 m or less from you."
+    },
+    {
+      "id": "D49",
+      "html": "The way from the chamber to the entrance has two places where a wall hides the eye: the dark passage, and the doorway of the entrance passage. A test walks this way backward with the look to the Listener, and the adventurer gets out."
+    },
+    {
+      "id": "D50",
+      "html": "<kbd>E</kbd> was the key for \"use\" before world 11. In world 10, it had two functions: \"use\" when a text showed, and the quarter turn to the right at each other place. The owner asked for one function for each key. Thus <kbd>E</kbd> is only the quarter turn to the right, and \"use\" has the new key <kbd>F</kbd>."
+    },
+    {
+      "id": "D51",
+      "html": "A quarter turn is 90 degrees from the direction of your look. It does not go to the nearest compass point."
+    },
+    {
+      "id": "D52",
+      "html": "A quarter turn needs 0.2 seconds. It is not a jump. You can move and look with the mouse during the turn. A second key press during a turn adds 90 degrees, and the limit is a half turn to each side. A key that you hold gives one turn."
+    },
+    {
+      "id": "D53",
+      "html": "A quarter turn changes only the compass direction. The look up or down stays. The arrow keys left and right still turn slowly."
+    },
+    {
+      "id": "D54",
+      "html": "A quarter turn has no sound. It can take the eye of the Listener out of your view, and then the Listener walks."
+    },
+    {
+      "id": "D55",
+      "html": "The owner asked for a new key for \"use\" and gave no name. Claude Code selected <kbd>F</kbd>: it is adjacent to <kbd>D</kbd>, and no other function has it. The texts of world 10 stay, with \"F:\" in the place of \"E:\"."
+    },
+    {
+      "id": "D56",
+      "html": "<kbd>E</kbd> does not close a panel now. <kbd>F</kbd> closes it, and a movement closes it. A quarter turn with <kbd>Q</kbd> or <kbd>E</kbd> leaves the panel open."
+    },
+    {
+      "id": "D57",
+      "html": "Antigravity (Gemini) wrote the change text of world 12 as a suggestion, and the player selected it. The chalk words above the door come from that text. Claude Code wrote the text \"F: Press\"."
+    },
+    {
+      "id": "D58",
+      "html": "To lock the Listener, you must bring it over the plate. It walks to you on the shortest way while you do not see its eye. A good place is directly south of the plate, at the south wall, with your back to the room: the Listener then comes over the plate from the north. The plate locks it before it can reach you, if you are more than 1.3 m from the centre of the plate."
+    },
+    {
+      "id": "D59",
+      "html": "The plate locks the Listener also when you see it, if it stands within 0.5 m of the centre. The lock comes before the catch. The plate does not lift your eye, and it does not stop you."
+    },
+    {
+      "id": "D60",
+      "html": "The view shows a locked plate 0.08 m down in its hole, with four iron bolts at its corners. The closed eye on the plate stays closed."
+    },
+    {
+      "id": "D61",
+      "html": "The slab in the chamber stops you until it is fully up, 3.5 seconds after the clunk. It stays open until the run ends. The Listener cannot go into the east passage or the Draught Room."
+    },
+    {
+      "id": "D62",
+      "html": "The east passage starts at the east wall of the chamber, which is 0.3 m thick, and then goes 1.5 m. The Draught Room has the same north and south limits as the Listening Chamber. The positions of the pits use this rule: east is +x, and south is +z."
+    },
+    {
+      "id": "D63",
+      "html": "The change text gives the pits a depth of 2 m and an eye that is 1.2 m lower. Thus each pit has a wooden floor 1.2 m below the floor of the room. The view shows this wooden floor and three wooden steps at the west edge. In a pit, each other edge is a wall."
+    },
+    {
+      "id": "D64",
+      "html": "The numbers of the change text put the south pedestal in the east part of the south pit. The pedestal stands there as a pillar from the wooden floor, with its top 1 m above the floor of the room. You can press it from the floor east of the pit, or from the pit."
+    },
+    {
+      "id": "D65",
+      "html": "Only the centre of the adventurer counts for a pit. You fall in when your centre is over it."
+    },
+    {
+      "id": "D66",
+      "html": "The latch works also in the light: the dark shows it, but the dark is not a condition for it. After the door starts, the south pedestal has no text and no use. The door stops you until it is fully open."
+    },
+    {
+      "id": "D67",
+      "html": "\"The dark\" is only in the Draught Room. In the dark, the view has little light other than the lantern on the shelf and the coal. The seams of coal show where the pits are. The dark does not hide the eye of the Listener (D39)."
+    },
+    {
+      "id": "D68",
+      "html": "The chalk marks are short lines, 0.4 m apart. One line of marks goes from the doorway east between the pits, north around the middle pedestal, and south to the east side of the south pedestal. A second line goes to the door."
+    },
+    {
+      "id": "D69",
+      "html": "The door slides north, into the wall. The way behind it is 1.2 m long and ends in the open dark. The undefined area starts at the east face of the wall."
+    },
+    {
+      "id": "D70",
+      "html": "The change text says \"or F if use is bound to F\". In this world, F is the key for \"use\" (world 11), so each new text starts with \"F:\"."
+    },
+    {
+      "id": "D71",
+      "html": "The sounds of world 12 are made sounds: the scrape, the clunk with two bolt sounds, the far grind, the latch click, the hollow clack, the landing in a pit, and a metal sound when you set the lantern down."
+    },
+    {
+      "id": "D72",
+      "html": "The player asked for a way to see the pits, and for more guidance to the latch. The text gave no method. Claude Code selected three things that agree with the chalk words \"only the dark shows the coal\": coal on the rims of the pits, a stronger glow on the latch, and a drawing above the shelf."
+    },
+    {
+      "id": "D73",
+      "html": "The seam of coal is a line of 0.07 m on the floor around each pit, and a second line on each inner wall of the pit, 0.1 m below the rim. The seams show only in the dark, as the veins do. With the lantern in your hand, you see the pits by its light and by the chalk marks."
+    },
+    {
+      "id": "D74",
+      "html": "The veins on the south pedestal are 3 times as thick as in world 12. Their light reaches 4.5 m and also shows the floor near the south pit. The north and the middle pedestal have no coal. In the light, the three pedestals look the same, as before."
+    },
+    {
+      "id": "D75",
+      "html": "The drawing above the shelf is a chalk drawing of Orla Venn, with no words. Her words on the walls are final, so Claude Code added a drawing and not a sentence. Since world 14, it is only a lantern, with no arrow: the owner wants a visual hint, not an instruction."
+    },
+    {
+      "id": "D76",
+      "html": "The dark is a little less dark than in world 12. The rules did not change: the places of the pits, the latch, the texts for F and the 3 m of the dark are the same."
+    },
+    {
+      "id": "D77",
+      "html": "The drawn lantern is 0.3 m wide and 0.44 m high. \"0.3 m above its top\" is the distance from the top of the shelf to the foot of the drawn lantern. The lantern on the shelf is 0.24 m high, so it stands below the drawing and does not cover it."
+    },
+    {
+      "id": "D78",
+      "html": "This change comes from a message of the owner in the Chat tab, not from a change in the queue."
+    }
+  ],
+  "note": "The defaults fill gaps in the description of the world. A change can replace them.",
+  "controls": [
+    {
+      "term": "<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>",
+      "html": "Go forward, left, back and right."
+    },
+    {
+      "term": "Mouse",
+      "html": "Click the view, then move the mouse to look around. <kbd>Esc</kbd> gives the mouse pointer back."
+    },
+    {
+      "term": "<kbd>←</kbd> <kbd>→</kbd>",
+      "html": "Turn left and right with the keyboard. <kbd>↑</kbd> and <kbd>↓</kbd> go forward and back."
+    },
+    {
+      "term": "<kbd>Shift</kbd>",
+      "html": "Hold to run."
+    },
+    {
+      "term": "<kbd>Q</kbd>",
+      "html": "Turn 90 degrees to the left."
+    },
+    {
+      "term": "<kbd>E</kbd>",
+      "html": "Turn 90 degrees to the right."
+    },
+    {
+      "term": "<kbd>F</kbd>",
+      "html": "Use, when a text for <kbd>F</kbd> shows. Near the lectern or the torn page, <kbd>F</kbd> opens the page, and <kbd>F</kbd> again closes it. Near the lantern, <kbd>F</kbd> takes it. At the shelf in the Draught Room, <kbd>F</kbd> sets the lantern down. At a pedestal, <kbd>F</kbd> presses it. At the end of the entrance passage, <kbd>F</kbd> leaves the dungeon and ends the run."
+    },
+    {
+      "term": "A look",
+      "html": "Near the lectern, hold the compass pointer on E, W or N for 1.5 seconds. This is a sighting. Before you take the lantern, turn to the Listener, as the chalk sign shows. Then keep its eye on your screen to stop it."
+    }
+  ]
+}

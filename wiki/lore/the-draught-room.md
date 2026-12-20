@@ -9,6 +9,7 @@ sources:
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
   - { id: core12, resource: amendment-3d/worlds/12/core.js }
   - { id: notes13, resource: amendment-3d/worlds/13/notes.json }
+  - { id: notes14, resource: amendment-3d/worlds/14/notes.json }
 canon_since: world 12
 ---
 
@@ -27,7 +28,7 @@ canon_since: world 12
 - Each pit has a wooden floor 1.2 m down and wooden steps at its west edge. A fall does not end the run.[^notes12]
 - Three stone pedestals, 1 m high, stand in a line from north to south, 2 m from the east wall. In the light, the three look the same.[^notes12]
 - A stone shelf stands at the west wall, 1 m south of the passage. The adventurer can set the lantern on it and take it again.[^notes12]
-- Since world 13, a chalk drawing of Orla Venn is on the wall above the shelf: a lantern, and an arrow that points down to the shelf. It has no words.[^notes13]
+- Since world 14, a small chalk drawing of Orla Venn is on the wall directly above the shelf: a lantern, 0.3 m wide. It has no arrow and no words. In world 13, the drawing also had an arrow that pointed down to the shelf.[^notes14]
 - A stone door with iron bands is in the middle of the east wall.[^notes12]
 
 ## The chalk and the coal
@@ -69,11 +70,13 @@ canon_since: world 12
 
 - The chalk words above the door are final.
 - The south pedestal is the latch, and only the dark shows it. A change must not make the three pedestals different in the light.
+- The hints in this room have no words and no arrows. The owner wants a visual hint, not an instruction (world 14).
 - Coal glows only in the dark. Among the pedestals, only the latch has coal. The pits have coal on their rims.
 - The chalk marks show only in the light of the lantern.
 - A fall into a pit does not end the run, and the adventurer can climb out.
 - A change that builds the place behind the door removes the undefined area there.
 
 [^notes12]: `worlds/12/notes.json`, features W36 to W45 and defaults D57 to D71.
+[^notes14]: `worlds/14/notes.json`, feature W42 and defaults D75, D77 and D78.
 [^notes13]: `worlds/13/notes.json`, features W42 and W43 and defaults D72 to D76.
 [^core12]: `worlds/12/core.js`, `MAP.pits`, `MAP.texts`, `MAP.dark`, `MAP.trails` and `MAP.objects`.

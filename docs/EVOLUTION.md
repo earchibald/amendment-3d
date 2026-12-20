@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.13.0**
-- Current world: **13**
+- Current version: **0.14.0**
+- Current world: **14**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 13)
+## The world in force (world 14)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -56,7 +56,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 13 has one undefined area: the way behind the door of the Draught Room. | Issue 1, change 12 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 14 has one undefined area: the way behind the door of the Draught Room. | Issue 1, change 12 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
@@ -68,14 +68,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W39 | Three stone pedestals, 0.4 m square and 1 m high, stand in a line from north to south, 2 m from the east wall. Their centres are 1.5 m apart. In the light, the three look the same: plain grey. | Change 12 |
 | W40 | The floor has two open pits, each 1.6 m by 1.6 m. The first is 1.8 m east and 1.2 m north of the west doorway. The second is 3.4 m east and 1.2 m south of it, in front of the south pedestal. In a pit, the eye of the adventurer is 1.2 m lower. Wooden steps at the west edge go out. | Change 12 |
 | W41 | Chalk marks on the floor show the way between the pits, to the pedestals and to the door. A mark shows only in the light of the lantern: within 5 m of the adventurer who carries it, or within 3 m of the lantern that stands. | Change 12 |
-| W42 | A stone shelf, 0.5 m wide, 0.4 m deep and 1 m high, stands at the west wall, 1 m south of the passage. Within 1.5 m, while the adventurer carries the lantern, the text "F: Set down lantern" shows. F puts the lantern on the shelf, where its light reaches 3 m. Then the text "F: Take the lantern" shows, and F takes it again. A chalk drawing is on the wall above the shelf: a lantern, and an arrow that points down to the shelf. | Change 12, change 14 |
+| W42 | A stone shelf, 0.5 m wide, 0.4 m deep and 1 m high, stands at the west wall, 1 m south of the passage. Within 1.5 m, while the adventurer carries the lantern, the text "F: Set down lantern" shows. F puts the lantern on the shelf, where its light reaches 3 m. Then the text "F: Take the lantern" shows, and F takes it again. A small chalk drawing of a lantern, 0.3 m wide, is on the wall directly above the shelf. It has no arrow and no words. | Change 12, change 14, owner request |
 | W43 | When the lantern stands on the shelf and the adventurer is more than 3 m from it in the Draught Room, the adventurer is in the dark. Then coal glows blue-green in two places. Thick veins glow on one pedestal only, the south one, with a soft halo that shows from each place in the room. They mark the latch. A thin seam of coal glows on the rim of each pit, so the outline of the two pits shows in the dark. | Change 12, change 14 |
 | W44 | Within 1.5 m of a pedestal, the text "F: Press" shows. At the south pedestal, F clicks a latch, and the door slides open in 2 seconds. At the north or the middle pedestal, F gives a hollow clack and does nothing. | Change 12 |
 | W45 | Behind the open door is an undefined area. The text "F: Go into the dark" shows there, and F ends the run with "You went into the dark." This ending has no winner and no loser. The entrance in the first room works as before. | Change 12 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 13)
+## Defaults (world 14)
 
 | No. | Default |
 |-----|---------|
@@ -109,7 +109,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 13 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 14 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -153,10 +153,15 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D72 | The player asked for a way to see the pits, and for more guidance to the latch. The text gave no method. Claude Code selected three things that agree with the chalk words "only the dark shows the coal": coal on the rims of the pits, a stronger glow on the latch, and a drawing above the shelf. |
 | D73 | The seam of coal is a line of 0.07 m on the floor around each pit, and a second line on each inner wall of the pit, 0.1 m below the rim. The seams show only in the dark, as the veins do. With the lantern in the hand, the adventurer sees the pits by its light and by the chalk marks. |
 | D74 | The veins on the south pedestal are 3 times as thick as in world 12. Their light reaches 4.5 m and also shows the floor near the south pit. The north and the middle pedestal have no coal. In the light, the three pedestals look the same, as before. |
-| D75 | The drawing above the shelf is a chalk drawing of Orla Venn, with no words. Her words on the walls are final, so Claude Code added a drawing and not a sentence. It is 1 m wide, 0.55 m above the top of the shelf. |
+| D75 | The drawing above the shelf is a chalk drawing of Orla Venn, with no words. Her words on the walls are final, so Claude Code added a drawing and not a sentence. Since world 14, it is only a lantern, with no arrow: the owner wants a visual hint, not an instruction. |
 | D76 | The dark is a little less dark than in world 12. The rules did not change: the places of the pits, the latch, the texts for F and the 3 m of the dark are the same. |
+| D77 | The drawn lantern is 0.3 m wide and 0.44 m high. "0.3 m above its top" is the distance from the top of the shelf to the foot of the drawn lantern. The lantern on the shelf is 0.24 m high, so it stands below the drawing and does not cover it. |
+| D78 | The change of world 14 comes from a message of the owner in the Chat tab, not from a change in the queue. |
 
-## Known properties (world 13)
+## Known properties (world 14)
+
+- World 14 changes one drawing. A test checks that the drawing is a lantern only, 0.3 m wide, with its foot 0.3 m above the shelf, and that each other part of the map is the same as in world 13.
+- The same inputs give the same run in world 13 and world 14. The two tests of world 12 run for the worlds 12, 13 and 14.
 
 - World 13 changes only what the adventurer sees in the Draught Room. The simulation gives the same run as world 12 for the same inputs: the two tests of world 12 run for the two worlds.
 - A test checks the data of world 13: each pit has coal, only the latch has veins, the drawing is on the wall above the shelf, and the words of Orla Venn are the same.
@@ -261,3 +266,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.12.1 | 12 | 1.5.0 | 2026-12-19 | T10: job events in the event stream, and the command `watch` of `tools/session.js`. |
 | 0.12.2 | 12 | 1.5.1 | 2026-12-19 | T11: the notice "Restart needed" in the top bar is a button with a confirmation, and it shows with no reload. |
 | 0.13.0 | 13 | 1.5.1 | 2026-12-19 | Change 14: in the dark of the Draught Room, coal glows on the rims of the pits, and the latch glows more. A chalk drawing above the shelf shows where the lantern goes. |
+| 0.14.0 | 14 | 1.5.1 | 2026-12-19 | Owner request: the chalk drawing above the shelf has no arrow. It is a small lantern, 0.3 m wide, directly above the shelf. |

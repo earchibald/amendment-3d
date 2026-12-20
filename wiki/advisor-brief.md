@@ -14,7 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 - Fixed point 1: first person, with W, A, S and D. Q turns 90 degrees to the left, and E turns 90 degrees to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 13): a stone room with a journal, a torn page, three stone eyes that open a slab, and a pressure plate; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; the Draught Room with two pits, a shelf, three pedestals and a door to an undefined area; a compass on the screen. Three endings exist: the entrance, the Listener reaches the adventurer, and the adventurer goes into the dark.
+- The world now (world 14): a stone room with a journal, a torn page, three stone eyes that open a slab, and a pressure plate; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; the Draught Room with two pits, a shelf, three pedestals and a door to an undefined area; a compass on the screen. Three endings exist: the entrance, the Listener reaches the adventurer, and the adventurer goes into the dark.
 
 # The canon in six lines
 
@@ -24,7 +24,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 - A torn page gives the method: stand at the book, and look east, then west, then north. See [the three sightings](/lore/the-three-sightings.md).
 - Then three stone eyes open, and a slab in the north wall sinks. A dark passage goes to [the Listening Chamber](/lore/the-listening-chamber.md), with her lantern and her chalk words: "It walks when you do not look." A chalk eye and arrow beside the words point to the Listener.
 - The Listener, a stone figure with one eye, wakes when the adventurer takes the lantern. It stands still only while the adventurer sees its eye: the eye is in the picture on the screen, and no wall hides it. It waits 0.25 seconds after it wakes. At other times, it walks at 6 m/s and ends the run at 0.8 m. A stone plate in the first room locks it for the rest of the run, and then a slab opens to [the Draught Room](/lore/the-draught-room.md).
-- In the Draught Room, her chalk says: "Lamp-light shows the chalk; only the dark shows the coal." The lantern shows chalk marks around two pits. With the lantern on a shelf, coal glows on the one pedestal that opens the door, and on the rims of the pits. A chalk drawing above the shelf shows where the lantern goes.
+- In the Draught Room, her chalk says: "Lamp-light shows the chalk; only the dark shows the coal." The lantern shows chalk marks around two pits. With the lantern on a shelf, coal glows on the one pedestal that opens the door, and on the rims of the pits. A small chalk lantern is drawn above the shelf, with no arrow and no words.
 - Open: where she is, why she left her lantern, why the Listener wakes, who made the plate, and what is behind the door of the Draught Room (an undefined area now).
 
 # Limits of a change
@@ -58,6 +58,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 - The game library leans to puzzle, adventure and role-playing games. The frequent tags are story-rich, atmospheric, puzzle and exploration.
 - Much play time went to Portal 2, Blue Prince, The Talos Principle, The Witness and Outer Wilds. The library has the grid crawlers Legend of Grimrock 1 and 2.
 - The owner prefers restraint in effects: no screen shake, few callouts.
+- The owner wants visual hints with no words, and not explicit guidance. An arrow that points at the answer is too explicit (owner, about world 13).
 - Source: [owner-game-taste](/references/owner-game-taste.md). It rests on ownership and play time only.
 
 # The nearest earlier projects

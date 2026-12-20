@@ -790,8 +790,8 @@ test('world 11: F is "use", and E is a quarter turn to the right at each place',
   assert.equal(W.audit(S), '');
 });
 
-// World 13 has the same rules as world 12, so the two tests of world 12 run for the two worlds.
-for (const n of [12, 13]) test(`world ${n}: the plate locks the Listener, and the Draught Room opens to the dark`, async () => {
+// The worlds 13 and 14 have the same rules as world 12, so the two tests of world 12 run for the three worlds.
+for (const n of [12, 13, 14]) test(`world ${n}: the plate locks the Listener, and the Draught Room opens to the dark`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, stare, go, take, toLantern } = w5(W);
   const R = W.PLAYER.radius, L = W.MAP.actors[0], plate = W.MAP.plates[0];
@@ -896,7 +896,7 @@ for (const n of [12, 13]) test(`world ${n}: the plate locks the Listener, and th
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -976,4 +976,27 @@ test('world 13: coal marks each pit and the latch in the dark, and a drawing abo
   assert.deepEqual(S.carried, ['lantern']);
   go(S, 5.6, -9.8); go(S, 8.2, -9.8);
   assert.equal(S.dark, false);
+});
+
+test('world 14: the drawing above the shelf is a small lantern with no arrow, and all other things are as in world 13', async () => {
+  const W = await import('../worlds/14/core.js'), O = await import('../worlds/13/core.js');
+  const sign = W.MAP.texts.find(t => t.id === 'chalk-shelf'), shelf = W.MAP.objects.find(o => o.id === 'shelf');
+  // Only a lantern: no arrow and no words.
+  assert.deepEqual(sign.signs, ['lamp']);
+  assert.equal(sign.lines, undefined);
+  // The view draws the lantern 132 points wide on a canvas of 256 points in height. Thus the drawn lantern is 0.3 m wide.
+  const canvasWidth = Math.round(256 * sign.width / sign.height);
+  assert.ok(canvasWidth >= 150, 'the lantern fits on the canvas');
+  assert.ok(Math.abs(132 / canvasWidth * sign.width - 0.3) < 0.005);
+  // It is directly above the shelf, on the west wall. Its foot, at 212 of 256 points from the top, is 0.3 m above the top of the shelf.
+  assert.deepEqual([sign.x, sign.z, sign.face], [4.8, shelf.z, 'east']);
+  const foot = sign.y + sign.height / 2 - sign.height * 212 / 256;
+  assert.ok(Math.abs(foot - (shelf.y + 0.3)) < 0.005, `the foot is at ${foot}`);
+  // All other parts of the map are the same as in world 13.
+  const rest = M => JSON.stringify({ ...M, texts: M.texts.filter(t => t.id !== 'chalk-shelf') });
+  assert.equal(rest(W.MAP), rest(O.MAP));
+  assert.deepEqual(W.ENDINGS, O.ENDINGS);
+  // The same inputs give the same run in the two worlds.
+  const play = C => { const S = C.create(42); for (let i = 0; i < 400; i++) C.step(S, { f: Math.sin(i / 9), s: Math.cos(i / 7), turn: Math.sin(i / 30), use: i % 40 === 0, quarter: i % 55 === 0 ? 1 : 0 }, DT); return JSON.stringify({ ...S, world: 0 }); };
+  assert.equal(play(W), play(O));
 });

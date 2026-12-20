@@ -32,7 +32,7 @@ sources:
 - Q is a quarter turn to the left, and E is a quarter turn to the right, at each place. A quarter turn is 90 degrees in 0.2 seconds.
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 
-# Building blocks that exist (world 13)
+# Building blocks that exist (world 14)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -50,13 +50,13 @@ sources:
 | Thing to press | `objects`, with the use `press` | With `opens`, it is a latch that starts a gate one time. Without `opens`, it makes a sound and does nothing.[^core12] |
 | The dark | `dark` | A floor, an object and a distance. The adventurer is in the dark when the object stands on its shelf, the adventurer is on that floor, and the object is farther than the distance. The view then dims the light and shows the `veins` of an object and the coal of each pit.[^core12] |
 | Trail | `trails` | A line of chalk marks on the floor. A mark shows only in the light of the lantern.[^core12] |
-| Writing | `texts` | Lines of chalk on a wall (`lines`), or chalk drawings with no words (`signs`). The drawings that exist are an arrow to the west and an open eye (world 8), and a lantern and an arrow that points down (world 13).[^core5] |
+| Writing | `texts` | Lines of chalk on a wall (`lines`), or chalk drawings with no words (`signs`). The drawings that exist are an arrow to the west and an open eye (world 8), and a lantern and an arrow that points down (world 13). A writing is 4 times as wide as it is high, unless it has its own `height` (world 14).[^core5] |
 | Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core5] |
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core5] |
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |
 | Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core5] |
 | Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "F: Leave the dungeon"), and F ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
-| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "F: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 13 has one, behind the door of the Draught Room.[^core6] |
+| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "F: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 14 has one, behind the door of the Draught Room.[^core6] |
 | Light | `lights` | A torch, daylight or a glow.[^core5] |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |
