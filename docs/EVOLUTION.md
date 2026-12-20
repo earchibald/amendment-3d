@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.58.0**
-- Current world: **58**
+- Current version: **0.59.0**
+- Current world: **59**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 58)
+## The world in force (world 59)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -251,10 +251,11 @@ A change can replace each part of the world, but not these three points. They ar
 | W222 | The drawing is that of the end screen (W193 to W195), from the state of this moment: 640 by 440 points, north up, with the same scale. One thing is new, in this panel only: the outline of the floor where the adventurer is has a line of 4 points, not 2. It shows a place, not a point. The sheet on the end screen has no thick outline. | Improvement 38 |
 | W223 | M, F or a step closes the sheet. A turn leaves it open. The world does not stop behind the sheet: the Listener walks, the torches burn and the sounds play. The rule of the look is the same. A catch closes the sheet at once. | Improvement 38 |
 | W224 | In the first 8 seconds of a run, the line "M: Field sheet" shows below the start line. The list of the controls has the same line. M is not a use: it leaves no circle on the sheet, and no text for it shows at a thing. No other rule changes. A run with no M is the same as in world 57. A screen reader gets the names of the places on the sheet and the name of the place where the adventurer is. | Improvement 38 |
+| W225 | Since world 59, the sounds of the world are recorded sounds: sound files that ElevenLabs made from a text, one or more takes for each sound. A sound that repeats, as a footstep, changes its take and its pitch a little each time. Each sound plays at the same moment and for the same reason as before. While a file did not load, the world makes that sound as before world 59. | Request of the owner |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 58)
+## Defaults (world 59)
 
 | No. | Default |
 |-----|---------|
@@ -627,8 +628,11 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D367 | The panel of the sheet is 680 points wide at most, and 88 % of the view at most. The text "M: Close" is small and grey-brown, below the drawing. The paper sound at the open is the sound of a page (W8). The close has no sound. |
 | D368 | The reviewers saw three weak points. M is a second key for an action, after F. The start has one more line of text. And the panel covers the middle of the view, so it can cover the eye of the Listener. The rule of the look did not change: the simulation counts the eye as seen when it is in the field of view, with or without the panel. So the sheet does not make the Listener move, but the player cannot see how near it is. An open question for the owner: must the sheet close when the Listener wakes? |
 | D369 | The source of world 58 is Improvement 38 of the autonomous improvement. Claude gave the idea. No player wrote the text. The texts "M: Field sheet" and "M: Close" are from that text. |
+| D370 | The recorded sounds of world 59 are 80 files for 39 sounds in `assets/`, and `assets/sounds.json` names each one: its takes, its level, its loop points and the text that made it. ElevenLabs (model Sound Effects v3) made each file through its MCP server, at the request of the owner. Claude Code wrote the texts, selected the lengths and the levels, and removed the silence at the two ends. Claude Code did not hear the files: the levels are from measured loudness, and the owner must listen. |
+| D371 | The recorded sounds keep each rule of a made sound: the level, the pan and the filter of a direction, the lower pitch of a refusal, the length of a grind, the duck at a bore, and the filter of the sounds from below. The clink of the iron ring has no recording of its own: it is the clink of the lantern, higher and more quiet. No hiss, tone or knock has a new meaning. |
+| D372 | The source of world 59 is a request of the owner: "our sounds are rough", with the instruction to use ElevenLabs. No rule of the world, no place and no text changed: the map and the simulation are those of world 58. |
 
-## Known properties (world 58)
+## Known properties (world 59)
 
 - The gate bot and the 200 random walks give the numbers of world 57: the gate reports them.
 - A test checks the numbers of the sheet: the key M, the two texts, and the thick line of 4 points. The other numbers of the sheet are those of world 57.
@@ -1191,6 +1195,7 @@ The properties below are from world 17.
 | Improvement 35 | - | (no player) | The source is Improvement 35 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. The server cut the text in its last part. Let the awake Listener bow its head to the adventurer, so that a level look sees its eye at each distance. The head ball turns about its centre: the pitch is the angle of the line from the centre of the head to the eye of the adventurer, from 0 to 35 degrees down, and it follows at 120 degrees each second. The eye point is on the front of the pitched head, and the lamp is 0.15 m in front of it on the same line. Asleep, the pitch is 0. At the waking it goes to its target in the 0.25 seconds. A held Listener keeps its pitch. D25 loses its last sentence. Two tests: at 0.5 m a level look sees the eye for 3 seconds, and a look 40 degrees down loses it. This row is a short form of the text. | 56 |
 | Improvement 36 | - | (no player) | The source is Improvement 36 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the stone plug of the Survey Gallery answer a knock. On the gallery floor, within 1.5 m of the foot of the plug, "F: Knock" shows. One knock is a dull knock on stone with a hollow tail at 70 Hz, and six dust points come out of the bore. Groups are as at the rope. Three seconds after a group: two soft taps from below for two knocks, one tap for one knock, and a scratch of coal for three or more. After the lowering, each tap has a clink of brass. The plug does not open, and no other rule changes. The plug is one more object, with the use "knock", and it gets a circle on the field sheet. This row is a short form of the text. | 57 |
 | Improvement 38 | - | (no player) | The source is Improvement 38 of the autonomous improvement: an idea of Claude. Let the apprentice open the field sheet during a run, with the key M. A parchment panel shows the title "Your field sheet", the drawing of the end screen from the state of this moment, and "M: Close". M works while the adventurer stands, and not while a panel, the look through the glass, the listening or a catch is there. M, F or a step closes it, and a turn leaves it open. In this panel only, the outline of the floor where the adventurer is has a line of 4 points. The world does not stop, and a catch closes the sheet. In the first 8 seconds, "M: Field sheet" shows below the start line, and the list of the controls gets the same line. M is not a use. No other rule changes. This row is a short form of the text. | 58 |
+| Request | - | (owner) | The owner said that the sounds are rough, and asked for ElevenLabs. World 59 has 39 recorded sounds in 80 files. Each made sound stays in the code as the fallback. No rule changed. | 0.59.0 |
 
 ## Technical changes
 
@@ -1293,3 +1298,4 @@ The properties below are from world 17.
 | 0.56.0 | 56 | 1.7.0 | 2026-12-20 | Improvement 35 of the autonomous improvement (an idea of Claude): the awake Listener bows its head to the adventurer. The eye point and the lamp are on the bowed face, so a level look sees the eye at each distance. |
 | 0.57.0 | 57 | 1.7.0 | 2026-12-20 | Improvement 36 of the autonomous improvement (an idea of Claude): the stone plug of the Survey Gallery answers a knock. A group of knocks gets soft taps or a scratch from below, through the bore. |
 | 0.58.0 | 58 | 1.7.0 | 2026-12-20 | Improvement 38 of the autonomous improvement (an idea of Claude): the key M opens the field sheet in a run. The floor where the adventurer is has a thick outline. The world does not stop. |
+| 0.59.0 | 59 | 1.7.0 | 2026-12-20 | Request of the owner: recorded sounds. ElevenLabs made 39 sounds in 80 files from texts, and the view plays them in place of the made sounds (`sounds.js`, `assets/`). The map and the rules are those of world 58. |

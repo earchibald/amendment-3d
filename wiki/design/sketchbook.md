@@ -138,6 +138,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 
 | Idea | Why not | World |
 |---|---|---|
+| Only made sounds, from noise and tones | The owner found them rough. Since world 59 they are the fallback behind the recorded sounds. | world 59 |
+| One shared directory of sounds for all worlds | The server gives a world only the files of its own directory, and a world must stay complete when an administrator goes back to it. The files are in `assets/` of each world. Git keeps one copy of an equal file. | world 59 |
 | A fifth tab for the autonomous improvement | The tabs have the keys 1 to 4, and the loop is a part of how the world changes. Thus it is a panel at the top of the World tab, and the strip above the view shows it in the Play tab. | version 0.21.1 |
 | One vote for one idea in the review | With three reviewers and three ideas, each idea can get one vote. A ranking with points gives a result more often, and the comments on each idea stay in the record. | version 0.21.1 |
 | Three buttons Start, Pause and Resume that show and hide | A button that hides loses the keyboard focus. One button changes its text. | version 0.21.1 |

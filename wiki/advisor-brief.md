@@ -31,7 +31,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T18:00:00Z }
 # Limits of a change
 
 - One change is one thing. Give sizes and positions in metres.
-- No image, sound or model files. Canvas textures, made sounds, three.js only.
+- No new image, sound or model files. Canvas textures and three.js only. A sound is one of the recorded sounds of the world, changed in pitch or level, or a made sound.
 - A lamp makes shadows, a bright thing has a weak bloom, and the view adapts to the dark. A change can use a shadow or a lamp as a signal.
 - The implementor cannot see the view. Simple geometry has the best result.
 - A bot must still be able to leave through the entrance.

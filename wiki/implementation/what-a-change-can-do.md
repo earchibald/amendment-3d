@@ -18,7 +18,8 @@ sources:
 
 - The implementor cannot see the 3D view. A change with simple geometry and exact numbers has the best result.[^guide]
 - The view uses three.js r170 only. No other library is possible.[^guide]
-- No image, sound or model files. The view draws textures on a canvas and makes sounds with the Web Audio API.[^guide]
+- No new image or model files. The view draws textures on a canvas.[^guide]
+- Since world 59, the world has recorded sounds in `assets/`, with the table `assets/sounds.json`. A change uses one of them, with another level, speed or filter, or it makes a sound with the Web Audio API. A change from the queue cannot make a new sound file.[^guide]
 - The simulation is pure and seeded. The same seed and the same inputs give the same run.[^guide]
 - A bot must be able to leave through the entrance. For a lock, a key or a moving wall, the world gives the bot a solver.[^guide]
 - One change is one thing. A list of five things is five changes.

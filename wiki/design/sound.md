@@ -12,7 +12,13 @@ sources:
 
 # How the world makes sound
 
-- The world has no sound file. The view makes each sound with the Web Audio API.[^view18]
+- Until world 58, the world had no sound file: the view made each sound with the Web Audio API.[^view18]
+- Since world 59, each sound is a recorded sound: a file that ElevenLabs (model Sound Effects v3) made from a text. The owner asked for this, because the made sounds were rough. The files are in `assets/` of the world, and `assets/sounds.json` names each one, with its takes, its level, its loop points and its text.
+- The made sound stays in the code behind each recorded sound. It plays when a file is missing.
+- A recorded sound keeps each rule of the made sound in the table below: the moment, the level, the pan and the filter of a direction, and the lower pitch of a refusal. The column "How" of the table tells the made sound.
+- A sound that repeats has two takes or more. Each shot selects another take and changes the speed by up to 3 %.
+- Each file is mono, 44.1 kHz, with no silence at its two ends and one loudness (an RMS level of -24 dB, with no peak above 0.9). The level in the table then sets how loud the sound is in the world.
+- A loop file holds its start again after its end, so the two loop points are in sound and the padding of the MP3 format makes no gap.
 - Most sounds are noise through a filter, with a level that changes in time (the function `noiseSound`). Some sounds are a few tones.
 - Each sound obeys the preference "sound" of the user.
 - A browser gives no sound before the first click or key. Thus the first sound of a run comes after the player moved.
@@ -24,6 +30,28 @@ sources:
 | Stone | Low noise, below 400 Hz, or low tones | Heavy and short. A stone that moves grinds. |
 | Metal and glass | High, short tones or high noise, above 1400 Hz | Small and clear. |
 | Air and paper | Noise in a band | Soft. |
+
+# The recorded sounds
+
+| Sound | Takes | Used for |
+|---|---|---|
+| foot | 3 | A footstep of the adventurer, and each echo of it. The soft step from below |
+| stone_step | 3 | A step of the Listener |
+| paper | 2 | The journal, a page, the field sheet |
+| stone_tone, lid_tick, dull, rasp_loop | 2 each | A wall eye: it opens, its lid falls, the eyes close, a lid lifts |
+| grind | 2 | A slab that sinks, near or far, with its direction |
+| wake, grit_loop, caught | 2 each | The Listener: it wakes or sleeps, its head turns, it reaches the adventurer |
+| scrape, clunk, release | 2 each | The plate: a step on it, the lock with its bolts, the far bolts |
+| bar, door_creak, door_try, latch, clack | 2 each | The service door and the pedestals |
+| chalk, coal_scratch, chisel, chalk_tick, steel | 2 each | A mark: chalk, coal, a cut stroke, chalk on wood, the flint and steel |
+| rope_creak (3), far_thud, clink, brass_knock, brass_click, brass_creak | 2 each | The rope, the lantern and the brass things |
+| stone_knock, hollow_tail | 2 each | A knock at the plug, and the space behind it |
+| fall | 2 | A landing in a pit |
+| hiss, whoosh, flutter_loop | 2 each | A flame: it dies, it starts, it flutters in the draught |
+| hum_loop, breath_loop, leaves | 2, 2, 1 | The wind of the gallery, the air of the bore, the leaves at the entrance |
+
+- The clink of the iron ring has no file of its own: two takes were silent. It is "clink" at a higher speed.
+- Claude Code did not hear the files. It selected the takes by measure: one event for a sound of one event, and no silent file. The owner must listen and name each sound that is wrong.
 
 # Each sound
 

@@ -71,7 +71,11 @@ A change can replace each part of the world, but not these points. If a change t
 - It calls `api.end({ reason, seconds, metres, ending })` one time when `S.over` gets a value.
 - It calls `api.telemetry.step(input, dt, events)` one time for each call of `step()`, directly after it. `input` and `dt` are the exact values that it gave to `step()`, and `events` is the list that `step()` returned. Give no other data: no values of the device, the browser or the page. A view that does not call it still works, but its runs have no record for `tools/replay.js`.
 - It imports three.js from `/vendor/three.module.min.js` and its own files with `./`. No other import is possible: the page has a strict content security policy, and no network source is permitted.
-- Draw textures on a canvas and make sounds with the Web Audio API. Do not add image, sound or model files without a request.
+- Draw textures on a canvas. Do not add image or model files without a request.
+- Sounds (world 59 and later): the world has recorded sounds in `assets/`, and `assets/sounds.json` names each one, with the text that made it. `sounds.js` plays them: `shot('<name>', { level, rate, lowpass, pan, seconds })` in `view.js` returns `false` when the file is not there, and then the view makes the sound with the Web Audio API.
+  - For a new sound, first use a recorded sound of the table, with another level, speed or filter. A lower `rate` makes a larger and heavier thing.
+  - If no recorded sound fits, make the sound with the Web Audio API behind the same `shot('<new name>') ||` pattern, and write a default in `notes.json` that says: this sound waits for a recording, with a text of one sentence for it. You cannot make a sound file: only a session in a terminal with the ElevenLabs MCP server can. Do not add a sound file by another way.
+  - Never remove the made sound behind a recorded one. It is the fallback.
 - `api.prefs` holds `sound`, `invertY` and `crosshair`. Obey `sound` and `invertY`.
 - The shell draws the crosshair in the middle of the view, directly after the canvas in the page. Do not draw a second one. Append each panel of the view after the canvas, so the panel covers the crosshair. A world that wants no crosshair needs a change to the shell.
 - The shell owns the start panel, the result panel and all text outside the 3D view. The view can put text on its own stage (class `hud`).

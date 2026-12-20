@@ -1,0 +1,259 @@
+{
+ "note": "The recorded sounds of the world. Each file snd-<name>-<take>.mp3 is a sound effect that ElevenLabs (model Sound Effects v3) made from the text in \"prompt\". \"level\" is the gain of the sound at its usual loudness. \"loop\" gives the two loop points in seconds. See sounds.js.",
+ "sounds": {
+  "foot": {
+   "takes": 3,
+   "level": 0.5,
+   "seconds": 2,
+   "prompt": "A single soft footstep of a leather boot on a dry stone floor, close and dry, no reverb, no other sound"
+  },
+  "paper": {
+   "takes": 2,
+   "level": 0.45,
+   "seconds": 1.5,
+   "prompt": "An old dry parchment page turns once, soft and close, a single slow page turn, no reverb, no other sound"
+  },
+  "stone_tone": {
+   "takes": 2,
+   "level": 0.8,
+   "seconds": 2.5,
+   "prompt": "A deep low resonant stone hum that swells and fades, like a huge stone bowl struck softly, dark and warm, one single note, no melody"
+  },
+  "rasp_loop": {
+   "takes": 2,
+   "level": 0.5,
+   "loop": [
+    0.1,
+    3.7
+   ],
+   "seconds": 4,
+   "prompt": "Heavy stone slowly scraping on stone, a continuous even grinding rasp, close and dry, no impacts"
+  },
+  "lid_tick": {
+   "takes": 2,
+   "level": 0.5,
+   "seconds": 0.5,
+   "prompt": "A single small soft tick of a pebble on stone, very short and dry, no reverb"
+  },
+  "dull": {
+   "takes": 2,
+   "level": 0.8,
+   "seconds": 1,
+   "prompt": "A single soft muffled low thump of heavy stone settling, short, deep and dry"
+  },
+  "grind": {
+   "takes": 2,
+   "level": 0.6,
+   "seconds": 6,
+   "prompt": "A massive stone slab slowly sinks into the floor of a stone room, heavy stone grinding on stone, deep rumble, continuous for the whole time, no impacts"
+  },
+  "clink": {
+   "takes": 2,
+   "level": 0.5,
+   "seconds": 1,
+   "prompt": "A small brass lantern is picked up by its wire handle, a short delicate metal clink and a little rattle of the handle, close"
+  },
+  "brass_knock": {
+   "takes": 2,
+   "level": 0.6,
+   "seconds": 1.5,
+   "prompt": "A brass tube knocks once against a stone wall far away down a deep shaft, a single dull metallic knock with a long dark echo"
+  },
+  "brass_click": {
+   "takes": 2,
+   "level": 0.4,
+   "seconds": 0.5,
+   "prompt": "A single small precise click of a brass instrument part, like a brass eyepiece that snaps into place, close and dry"
+  },
+  "brass_creak": {
+   "takes": 2,
+   "level": 0.3,
+   "seconds": 0.8,
+   "prompt": "A short quiet creak of a brass survey instrument that turns on its mount, metal on metal, subtle and close"
+  },
+  "wake": {
+   "takes": 2,
+   "level": 0.9,
+   "seconds": 3,
+   "prompt": "A deep ominous low drone that swells for two seconds and fades, ancient stone awakening, a slow dark throb, no melody, no voices"
+  },
+  "stone_step": {
+   "takes": 3,
+   "level": 1.3,
+   "seconds": 1,
+   "prompt": "A single very heavy stone footstep, a huge stone statue takes one step on a stone floor, a deep thud with a gritty crunch, short, no reverb"
+  },
+  "caught": {
+   "takes": 2,
+   "level": 1.4,
+   "seconds": 2,
+   "prompt": "A sudden deep heavy impact boom, a massive stone slams shut very close, dark, with a short low rumbling tail"
+  },
+  "grit_loop": {
+   "takes": 2,
+   "level": 0.4,
+   "loop": [
+    0.1,
+    2.7
+   ],
+   "seconds": 3,
+   "prompt": "Quiet gritty stone turning slowly, a stone head rotating on a stone neck, fine continuous grinding, subtle, no impacts"
+  },
+  "scrape": {
+   "takes": 2,
+   "level": 0.4,
+   "seconds": 0.7,
+   "prompt": "A brief stone scrape, a stone plate shifts a little under a foot, short and dry"
+  },
+  "clunk": {
+   "takes": 2,
+   "level": 1.2,
+   "seconds": 2,
+   "prompt": "A heavy stone plate drops and locks with one deep clunk, and then two iron bolts slide shut with two short metallic clacks"
+  },
+  "release": {
+   "takes": 2,
+   "level": 0.4,
+   "seconds": 2,
+   "prompt": "Two iron bolts draw back with two quiet clanks far away, and then a short stone scrape, distant and muffled"
+  },
+  "bar": {
+   "takes": 2,
+   "level": 1,
+   "seconds": 1.5,
+   "prompt": "A heavy wooden bar slides out of iron brackets with a short scrape of wood, and then drops with one heavy wooden clack"
+  },
+  "door_creak": {
+   "takes": 2,
+   "level": 0.6,
+   "seconds": 2,
+   "prompt": "An old heavy wooden door swings slowly open with one low creak of its hinges, in a stone passage"
+  },
+  "door_try": {
+   "takes": 2,
+   "level": 1,
+   "seconds": 1.5,
+   "prompt": "Someone pushes one time at a barred heavy wooden door: one dull wooden thump, the bar rattles in its iron brackets, and a short creak of wood"
+  },
+  "latch": {
+   "takes": 2,
+   "level": 0.6,
+   "seconds": 0.6,
+   "prompt": "A small metal latch clicks open, two quick crisp mechanical clicks, close and dry"
+  },
+  "clack": {
+   "takes": 2,
+   "level": 0.7,
+   "seconds": 0.6,
+   "prompt": "A single hollow clack of a stone mechanism with nothing behind it, short, empty and dry"
+  },
+  "chalk": {
+   "takes": 2,
+   "level": 0.3,
+   "seconds": 1.5,
+   "prompt": "Chalk draws three short strokes on a rough stone wall, dry and close, no squeak"
+  },
+  "coal_scratch": {
+   "takes": 2,
+   "level": 0.35,
+   "seconds": 1,
+   "prompt": "A piece of charcoal drags one rough stroke across a stone wall, one dry scratch, close"
+  },
+  "chisel": {
+   "takes": 2,
+   "level": 0.5,
+   "seconds": 0.7,
+   "prompt": "A single sharp tap of a chisel on stone, followed by a tiny scrape, close and dry"
+  },
+  "chalk_tick": {
+   "takes": 2,
+   "level": 0.5,
+   "seconds": 0.5,
+   "prompt": "A single short dry tick of a piece of chalk that taps on wood, close"
+  },
+  "steel": {
+   "takes": 2,
+   "level": 0.6,
+   "seconds": 0.7,
+   "prompt": "Flint and steel struck one time, a sharp short scrape with a spark, close and dry"
+  },
+  "rope_creak": {
+   "takes": 3,
+   "level": 0.5,
+   "seconds": 1,
+   "prompt": "A thick hemp rope creaks under tension as a hand pulls it one time, a short dry creak of fibre, close"
+  },
+  "far_thud": {
+   "takes": 2,
+   "level": 0.8,
+   "seconds": 2,
+   "prompt": "A soft heavy thud from far below at the bottom of a deep stone shaft, distant and muffled, with a long dark echo"
+  },
+  "stone_knock": {
+   "takes": 2,
+   "level": 0.7,
+   "seconds": 0.5,
+   "prompt": "A single knock of knuckles on a thick stone slab, dull, short and dry"
+  },
+  "hollow_tail": {
+   "takes": 2,
+   "level": 0.7,
+   "seconds": 2,
+   "prompt": "A low hollow resonance that fades away behind thick stone, a deep empty space answers a knock, one soft low note, no melody"
+  },
+  "fall": {
+   "takes": 2,
+   "level": 1.1,
+   "seconds": 1,
+   "prompt": "A person lands on wooden planks after a short drop, one heavy thump with a short creak of wood"
+  },
+  "hiss": {
+   "takes": 2,
+   "level": 0.5,
+   "seconds": 1,
+   "prompt": "A torch flame blown out by a gust of wind, one sharp short hiss and a puff"
+  },
+  "whoosh": {
+   "takes": 2,
+   "level": 0.6,
+   "seconds": 1,
+   "prompt": "The wick of an oil lantern catches fire, one soft small whoosh of a flame that starts"
+  },
+  "flutter_loop": {
+   "takes": 2,
+   "level": 0.35,
+   "loop": [
+    0.1,
+    2.7
+   ],
+   "seconds": 3,
+   "prompt": "A small lantern flame flutters and gutters in a draught, soft rapid fluttering of fire, continuous, no crackle of a large fire"
+  },
+  "hum_loop": {
+   "takes": 2,
+   "level": 0.35,
+   "loop": [
+    0.1,
+    7.7
+   ],
+   "seconds": 8,
+   "prompt": "A low steady wind moans through a stone gallery deep underground, a deep hum of a draught, continuous and even, no gusts, no whistle"
+  },
+  "leaves": {
+   "takes": 1,
+   "level": 0.3,
+   "seconds": 4,
+   "prompt": "A gentle wind through the leaves of trees outdoors, soft rustle, calm daylight, it rises and falls one time, no birds"
+  },
+  "breath_loop": {
+   "takes": 2,
+   "level": 0.45,
+   "loop": [
+    0.1,
+    3.7
+   ],
+   "seconds": 4,
+   "prompt": "A faint breath of air rises from a deep narrow hole in stone, a soft low airy whisper, continuous and even, no voice"
+  }
+ }
+}
