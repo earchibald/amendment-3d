@@ -61,7 +61,8 @@ A change can replace each part of the world, but not these points. If a change t
 - It calls `api.end({ reason, seconds, metres, ending })` one time when `S.over` gets a value.
 - It imports three.js from `/vendor/three.module.min.js` and its own files with `./`. No other import is possible: the page has a strict content security policy, and no network source is permitted.
 - Draw textures on a canvas and make sounds with the Web Audio API. Do not add image, sound or model files without a request.
-- `api.prefs` holds `sound` and `invertY`. Obey them.
+- `api.prefs` holds `sound`, `invertY` and `crosshair`. Obey `sound` and `invertY`.
+- The shell draws the crosshair in the middle of the view, directly after the canvas in the page. Do not draw a second one. Append each panel of the view after the canvas, so the panel covers the crosshair. A world that wants no crosshair needs a change to the shell.
 - The shell owns the start panel, the result panel and all text outside the 3D view. The view can put text on its own stage (class `hud`).
 
 ## How to implement a change

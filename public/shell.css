@@ -235,3 +235,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .restart-cover h2 { margin: 0; font-size: 20px; }
 .restart-cover p { margin: 0; }
 @media (max-width: 720px) { .ver { font-size: 11px; } }
+
+/* The crosshair: a dot with four short lines, light with a dark edge, so it shows on stone and on daylight. */
+.reticle { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none; opacity: .85;
+  background:
+    linear-gradient(#f4eee0, #f4eee0) 50% 0 / 2px 6px no-repeat, linear-gradient(#f4eee0, #f4eee0) 50% 100% / 2px 6px no-repeat,
+    linear-gradient(#f4eee0, #f4eee0) 0 50% / 6px 2px no-repeat, linear-gradient(#f4eee0, #f4eee0) 100% 50% / 6px 2px no-repeat;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+.reticle i { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #f4eee0; }
+.reticle[hidden] { display: none; }

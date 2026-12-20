@@ -14,7 +14,7 @@ import { Runs } from './runs.js';
 import { Chat } from './chat.js';
 import { Changes, options } from './changes.js';
 
-const PREFS = { sound: true, invertY: false };
+const PREFS = { sound: true, invertY: false, crosshair: true };
 
 export async function createApp(overrides = {}) {
   const cfg = { ...loadConfig(), ...overrides };

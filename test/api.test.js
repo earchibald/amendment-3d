@@ -273,8 +273,9 @@ test('a user who is not an administrator can queue a change but cannot build it 
   csrf = (await req('POST', '/api/v1/password', { current: 'guest', next: PW, again: PW })).csrf;
   assert.equal((await req('GET', '/api/v1/chat')).status, 403);
   assert.equal((await req('GET', '/api/v1/admin')).status, 403);
-  await req('PUT', '/api/v1/prefs', { invertY: true, sound: 'no' });
-  assert.deepEqual((await req('GET', '/api/v1/me')).user.prefs, { sound: true, invertY: true });
+  assert.equal((await req('GET', '/api/v1/me')).user.prefs.crosshair, true); // the crosshair is on until the user turns it off
+  await req('PUT', '/api/v1/prefs', { invertY: true, sound: 'no', crosshair: false });
+  assert.deepEqual((await req('GET', '/api/v1/me')).user.prefs, { sound: true, invertY: true, crosshair: false });
   const e = await run();
   assert.equal(e.run.number, 1);
   const q = await req('POST', `/api/v1/changes/${e.change.id}/propose`, { text: 'Add a window to the east wall.' });

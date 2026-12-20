@@ -165,6 +165,16 @@ const api = {
   setPref(k, v) { me.user.prefs[k] = v; put('/prefs', { [k]: v }); },
   end(summary) { endRun(summary); },
 };
+// The crosshair shows the exact middle of the view: the point that the adventurer looks at. The shell owns it, so each world has it.
+// It goes directly after the canvas of the view. Thus a panel of the world, which comes later in the page, covers it.
+const reticle = h('div', { class: 'reticle', 'aria-hidden': 'true', hidden: true }, h('i'));
+function placeReticle() {
+  const root = $('play-root'), canvas = root.querySelector('canvas');
+  if (canvas) canvas.after(reticle); else root.append(reticle);
+  showReticle();
+}
+function showReticle() { reticle.hidden = !(phase === 'running' && me && me.user.prefs.crosshair !== false); }
+
 async function mountView(world) {
   if (mounted === world) return true;
   if (mounted) { location.reload(); return new Promise(() => {}); } // another world: load its view on a clean page
@@ -173,6 +183,7 @@ async function mountView(world) {
     notes = await (await fetch(`/worlds/${world}/notes.json`, { credentials: 'same-origin' })).json();
     view = await mod.mount($('play-root'), api);
     mounted = world;
+    placeReticle();
     return true;
   } catch (err) {
     console.error(err);
@@ -197,6 +208,7 @@ function panel(...kids) {
 }
 function showStart() {
   phase = 'idle';
+  showReticle();
   const w = boot.active;
   panel(
     h('p', { class: 'eyebrow' }, `World ${w.world} · version ${w.version}`),
@@ -219,9 +231,11 @@ async function begin() {
   run = r.run; change = null; phase = 'running';
   $('overlay').hidden = true;
   view.start(run);
+  showReticle();
   strip();
 }
 async function endRun(summary) {
+  reticle.hidden = true;
   phase = 'over';
   const o = $('overlay');
   o.className = 'overlay out'; o.replaceChildren(); o.hidden = false; // the light of the outside
@@ -433,7 +447,7 @@ function connect() {
     if (tab === 'world') loadWorld();
   });
   on('notice', d => toast(d.text));
-  on('prefs', p => { me.user.prefs = p; if (view) view.prefs(p); });
+  on('prefs', p => { me.user.prefs = p; if (view) view.prefs(p); showReticle(); });
   on('world', d => {
     const newer = d.active !== mounted || d.reload;
     boot.active = { ...boot.active, world: d.active };
@@ -538,9 +552,10 @@ async function loadSettings() {
       h('button', { class: 'btn', type: 'button', onclick: async () => { await post('/logout'); location.reload(); } }, 'Sign out'))));
 
   // Preferences
-  const pref = (key, label, tip) => { const b = h('button', { class: 'btn', type: 'button', 'data-tip': tip, 'aria-pressed': String(me.user.prefs[key] === true), onclick: () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); api.setPref(key, on); if (view) view.prefs(me.user.prefs); } }, label); return b; };
+  const pref = (key, label, tip) => { const b = h('button', { class: 'btn', type: 'button', 'data-tip': tip, 'aria-pressed': String(me.user.prefs[key] === true), onclick: () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); api.setPref(key, on); if (view) view.prefs(me.user.prefs); showReticle(); } }, label); return b; };
   sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Preferences'), h('p', { class: 'sub' }, 'The server stores these for your account. They apply on each device.'),
-    h('div', { class: 'row' }, pref('sound', 'Sound', 'Footsteps and other sounds of the world.'), pref('invertY', 'Invert the mouse up and down', 'On: move the mouse up to look down.')),
+    h('div', { class: 'row' }, pref('sound', 'Sound', 'Footsteps and other sounds of the world.'), pref('invertY', 'Invert the mouse up and down', 'On: move the mouse up to look down.'),
+      pref('crosshair', 'Crosshair', 'A small mark in the middle of the view. It shows the exact point that you look at.')),
     h('p', { class: 'muted' }, 'A browser keeps sound off until you click or press a key in the page.')));
 
   if (A && A.ok) {
