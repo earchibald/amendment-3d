@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3783,4 +3783,84 @@ test('world 46: a small plate is under the lantern, and after the take it rises 
     return [same(T), JSON.stringify(got)];
   };
   assert.deepEqual(grab(W), grab(O));
+});
+
+test('world 47: the closed service door answers from the first room: F pushes it, the bar jumps, and the door does not open', async () => {
+  const W = await import('../worlds/47/core.js'), O = await import('../worlds/46/core.js');
+  const door = W.MAP.objects.find(o => o.id === 'door-try'), slab = W.MAP.solids.find(s => s.id === 'service-door'), bar = W.MAP.objects.find(o => o.id === 'service-bar');
+  // The object: at the middle of the west face of the door, in range from the floor of the first room only, within 1.5 m.
+  assert.deepEqual([door.use, door.prompt, door.range, door.within, door.shut, door.rattles], ['try', 'F: Try the door', 1.5, 'room', 'service-door', 'service-bar']);
+  assert.deepEqual([door.x, door.z], [slab.x0, (slab.z0 + slab.z1) / 2]);
+  assert.deepEqual([door.push, door.bar, door.time, door.dust], [0.015, 0.01, 0.25, { points: 8, fall: 0.4, fade: 0.6 }]);
+  assert.deepEqual(door.sound, { knock: { band: 180, seconds: 0.09 }, rattle: { after: 0.06, apart: 0.08, low: 1200, level: 0.5 }, creak: 0.15 });
+  // No other text changes: each other object, the torches, the entrance and the start are more than 1.5 m from the door, or behind a wall.
+  for (const o of W.MAP.objects) if (o.id !== door.id && !o.within && Math.hypot(o.x - door.x, o.z - door.z) <= 1.5 + (o.range || 0)) assert.fail(`${o.id} is near the door`);
+  assert.ok(Math.hypot(W.MAP.spawn.x - door.x, W.MAP.spawn.z - door.z) > 1.5);
+  // The map is that of world 46, with the door to try as one more object.
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'tallies', 'puzzle', 'actors', 'pits', 'footsteps', 'dying', 'gates', 'draught', 'plates', 'rests']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== door.id), O.MAP.objects);
+  const step = (S, input, n = 1) => { const got = []; for (let i = 0; i < n && !S.over; i++) { got.push(...W.step(S, input, DT)); assert.equal(W.audit(S), ''); } return got.filter(e => e.t === 'door-try'); };
+  // At the start of a run, no text shows. The adventurer walks east to the door: within 1.5 m, the text shows.
+  const S = W.create(6);
+  assert.deepEqual([S.push, S.near], [0, null]);
+  Object.assign(S, { x: 2.3, z: 1.5 });
+  step(S, {});
+  assert.equal(S.near, null, 'at 1.7 m, no text shows');
+  Object.assign(S, { x: 2.6, z: 1.5 });
+  step(S, {});
+  assert.deepEqual([S.near, W.promptOf(S, door)], ['door-try', 'F: Try the door']);
+  assert.deepEqual(W.pushOf(S, door), { part: 0, door: 0, bar: 0 });
+  // F pushes the door: one event. The door goes 0.015 m into its frame and comes back in 0.25 seconds, and the bar jumps 0.01 m in the same time.
+  const before = JSON.stringify({ ...S, push: 0, t: 0 });
+  assert.deepEqual(step(S, { use: true }), [{ t: 'door-try', id: 'door-try' }]);
+  const seen = [W.pushOf(S, door)];
+  for (let i = 0; i < 7; i++) { step(S, {}); seen.push(W.pushOf(S, door)); }
+  const most = Math.max(...seen.map(p => p.door)), jump = Math.max(...seen.map(p => p.bar));
+  assert.ok(most > 0.013 && most <= 0.015 + 1e-9 && jump > 0.0087 && jump <= 0.01 + 1e-9, `${most}, ${jump}`);
+  assert.ok(seen[0].part === 0 && seen[3].door > seen[1].door && seen[6].door < seen[3].door, 'the door goes out and comes back');
+  step(S, {});
+  assert.deepEqual([S.push, W.pushOf(S, door)], [0, { part: 0, door: 0, bar: 0 }]);
+  // The push changes no other value: the door stays closed, and the Listener sleeps.
+  assert.equal(JSON.stringify({ ...S, push: 0, t: 0 }), before);
+  assert.deepEqual([S.gates['service-door'], W.blocked(4.05, 1.5, 0.05, S)], [null, true]);
+  // No new push starts while the door moves: F in each moment gives one event each 0.25 seconds and a little more.
+  const many = step(S, { use: true }, 30);
+  assert.ok(many.length >= 3 && many.length <= 4, `${many.length} pushes in 1 second`);
+  // From the service passage, the door has no text for a try: the bar has its text there.
+  const P = atGalleryDoor(W, 'hand');
+  Object.assign(P, { x: 5.2, z: 1.5 });
+  step(P, {});
+  assert.deepEqual([P.near, W.promptOf(P, bar)], ['service-bar', 'F: Lift bar']);
+  // After the bar is lifted, the door has no text from either side: not while it swings, and not when it is open.
+  step(P, { use: true });
+  assert.ok(P.gates['service-door'] !== null);
+  step(P, {}, 60);
+  assert.equal(P.near, null);
+  Object.assign(P, { x: 2.8, z: 1.5 });
+  step(P, {}, 3);
+  assert.equal(P.near, null, 'the open door has no text from the room');
+  assert.deepEqual(step(P, { use: true }, 3), []);
+  // The try does not wake, hold or slow the Listener: it hunts as before while the adventurer tries the door with the back to it.
+  const hunt = C => {
+    const T = C.create(41), got = [];
+    Object.assign(T, { x: 2.8, z: 1.5 });
+    T.yaw = -Math.PI / 2;
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25, x: -3, z: -2 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 90 && !T.over; i++) got.push(...C.step(T, { use: i % 3 === 0 }, DT));
+    const U = { ...T, world: 0 }; delete U.push;
+    return [JSON.stringify(U), JSON.stringify(got.filter(e => e.t !== 'door-try' && e.t !== 'near' && e.t !== 'far'))];
+  };
+  const hw = hunt(W), ho = hunt(O);
+  assert.equal(JSON.parse(hw[0]).over, 'caught');
+  assert.deepEqual([JSON.stringify({ ...JSON.parse(hw[0]), near: null }), hw[1]], [JSON.stringify({ ...JSON.parse(ho[0]), near: null }), ho[1]]);
+  // A run with no try is the same as in world 46: the same inputs give the same state, apart from the new value, when F is not in use at the door.
+  const same = T => { const U = { ...T, world: 0 }; delete U.push; return JSON.stringify(U); };
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0 }, DT);
+    return same(T);
+  };
+  assert.equal(tour(W), tour(O));
 });

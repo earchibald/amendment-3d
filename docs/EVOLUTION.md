@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.46.0**
-- Current world: **46**
+- Current version: **0.47.0**
+- Current world: **47**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 46)
+## The world in force (world 47)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -89,7 +89,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W60 | Behind the doorway is the service passage: 1.2 m wide and 2.5 m high, of plain dark stone. It goes 7.3 m south, and then 9.2 m west. It has no lamp. | Change 18 |
 | W61 | At the west end of the passage is a wooden service door with two iron bands, 1.2 m wide and 2.1 m high. It is in the east wall of the first room, 1.5 m north of the south wall. A wooden bar lies across the door on the side of the passage. | Change 18 |
 | W62 | Within 1.5 m of the bar, in the passage, the text "F: Lift bar" shows. F slides the bar aside with a heavy clack, and the door swings open into the passage. It stays open until the run ends. Then the passage connects the gallery and the first room. | Change 18 |
-| W63 | From the first room, the closed wooden door shows in the east wall, south of the eye and the torch. It has no text and no use from that side. The Listener cannot go into the service passage. | Change 18 |
+| W63 | From the first room, the closed wooden door shows in the east wall, south of the eye and the torch. The adventurer cannot open it from that side. Since world 47 it has the text "F: Try the door" there (W186). The Listener cannot go into the service passage. | Change 18 |
 | W64 | A wooden stool stands at the north wall of the service passage, 3 m east of the service door: 0.3 m square, 0.4 m high, of pale wood. A white lump of chalk lies on it, and a pale smear of chalk dust is on the floor around it. They show with no lantern. The stool is solid. Since world 26, the adventurer can take the lump of chalk. | Change 19, improvement 5 |
 | W65 | Above the stool, the wall has a chalk map by Orla Venn: 2.6 m wide and 2 m high, with its centre 1.4 m above the floor. It shows only while the adventurer carries the lit lantern in the west part of the passage, within 5 m of its centre. It fades in over 0.5 seconds and fades out over 0.5 seconds. With no lit lantern, the wall is plain stone. | Change 19 |
 | W66 | The map is a plan of the rooms, with north up, at 0.1 m for each metre, with no words and no letters. White lines of an unsteady hand show each room and each passage, with gaps for the doorways. Signs: a square at the plate, an open eye in the north-west corner of the chamber, two squares for the pits, three wavy lines at the plug, and a short line across the service door. | Change 19 |
@@ -212,10 +212,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W183 | A small plate of the builders is under the lantern of Orla Venn in the Listening Chamber: a square of 0.4 m by 0.4 m, of the lighter stone of the plate in the first room. Its centre is directly below the lantern. While the lantern stands on it, its top is level with the floor, with a dark groove of 0.01 m around it. A closed eye of the builders is carved on it, 0.3 m wide. The base of the lantern hides its middle: the two corners of the eye and the groove show in the light of the lantern. The plate is not solid and makes no shadow. | Improvement 25 |
 | W184 | The take: at F, the plate starts to rise. It goes up 0.02 m in the 2 seconds before the Listener wakes. In the same time the lid of the carved eye lifts, as on a wall eye: an orange slit with a height of the progress times 60 % of the open eye, and a glow of the progress times 35 %. The progress is the time since the take divided by 2 seconds. The stone rasp of the wall eyes plays for these 2 seconds, from 300 Hz to 600 Hz, with no direction. | Improvement 25 |
 | W185 | At 2 seconds, the eye on the plate opens fully in 0.2 seconds and stays orange, with the glow of an open wall eye. This is the moment of the low tone and of the pale blue eye of the Listener. The plate stays up, and the eye stays open, to the end of the run. A step on it does nothing, and it has no text for F. No rule changes: the 2 seconds, the 0.25 seconds, the speed, the 0.8 m and the field of view are as before. The lantern still cannot go back. The slit and the open eye are not lamp-light for chalk. The world does not say in words who put the lantern there. | Improvement 25 |
+| W186 | The closed service door answers from the first room. While the adventurer is on the floor of the first room, within 1.5 m of the middle of the door, and the door is closed, the text "F: Try the door" shows. The distance is on the floor plan. F pushes the door: the door slab moves 0.015 m east, into its frame, and comes back, in 0.25 seconds together. The door does not open. The adventurer can try again as often as the player wants, but not while the door moves. | Improvement 26 |
+| W187 | The sound, with no direction: one dull knock of wood, at the level of the hollow clack of a wrong pedestal. 0.06 seconds later, the bar rattles in its two iron brackets on the far side: two short clinks of iron, 0.08 seconds apart, behind a low filter, at 50 % of the level of the knock. Then a short, quiet creak of wood. At each try, eight pale dust points fall 0.4 m from the top edge of the door and fade in 0.6 seconds. The view does not shake. On the side of the passage, the bar jumps 0.01 m in its brackets and comes back in the same 0.25 seconds. | Improvement 26 |
+| W188 | After the bar is lifted (W62), the door is open, and it has no text from either side. The text "F: Lift bar" in the passage is as before. No rule changes: the try does not open the door, and it does not wake, call, hold or slow the Listener. A look at the door can take the eye of the Listener off the screen, as each look does. A run with no try is the same as in world 46. | Improvement 26 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 46)
+## Defaults (world 47)
 
 | No. | Default |
 |-----|---------|
@@ -249,7 +252,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 46 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 47 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -523,8 +526,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D302 | The plate is a thin block of the lighter stone, with the weak cool light of a dark room, so it does not glow in the chamber. The groove is a black square below its edge. The eye on it has the three pictures of a wall eye. At the waking, the slit grows to the full height in 0.1 seconds, and then the open eye shows. The small lamp of the open eye has 60 % of the lamp of a wall eye, because the eye is 0.3 m wide and not 0.5 m. It makes no shadow. |
 | D303 | The reviewers saw three tensions. A light lantern holds this plate, but the adventurer is too light for the large plate of the first room: the world does not say why. A look down at the plate takes the eye of the Listener off the screen. And an orange eye is here the sign that the Listener is free, while the orange eye on the large plate is the sign that it is held. One reading, not canon: an orange eye on a plate means that the plate did its work. |
 | D304 | The plate stays up also while the large plate holds the Listener and after it let the Listener go. The rasp is the one rasp of the walls and the plates: the largest progress sets the filter. |
+| D305 | The source of world 47 is Improvement 26 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The text "F: Try the door" is from that text. |
+| D306 | The door to try is one more object of the map (`door-try`), with the new use "try". The state has one new value: the time of the push that is left (`push`). The event "door-try" comes at each push. The function `pushOf` gives the motion of the door and of the bar, as one half of a sine wave. |
+| D307 | The knock is noise of 0.09 seconds through a band filter at 180 Hz. Its level number is more than that of the clack, because a band filter at 180 Hz lets less sound through. Each clink is noise of 0.05 seconds below 1200 Hz. The creak is 0.15 seconds below 260 Hz and starts 0.2 seconds after the knock. The ear must judge the levels. |
+| D308 | The dust points are pale and get weaker in a bright view, as the stone chips of the tallies. They start along the top edge of the door, 0.02 m in front of it, on the side of the first room. After the torches died, the door still has its text and its answer. |
+| D309 | With the Listener free in the first room after the lowering, the service door is open, so it has no text then. The try is a thing of the time before the bar is lifted. |
 
-## Known properties (world 46)
+## Known properties (world 47)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 46.
+- A test checks the object: it is at the middle of the west face of the door, and no other object without a floor rule is within its range.
+- At 1.7 m from the door, no text shows. At 1.4 m, the text "F: Try the door" shows.
+- F gives one event "door-try". In the next 0.25 seconds, the door goes out to more than 0.013 m and comes back to 0, and the bar goes to more than 0.0087 m and back.
+- The push changes no other value of the state. The door stays closed and solid.
+- F in each moment for 1 second gives 3 or 4 pushes: no push starts while the door moves.
+- From the service passage, the bar has its text and the door has none. After the bar is lifted, the door has no text from the room, and F there gives no event.
+- An adventurer who tries the door with the back to a free Listener is caught, with the same state and events as in world 46.
+- A run with no try gives the same state as in world 46, apart from the value `push`: a walk of 900 steps.
+- No check looked at the door or heard the sound: the small motion, the dust at the top edge, the knock, the rattle and the creak. A test in Node has no canvas and no sound.
+
+The properties below are from world 46.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 45.
 - A test checks the place: the plate is at the place of the lantern, in the middle of the north wall of the chamber, 0.5 m from the wall. The eye (0.3 m) is wider than the base of the lantern (0.2 m) and narrower than the plate (0.4 m).
@@ -922,6 +943,7 @@ The properties below are from world 17.
 | Improvement 23 | - | (no player) | The source is Improvement 23 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the carved eye on the plate of the first room begin to open as the Listener comes near it. The progress is (2.5 m minus the distance) divided by 2 m, only while the Listener is awake and the plate can still lock, from the two places only, with no new state. A slit of orange shows between the lids, as on a wall eye, at 60 % of the height and 35 % of the glow, and it follows the progress up and down. The stone rasp plays while the Listener walks, and the soft tick plays when the progress falls back to 0. At the lock, the eye opens fully in 0.2 seconds and stays orange. After the release it is closed. The step of the adventurer gives the scrape only. No rule changes. This row is a short form of the text. | 44 |
 | Improvement 24 | - | (no player) | The source is Improvement 24 of the autonomous improvement: an idea of Hermes, which 3 advisors ranked first with no names. Let the shadow of Orla Venn pass one time across the theodolite glass after the read of her last sheet. She stays unseen. With the lantern below and the sheet read, 1.5 seconds after the look opens, a soft dark band enters at the right end of the strip and crosses to the left end in 2.5 seconds. It moves only while the look is open, and it comes one time in a run. It is one fifth of the picture wide, a little wider at the foot, and each thing below it has 35 % of its brightness. The ring and the dust do not change. 0.3 seconds after its middle is at the middle of the strip, one soft step plays, at half the level of a step at the bore. No other thing changes. This row is a short form of the text. | 45 |
 | Improvement 25 | - | (no player) | The source is Improvement 25 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Put a small plate of the builders under the lantern of Orla Venn in the Listening Chamber: 0.4 m square, level with the floor, with a groove of 0.01 m and a carved closed eye of 0.3 m. At the take, the plate rises 0.02 m in the 2 seconds before the Listener wakes, the lid of the eye lifts as on a wall eye, and the stone rasp plays. At 2 seconds the eye opens fully in 0.2 seconds and stays orange, and the plate stays up to the end of the run. It is not solid and has no text. No rule changes. The lantern was the weight that held the Listener asleep. This row is a short form of the text. | 46 |
+| Improvement 26 | - | (no player) | The source is Improvement 26 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the closed service door answer from the first room. On the floor of the first room, within 1.5 m of the middle of the closed door, the text "F: Try the door" shows. F pushes the door: it moves 0.015 m into its frame and back in 0.25 seconds. A dull knock of wood plays, then two clinks of the bar in its iron brackets, then a short creak. Eight dust points fall from the top edge. The bar jumps 0.01 m on the far side. The door does not open. After the bar is lifted, the door has no text. One new event, "door-try", and no new state apart from the time of the push. This row is a short form of the text. | 47 |
 
 ## Technical changes
 
@@ -1011,3 +1033,4 @@ The properties below are from world 17.
 | 0.44.0 | 44 | 1.7.0 | 2026-12-20 | Improvement 23 of the autonomous improvement (an idea of Claude): the carved eye on the plate begins to open as the Listener comes near, with the stone rasp, and it is fully open while the plate holds the Listener. |
 | 0.45.0 | 45 | 1.7.0 | 2026-12-20 | Improvement 24 of the autonomous improvement (an idea of Hermes): after the read of the last sheet, a soft dark band crosses the strip of the theodolite glass one time, with one soft step. The glass does not show her. |
 | 0.46.0 | 46 | 1.7.0 | 2026-12-20 | Improvement 25 of the autonomous improvement (an idea of Claude): a small plate of the builders under the lantern of Orla Venn. After the take it rises, and the lid of its carved eye lifts with a stone rasp, in the 2 seconds before the Listener wakes. |
+| 0.47.0 | 47 | 1.7.0 | 2026-12-20 | Improvement 26 of the autonomous improvement (an idea of Claude): the closed service door answers from the first room. "F: Try the door" pushes it, the bar rattles on the far side, and the door does not open. |

@@ -17,6 +17,7 @@ sources:
   - { id: notes41, resource: amendment-3d/worlds/41/notes.json }
   - { id: notes42, resource: amendment-3d/worlds/42/notes.json }
   - { id: notes44, resource: amendment-3d/worlds/44/notes.json }
+  - { id: notes47, resource: amendment-3d/worlds/47/notes.json }
 canon_since: world 1
 ---
 
@@ -54,7 +55,8 @@ canon_since: world 1
 | The carved eye on the plate begins to open as the Listener comes near it. From 2.5 m to 0.5 m between the two centres, a slit of orange grows between the lids, with a stone rasp while the Listener walks. When the Listener goes away, the lid sinks, and it shuts with a soft tick. The eye does this only while the Listener is awake and the plate can still lock.[^notes44] | world 44 |
 | While the plate holds the Listener, the eye on the plate is fully open and orange, as an open wall eye. It is the second plan of the chalk drawing of Orla Venn: the open eye is in the square. After the plate lets the Listener go, the eye is closed for the rest of the run.[^notes44] | world 44 |
 | The plate does not answer to the adventurer: a step on it gives the scrape only, and no lid.[^notes44] | world 44 |
-| A wooden door with two iron bands is in the east wall, 1.5 m north of the south wall, south of the eye and the torch. From the room, it is closed, and it has no text and no use.[^notes20] | world 20 |
+| A wooden door with two iron bands is in the east wall, 1.5 m north of the south wall, south of the eye and the torch. From the room, it is closed, and the adventurer cannot open it.[^notes20] | world 20 |
+| Since world 47 the closed door answers from the room. Within 1.5 m, the text "F: Try the door" shows. F pushes the door: it gives 0.015 m and comes back, with a dull knock of wood, the rattle of a bar in iron brackets on the far side, a short creak, and dust that falls from its top edge. The door does not open. Thus the room says with no words that a bar holds the door on the other side.[^notes47] | world 47 |
 | The door is the south service door of the survey sheet. A bar holds it on the other side. The adventurer opens it from the service passage, which comes from [the Survey Gallery](/lore/the-survey-gallery.md). Then it stays open until the run ends.[^notes20] | world 20 |
 
 The paces of the journal agree with the room: 8 from east to west, 6 from south to north. Thus one pace of Orla Venn is 1 m.
@@ -88,6 +90,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - The dark passage is darker than the room and has no light of its own. A change that puts a light there must say where the light comes from.
 - Each run starts with the three eyes closed, the slab up and the plate up. The room does not remember a run.
 - The adventurer cannot lock the plate. Only the Listener is heavy enough.
+- The service door does not open from this room. A try gives the knock and the rattle of the bar. Only the bar in the service passage opens it, and then the door has no text.
 - The eye on the plate answers to the Listener only. It is open while the plate holds the Listener, and it is orange, as an eye of the room. It is a band and not the answer: it shows how near the Listener is to the plate, and not where to stand.
 - Each run starts with the two torches alight. They die only after the lowering, at the low tone, and they stay dead to the end of that run. The room with dead torches is dim, not black, and it is not "the dark" of the Draught Room rules.
 - The tally of the threshold starts each run with one stroke, and the count of the adventurer is the second. The world does not show who cuts. A change that gives the tally more strokes at the start must say who came in.
@@ -98,6 +101,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 [^notes41]: `worlds/41/notes.json`, features W162 to W166 and defaults D270 to D276.
 [^notes42]: `worlds/42/notes.json`, features W167 to W170 and defaults D277 to D282. The source is Improvement 21 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes44]: `worlds/44/notes.json`, features W176 to W179 and defaults D289 to D294. The source is Improvement 23 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
+[^notes47]: `worlds/47/notes.json`, features W186 to W188 and defaults D305 to D309. The source is Improvement 26 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes15]: `worlds/15/notes.json`, feature W2 and defaults D3 and D79 to D85.
 [^notes20]: `worlds/20/notes.json`, features W61 to W63 and defaults D118, D119 and D123.
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.

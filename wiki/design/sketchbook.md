@@ -119,6 +119,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The eye on the plate begins to open as the Listener comes near, and it is open while the plate holds it. | The plate gave no sign before the lock: the player turned the back and hoped. Now the player can look down at the plate and read how near the Listener is. The open eye agrees with her chalk drawing. | 44 |
 | A shadow passes the lamp in the glass, one time, after the last sheet, with one soft step. | She stays unseen: light and shadow are the reveal. It pays for the full chain of a run: the lowering, the last sheet, and one more look. It is an idea of Hermes. | 45 |
 | A small plate under the lantern that rises at the take, with the lid and the rasp of a wall eye. | The 2 seconds before the waking were silent and had no cause in the world. Now the player sees and hears them, and sees why the Listener wakes: the lantern was the weight. | 46 |
+| The closed service door answers a try: a knock, the rattle of the bar on the far side, and dust. | It is the first door that a new player walks to, and it was silent. Now it says with no words that a bar holds it, and the survey sheet later names that bar. | 47 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -198,6 +199,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A shadow in the glass with the form of a person. | The text says: no figure, no face. The band is a shape of light only. | Not built (45) |
 | A shadow that comes again at each look. | The text says one time in a run. A thing that comes one time stays in the memory. | Not built (45) |
 | A way to put the lantern back on its plate, so that the Listener sleeps again. | The text says that the lantern still cannot go back (D26). The idea is free for a later change. | Not built (46) |
+| A closed door with no text and no answer. | Silence is the worst answer. The door has a text and a refusal now. | 20 to 46, changed in 47 |
+| A sound of the knock that the Listener hears. | The text says that the try does not wake or call the Listener. The idea is free for a later change. | Not built (47) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

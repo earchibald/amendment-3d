@@ -56,6 +56,7 @@ sources:
 | Hiss | The draught blows the lantern out | High noise of 0.4 s, above 3200 Hz | world 16 |
 | Hiss, soft | A torch of the first room dies, two times, 0.7 s apart | The hiss of the lantern at 50 % of its level (0.14), with no direction | world 42 |
 | Whoosh | A torch lights the lantern | Soft noise of 0.7 s that grows and goes | world 16 |
+| Knock and rattle | The adventurer tries the closed service door from the first room | A dull knock of wood: white noise of 0.09 s through a band filter at 180 Hz. After 0.06 s, two clinks of iron, 0.08 s apart: noise of 0.05 s below 1200 Hz, at 50 % of the knock. Then a quiet creak of 0.15 s below 260 Hz. No direction | world 47 |
 | Bar and door | The adventurer lifts the bar of the service door | A scrape of wood of 0.3 s, a heavy clack at 300 Hz, and a low creak of 0.9 s while the door swings | world 20 |
 | Chalk | The chalk map shows for the first time in a run | Three short strokes of dry noise in 0.6 s, below 3200 Hz, quiet (level 0.07) | world 21 |
 | Steel | The adventurer strikes the flint in the camp | One sharp scrape of high noise of 0.11 s, below 5200 Hz. Two scrapes, 0.14 s apart, when the lantern lights; the whoosh follows after 0.3 s | world 23 |
@@ -113,7 +114,7 @@ Only the stone step of the Listener has a direction (world 38). Each other sound
 
 - The rooms are quiet. A sound is an answer to an action or a sign of danger.
 - A danger has a sound before it hits: the wake tone comes 2 seconds after the take, and each step of the Listener has a sound. Since world 43, the draught has the flutter of the flame before it blows the lantern out.
-- A refused action has an answer too: the dull sound, the clack, the lower tick of the wall (world 39).
+- A refused action has an answer too: the dull sound, the clack, the lower tick of the wall (world 39), the knock and the rattle of the barred door (world 47).
 - An action that takes time has a sound while it goes on: the rasp of the lid in the 1.5 seconds of a look (world 39).
 - Sounds in a row can rise: the three stone tones go up, so the player hears progress.
 - A far thing is quiet and low. A near thing is louder.

@@ -50,6 +50,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Lower the lantern | The ring, after the sheet, with the lit lantern in the hand (world 27) |
 | F: Add a stroke | The small lump of coal below the tally in the camp, after the read of the note in coal (world 34) |
 | F: Look through the glass | The theodolite on the survey table, at its east end (world 33) |
+| F: Try the door | The closed service door, from the floor of the first room, within 1.5 m (world 47). The door does not open: the text is for an action that the world refuses with an answer |
 | F: Listen | The listening bore in the Listening Chamber, while the Listener is more than 1 m from it (world 36) |
 | F: Stop listening | The same bore, while the adventurer listens (world 36) |
 | F: Unroll the sheet | The rolled sheet on the curb, before its first read (world 29). After it, the text is "F: Read" |
