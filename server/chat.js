@@ -127,9 +127,14 @@ export class Chat {
   }
   status(userId) {
     const c = this.current;
-    return { busy: !!c, job: c ? { id: c.id, kind: c.kind, write: c.write, mine: c.userId === userId } : null, queued: this.queue.length, hasSession: !!(this.main(userId) || {}).claude_session, session: (this.main(userId) || {}).name || null };
+    return { busy: !!c, job: c ? { id: c.id, kind: c.kind, write: c.write, mine: c.userId === userId, session: c.session.name } : null, queued: this.queue.length, hasSession: !!(this.main(userId) || {}).claude_session, session: (this.main(userId) || {}).name || null };
   }
   newConversation(userId) { this.reset(userId, null); }
+  // Each state of a job goes to the event stream of its user, for each session: queued, running, and then done, failed or stopped.
+  // "node tools/session.js watch" reads these events. The events of the Chat tab (chat.*) are for the main session only.
+  tell(job, state, more = {}) {
+    this.hub.send(job.userId, 'job', { id: job.id, kind: job.kind, session: job.session.name, main: !!job.session.main, write: !!job.write, state, at: Date.now(), ...more });
+  }
 
   // Adds a job. "write" permits file changes. Resolves when the job ends.
   // "session" is a row of the register. With no session, the job is in the main session of the user.
@@ -142,7 +147,9 @@ export class Chat {
     const row = session || this.main(userId), other = !row.main;
     const id = Number(this.db.prepare('INSERT INTO jobs (user_id, kind, state, change_id, input, created_at, session) VALUES (?, ?, ?, ?, ?, ?, ?)').run(userId, kind, 'queued', changeId, text, Date.now(), other ? row.name : null).lastInsertRowid);
     if (show) this.post(userId, kind === 'chat' ? 'user' : 'system', show, { job: id, write, ...(via ? { via } : {}) }, null, row);
-    const done = new Promise(ok => { this.queue.push({ id, userId, kind, text, write, session: row, done: ok }); this.pump(); });
+    const job = { id, userId, kind, text, write, session: row };
+    this.tell(job, 'queued');
+    const done = new Promise(ok => { job.done = ok; this.queue.push(job); this.pump(); });
     return { id, done };
   }
   stop(userId) {
@@ -185,6 +192,7 @@ export class Chat {
       if (result.state !== 'done') this.post(job.userId, 'system', result.state === 'stopped' ? 'The job was stopped.' : `Claude Code did not finish: ${result.error}`, { job: job.id }, null, job.session);
       this.db.prepare('UPDATE agent_sessions SET last_at = ? WHERE id = ?').run(Date.now(), job.session.id);
       this.hub.send(job.userId, 'chat.status', this.status(job.userId));
+      this.tell(job, result.state, { text: result.text.slice(0, 20000), ...(result.error ? { error: result.error } : {}), cost: result.cost });
       job.done(result);
       this.pump();
     });
@@ -207,6 +215,8 @@ export class Chat {
     this.db.prepare("UPDATE jobs SET state = 'running', started_at = ? WHERE id = ?").run(Date.now(), job.id);
     audit(this.db, job.userId, `job.${job.kind}`, `job ${job.id}, write=${job.write}`);
     this.hub.send(job.userId, 'chat.status', this.status(job.userId));
+    // A second start of the same job (a new conversation after a lost one) gives no second event.
+    if (mayResume) this.tell(job, 'running');
     return new Promise(done => {
       const out = { state: 'failed', text: '', error: '', tools: [], cost: null };
       let child;
@@ -230,6 +240,7 @@ export class Chat {
             const note = `${b.name}${what ? ': ' + what : ''}`;
             out.tools.push(note);
             say('chat.tool', { job: job.id, note });
+            this.hub.send(job.userId, 'job.tool', { id: job.id, session: row.name, note, at: Date.now() });
           }
         } else if (j.type === 'result') {
           out.text = typeof j.result === 'string' ? j.result : live;

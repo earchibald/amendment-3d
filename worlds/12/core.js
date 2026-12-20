@@ -2,7 +2,7 @@
 // It has no DOM and no renderer. The browser view and the gate (tools/check.js, in Node) import it.
 // Units: metres and seconds. x goes east, z goes south, y goes up. A yaw of 0 looks north (to -z). A larger yaw turns left.
 export const WORLD = 12;
-export const VERSION = '0.12.0';
+export const VERSION = '0.12.1';
 
 // "quarter" is the time in seconds that a quarter turn (90 degrees) needs.
 export const PLAYER = { radius: 0.3, height: 1.8, eye: 1.6, speed: 3.2, run: 5.2, turn: 2.4, quarter: 0.2 };

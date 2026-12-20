@@ -500,3 +500,49 @@ test('each world has a short change text from the version history; a bad documen
   assert.match(b.worlds.find(w => w.world === 1).change, /^The first room/);
   assert.ok(b.worlds.every(w => w.change && w.change.length <= 300));
 });
+
+test('the event stream gives each state of a job, and "tools/session.js watch" prints it', async () => {
+  const { spawn } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const k = await req('POST', '/api/v1/admin/keys', { name: 'watcher' });
+  const auth = { Authorization: `Bearer ${k.key}`, 'Content-Type': 'application/json' };
+  const api = async (method, p, body) => { const r = await fetch(base + p, { method, headers: auth, body: method === 'GET' ? undefined : JSON.stringify(body || {}) }); return { ...(await r.json()), status: r.status }; };
+  // The stream needs a sign-in or a key.
+  assert.equal((await fetch(base + '/api/v1/events')).status, 401);
+  // The tool reads the stream with the key. It ends after one job with "--once".
+  const tool = fileURLToPath(new URL('../tools/session.js', import.meta.url));
+  const watch = (...args) => {
+    const child = spawn(process.execPath, [tool, 'watch', ...args], { env: { ...process.env, A3D_API_KEY: k.key, A3D_URL: base }, stdio: ['ignore', 'pipe', 'pipe'] });
+    const w = { out: '', child };
+    child.stdout.on('data', d => { w.out += d; });
+    child.stderr.on('data', d => { w.out += d; });
+    w.code = new Promise(ok => child.on('close', ok));
+    return w;
+  };
+  const made = await api('POST', '/api/v1/agent-sessions', { label: 'watched' });
+  const other = made.session.name;
+  const all = watch('--once', '--tools'), one = watch(other, '--once'), main = watch('main', '--once');
+  await until(() => [all, one, main].every(w => /Connected to .*No job runs now\./.test(w.out)));
+  assert.doesNotMatch(all.out, new RegExp(k.key));
+  // A job of the main session: the watch of all sessions and the watch of the main session end with code 0. The watch of the other session waits.
+  const a = await api('POST', '/api/v1/agent-sessions/implementor-tester/messages', { text: 'Say a word.' });
+  assert.equal(await all.code, 0);
+  assert.equal(await main.code, 0);
+  for (const state of ['queued', 'running', 'done']) assert.match(all.out, new RegExp(`Job ${a.job} \\(chat, implementor-tester\\) is ${state}\\.`));
+  assert.match(all.out, /Done\. No file changed\./);
+  assert.doesNotMatch(one.out, /Job /);
+  // A job of the other session that fails: its watch ends with code 2 and shows the state.
+  fs.writeFileSync(failFile, '1');
+  try {
+    const b = await api('POST', `/api/v1/agent-sessions/${other}/messages`, { text: 'Fail now.', write: true });
+    assert.equal(await one.code, 2);
+    assert.match(one.out, new RegExp(`Job ${b.job} \\(chat, ${other}, with file changes\\) is failed\\. I could not do it\\.`));
+  } finally { fs.rmSync(failFile, { force: true }); }
+  // The first event of the stream has the state of the jobs. A wrong key gets no stream.
+  const res = await fetch(base + '/api/v1/events', { headers: auth });
+  const first = new TextDecoder().decode((await res.body.getReader().read()).value);
+  assert.equal(JSON.parse(first.match(/^data: (.*)$/m)[1]).chat.busy, false);
+  await res.body.cancel().catch(() => {});
+  assert.equal((await fetch(base + '/api/v1/events', { headers: { Authorization: 'Bearer a3k_wrong' } })).status, 401);
+  await api('DELETE', `/api/v1/agent-sessions/${other}`);
+});

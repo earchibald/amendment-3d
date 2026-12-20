@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.12.0**
+- Current version: **0.12.1**
 - Current world: **12**
 
 ## Version scheme
@@ -219,6 +219,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | T7 | The sessions of the implementor have fixed names and a register on the server. The conversation of the Chat tab is `implementor-<user>`. An orchestrator session (Claude Code in a terminal, with an API key) makes more sessions, sends a message to a session by its name and reads the answer: `tools/session.js`. Claude Code gets the same name with the prefix `a3d-`. A message from an orchestrator to the main session shows in the Chat tab with a mark. | 0.8.1 |
 | T8 | The top bar has a world selector. It shows the active world. An administrator opens a list of the installed worlds and activates one. When the active world is not the newest, a second button goes to the newest world; its tooltip tells what that world brought. The text comes from the field `change` of the manifest, else from the first row of the world in the version history. `GET /api/v1/bootstrap` gives the list `worlds`. Issue 4. | 0.9.1 |
 | T9 | Input telemetry: the shell records the input, the dt and the events of each step of a run, and sends them in parts to the server (migration 003, `public/telemetry.js`). Worlds 8 and 9 call `api.telemetry.step()`; an earlier world gives no record. `tools/replay.js` plays a run again in Node, compares it with the record and prints an analysis. Only an administrator reads the records, also with an API key. A record holds no data about the device. One record is 4 MB at most. Issue 5. | 0.9.2 |
+| T10 | Job events: the event stream (`GET /api/v1/events`) gives the event `job` for each state of a job of each session (queued, running, done, failed, stopped), and the event `job.tool` for each tool call. The first event, `hello`, has the state of the jobs. The stream works with an API key. `node tools/session.js watch [name] [--once] [--tools]` prints the events, and `--once` ends with the next job. | 0.12.1 |
 
 ## Version history
 
@@ -246,3 +247,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.10.0 | 10 | 1.4.0 | 2026-12-19 | Change 11: Q turns 90 degrees to the left. E turns 90 degrees to the right when no text for E shows. |
 | 0.11.0 | 11 | 1.4.0 | 2026-12-19 | Owner request: F is the new key for "use". E always turns 90 degrees to the right. |
 | 0.12.0 | 12 | 1.4.0 | 2026-12-19 | Change 12: the pressure plate that locks the Listener, the east slab and passage, and the Draught Room with its pits, shelf, pedestals, latch and door to the dark. |
+| 0.12.1 | 12 | 1.5.0 | 2026-12-19 | T10: job events in the event stream, and the command `watch` of `tools/session.js`. |

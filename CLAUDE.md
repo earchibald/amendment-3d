@@ -134,6 +134,8 @@ node tools/session.js new <label>                        # make implementor-<use
 node tools/session.js send <name> "<message>"            # send, wait for the job, print the answer. "main" is the main session.
 node tools/session.js send <name> --write --file <path>  # permit file changes; the message comes from a file
 node tools/session.js log <name> [count]                 # the last messages
+node tools/session.js watch [name] [--tools]             # print each job event of all sessions, or of one session, until Ctrl+C
+node tools/session.js watch [name] --once                # the same, but end with the next job: code 0 for "done", code 2 for each other state
 node tools/session.js reset <name>                       # a new conversation in the session
 node tools/session.js rm <name>                          # remove a session that is not the main one
 ```
@@ -142,6 +144,7 @@ node tools/session.js rm <name>                          # remove a session that
 - One job runs at a time for all sessions, because they share one working copy. A message can wait in the queue. `.job.lock` exists while a job runs.
 - Without `--write`, the implementor can only read. Give `--write` only for a message that asks for a change.
 - A message to the main session shows in the Chat tab, with the name of the key. The messages of the other sessions show in `log` only.
+- `watch` reads the event stream of the server (`GET /api/v1/events`), which also works with an API key. The event `job` gives each state of a job: queued, running, and then done, failed or stopped. The last one has the answer. The event `job.tool` gives each tool call. `watch` also prints each change of state of a change in the queue and each activation of a world. To wait for a job that runs now, use `watch --once`. Do not poll `.job.lock` in a loop.
 
 ## The input record of a run, and a replay
 
