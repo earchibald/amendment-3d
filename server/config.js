@@ -33,7 +33,7 @@ const defaults = {
     cmd: 'claude',
     readTools: 'Read,Glob,Grep',
     writeTools: 'Read,Glob,Grep,Edit,Write,Bash',
-    allowed: ['Read', 'Glob', 'Grep', 'Edit', 'Write', 'Bash(node tools/check.js:*)', 'Bash(node tools/ask.js:*)', 'Bash(node --check:*)', 'Bash(node --test:*)', 'Bash(npm test:*)', 'Bash(npm run check:*)', 'Bash(git status:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)', 'Bash(mkdir:*)', 'Bash(cp -r worlds/:*)', 'Bash(cp -R worlds/:*)'],
+    allowed: ['Read', 'Glob', 'Grep', 'Edit', 'Write', 'Bash(node tools/check.js:*)', 'Bash(node tools/ask.js:*)', 'Bash(python3 wiki/tools/reindex.py:*)', 'Bash(node --check:*)', 'Bash(node --test:*)', 'Bash(npm test:*)', 'Bash(npm run check:*)', 'Bash(git status:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)', 'Bash(mkdir:*)', 'Bash(cp -r worlds/:*)', 'Bash(cp -R worlds/:*)'],
     timeoutMin: 45,
   },
   agentTimeoutSec: 120,

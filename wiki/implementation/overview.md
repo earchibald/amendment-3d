@@ -1,0 +1,56 @@
+---
+type: Implementation
+title: How Amendment 3D is built
+description: The parts of the game, the path of a change from a run to a new world, and where the exact rules are.
+tags: [implementation, architecture]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T04:20:00Z }
+sources:
+  - { id: guide, resource: amendment-3d/CLAUDE.md }
+  - { id: evolution, resource: amendment-3d/docs/EVOLUTION.md }
+  - { id: readme, resource: amendment-3d/README.md }
+---
+
+# Parts
+
+| Part | Path | Content |
+|---|---|---|
+| Stable core | `server/` | A Node web service with no npm dependencies: accounts, storage in SQLite, runs, advisors, the chat bridge, the change procedure.[^guide] |
+| Stable shell | `public/` | The page in the browser: sign-in and the tabs Play, World, Settings and Chat.[^guide] |
+| Worlds | `worlds/<n>/` | One directory for each world: `manifest.json`, `core.js` (pure simulation), `view.js` (three.js view), `notes.json`.[^guide] |
+| Gate | `tools/check.js` | A headless check. A bot must leave through the entrance, and 200 random walks must cause no fault.[^guide] |
+| Record | `docs/EVOLUTION.md` | Each world, each default and each version.[^evolution] |
+| Wiki | `wiki/` | This bundle. |
+
+# The path of a change
+
+1. A player ends a run. The server opens one draft for one change.
+2. The player writes a text, or asks the advisors. Each advisor gives one suggestion. The player can use it, change it or ignore it.
+3. The change goes into the queue. Claude Code, the implementor, builds it as a new world directory.
+4. The gate checks the new world. Only a world that passes becomes the active world.
+5. Each earlier world stays. The administrator can go back to it.
+
+# Fixed points
+
+1. First person. W, A, S and D move the adventurer.
+2. The world has an entrance. The run ends when the adventurer goes out through it, with no winner and no loser.
+3. The adventurer can always get to the entrance.[^guide]
+
+# Worlds so far
+
+| World | Version | Title | What it added |
+|---|---|---|---|
+| 1 | 0.1.0 | The first room | The stone room, the entrance, two torches. |
+| 2 | 0.2.0 | The journal of Orla Venn | The lectern, the journal, the reading panel, the start line. |
+| 3 | 0.3.x | The compass | The first instrument of the head-up display. |
+
+`docs/EVOLUTION.md` is the authority for this table.[^evolution]
+
+# Related
+
+- [What a change can do](/implementation/what-a-change-can-do.md)
+- [Amendment](/experiments/amendment.md), the sibling that gave the design of the core.
+
+[^guide]: `CLAUDE.md` of the repository.
+[^evolution]: `docs/EVOLUTION.md`.
+[^readme]: `README.md`.

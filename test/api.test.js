@@ -177,6 +177,10 @@ test('the advisors give suggestions; an answer with no proposal is a failure, no
   assert.match(prompt, /W1: /);
   assert.match(prompt, /Something that makes a sound\./);
   assert.match(prompt, /The entrance must stay/);
+  // The advisor also gets the digest of the wiki, with no markdown link in it.
+  assert.match(prompt, /Background from the wiki of the project/);
+  assert.match(prompt, /The canon in six lines/);
+  assert.doesNotMatch(prompt, /\]\(\//);
   // The user cannot use a failed suggestion. The text of a used suggestion comes from the server.
   assert.equal((await req('POST', `/api/v1/changes/${id}/use`, { index: a.suggestions.items.indexOf(bad) })).status, 409);
   const u = await req('POST', `/api/v1/changes/${id}/use`, { index: a.suggestions.items.indexOf(good) });

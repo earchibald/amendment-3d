@@ -23,6 +23,7 @@ Write all prose in the style of ASD-STE100 Simplified Technical English: one ide
 | `tools/admin.js` | Admin commands for a Claude Code session in a terminal. It uses an API key. | Rare |
 | `test/` | Tests for the world, auth and API | With each change |
 | `docs/EVOLUTION.md` | The versioned record of the world. The World tab shows it. | Each change |
+| `wiki/` | A knowledge bundle (Open Knowledge Format): the lore, implementation notes, and the design lessons from the owner's other games. `wiki/README.md` gives its rules. | Lore: each change to the world |
 | `data/` | Database, backups, local config. Not in git. Do not read or change it. | Never by you |
 | `.job.lock` | It exists while the server runs a Claude Code job. Not in git. | By the server only |
 
@@ -65,7 +66,7 @@ A change can replace each part of the world, but not these points. If a change t
 
 ## How to implement a change
 
-1. Read the change text. Read `docs/EVOLUTION.md` and the active world. Run `git status` and `git log -3` first: another session can have work in this copy.
+1. Read the change text. Read `docs/EVOLUTION.md` and the active world. Read `wiki/lore/` and `wiki/advisor-brief.md`: the lore is the canon of the world, and a change must agree with it. Run `git status` and `git log -3` first: another session can have work in this copy.
 2. Decide the type:
    - **Change to the world** (the usual type: something new to see, hear, do or find; a changed room; a changed default): it needs a new world.
    - **Change to the shell or the server** (tabs, accounts, settings, the change procedure): see the next section. No new world.
@@ -74,9 +75,10 @@ A change can replace each part of the world, but not these points. If a change t
 5. Change `core.js` and `view.js`. Keep the contracts and the fixed points. Keep what the earlier changes added, unless this change removes it.
 6. Update `notes.json`: add or change a feature (`W` numbers) for each thing that a player can find, add or change defaults (`D` numbers) for each gap that you had to fill, and update `summary` and `controls`. The advisors read this file, so it must tell the truth about the world.
 7. Update `docs/EVOLUTION.md`: the current version and world, the table of the world in force, the defaults, the known properties (from the check), a row in the change log and a row in the version history.
-8. Run `node tools/check.js <n+1>`. It must print `ok: true`. Then run `npm test`.
-9. Commit with a message of the form `World <n+1> (<version>): <short title>`. Do not push.
-10. Do not activate the world yourself. The server runs the gate and activates the world after you end.
+8. Update the wiki when the change adds, answers or changes lore. Change the pages in `wiki/lore/` (a fact is canon only when a built world shows it; name the world), and the two parts "The canon in six lines" and "The game in six lines" of `wiki/advisor-brief.md`. The server puts that brief in the prompt of each advisor, so it must be true and short. Update `wiki/implementation/` when the building blocks change. Add a line to `wiki/log.md`, and run `python3 wiki/tools/reindex.py`. It must print `OK`. Do not change `wiki/experiments/`, `wiki/references/` or `wiki/topics/`.
+9. Run `node tools/check.js <n+1>`. It must print `ok: true`. Then run `npm test`.
+10. Commit with a message of the form `World <n+1> (<version>): <short title>`. Do not push.
+11. Do not activate the world yourself. The server runs the gate and activates the world after you end.
 
 If the change text permits two readings, select the smaller change, implement it, and say which reading you used. If you cannot implement it without a decision from the player, change nothing and ask in your answer.
 

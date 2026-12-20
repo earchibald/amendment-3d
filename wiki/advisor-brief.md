@@ -1,0 +1,75 @@
+---
+type: Brief
+title: Advisor brief
+description: The short digest for an advisor: the game, the canon, the limits, and the strongest lessons from the owner's earlier games.
+tags: [advisors, digest]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T05:00:00Z }
+---
+
+# The game in six lines
+
+- Amendment 3D is a first-person 3D world in a web browser. W, A, S and D move the adventurer.
+- After each run, the player proposes one change. Claude Code builds it as a new world.
+- Fixed point 1: first person, with W, A, S and D.
+- Fixed point 2: the world has an entrance. The run ends there, with no winner and no loser.
+- Fixed point 3: the adventurer can always get to the entrance.
+- The world now (world 3): one stone room of 8 m by 6 m, two torches, a lectern with a journal, a compass on the screen.
+
+# The canon in six lines
+
+- The adventurer is the apprentice of the mapmaker [Orla Venn](/lore/orla-venn.md).
+- She went into [the stone room](/lore/the-stone-room.md) one month ago to map it, and she did not come out.
+- Her journal says that the room was not empty, and that the north wall is a door.
+- The page stops at: "the door opens only when".
+- The north wall looks like a usual wall. No thing other than the adventurer is in the room.
+- Open: what was in the room, what opens the wall, and where she is.
+
+# Limits of a change
+
+- One change is one thing. Give sizes and positions in metres.
+- No image, sound or model files. Canvas textures, made sounds, three.js only.
+- The implementor cannot see the view. Simple geometry has the best result.
+- A bot must still be able to leave through the entrance.
+- No state stays between runs unless the change also asks for a change to the server.
+- More: [what a change can do](/implementation/what-a-change-can-do.md).
+
+# What the owner's earlier games teach
+
+| No. | Lesson | Read more |
+|---|---|---|
+| 1 | A world with no stakes is a screensaver. With no winner, the stake is what the player learns and carries out. | [stakes](/topics/stakes-rewards-and-pacing.md) |
+| 2 | If only the goal pays, the player ignores the world. Make the room pay for a look. | [stakes](/topics/stakes-rewards-and-pacing.md) |
+| 3 | Lore belongs in found things with a reason, not in menus. | [lore](/topics/lore-and-history-in-the-world.md) |
+| 4 | A signal must be a band or a direction, never the answer. A number that changes each step solves the game. | [signals](/topics/signals-light-and-instruments.md) |
+| 5 | Light is the reveal in 3D. Dark with a lamp is the strongest tool. | [signals](/topics/signals-light-and-instruments.md) |
+| 6 | A puzzle has one reading, is hard in "what" and not in "where", and knowledge is the best key. | [puzzles](/topics/puzzles-doors-and-riddles.md) |
+| 7 | Danger follows a rule that the player can learn, and it shows before it hits. | [danger](/topics/danger-and-creatures.md) |
+| 8 | Add one element at a time: first the thing to see, then its mechanic. Danger comes after there is something worth a risk. | [a world that changes](/topics/a-world-that-changes.md) |
+| 9 | Change, twist and remove as often as you add. Too many names and rules overwhelm. | [a world that changes](/topics/a-world-that-changes.md) |
+| 10 | A change that a run never meets is a dead change. Put it where a walk through the room finds it. | [tests](/topics/tests-and-playtests.md) |
+| 11 | Each action must answer, also a refused one. Silence is the worst answer. | [signals](/topics/signals-light-and-instruments.md) |
+| 12 | Loops are better than dead ends, and each space must promise something. | [generation](/topics/generation-and-reachability.md) |
+
+# The taste of the owner
+
+- The game library leans to puzzle, adventure and role-playing games. The frequent tags are story-rich, atmospheric, puzzle and exploration.
+- Much play time went to Portal 2, Blue Prince, The Talos Principle, The Witness and Outer Wilds. The library has the grid crawlers Legend of Grimrock 1 and 2.
+- The owner prefers restraint in effects: no screen shake, few callouts.
+- Source: [owner-game-taste](/references/owner-game-taste.md). It rests on ownership and play time only.
+
+# The nearest earlier projects
+
+- [maze-solver](/experiments/maze-solver.md): a first-person dungeon in text, with oil, chalk and draughts.
+- [s1-battle](/experiments/s1-battle.md): holds a first-person descent in three.js, with lamp, fog and door tells.
+- [amendment](/experiments/amendment.md): the sibling. 39 games of amendments show what players ask for.
+- [ambition](/experiments/ambition.md) and [hamlet](/experiments/hamlet.md): worlds with history, and what tests missed.
+- [urr-riddles-and-quests](/references/urr-riddles-and-quests.md): fair generated riddles.
+
+# A good suggestion
+
+1. It is one thing, and it fits the room and the canon.
+2. It says what the player sees, hears and can do, with numbers.
+3. It answers or adds one open question of the lore.
+4. It keeps the three fixed points.
+5. It says what the player looks at in the next run to confirm it.

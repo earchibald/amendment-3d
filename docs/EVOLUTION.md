@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.3.1**
+- Current version: **0.3.2**
 - Current world: **3**
 
 ## Version scheme
@@ -77,6 +77,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | No. | Change | Version |
 |-----|--------|---------|
 | T1 | A job of the implementor can ask an advisor for text through the server: the route `POST /api/v1/job/ask`, the tool `tools/ask.js`, and a token for each job. The implementor had no permission to run `agy` (change 1, default D9). | 0.3.1 |
+| T2 | The wiki in `wiki/`: lore, implementation notes, and the design lessons from the owner's other games. Each advisor gets `wiki/advisor-brief.md` in its prompt. The implementor keeps the lore pages current. | 0.3.2 |
 
 ## Version history
 
@@ -86,3 +87,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.2.0 | 2 | 1.0.0 | 2026-12-19 | Change 1: the lectern, the field journal of Orla Venn, the reading panel and the start line. |
 | 0.3.0 | 3 | 1.0.0 | 2026-12-19 | Change 2: the compass, the first instrument of the HUD. |
 | 0.3.1 | 3 | 1.1.0 | 2026-12-19 | T1: a job can ask an advisor for text. A server does not remove the job lock of another server. |
+| 0.3.2 | 3 | 1.1.0 | 2026-12-19 | T2: the wiki, and the advisor brief in each suggestion prompt. |
