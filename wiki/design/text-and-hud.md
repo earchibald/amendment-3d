@@ -47,6 +47,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Open the tube | The brass tube on the curb, before the first read of the note (world 25) and of the sheet (world 26). After it, the text is "F: Read" |
 | F: Take the chalk | The lump of chalk on the stool in the service passage (world 26) |
 | F: Send the chalk down | The tube, after the note, with the chalk in the hand (world 26) |
+| F: Lower the lantern | The ring, after the sheet, with the lit lantern in the hand (world 27) |
 | F: Go into the dark | An undefined area. World 24 has none, so this text is not in the world now |
 
 # The parchment panel
@@ -93,7 +94,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 4. Do not put a number that changes each step on the screen. A signal is a band or a direction, never the answer.
 5. Do not add a text when a visual hint can do the work: see [Taste of the owner](/design/taste.md).
 6. The words of Orla Venn that are in a world are final. A new text of hers comes from the change text of the player, or from an advisor through `tools/ask.js`.
-7. An ending can have one more line for a thing that the player did in the run. The line is a text of the game, it is one short sentence, and it does not name a winner: "You carry word from Orla Venn." (world 25). A stronger line replaces a weaker one, and the end screen has one such line at most: "You carry word and a map from Orla Venn." (world 26).
+7. An ending can have one more line for a thing that the player did in the run. The line is a text of the game, it is one short sentence, and it does not name a winner: "You carry word from Orla Venn." (world 25). A stronger line replaces a weaker one, and the end screen has one such line at most: "You carry word and a map from Orla Venn." (world 26). One short sentence can follow that line for a second thing that the player did: "She has her light again." (world 27).
 8. The journal text on the lectern is still a temporary text (default D9). Antigravity must write the final text.
 
 [^view18]: `worlds/18/view.js`, the start of `mount`: the compass, the prompt, the panel and `fillPanel`.

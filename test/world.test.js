@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2086,4 +2086,137 @@ test('world 26: the adventurer reads the note, fetches the chalk, sends it down,
   assert.deepEqual(take('open', 'send'), [{ t: 'open', id: 'tube' }]);
   run(B, { use: true }); run(B, {});
   assert.deepEqual([B.reading, B.near, W.promptOf(B, tube)], [null, 'tube', 'F: Send the chalk down']);
+});
+
+test('world 27: the tally in the shaft, the lowering and the line of the end screen have the numbers of the text, and a run with no lowering is as in world 26', async () => {
+  const W = await import('../worlds/27/core.js'), O = await import('../worlds/26/core.js');
+  const shaft = W.MAP.shafts[0], K = shaft.cuts, rows = W.cutRows(shaft), rope = W.MAP.objects.find(o => o.id === 'rope');
+  // The cuts: on the north face, strokes of 0.08 m, four strokes 0.03 m apart and a fifth across, 7 groups in a row, rows 0.15 m apart from 1.2 m down to 6 m.
+  assert.deepEqual([K.face, K.high, K.gap, K.group, K.groups, K.rows, K.top, K.to], ['north', 0.08, 0.03, 5, 7, 0.15, 1.2, 6]);
+  assert.deepEqual(rows[0], { depth: 1.2, full: 3, loose: 4 }, 'the top row has three groups, and then four strokes with no fifth across');
+  assert.equal(rows.length, 32);
+  rows.slice(1).forEach((r, n) => assert.deepEqual([r.full, r.loose, +(r.depth - rows[n].depth).toFixed(4)], [7, 0, 0.15]));
+  const last = rows[rows.length - 1];
+  assert.ok(last.depth + K.high <= K.to && last.depth + K.rows + K.high > K.to && K.to <= shaft.down);
+  // A row is in the middle of the face and not wider than the face.
+  const span = (K.groups - 1) * K.pitch + (K.group - 2) * K.gap;
+  assert.deepEqual([K.pitch, +span.toFixed(2)], [0.2, 1.29]);
+  assert.ok(span < shaft.x1 - shaft.x0);
+  // The lowering: 0.15 m north of the south face, 0.5 m/s, a stop of 4 seconds at 5.5 m, out of view in 2 seconds, and a weak light that stays.
+  assert.deepEqual([rope.lowers, rope.after, rope.lower, rope.off, rope.speed, rope.stop, rope.hold, rope.sink], ['lantern', 'map', 'F: Lower the lantern', 0.15, 0.5, 5.5, 4, 2]);
+  assert.deepEqual(rope.glow, { depth: 6, reach: 6, part: 0.25 });
+  assert.ok(rope.out > shaft.down && rope.stop < shaft.down);
+  assert.equal(W.MAP.objects.find(o => o.id === 'lantern').carry, 5);
+  // The end screen: the sentence follows the line with the map, and only for an adventurer who lowered the lantern.
+  const base = O.ENDINGS.exit.text, A = W.create(1), B = W.create(1), X = W.create(1);
+  Object.assign(A.flags, { word: true, map: true });
+  Object.assign(B.flags, { word: true, map: true, lowered: true });
+  X.flags.lowered = true;
+  assert.equal(W.endingOf(A, 'exit').text, base + ' You carry word and a map from Orla Venn.');
+  assert.equal(W.endingOf(B, 'exit').text, base + ' You carry word and a map from Orla Venn. She has her light again.');
+  assert.equal(W.endingOf(X, 'exit').text, base);
+  assert.deepEqual(W.endingOf(B, 'caught'), O.ENDINGS.caught);
+  // The map is that of world 26, apart from the cuts and the new values of the rope.
+  assert.deepEqual(W.MAP.floors, O.MAP.floors);
+  assert.deepEqual(W.MAP.solids, O.MAP.solids);
+  assert.deepEqual(W.MAP.texts, O.MAP.texts);
+  assert.deepEqual({ ...shaft, cuts: undefined }, { ...O.MAP.shafts[0], cuts: undefined });
+  const old = O.MAP.objects.find(o => o.id === 'rope');
+  for (const k of Object.keys(old)) assert.deepEqual(rope[k], old[k]);
+  // A run with no lowering is the same as in world 26: the same inputs give the same state, apart from the new value of the lamp.
+  const same = S => JSON.stringify({ ...S, world: 0, lamp: { lit: S.lamp.lit, strike: S.lamp.strike } });
+  const walk = C => {
+    const S = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(S, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return same(S);
+  };
+  assert.equal(walk(W), walk(O));
+  const pulls = C => {
+    const S = atGalleryDoor(C, 'hand');
+    Object.assign(S, { x: 27.3, z: -16.1 });
+    const use = new Set([5, 20, 400, 420, 440, 460, 500, 520, 700, 715, 1000]);
+    for (let i = 0; i < 1300; i++) C.step(S, { use: use.has(i) }, DT);
+    assert.equal(C.audit(S), '');
+    return same(S);
+  };
+  assert.equal(pulls(W), pulls(O));
+  assert.match(pulls(W), /"word":true/);
+});
+
+test('world 27: the lantern goes down the shaft, the rope jerks two times, a weak light stays, and the adventurer walks out with no lamp', async () => {
+  const W = await import('../worlds/27/core.js');
+  const { run, go, take, WAY_OUT } = w5(W);
+  const rope = W.MAP.objects.find(o => o.id === 'rope');
+  const secs = s => Math.round(s / DT), KINDS = ['lower', 'lamp-stop', 'answer', 'lamp-gone', 'catch', 'pull', 'pull-end', 'tube-up'];
+  // The adventurer at the ring, after the sheet: the tube came up two times, and the chalk went down. Each of these steps has its own test in world 26.
+  const ready = () => {
+    const S = atGalleryDoor(W, 'hand');
+    Object.assign(S, { x: 27.3, z: -16.1 });
+    Object.assign(S.rope, { tube: 'up', load: 2, cargo: 'chalk', hauls: 4 });
+    Object.assign(S.flags, { word: true, map: true, sent: true });
+    assert.equal(W.audit(S), '');
+    run(S, {});
+    return S;
+  };
+  // Without the sheet, or with an unlit lantern, the ring has the text of the pull.
+  const N = ready(); N.flags.map = false; N.rope.load = 1; N.rope.cargo = null;
+  assert.equal(W.promptOf(N, rope), 'F: Pull the rope');
+  const U = ready(); U.lamp.lit = false;
+  assert.equal(W.promptOf(U, rope), 'F: Pull the rope');
+  // With the sheet and the lit lantern, the text is "F: Lower the lantern". F puts the lantern on the rope.
+  // The adventurer stands to the west of the ring: the ring is in range there, and the tube is not.
+  const S = ready();
+  Object.assign(S, { x: 26.2, z: -16.1 });
+  run(S, {});
+  assert.deepEqual([S.near, W.promptOf(S, rope)], ['rope', 'F: Lower the lantern']);
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take(...KINDS), [{ t: 'lower', id: 'rope', object: 'lantern' }]);
+  assert.deepEqual([S.carried.includes('lantern'), S.lamp.lit, S.lamp.down.phase, S.near, S.flags.lowered], [false, true, 'going', null, true]);
+  // It goes down at 0.5 m/s to 5.5 m: 11 seconds. While it moves, the ring has no text, and F does nothing.
+  const seen = [];
+  let depth = 0;
+  for (let i = 1; i <= secs(20) && S.lamp.down.phase !== 'gone'; i++) {
+    run(S, { use: i % 45 === 0 });
+    assert.equal(S.near, null, 'the ring has no text while the lantern moves');
+    assert.ok(S.lamp.down.depth >= depth - 1e-9 && S.lamp.down.depth - depth <= 1.1 * DT + 1e-9, 'the lantern goes down and does not jump');
+    depth = S.lamp.down.depth;
+    if (S.lamp.down.phase !== 'gone') assert.equal(S.lamp.lit, true);
+    for (const e of take(...KINDS)) seen.push([i, e.t]);
+  }
+  assert.deepEqual(seen.map(e => e[1]), ['lamp-stop', 'answer', 'answer', 'lamp-gone']);
+  assert.ok(Math.abs(seen[0][0] - secs(11)) <= 2, `the stop comes at step ${seen[0][0]}`);
+  assert.ok(Math.abs(seen[1][0] - seen[0][0] - secs(4)) <= 2 && Math.abs(seen[2][0] - seen[1][0] - secs(0.5)) <= 1 && Math.abs(seen[3][0] - seen[2][0] - secs(2)) <= 2);
+  // The lantern is gone and not lit. No tube comes. The ring has the text of the pull again, and two pulls get two jerks.
+  assert.deepEqual([S.lamp.down.phase, S.lamp.lit, S.rope.tube, S.rope.load, S.carried.includes('lantern')], ['gone', false, 'up', 2, false]);
+  assert.ok(S.lamp.down.depth > W.MAP.shafts[0].down);
+  run(S, {}, 2);
+  assert.deepEqual([S.near, W.promptOf(S, rope)], ['rope', 'F: Pull the rope']);
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true }); take();
+  const again = [];
+  for (let i = 0; i < secs(10); i++) { run(S, {}); for (const e of take(...KINDS)) again.push(e.t); }
+  assert.deepEqual(again, ['pull-end', 'answer', 'answer']);
+  // The walk back with no lamp: no chalk shows, and the flint has the text for a strike with no lantern.
+  for (const [x, z] of [[27.3, -9.8], [24.5, -9.8], [23.8, -10.3]]) go(S, x, z);
+  assert.equal(W.promptOf(S, W.MAP.objects.find(o => o.id === 'flint')), 'F: Strike the flint');
+  for (const t of W.MAP.texts) if (t.lamp) assert.equal(W.chalkShown(S, t), false);
+  for (const [x, z] of [[24.3, -9.1], [21.5, -9.1], [21.2, -9.8], [17.2, -9.8], [16.2, -8.9], [13.4, -8.9], [13.4, -9.8], [10, -9.8]]) go(S, x, z);
+  // The Draught Room is the dark at each place, so the coal shows the pits. The shelf has no text.
+  assert.equal(S.dark, true);
+  // The way of the chalk marks goes around the middle pedestal and between the pits.
+  for (const [x, z] of [[9.6, -9.8], [9.6, -10.6], [8, -10.6], [8, -9.8], [5.6, -9.8]]) go(S, x, z);
+  assert.deepEqual([S.dark, S.near, S.pit], [true, null, null]);
+  // In the Listening Chamber, the first place of the lantern is empty: no text shows there.
+  go(S, 0, -9.8); go(S, 0, -10.6);
+  assert.deepEqual([S.near, S.dark], [null, false]);
+  for (const [x, z] of WAY_OUT) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.ok(W.endingOf(S, S.over).text.endsWith('You carry word and a map from Orla Venn. She has her light again.'));
+  // The Draught Room is the dark from the moment that the lantern is on the rope, also while the lantern is lit on its way down.
+  const D = ready();
+  run(D, { use: true });
+  Object.assign(D, { x: 10, z: -9.8 });
+  run(D, {});
+  assert.deepEqual([D.lamp.lit, D.lamp.down.phase, D.dark], [true, 'going', true]);
 });

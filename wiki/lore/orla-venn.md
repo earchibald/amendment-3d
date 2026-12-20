@@ -107,6 +107,8 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 - The sheet is her second map in a world. It shows a round room north of the foot of the shaft, twelve eyes in a ring with one open, and her bedroll in the middle. It has no words apart from "O.V."
 - Four straight strokes beside the open eye are not from her hand.
 - An adventurer who read the sheet and leaves through the entrance carries her word and a map.
+- Since world 27, the adventurer can lower her lit lantern to her on the rope, after the sheet. The rope jerks two times when the lantern is at the foot. The lantern does not come back, and the end screen says: "She has her light again."
+- The light of the lantern shows a tally of straight cuts in the shaft. Its top row ends in the four strokes of her sheet. It is not from her hand.
 
 # Open questions
 
@@ -134,6 +136,7 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 | Where is Orla Venn, and is she alive? | Her note says: alive, at the foot of the shaft. The rope is frayed, and she cannot come up. | 25 |
 | Who answers the rope? | Orla Venn. | 25 |
 | Why does the tally stop at 26? | She made 26 sleeps above, and then she went down. | 25 |
+| Where do the four straight strokes of her sheet come from? | From a tally that is cut into the north face of the shaft: its top row ends in four strokes. The world does not say who cut it. | 27 |
 | What does she map below? | A round room north of the foot of the shaft, with twelve eyes in a ring. One eye is open. Her bedroll is in the middle. | 26 |
 | What is at the end of that way? | The Shaft Head: a shaft, and her rope into it. Her chalk there shows the rope, two strokes and an open eye. Two pulls on the rope get two jerks from below. | 24 |
 

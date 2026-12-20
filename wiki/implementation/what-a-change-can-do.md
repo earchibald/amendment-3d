@@ -33,7 +33,7 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 26)
+# Building blocks that exist (world 27)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -56,7 +56,8 @@ sources:
 | Thing that comes later | `objects`, with `from`, `fresh`, `flag` and `again` | An object that is not in the world until the rope brings it up. Until the first read it wins over each other object in range. The first read sets a flag of the run, and the text changes to `again` (world 25). With `takes`, `send` and `second`, the adventurer sends a carried thing down in it: the event `send`, a wait, the jerks, the hauls, and a second page (`pageOf`, world 26). |
 | Page of a panel | `pageOf(S, o)` | The title and the text that the panel shows. A page can have a small drawing below the text (`sketch`), or it can be one drawing with no text (`sheet`). The view draws each on a canvas (world 26). |
 | Second thing to carry | `objects`, with the use `take` | The lump of chalk. A carried thing with no model shows nothing in the hand. A thing that went down in the tube is gone (`S.rope.cargo`, world 26). |
-| Shaft | `shafts` | A square hole in the floor and in the roof of a floor, with stone sides and a black end, and dust that rises. Solids of the map close it (world 24). |
+| Shaft | `shafts` | A square hole in the floor and in the roof of a floor, with stone sides and a black end, and dust that rises. Solids of the map close it (world 24). With `cuts`, one face has a tally of straight cuts that takes light from lamps only (`cutRows`, world 27). |
+| Thing that goes down on the rope | `objects` with `lowers`, and `S.lamp.down` | After a flag of the run, F at the rope puts the carried lit lantern on it. The state has its depth and its phase: going, hold, answer, sink, gone. Its light moves with it, and a weak light stays. The lantern is gone for the run (the events `lower`, `lamp-stop` and `lamp-gone`, world 27). |
 | Thing to strike | `objects`, with the use `strike` | The flint. Its text depends on the hand (`promptOf`): with the unlit lantern, F lights it after the time of the sparks; with no lantern, F gives sparks and a flash in the view. With the lit lantern, it is not in range (world 23). |
 | Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core5] |
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core5] |

@@ -10,7 +10,7 @@ sources:
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 ---
 
-![The floor plan of world 26](/design/images/floor-plan.svg)
+![The floor plan of world 27](/design/images/floor-plan.svg)
 
 # Units and directions
 
@@ -97,6 +97,7 @@ sources:
 | Shaft | A hole of 1.6 m by 1.6 m, with a curb of 0.3 m by 0.5 m around it, 0.9 m from each wall (world 24) |
 | Ring and rope | A ring of 0.12 m in the top of the curb, and a rope of 0.03 m (world 24) |
 | Chalk drawing of the rope | 0.5 m by 0.9 m, with its centre 1.4 m above the floor (world 24) |
+| Tally in the shaft | Strokes of 0.08 m, 0.03 m apart, in groups of five; 7 groups in a row with a pitch of 0.2 m; 32 rows, 0.15 m apart, from 1.2 m to 6 m below the floor (world 27) |
 | Brass map tube | 0.3 m long and 0.05 m thick, with a cap at each end, on the south curb. Its west end is 0.2 m east of the ring (world 25) |
 | Tally | 0.95 m wide, strokes of 0.12 m, with its centre 1.3 m above the floor (world 22) |
 

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 720 560" font-family="Georgia, 'Times New Roman', serif">
-  <title>The floor plan of world 26</title>
-  <desc>A wireframe from the numbers of MAP in worlds/26/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
+  <title>The floor plan of world 27</title>
+  <desc>A wireframe from the numbers of MAP in worlds/27/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
   <rect y="-90" width="720" height="560" fill="#1c1a18"/>
-  <text x="14" y="-62" fill="#ece7dc" font-size="15">The floor plan of world 26 (1 square = 1 m, north is up)</text>
+  <text x="14" y="-62" fill="#ece7dc" font-size="15">The floor plan of world 27 (1 square = 1 m, north is up)</text>
   <!-- The group has metres: x from -4.3 to 29.6, z from -20.1 to 6.5. The grid is drawn for the part of the worlds up to 23. -->
   <g transform="translate(110,330) scale(20)">
     <g stroke="#2e2b28" stroke-width="0.02">

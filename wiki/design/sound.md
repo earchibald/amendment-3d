@@ -57,6 +57,7 @@ sources:
 | Brass knock | The rope goes tight, and each haul | Three short tones (540, 812 and 1290 Hz) behind a filter at 1400 Hz, for 0.45 s: brass on stone, far below. The level goes up with each haul | world 25 |
 | Tick | The adventurer takes the chalk from the stool | One dry noise of 0.05 s below 2400 Hz: chalk on wood | world 26 |
 | Send | The tube goes down with the chalk | The clink of the ring, and then the creak about each 0.4 s for 3 s, while the rope runs | world 26 |
+| Lowering | The lantern goes on the rope and down the shaft | The metal sound of the lantern and the creak, and then the creak each 0.4 s for 11 s. The two jerks have the sounds of an answer | world 27 |
 | Paper, at the tube | The panel of the note opens | The paper sound of the journal | world 25 |
 | Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
 

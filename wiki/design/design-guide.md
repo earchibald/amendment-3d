@@ -58,7 +58,7 @@ The images are in `wiki/design/images/`. Image files are permitted in that direc
 | [line-art-chalk.svg](/design/images/line-art-chalk.svg) | The chalk words, the chalk signs and the floor marks. |
 | [line-art-carving-and-coal.svg](/design/images/line-art-carving-and-coal.svg) | The draught lines on the plug, a vein and a seam of coal. |
 | [palette.svg](/design/images/palette.svg) | Each colour as a swatch. |
-| [floor-plan.svg](/design/images/floor-plan.svg) | A wireframe of the rooms, the service passage, the stair, the camp and the Shaft Head of world 26. |
+| [floor-plan.svg](/design/images/floor-plan.svg) | A wireframe of the rooms, the service passage, the stair, the camp and the Shaft Head of world 27. |
 | [hud-wireframe.svg](/design/images/hud-wireframe.svg) | A wireframe of the view during a run. |
 
 Each image is an SVG file that a session wrote by hand from the numbers of the code. No image is a picture of the 3D view. No session that wrote this guide saw the 3D view.

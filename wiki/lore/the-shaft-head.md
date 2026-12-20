@@ -10,6 +10,7 @@ sources:
   - { id: core24, resource: amendment-3d/worlds/24/core.js }
   - { id: notes25, resource: amendment-3d/worlds/25/notes.json }
   - { id: notes26, resource: amendment-3d/worlds/26/notes.json }
+  - { id: notes27, resource: amendment-3d/worlds/27/notes.json }
 canon_since: world 24
 ---
 
@@ -62,6 +63,17 @@ canon_since: world 24
 - An adventurer who read the sheet and leaves through the entrance gets the line "You carry word and a map from Orla Venn." It replaces the line of the note.
 - No world has built the round room. It is on the sheet only.
 
+## The lantern goes down, and the tally in the shaft
+
+- Since world 27, a tally is cut into the north face of the shaft, below the floor. It is in the style of the builders: dark cuts with a light edge, each exactly straight.[^notes27]
+- A group is four strokes with a fifth across them. A row has 7 groups. The rows go from 1.2 m below the floor down to 6 m: 32 rows. The top row is not full: three groups, and then four strokes with no fifth across. These are the four strokes of her sheet.[^notes27]
+- The face takes light from lamps only. With no lamp it is black, so the adventurer does not see the tally from the curb.
+- After the first read of the sheet, with the lit lantern in the hand, the text at the ring is "F: Lower the lantern". The lantern goes down on the rope, and its light shows the rows one after the other.[^notes27]
+- At 5.5 m below the floor the lantern stops for 4 seconds. Then the rope jerks two times, as an answer, and the lantern goes down and out of view. A weak warm light stays in the shaft to the end of the run.[^notes27]
+- The lantern does not come back. The adventurer walks out with no lamp: no lamp-light shows chalk, and the Draught Room is "the dark" at each place.
+- An adventurer who lowered the lantern and leaves through the entrance gets one more sentence on the end screen: "She has her light again."
+- The world does not show the foot of the shaft, and it does not say who cut the tally.
+
 ## What the note answers
 
 - Orla Venn is alive. She is below, at the foot of the shaft. She answers the rope.
@@ -85,12 +97,17 @@ canon_since: world 24
 | The place of the tube, the rule that the tube wins until the first read, the place of the line on the end screen | Claude Code (defaults D163 to D170) |
 | The take of the chalk, the stool in the note, the send, the sheet and each thing on it, the new line of the end screen | Improvement 5 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. The server cut the last part of the text. |
 | The dark sheet, the upright eyes, the place of the four strokes | Claude Code (defaults D171 to D179) |
+| The tally in the shaft, the lowering of the lantern, the weak light, the cost, the sentence of the end screen | Improvement 6 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. |
+| The 0.2 m as the pitch of the groups, the side where the top row starts, the 2 seconds through the black end | Claude Code (defaults D180 to D189) |
 
 # Readings of the session that wrote this page (not canon)
 
 - The drawing is an instruction with no words: the ring, the rope, two strokes. Pull two times. The open eye at the foot says who gets the signal: one who is awake, below.
 - In world 24, this page said that the one below was possibly Orla Venn. The note of world 25 says that it is she.
 - "Something below counts for me" has a picture since world 26: four straight strokes beside the one open eye. Possibly the open eye cuts one stroke for each of her sleeps below. Then she slept four times below, and 26 times above: 30 sleeps, and the journal says "one month ago".
+- The tally in the shaft has 1104 strokes: 31 full rows of 35, and a top row of 19. If a stroke is a sleep or a day, the count is about three years, and it is much older than her month. Possibly the count is of the builders or of the thing below, and it goes on now: the top row is not full. The world does not say what a stroke counts.
+- A reviewer of Improvement 6 saw a tension: on her sheet the four strokes are beside the open eye of the round room, and in the world they are on the wall of the shaft. One reading: she saw the top of this tally from below, and she drew it where the sheet had room. A second reading: the same hand cuts in the two places. This page does not decide.
+- "She has her light again" is the voice of the game, not hers. The lantern is hers, and chalk needs lamp-light. Possibly she can now draw by her own lamp below.
 - The closed eyes of the first room open when a person looks in the right direction. Twelve eyes in a ring, as a clock, with one open: possibly the eyes open one after the other, and the room counts time. This page does not say what comes when each eye is open.
 - She asked for chalk with a drawing, and not with words. Possibly she does not want that the thing below reads her words. This is a guess.
 - A reviewer of Improvement 5 saw a tension: chalk needs lamp-light, and her lamp is in the Listening Chamber. Possibly the open eye gives light below, as the open eyes of the first room glow. The world does not say.
@@ -105,7 +122,9 @@ canon_since: world 24
 - What is the "something below" that counts for her? The sheet shows four cut strokes beside an open eye (world 26). Who cut them, and what do they count?
 - What are the twelve eyes of the round room, and what comes when more of them open?
 - What does she map below? Answered in part in world 26: a round room north of the foot of the shaft. Who are "them"?
-- By what light does she draw below?
+- By what light does she draw below? Since world 27 the adventurer can give her the lantern.
+- Who cut the tally in the shaft, what does a stroke count, and does the count go on?
+- Why are the four strokes on her sheet beside the open eye, and in the world on the wall of the shaft?
 - Can a person repair the rope, or is there a second way down?
 - How deep is the shaft, and what is above the hole in the roof?
 - Is this the "deep shaft to the north" of the survey sheet, or a second one?
@@ -121,9 +140,12 @@ canon_since: world 24
 - One tube comes in a run, after the first answer. The line of the end screen needs the read of the note, and it is not a win.
 - The sheet is final: a round room to the north of the foot of the shaft, twelve eyes in a ring with the north eye open, her bedroll in the middle, and four straight strokes that are not from her hand. A change that builds the place below must agree with the sheet, or must say why the sheet is wrong.
 - The chalk goes down one time in a run, and one sheet comes up. The sheet has no words apart from "O.V."
+- The tally in the shaft is a work of the builders or of the thing below, not of Orla Venn: its strokes are straight. Its top row ends in four strokes. A change that adds a stroke must give a reason in the story.
+- A lowered lantern does not come back in that run. The lowering is a choice with a cost: a change must not take the cost away with no reason.
 - No world shows the place below. A change that shows it is a large step of the story: it must say so.
 
 [^notes24]: `worlds/24/notes.json`, features W82 to W89 and defaults D152 to D162.
 [^notes25]: `worlds/25/notes.json`, features W90 to W95 and defaults D163 to D170.
 [^notes26]: `worlds/26/notes.json`, features W96 to W103 and defaults D171 to D179.
+[^notes27]: `worlds/27/notes.json`, features W104 to W109 and defaults D180 to D189.
 [^core24]: `worlds/24/core.js`, `MAP.objects` (the entry `rope`), `MAP.shafts`, `MAP.texts` (the entry `chalk-rope`) and the part of `step` for the rope.

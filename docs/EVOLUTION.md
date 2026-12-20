@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.26.0**
-- Current world: **26**
+- Current version: **0.27.0**
+- Current world: **27**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 26)
+## The world in force (world 27)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -130,10 +130,16 @@ A change can replace each part of the world, but not these three points. They ar
 | W101 | On the sheet, beside the open eye and outside the circle, are four strokes of a tally. They are not from her hand: each is exactly straight, with the same length and the same space. They are dark with a light edge, as a cut in stone. | Improvement 5 |
 | W102 | After the first read of the sheet, the text at the tube is "F: Read", and it opens the sheet. The rope has "F: Pull the rope" again, and two pulls get two jerks. No third tube comes. | Improvement 5 |
 | W103 | If the adventurer read the sheet and then leaves with F at the entrance, the line of the end screen is "You carry word and a map from Orla Venn." It replaces the line "You carry word from Orla Venn." The run still has no winner and no loser. A run with no chalk is the same as in world 25. | Improvement 5 |
+| W104 | A tally is cut into the north face of the shaft, below the floor of the Shaft Head. It is in the style of the builders: dark cuts with a light edge, each exactly straight. Each stroke is 0.08 m high. A group is four strokes, 0.03 m apart, with a fifth across them. Each row has 7 groups, in the middle of the face. The rows are 0.15 m apart, from 1.2 m below the floor down to 6 m. The top row is not full: three groups, and then four strokes with no fifth across. These are the four strokes of her sheet. The face takes light from lamps only: with no lamp it is black. The other three faces are plain. | Improvement 6 |
+| W105 | After the first read of the sheet, while the adventurer carries the lit lantern within 1.5 m of the iron ring, the text at the ring is "F: Lower the lantern", not "F: Pull the rope". F plays the metal sound of the lantern and the creak. The adventurer does not carry the lantern from then. | Improvement 6 |
+| W106 | The lantern hangs on the rope, 0.15 m north of the south face of the shaft, with its light of 5 m and its flicker. It goes down at 0.5 m/s, and the creak plays each 0.4 seconds. Its light moves down the faces, and the rows of the tally show one after the other. At 5.5 m below the floor it stops for 4 seconds. Then the rope jerks two times, as an answer. Then the lantern goes down and out of view in 2 seconds. While the lantern moves, the ring has no text. | Improvement 6 |
+| W107 | From then, a weak warm light stays in the shaft to the end of the run: at 6 m below the floor, with a reach of 6 m and one quarter of the strength of the lantern. The lowest rows stay dim in view from the curb, and the top row is dark again. The ring has "F: Pull the rope" again, and two pulls get two jerks. | Improvement 6 |
+| W108 | The lantern is gone for the rest of the run. No lamp-light shows chalk from then, and the adventurer walks back in the dim. The Draught Room is then "the dark" at each place, so the coal shows the pits. The entrance works as before. | Improvement 6 |
+| W109 | If the adventurer lowered the lantern and then leaves with F at the entrance, one sentence follows the line of the end screen: "You carry word and a map from Orla Venn. She has her light again." The run has no winner and no loser. A run with no lowering is the same as in world 26. The world does not show the foot of the shaft, and it does not say who cut the tally. | Improvement 6 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 26)
+## Defaults (world 27)
 
 | No. | Default |
 |-----|---------|
@@ -167,7 +173,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 26 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 27 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -316,8 +322,28 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D177 | The sheet shows a place that no world has built: a round room to the north of the foot of the shaft, with twelve eyes. The world does not say who cut the four strokes. In her note, "Something below counts for me." |
 | D178 | The small coal drawing in the note is dark on the parchment, 84 points wide. The tick of the chalk is a made sound of 0.05 seconds. For the send, the creak plays about each 0.4 seconds for 3 seconds, and the rope shakes a little. |
 | D179 | The line of the end screen needs the first read of the sheet. With the note only, the line is that of world 25. |
+| D180 | The source of world 27 is Improvement 6 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The text "F: Lower the lantern" and the sentence "She has her light again." are from that text. |
+| D181 | With groups that are 0.2 m apart from end to start, a row of 7 groups is 1.83 m wide, and the face is 1.6 m wide. Thus the 0.2 m are from the start of a group to the start of the next one. A row is then 1.29 m wide. In the top row, the groups start at the west side: the adventurer looks north at the face and reads from the left. |
+| D182 | The tally has 32 rows: the top row with 19 strokes, and 31 full rows of 35 strokes. The lowest row is 5.85 m below the floor. The world does not say what a stroke counts. The stroke across a group goes from the lower left to the upper right. |
+| D183 | The lowering needs the sheet, the lit lantern in the hand and the tube on the curb. With an unlit lantern, the ring has "F: Pull the rope". The lantern starts at the level of the floor, in the shaft. Its foot is the point that the depths measure. |
+| D184 | The lantern stays lit until it is out of view. In those 2 seconds it goes from 5.5 m to 7.5 m below the floor, through the black end of the shaft. The two jerks are 0.5 seconds apart, as for an answer, and no tube comes after them. The full time from F to the end is about 17.5 seconds. |
+| D185 | While the lantern is on the rope, its flame flickers 20 %, as in the Shaft Head. The weak light that stays makes no shadow. It is 0.1 m above the black end of the shaft. |
+| D186 | The Draught Room is "the dark" from the moment that the lantern is on the rope. The Listener does not go back to sleep. The first place of the lantern in the Listening Chamber stays empty, and the shelf has no text. |
+| D187 | With no lantern, "F: Strike the flint" in the camp still gives its flash, and the chalk of the camp shows weakly in it, as in world 23. No lamp-light shows chalk from then. |
+| D188 | The sentence "She has her light again." comes only after the line with the map. The lowering needs the read of the sheet, so the line with the map is always there. |
+| D189 | A reviewer saw a tension: the sheet has the four strokes beside the open eye of the round room, and this world has them on the wall of the shaft. The world does not explain it. One reading: she saw the top of this tally from below and drew it where she had room on the sheet. This is not canon. |
 
-## Known properties (world 26)
+## Known properties (world 27)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 26. The gate does not get to the shaft: the tests do.
+- A test checks the numbers of the text: the 32 rows of the tally, the top row with three groups and four strokes, the width of a row, the numbers of the lowering, the weak light, and the four forms of the end text. The floors, the solids and the writings are those of world 26.
+- The same test plays two runs with the same inputs in world 26 and in world 27, with no lowering: 900 steps of a walk, and 1300 steps with pulls, hauls and the note. The states are the same.
+- A second test starts at the ring after the sheet. With no sheet, or with an unlit lantern, the ring has the text of the pull. F lowers the lantern. It goes down for 11 seconds with no jump, stops for 4 seconds, gets two jerks, and is gone 2 seconds later. In that time the ring has no text. No tube comes. Then two pulls get two jerks.
+- The same test walks back with no lamp: no chalk shows, the Draught Room is the dark at each place, the first place of the lantern has no text, and the end text ends with "She has her light again."
+- The state of the adventurer at the ring is made by the test, not walked: the steps before it have their own test in world 26.
+- No check looked at the picture of world 27: the cuts on the north face, the lantern on the rope, its light on the faces of the shaft, and the weak light that stays. The view of the cuts from the curb is at a steep angle.
+
+The properties below are from world 26.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 25. The gate does not get to the stool or to the rope: the tests do.
 - A test checks the numbers and the words of the text: the chalk on the stool, the send, the second load, the two pages of the tube, and the three forms of the end text. The floors, the solids, the writings and the words of the note are those of world 25.
@@ -481,6 +507,7 @@ The properties below are from world 17.
 | Improvement 3 | - | (no player) | The source is Improvement 3 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Build the way behind the east archway of the camp, as her plan shows it (3 m east, 5 m north), and the Shaft Head at its end, in place of the last undefined area. The room is 4 m by 4 m, with a shaft of 1.6 m square in its middle, a solid curb, and dust that rises. A rope goes from a ring in the curb down into the black. "F: Pull the rope": a group of exactly two pulls gets an answer after 3 seconds, two jerks from below. A chalk drawing on the north wall shows the ring, the rope, two strokes and an open eye, only in the light of the lit lantern. This row is a short form of the text. | 24 |
 | Improvement 4 | - | (no player) | The source is Improvement 4 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the rope of the Shaft Head bring up a brass map tube with a note from Orla Venn. The first answer of two jerks in a run is the trigger: a third jerk comes, the rope stays tight, and "F: Haul the rope", four times, brings the tube onto the curb. "F: Open the tube" opens the panel "A note in coal": she is alive below, the rope is frayed, she made twenty-six sleeps above, and "Something below counts for me." An adventurer who read the note and leaves through the entrance gets one more line: "You carry word from Orla Venn." No other rule changes. This row is a short form of the text. | 25 |
 | Improvement 5 | - | (no player) | The source is Improvement 5 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the player send the chalk of Orla Venn down the shaft in the brass tube. "F: Take the chalk" at the stool in the service passage. A small coal drawing of a stool is below the note. After the note, with the chalk, "F: Send the chalk down" at the tube. 8 seconds later the rope jerks and goes tight, and four hauls bring the tube up again with "A sheet in chalk": a plan with no words of a round room below, with twelve eyes in a ring (one open), her bedroll in the middle, and four straight strokes that are not from her hand. With the sheet, the line of the end screen is "You carry word and a map from Orla Venn." No other rule changes. This row is a short form of the text. | 26 |
+| Improvement 6 | - | (no player) | The source is Improvement 6 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player lower the lit lantern of Orla Venn down the shaft on her rope. A tally in the style of the builders is cut into the north face of the shaft: rows of 7 groups of five straight strokes, from 1.2 m down to 6 m, and a top row that ends in four strokes. After the sheet, with the lit lantern, "F: Lower the lantern" at the ring. The lantern goes down at 0.5 m/s, stops at 5.5 m for 4 seconds, the rope jerks two times, and the lantern goes out of view. A weak light stays below. The lantern is gone for the run, and the Draught Room is the dark. At the exit, "She has her light again." follows the line with the map. No other rule changes. This row is a short form of the text. | 27 |
 
 ## Technical changes
 
@@ -550,3 +577,4 @@ The properties below are from world 17.
 | 0.24.0 | 24 | 1.7.0 | 2026-12-20 | Improvement 3 of the autonomous improvement (an idea of Claude): the way behind the east archway of the camp and the Shaft Head, with a shaft, a rope that answers two pulls, and a chalk drawing. The world has no undefined area. |
 | 0.25.0 | 25 | 1.7.0 | 2026-12-20 | Improvement 4 of the autonomous improvement (an idea of Claude): the rope brings up a brass map tube with a note from Orla Venn, and the exit has one more line for an adventurer who read it. |
 | 0.26.0 | 26 | 1.7.0 | 2026-12-20 | Improvement 5 of the autonomous improvement (an idea of Claude): the adventurer takes the chalk from the stool and sends it down in the tube, and Orla Venn sends back a sheet in chalk that shows a round room with twelve eyes below. |
+| 0.27.0 | 27 | 1.7.0 | 2026-12-20 | Improvement 6 of the autonomous improvement (an idea of Claude): the adventurer lowers the lit lantern down the shaft on the rope, its light shows a tally that is cut into the north face, and the lantern does not come back. |

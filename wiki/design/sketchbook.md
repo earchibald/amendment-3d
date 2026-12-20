@@ -33,7 +33,7 @@ Sketches by the owner: empty for now. The owner can put a file in `wiki/design/i
 
 | Wireframe | Content |
 |---|---|
-| [The floor plan of world 26](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp, the Shaft Head and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
+| [The floor plan of world 27](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp, the Shaft Head and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
 | [The view during a run](/design/images/hud-wireframe.svg) | The places of the compass, the texts and the panel on the stage. |
 
 # Screenshots
@@ -87,6 +87,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The chalk on the stool is a thing to take and to send down. | A thing that was only a picture gets a use, and the loop through the service passage gets a purpose. The hint is a drawing of a stool, with no words. | 26 |
 | The sheet in chalk: a plan of a round room with twelve eyes, and four strokes of a different hand. | It is the first look at the place below, and it does not build it. Two hands on one sheet tell that she is not alone, with no sentence. | 26 |
 | White chalk on a dark sheet in the parchment panel. | A reviewer saw that white chalk has no contrast on parchment. | 26 |
+| The player gives the lantern away: it goes down the shaft and does not come back. | It is the first choice with a cost. The light that moves down the stone is the reveal, and the walk back in the dim is the price. | 27 |
+| A carving that shows only in the light of a lamp. | The tally is in the black of the shaft, and the player must bring light to it. The cuts have no light of their own. | 27 |
+| The four strokes of the sheet are the end of a long tally of the builders. | The sheet gets its answer in the world, and the count is much older than her month. The foot of the shaft stays out of view. | 27 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -126,6 +129,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The line of the end screen as a second paragraph. | The shell shows the text of an ending as one paragraph, and a world change does not change the shell. The line is the last sentence. | Not built (25) |
 | A model of the chalk in the hand. | The text asks for no model. The lantern is the one thing that shows in the hand. | Not built (26) |
 | Eyes on the sheet that turn to the middle of the circle. | Upright eyes are simpler to draw with no look at the picture, and each eye reads as an eye. | Not built (26) |
+| Groups of the shaft tally that are 0.2 m apart from end to start. | A row of 7 groups is then 1.83 m wide, and the face is 1.6 m wide. The 0.2 m are the pitch of the groups. | Not built (27) |
+| A lantern that comes back up after the answer. | The text gives the lowering a cost. The lantern is gone for the run. | Not built (27) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -140,6 +145,8 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
 | The round room below, with its twelve eyes, and the one who cuts the straight strokes. | The sheet in chalk (world 26) |
 | A second thing to send down to her, or a way to answer her sheet. | The tube and the rope (world 26) |
+| What she sends up after she has her light. | The lantern on the rope (world 27) |
+| The one who cuts the tally, and the next stroke of the top row. | The tally in the shaft (world 27) |
 | The place above the hole in the roof of the Shaft Head. | The Shaft Head (world 24) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |

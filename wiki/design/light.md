@@ -33,6 +33,8 @@ sources:
 |---|---|---|---|
 | Torch | `#ffa85c` | Strong and warm, on a wall at 2.3 m. A slow random flicker of 14 %. A flame sprite. Its halo is the bloom since world 19. | world 1, new light in world 17 |
 | Lantern | `#ffb060` | The light is at the flame, in the cage. A flicker of 7 %. It reaches 3 m when it stands and 5 m in the hand. | world 5, a real lamp in world 18 |
+| Lantern on the rope | `#ffb060` | The same model and the same light of 5 m, with a flicker of 20 %. It goes down the shaft and lights the faces as it goes. | world 27 |
+| Light that stays in the shaft | `#ffb060` | A point light with no shadow, 6 m below the floor of the Shaft Head, with a reach of 6 m and one quarter of the strength of the lantern. It is on only after a lantern went down. | world 27 |
 | Daylight | `#fff1d6` | Soft, at the end of the entrance passage. It reaches 2.5 m. | world 15 |
 | Glow | `#ffd29a` | A small light with no source, over the book and over the torn page. | world 2 |
 | Coal lump | Blue-green | Weak, on the survey table. It is the only lamp of its room. | world 16 |

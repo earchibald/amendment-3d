@@ -132,6 +132,8 @@ The function is `chalkSigns`. A sign is a drawing with no words.
 - Three wavy lines go from the top to the foot, at 30 %, 50 % and 70 % of the width. Each has 2.5 waves.
 - The meaning is a draught: moving air.
 
+The tally in the shaft (`shaftCuts`, world 27) is the second carving of the builders that the code draws on a wall. It is on the north face of the shaft, below the floor of the Shaft Head, on a canvas of 640 by 2400 points (400 points for each metre). Each cut is a dark line of 4 points with a light line of 1.6 points at its right side. Each stroke is exactly straight: the code uses no random number for it. A group is four strokes with a fifth across them, from the lower left to the upper right. The rows and the groups come from `cutRows` in `core.js`. The material has no light of its own, so the tally shows only in the light of a lamp: this is new for a carving. The closed eyes show in the weak light of a dark place, and this tally does not.
+
 Rules for a new carving:
 
 1. A carving is a dark cut with a light edge. It has no colour and no glow.
