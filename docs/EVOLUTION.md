@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.23.0**
-- Current world: **23**
+- Current version: **0.24.0**
+- Current world: **24**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 23)
+## The world in force (world 24)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -56,7 +56,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 22 has one undefined area: the way behind the archway in the east wall of the camp. | Issue 1, change 12, improvement 1 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 24 has no undefined area, so this text and this ending are not in the world now. The rule stays for a later change. | Issue 1, change 12, improvement 3 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
@@ -99,19 +99,27 @@ A change can replace each part of the world, but not these three points. They ar
 | W70 | At the foot of the stair is the camp of Orla Venn: a room of 4 m from west to east, 3 m from north to south and 2.5 m high, of dark stone. Its floor is 1 m below the floor of the gallery. The stair meets the middle of its west wall. The room has no torch. | Improvement 1 |
 | W71 | Three things are in the camp. A brass dish with a lump of coal stands on the floor in the middle: it glows blue-green, and its dim light reaches 2.5 m. A grey bedroll of 1.8 m by 0.6 m lies at the north wall, with a rolled end at its west end. A brown leather satchel stands at the east end of the bedroll. Its open flap lies on the floor in front of it. Each thing is solid. The dish and the bedroll have no text. | Improvement 1, improvement 2 |
 | W72 | On the south wall of the camp, in the middle and 1.3 m above the floor, is a tally in coal. It glows blue-green, with a weak bloom, and it has no words. It has 26 strokes of an unsteady hand, each 0.12 m high: five groups of four strokes with a fifth across them, and one more stroke. A small lump of coal lies on the floor below the last stroke. | Improvement 1 |
-| W73 | In the middle of the east wall of the camp is an open dark archway, 1.2 m wide and 2.2 m high. It goes 1.2 m east to an undefined area: "F: Go into the dark" shows there, and F ends the run with "You went into the dark." It is the one undefined area of the world. | Improvement 1 |
+| W73 | In the middle of the east wall of the camp is an open dark archway, 1.2 m wide and 2.2 m high. Behind it, a way goes to the Shaft Head. No text shows there. | Improvement 1, improvement 3 |
 | W74 | The Listener cannot go onto the stair or into the camp. A carried lantern is not lit when the adventurer comes there, because the gallery blows it out. From the camp, the adventurer walks up the stair and back to the entrance. | Improvement 1 |
 | W75 | The flint and steel of Orla Venn lie on the open flap of the satchel: a dark steel striker, 0.08 m long, and a pale flint, 0.04 m wide. They show in the glow of the coal dish. | Improvement 2 |
 | W76 | Within 1.5 m of the flint, with the unlit lantern in the hand, the text "F: Light the lantern" shows. F plays two scrapes of steel on stone, and six orange sparks fly for 0.3 seconds. Then the flame grows in 0.4 seconds, with a whoosh. With the lit lantern in the hand, no text shows. | Improvement 2 |
 | W77 | With no lantern in the hand, the text is "F: Strike the flint". F plays one scrape with six sparks, and a warm light with a reach of 3 m flashes at the satchel for 0.3 seconds. In the flash, the chalk of the camp shows at half strength, and then it fades in 0.5 seconds. The adventurer can strike again. | Improvement 2 |
-| W78 | The lantern stays lit in the camp, in the way to the east archway, on the stair and in the way behind the gallery archway. Its light reaches 5 m. On the floor of the gallery, the draught blows it out, as before. | Improvement 2 |
+| W78 | The lantern stays lit in the camp, in the way to the Shaft Head, in the Shaft Head, on the stair and in the way behind the gallery archway. Its light reaches 5 m. On the floor of the gallery, the draught blows it out, as before. | Improvement 2 |
 | W79 | While the adventurer carries the lit lantern in the camp, two chalk drawings by Orla Venn show, with no words. They fade in and out over 0.5 seconds. The first time in a run, the quiet chalk sound plays one time. | Improvement 2 |
 | W80 | On the south wall, 0.1 m east of the first stroke of the tally and at the height of the strokes, is one closed eye in chalk: an arc with five lashes, 0.12 m wide. The coal tally is as before. | Improvement 2 |
 | W81 | On the north wall, above the bedroll, is a chalk plan of the camp: 1.6 m wide and 1 m high, with its centre 1.5 m above the floor, north up, at 0.1 m for each metre. It shows the camp as a rectangle with gaps for the two archways, five lines in the west gap for the stair, and a small circle for the coal dish. Her dashes come down the stair, go around the dish and go out through the east gap. Behind the gap, two side lines go east and then turn north. The dashes follow them and end at three wavy lines, the sign of the shaft. No line closes the way. The plan has no arrow. | Improvement 2 |
+| W82 | Behind the east archway of the camp, a way of dark stone goes on, as her plan shows: 1.2 m wide and 2.5 m high, at the level of the camp, with no lamp. It goes 3 m east from the east wall of the camp, and then 5 m north. No text shows there. The wind hum plays in the way. | Improvement 3 |
+| W83 | The way meets the middle of the south wall of the Shaft Head: a room of dark stone, 4 m by 4 m and 2.5 m high. In its middle is the shaft: a square hole of 1.6 m by 1.6 m in the floor and in the roof, black inside, with stone sides that go 6 m down and 6 m up. A stone curb, 0.3 m thick and 0.5 m high, goes around the hole. It is solid: the adventurer cannot fall in. Forty pale dust points rise in the shaft. The wind hum is louder in this room. | Improvement 3 |
+| W84 | A lit lantern stays lit in the Shaft Head. Its flame flickers more there: 20 % and not 7 %. | Improvement 3 |
+| W85 | An iron ring of 0.12 m is in the top of the south curb, in its middle. A pale rope, 0.03 m thick, goes from the ring over the curb and straight down into the black. It shows with no lantern. | Improvement 3 |
+| W86 | Within 1.5 m of the ring, the text "F: Pull the rope" shows. Each F is one pull: the rope goes up 0.1 m and back in 0.4 seconds, with a creak of fibre. Pulls that are less than 2 seconds apart are one group. A group ends 2 seconds after its last pull. | Improvement 3 |
+| W87 | If a group has exactly two pulls, an answer comes 3 seconds after the group ends: the rope jerks down 0.15 m two times by itself, 0.5 seconds apart. Each jerk has the creak, a clink of the ring and a low, far thud from below. Each other number of pulls gets no answer. The adventurer can pull again as often as the player wants. The answer changes no other rule. | Improvement 3 |
+| W88 | On the north wall of the Shaft Head, opposite the way, 1.4 m above the floor, is a chalk drawing by Orla Venn of 0.5 m by 0.9 m. It shows only while the adventurer carries the lit lantern in the room. It fades over 0.5 seconds, and the chalk sound plays the first time. It has no words and no arrow: a small circle at the top, a line straight down from it, two short strokes beside the circle, and an open eye at the foot of the line. | Improvement 3 |
+| W89 | The world has no undefined area. The text "F: Go into the dark" is not in the world. The Listener cannot come to the Shaft Head. The way back to the entrance is as before. | Improvement 3 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 23)
+## Defaults (world 24)
 
 | No. | Default |
 |-----|---------|
@@ -145,7 +153,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 23 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 24 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -254,7 +262,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D137 | The bedroll is in the middle of the north wall. The satchel is 0.1 m east of it, 0.15 m from the wall, with its long side along the wall. The dish is a solid of 0.3 m square, so the adventurer walks around it on the way from the stair to the east archway. |
 | D138 | The tally glows at all times, as the lump of coal in a dish does. It does not need "the dark" of the rules. The strokes are 0.03 m apart from middle to middle, and the whole tally is 0.95 m wide. The adventurer looks south at the wall, so the last stroke is at the west end, and the small lump of coal lies below it. The small lump is not solid. |
 | D139 | The camp is not "the dark" of the rules, and it has no seam of coal on its floor. The wind hum plays in the gallery, in the way behind its archway and on the stair. It does not play in the camp. |
-| D140 | The archway in the east wall of the camp is 2.2 m high above the floor of the camp. The way behind it has the roof of the camp. The view draws nothing at its open end. |
+| D140 | The archway in the east wall of the camp is 2.2 m high above the floor of the camp. The way behind it has the roof of the camp. |
 | D141 | The chalk map does not change. It shows the floors of world 21 only (`plan.floors`): the stair on it is the sign that Orla Venn drew, and the camp is not on it. |
 | D142 | The Listener cannot come to the stair, because it cannot go into the gallery. For the look at the Listener, the eye of the adventurer has the level of the floor. |
 | D143 | The source of world 23 is Improvement 2 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The two texts for F are from that text. |
@@ -264,10 +272,31 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D147 | The draught rule did not change: it acts only on the floor of the gallery. Thus a lantern that the flint lit stays lit below. A lit lantern cannot go from the camp to another room, because the way goes through the gallery. |
 | D148 | The first stroke of the tally is at its east end: the adventurer looks south and reads from the left. The west edge of the chalk eye is 0.1 m east of that stroke. The eye has no iris: it is closed. |
 | D149 | On the plan of the camp, the side lines behind the east gap go to 3 m from the wall (0.3 m on the drawing), and then 5 m north (0.5 m on the drawing). The way on the plan is 1.2 m wide. The three wavy lines are past its north end. The dashes are 0.5 m long on the scale of the plan, with spaces of 0.4 m. The code draws the camp, the stair and the dish from the numbers of the map. |
-| D150 | The plan shows a way that no world has built. The east archway of the camp is still an undefined area. The plan says where the way goes, not what is there. |
+| D150 | In world 23, the plan showed a way that no world had built. World 24 built it as the plan shows it. |
 | D151 | The scrape of steel is a made sound: a short, sharp noise of 0.11 seconds. Two scrapes are 0.14 seconds apart. The sparks are six orange points that fly up from the flint and fall. |
+| D152 | The source of world 24 is Improvement 3 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The text "F: Pull the rope" is from that text. |
+| D153 | The 3 m of the way are from the room side of the east wall of the camp. The 5 m to the north are from the north side of the east part. Then the way goes 0.3 m below the south wall of the Shaft Head. These are the lines of her plan. The opening into the Shaft Head has the full height of the room, with no lintel. |
+| D154 | The curb is 0.9 m from each wall of the Shaft Head, so the adventurer can walk around the shaft. The hole itself is also a solid, with no picture. |
+| D155 | The flame flickers 20 % only on the floor of the Shaft Head, and 7 % in the way. The hum has its usual level in the way, and 1.6 times that level in the Shaft Head. The camp has no hum, as before. |
+| D156 | A pull before an answer starts is the first pull of a new group, and the answer that was due does not come. A pull while the rope jerks does not stop the jerks. The rope has its text at all times, also while it moves. |
+| D157 | A jerk of the answer goes down and back in 0.3 seconds. The first jerk comes when the 3 seconds end. The creak, the clink and the thud are made sounds. |
+| D158 | On the chalk drawing, the two short strokes are to the right of the circle. The eye has a round iris and a round pupil, as each open eye from her hand. The drawing shows only on the floor of the Shaft Head, not in the way. |
+| D159 | The rules for an undefined area and the ending "You went into the dark." stay in the code, for a later change. No place of world 24 uses them. The run has two endings now: the entrance and the Listener. |
+| D160 | The rope and the stone of the shaft show with no lantern in the weak light of a dark place. The room has no lamp: the nearest light is the coal dish of the camp. |
+| D161 | The answer says that a thing below pulls the rope. The world does not say what it is. The shaft of this room is 12 m east of the plug in the gallery: the world does not say that the two are one shaft. |
+| D162 | The north edge of the map is 6 m more to the north. This is 30 cells of the grid of the Listener, so its walk in the other rooms does not change. |
 
-## Known properties (world 23)
+## Known properties (world 24)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 23. The gate does not get to the Shaft Head: the tests do.
+- A test checks the numbers of the text against the map: the 3 m and the 5 m of the way, the room, the hole, the curb, the ring, the numbers of the pull and of the answer, the chalk, the hum and the flicker. The way has the two side lines of her plan in the camp, and the lines of that plan are those of world 23.
+- The same test checks each place of the shaft and of the curb on a grid of 0.1 m: each is closed. Eight places around the curb are free.
+- No zone of the map is an undefined area, and no text of the map is "F: Go into the dark".
+- A second test walks with inputs only: it lights the lantern at the flint, goes east and north with no text and a lit lantern, and gets the chalk sound in the room. One pull: the group ends after 2 seconds, with no answer. Two pulls: the group ends 2 seconds after the second pull, the first jerk comes 3 seconds later, and the second jerk 0.5 seconds after it. Three pulls: no answer. Two pulls that are 2.5 seconds apart: no answer. Two pulls and one more pull in the wait: no answer. Then two pulls get the answer again.
+- The same test walks around the shaft, back up the stair and out through the entrance.
+- No check looked at the picture of world 24: the hole in the floor and in the roof, the black of the shaft, the dust, the ring, the rope and its moves, the chalk drawing, and the stronger flicker.
+
+The properties below are from world 23.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the camp: the tests do.
 - A test checks the numbers of the text against the map: the flint on the flap, the two texts, the place of the chalk eye at the first stroke, the plan with its gaps, the two side lines of 3 m and 5 m, the five steps, the circle, the wavy lines, and a route that goes east and then north, around the dish, and ends at the wavy lines.
@@ -400,6 +429,7 @@ The properties below are from world 17.
 | 19 | 29 | earchibald | Add a chalk map by Orla Venn on the north wall of the west part of the service passage, 3 m east of the service door: 2.6 m wide and 2 m high, a plan of the real map with north up, at 0.1 m for each metre, with no words. It shows the rooms, small signs, and a line of dashes that goes out through the east archway and ends on five steps of a stair that goes down. Only the lit lantern shows it, within 5 m, with a fade of 0.5 seconds and a quiet chalk sound the first time. A solid stool of pale wood with a lump of chalk stands below it, with a smear of chalk dust on the floor. No other rule changes. Claude suggested the text, and the player selected it. This row is a short form of the text. | 21 |
 | Improvement 1 | - | (no player) | The source is Improvement 1 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Build the stair behind the east archway of the Survey Gallery, and the camp of Orla Venn at its foot, in place of the undefined area. Five stone steps of 0.3 m go down 1 m to a room of 4 m by 3 m with a dish of coal, a bedroll and a satchel. A tally of 26 strokes of coal glows on the south wall, with a small lump of coal below the last stroke. An archway in the east wall goes to the one undefined area of the world. No other rule changes. This row is a short form of the text. | 22 |
 | Improvement 2 | - | (no player) | The source is Improvement 2 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Add the flint and steel of Orla Venn on the open flap of the satchel in the camp. With the unlit lantern, "F: Light the lantern" lights it after two scrapes and six sparks. With no lantern, "F: Strike the flint" gives a flash in which the chalk shows at half strength. The lantern stays lit below the gallery, and the gallery still blows it out. The lit lantern shows two chalk drawings in the camp: a closed eye before the tally, and a plan whose dashes leave through the east archway, turn north and end at the sign of the shaft. No other rule changes. This row is a short form of the text. | 23 |
+| Improvement 3 | - | (no player) | The source is Improvement 3 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Build the way behind the east archway of the camp, as her plan shows it (3 m east, 5 m north), and the Shaft Head at its end, in place of the last undefined area. The room is 4 m by 4 m, with a shaft of 1.6 m square in its middle, a solid curb, and dust that rises. A rope goes from a ring in the curb down into the black. "F: Pull the rope": a group of exactly two pulls gets an answer after 3 seconds, two jerks from below. A chalk drawing on the north wall shows the ring, the rope, two strokes and an open eye, only in the light of the lit lantern. This row is a short form of the text. | 24 |
 
 ## Technical changes
 
@@ -466,3 +496,4 @@ The properties below are from world 17.
 | 0.21.1 | 21 | 1.7.0 | 2026-12-19 | T16: the autonomous improvement, a loop of ideas, a review with no names and a build, with a panel in the World tab and feedback of an administrator. T17: the network variables in `.env`, and access from the local network. |
 | 0.22.0 | 22 | 1.7.0 | 2026-12-19 | Improvement 1 of the autonomous improvement (an idea of Claude): the stair behind the east archway of the Survey Gallery, and the camp of Orla Venn at its foot, with a tally of 26 strokes of coal. A floor can have a level below the ground. |
 | 0.23.0 | 23 | 1.7.0 | 2026-12-20 | Improvement 2 of the autonomous improvement (an idea of Claude): the flint and steel in the camp, which lights the lantern below the draught, and two chalk drawings that the lamp-light shows: a closed eye at the tally and a plan with the way to the shaft. |
+| 0.24.0 | 24 | 1.7.0 | 2026-12-20 | Improvement 3 of the autonomous improvement (an idea of Claude): the way behind the east archway of the camp and the Shaft Head, with a shaft, a rope that answers two pulls, and a chalk drawing. The world has no undefined area. |

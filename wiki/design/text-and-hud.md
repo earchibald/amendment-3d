@@ -42,7 +42,8 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Light the lantern | The flint in the camp, with the unlit lantern in the hand (world 23) |
 | F: Strike the flint | The flint in the camp, with no lantern in the hand (world 23) |
 | F: Leave the dungeon | The exit at the entrance |
-| F: Go into the dark | An undefined area |
+| F: Pull the rope | The ring of the rope in the Shaft Head (world 24) |
+| F: Go into the dark | An undefined area. World 24 has none, so this text is not in the world now |
 
 # The parchment panel
 

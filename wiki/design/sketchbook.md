@@ -33,7 +33,7 @@ Sketches by the owner: empty for now. The owner can put a file in `wiki/design/i
 
 | Wireframe | Content |
 |---|---|
-| [The floor plan of world 23](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
+| [The floor plan of world 24](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp, the Shaft Head and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
 | [The view during a run](/design/images/hud-wireframe.svg) | The places of the compass, the texts and the panel on the stage. |
 
 # Screenshots
@@ -77,6 +77,10 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A strike with no lantern gives a flash, and the chalk shows weakly in it. | A player with empty hands sees that the walls have chalk, with no words: a hint to bring the lantern. | 23 |
 | A closed eye for "sleep" before the tally. | It answers what a stroke counts, with one sign and no word. The eye is the motif of the rooms, and this is its first use by her hand for herself. | 23 |
 | A plan of the camp whose dashes go to the sign of the shaft. | It links the way into the dark to the shaft of the survey sheet, and it leaves the place itself open. | 23 |
+| A rope that answers: two pulls get two jerks from below. | It is the first thing in the world that answers the player from a place that the player cannot see. The rule is small, and the player can learn it from the chalk. | 24 |
+| The chalk at the rope shows two strokes, not a number and not an arrow. | It tells the signal with her hand, and the player must still try it. | 24 |
+| An open eye at the foot of the rope, after the closed eye of the camp. | One motif, two states: a sleep in the camp, and one who is awake below. | 24 |
+| A world with no undefined area. | The way into the dark became a place. The entrance is the one exit that the player selects. | 24 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -110,6 +114,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A tally that glows only in "the dark" of the rules, as the seams do. | The camp has no lamp at any time, so the rule gives no difference. The tally glows at all times, as a lump of coal does. | Not built (22) |
 | A flap of the satchel that stands up behind it. | The flint and steel must lie on the flap. The flap lies flat on the floor. | Built in 22, changed in 23 |
 | One chalk sound for each of the two drawings of the camp. | The two show at the same moment, so two sounds are one loud sound. The two give one sound together. | Not built (23) |
+| An answer of the rope that still comes after a new pull in the wait. | Two answers and a new group at the same time are not clear. A new pull starts a new group, and the old answer does not come. | Not built (24) |
+| A shaft that the adventurer can fall into. | The text asks for a solid curb. A way down must be a decision of the player. | Not built (24) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -122,8 +128,8 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | Idea | Source |
 |---|---|
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
-| The place behind the east archway of the camp. It is the one undefined area. | The camp (world 22) |
-| The way on the plan of the camp: 3 m east, then 5 m north, to the sign of the shaft. | The plan of the camp (world 23) |
+| The foot of the shaft, and the one who answers the rope. | The Shaft Head (world 24) |
+| The place above the hole in the roof of the Shaft Head. | The Shaft Head (world 24) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |
 

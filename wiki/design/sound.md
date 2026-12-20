@@ -51,6 +51,10 @@ sources:
 | Bar and door | The adventurer lifts the bar of the service door | A scrape of wood of 0.3 s, a heavy clack at 300 Hz, and a low creak of 0.9 s while the door swings | world 20 |
 | Chalk | The chalk map shows for the first time in a run | Three short strokes of dry noise in 0.6 s, below 3200 Hz, quiet (level 0.07) | world 21 |
 | Steel | The adventurer strikes the flint in the camp | One sharp scrape of high noise of 0.11 s, below 5200 Hz. Two scrapes, 0.14 s apart, when the lantern lights; the whoosh follows after 0.3 s | world 23 |
+| Creak | The adventurer pulls the rope, and each jerk of the answer | A noise of 0.38 s below 900 Hz, whose level shakes fast: fibre under load | world 24 |
+| Ring | Each jerk of the answer | One quiet high tone of 0.3 s, at 1960 Hz | world 24 |
+| Thud | Each jerk of the answer | A low noise of 0.7 s below 80 Hz: far, from below | world 24 |
+| Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
 
 # The character
 

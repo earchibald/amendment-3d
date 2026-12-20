@@ -100,6 +100,7 @@ The function is `chalkSigns`. A sign is a drawing with no words.
 - Her route is a line of dashes of 0.5 m with spaces of 0.4 m. It ends on a stair: five lines across the way, with smaller and smaller spaces. The map has no arrow, no words and no letters.
 - The map is on the north wall of the service passage. Only the carried, lit lantern shows it, within 5 m, with a fade of 0.5 seconds.
 - A second plan is on the north wall of the camp (world 23): 1.6 m by 1 m, on a canvas of 800 by 500 points. The same function draws it from the floors of the stair and the camp. It adds a circle for the dish, two side lines for a way that no world has built, and three wavy lines at its end: the sign of the shaft, as on the plug. The dashes go one way.
+- The drawing of the rope is on the north wall of the Shaft Head (`chalkRope`, world 24): 0.5 m by 0.9 m, on a canvas of 250 by 450 points, with lines of 6 points. A circle of radius 26 at the top is the ring. A line straight down is the rope. Two short strokes are to the right of the circle. An open eye is at the foot, with a round iris and a filled round pupil. It has no arrow and no words. Only the lit lantern in the room shows it.
 - A closed eye is new in world 23. The rule of the eye says that an eye from a hand has a round iris and a round pupil. A closed eye has none of the two: it is the sign for sleep, and not a look.
 
 ## The floor marks

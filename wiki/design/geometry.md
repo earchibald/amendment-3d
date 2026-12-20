@@ -10,7 +10,7 @@ sources:
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 ---
 
-![The floor plan of world 23](/design/images/floor-plan.svg)
+![The floor plan of world 24](/design/images/floor-plan.svg)
 
 # Units and directions
 
@@ -69,6 +69,8 @@ sources:
 | Service passage | 1.2 m wide: 7.3 m south, then 9.2 m west | None |
 | Stair | 1.2 m wide: five steps of 0.3 m, each 0.2 m lower (world 22) | None |
 | Camp | 4 m by 3 m, 2.5 m high, 1 m below the other rooms (world 22) | The coal lump |
+| Way to the Shaft Head | 1.2 m wide, 2.5 m high: 3 m east, then 5 m north (world 24) | None |
+| Shaft Head | 4 m by 4 m, 2.5 m high, at the level of the camp (world 24) | None |
 
 # The furniture
 
@@ -92,6 +94,9 @@ sources:
 | Flint and steel | A striker of 0.08 m and a flint of 0.04 m, on the flap (world 23) |
 | Chalk eye of the camp | 0.12 m wide, at the height of the tally (world 23) |
 | Chalk plan of the camp | 1.6 m by 1 m on the wall, with its centre 1.5 m above the floor. Its scale is 0.1 m for each metre (world 23) |
+| Shaft | A hole of 1.6 m by 1.6 m, with a curb of 0.3 m by 0.5 m around it, 0.9 m from each wall (world 24) |
+| Ring and rope | A ring of 0.12 m in the top of the curb, and a rope of 0.03 m (world 24) |
+| Chalk drawing of the rope | 0.5 m by 0.9 m, with its centre 1.4 m above the floor (world 24) |
 | Tally | 0.95 m wide, strokes of 0.12 m, with its centre 1.3 m above the floor (world 22) |
 
 # Rules for new geometry

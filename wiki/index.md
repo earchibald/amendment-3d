@@ -29,6 +29,7 @@ The canon of the world of Amendment 3D.
 * [The camp of Orla Venn](lore/the-camp.md) - The stair behind the east archway of the Survey Gallery, and the low room at its foot with a dish of coal, a bedroll, a satchel with a flint and steel, a tally of 26 coal strokes, two chalk drawings and a way into the dark.
 * [The Draught Room](lore/the-draught-room.md) - The third room, east of the Listening Chamber, with two pits, three pedestals, a shelf for the lantern, the coal that shows in the dark, and a door to a place that no change has built.
 * [The Listening Chamber](lore/the-listening-chamber.md) - The second room, at the end of the dark passage, with the lantern of Orla Venn, her chalk words, and the Listener, the first adversary.
+* [The Shaft Head](lore/the-shaft-head.md) - The way behind the east archway of the camp, and the room at its end with a shaft, a stone curb, the rope of Orla Venn that answers two pulls, and her chalk drawing of the rope and an open eye.
 * [The stone room](lore/the-stone-room.md) - The first room of the world, with its entrance, torches, lectern, three stone eyes and the slab in the north wall.
 * [The Survey Gallery](lore/the-survey-gallery.md) - The fourth room, east of the Draught Room, with the draught that blows the lantern out, the survey table and sheet of Orla Venn, the sealed shaft to the north and a way into the dark.
 * [The three sightings](lore/the-three-sightings.md) - The first puzzle: three stone eyes that open to a look from the lectern, and the slab that sinks when the third eye opens.

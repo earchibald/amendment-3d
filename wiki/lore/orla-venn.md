@@ -85,10 +85,16 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 - Since world 23, her flint and steel lie on the flap of the satchel. They light the lantern in the camp. The lamp-light then shows two chalk drawings: a closed eye before the tally, and a plan of the camp.
 - The closed eye says that each stroke of the tally is one sleep. The dashes on the plan leave through the east archway, turn north and end at the sign of the shaft.
 
+## The rope (the Shaft Head)
+
+- Since world 24, the way of her plan goes to [the Shaft Head](/lore/the-shaft-head.md). Her rope goes from an iron ring down into the shaft.
+- Her chalk on the north wall there shows a ring, a rope, two short strokes and an open eye at the foot of the rope. It has no words.
+- Two pulls on the rope get an answer from below: two jerks. The world does not say who answers.
+
 # Open questions
 
 - Why does the tally stop at 26 sleeps? She went in one month ago.
-- Her plan shows that she went through the east archway of the camp, to the shaft. What did she find there?
+- Who answers her rope in [the Shaft Head](/lore/the-shaft-head.md)? Is it Orla Venn?
 - What was in the room when she arrived?
 - Where is Orla Venn now? Is she alive? She was in the Listening Chamber and in the Draught Room, and she is not there now.
 - Did she go through the door of the Draught Room, into the dark?
@@ -109,6 +115,7 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 | What is at the foot of the stair? | Her camp, with a tally of 26 strokes of coal. She is not there. | 22 |
 | What does the tally count? | Sleeps. A closed chalk eye is before the first stroke. | 23 |
 | Which way did she go from the camp? | Her plan shows it: out through the east archway, then north, to the sign of the shaft. | 23 |
+| What is at the end of that way? | The Shaft Head: a shaft, and her rope into it. Her chalk there shows the rope, two strokes and an open eye. Two pulls on the rope get two jerks from below. | 24 |
 
 # A change must not contradict
 

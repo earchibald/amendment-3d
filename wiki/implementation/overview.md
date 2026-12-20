@@ -67,6 +67,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 21 | 0.21.0 | The chalk map of Orla Venn | A writing that is a plan of the map (`planOf`), and that only the lit lantern shows (`chalkShown`). A stool, a lump of chalk and a smear of dust. |
 | 22 | 0.22.0 | The stair and the camp of Orla Venn | A floor with a level below the ground (`levelAt`), a stair of five steps, a fifth room, and a tally of coal strokes (`tallyOf`). The source is Improvement 1 of the autonomous improvement. |
 | 23 | 0.23.0 | The flint and steel of Orla Venn | A thing to strike whose text depends on the hand (`promptOf`), a lantern that lights below the draught, a flash, and two chalk drawings in the camp. The source is Improvement 2 of the autonomous improvement. |
+| 24 | 0.24.0 | The Shaft Head and the rope | A way and a sixth room, a shaft in the floor and the roof, a thing to pull with groups of pulls and an answer, a hum with levels, and a flame that flickers more on one floor. No undefined area. The source is Improvement 3 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

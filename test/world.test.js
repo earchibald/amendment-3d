@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -1688,5 +1688,130 @@ test('world 23: the flint lights the lantern in the camp, the chalk shows, and t
   }
   // More than 1.5 m from the flint, no text shows.
   go(B, 22.4, -9.1);
+  assert.equal(B.near, null);
+});
+
+test('world 24: the way goes 3 m east and 5 m north to the Shaft Head, with the shaft, the curb, the rope and the chalk, and no undefined area', async () => {
+  const W = await import('../worlds/24/core.js'), O = await import('../worlds/23/core.js');
+  const floor = id => W.MAP.floors.find(f => f.id === id), solid = id => W.MAP.solids.find(s => s.id === id), R = W.PLAYER.radius;
+  const camp = floor('camp'), east = floor('way-east'), north = floor('way-north'), door = floor('shaft-door'), head = floor('shaft-head');
+  // The way: 1.2 m wide and 2.5 m high, at the level of the camp. 3 m east from the east wall of the camp, then 5 m north.
+  assert.deepEqual([+(east.x1 - camp.x1).toFixed(2), +(east.z1 - east.z0).toFixed(2), floor('dark-camp').x1, east.z0], [3, 1.2, east.x0, floor('dark-camp').z0]);
+  assert.deepEqual([+(north.z1 - north.z0).toFixed(2), +(north.x1 - north.x0).toFixed(2), north.z1, north.x1], [5, 1.2, east.z0, east.x1]);
+  for (const f of [east, north, door, head]) assert.deepEqual([f.level, f.height - f.level], [camp.level, 2.5]);
+  // The way is the way of her plan in the camp: the same two side lines. The plan itself is as in world 23.
+  const plan = M => M.MAP.texts.find(t => t.id === 'chalk-camp'), [, inner, , outer] = plan(W).plan.extra;
+  assert.deepEqual(W.planOf(plan(W)), O.planOf(plan(O)));
+  assert.deepEqual([inner[0], outer[0], inner[3]], [north.x0, north.x1, north.z0]);
+  // The Shaft Head: 4 m by 4 m. The way meets the middle of its south wall, below a wall of 0.3 m.
+  assert.deepEqual([+(head.x1 - head.x0).toFixed(2), +(head.z1 - head.z0).toFixed(2), +(north.z0 - head.z1).toFixed(2)], [4, 4, 0.3]);
+  assert.equal(+((head.x0 + head.x1) / 2).toFixed(2), +((north.x0 + north.x1) / 2).toFixed(2));
+  // The shaft: a hole of 1.6 m square in the middle, 6 m down and 6 m up, with 40 dust points. The curb is 0.3 m thick and 0.5 m high.
+  const shaft = W.MAP.shafts[0], cx = (head.x0 + head.x1) / 2, cz = (head.z0 + head.z1) / 2;
+  assert.deepEqual([+(shaft.x1 - shaft.x0).toFixed(2), +(shaft.z1 - shaft.z0).toFixed(2), +((shaft.x0 + shaft.x1) / 2).toFixed(2), +((shaft.z0 + shaft.z1) / 2).toFixed(2), shaft.down, shaft.up, shaft.dust, shaft.floor], [1.6, 1.6, cx, cz, 6, 6, 40, 'shaft-head']);
+  const south = solid('curb-south'), curbs = ['curb-south', 'curb-north', 'curb-west', 'curb-east'].map(solid);
+  for (const c of curbs) assert.deepEqual([+Math.min(c.x1 - c.x0, c.z1 - c.z0).toFixed(2), +(c.y1 - c.y0).toFixed(2), c.y0], [0.3, 0.5, head.level]);
+  assert.deepEqual([south.z0, south.x0, south.x1], [shaft.z1, +(shaft.x0 - 0.3).toFixed(2), +(shaft.x1 + 0.3).toFixed(2)]);
+  // The adventurer cannot go into the shaft, and can walk around it.
+  for (let x = shaft.x0 - 0.2; x <= shaft.x1 + 0.2; x += 0.1) for (let z = shaft.z0 - 0.2; z <= shaft.z1 + 0.2; z += 0.1) assert.equal(W.blocked(x, z, R), true, `the shaft is closed at ${x.toFixed(1)}, ${z.toFixed(1)}`);
+  for (const [x, z] of [[25.75, -16.15], [25.75, -19.25], [28.85, -19.25], [28.85, -16.15], [27.3, -16.15], [25.75, -17.7], [27.3, -19.25], [28.85, -17.7]]) assert.equal(W.blocked(x, z, R), false);
+  // The rope: a ring of 0.12 m in the top of the south curb, in its middle. A rope of 0.03 m goes down. The numbers of the pull and of the answer.
+  const rope = W.MAP.objects.find(o => o.id === 'rope');
+  assert.deepEqual([rope.x, rope.y, +rope.z.toFixed(2), rope.ring, rope.thick, rope.range, rope.prompt], [cx, south.y1, +((south.z0 + south.z1) / 2).toFixed(2), 0.12, 0.03, 1.5, 'F: Pull the rope']);
+  assert.deepEqual([rope.up, rope.time, rope.group, rope.pulls, rope.wait, rope.jerks, rope.jerk, rope.apart], [0.1, 0.4, 2, 2, 3, 2, 0.15, 0.5]);
+  // The chalk: on the north wall, opposite the way, 1.4 m above the floor, 0.5 m by 0.9 m, with no words. Only the lit lantern in the room shows it.
+  const chalk = W.MAP.texts.find(t => t.id === 'chalk-rope');
+  assert.deepEqual([chalk.x, chalk.z, chalk.face, +(chalk.y - head.level).toFixed(2), chalk.width, chalk.height, chalk.draw, chalk.strokes, chalk.lines], [cx, head.z0, 'south', 1.4, 0.5, 0.9, 'rope', 2, undefined]);
+  assert.deepEqual([chalk.lamp, chalk.floor, chalk.fade, chalk.sound], ['lantern', 'shaft-head', 0.5, 0.6]);
+  assert.ok(chalk.y + chalk.height / 2 < head.height);
+  // The wind: the hum plays in the way and in the room, and it is louder in the room. The flame flickers 20 % in the room.
+  const hums = W.MAP.draught.hums;
+  assert.ok(hums['shaft-head'] > hums['way-north'] && hums['way-north'] === hums['way-east'] && hums['way-east'] === hums['dark-camp'] && hums['dark-camp'] > 0);
+  assert.equal(hums.camp, undefined);
+  assert.deepEqual([head.flicker, W.MAP.objects.find(o => o.id === 'lantern').model.flicker], [0.2, 0.07]);
+  // No undefined area: the entrance is the one zone, and no text of the world says "F: Go into the dark".
+  assert.deepEqual(W.MAP.zones.map(q => q.id), ['exit']);
+  assert.equal(W.MAP.zones.some(q => q.undefined || W.zonePrompt(q) === W.UNDEFINED_PROMPT), false);
+  assert.equal(W.MAP.objects.some(o => o.prompt === W.UNDEFINED_PROMPT), false);
+});
+
+test('world 24: one pull gets no answer, two pulls get two jerks after 3 seconds, and the adventurer walks back to the entrance', async () => {
+  const W = await import('../worlds/24/core.js');
+  const { run, go, take } = w5(W);
+  const flint = W.MAP.objects.find(o => o.id === 'flint'), chalk = W.MAP.texts.find(t => t.id === 'chalk-rope');
+  const secs = s => Math.round(s / DT);
+  // Runs n steps and gives the events of the rope with the number of the step of each.
+  const watch = (S, n) => { const out = []; for (let i = 1; i <= n; i++) { run(S, {}); for (const e of take('pull', 'pull-end', 'answer')) out.push([i, e.t, e.n]); } return out; };
+  // To the camp with the unlit lantern, and the flint lights it.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of [[13.4, -9.8], [14, -8.9], [16.2, -8.9], [17.2, -9.8], [21.2, -9.8], [21.8, -10.4], [23.8, -10.3]]) go(S, x, z);
+  run(S, { use: true }); run(S, {}, Math.ceil(flint.time / DT) + 1);
+  assert.equal(S.lamp.lit, true);
+  // Through the east archway, 3 m east and 5 m north. No text shows on the way, and the lantern stays lit.
+  for (const [x, z] of [[24.5, -9.8], [27.3, -9.8], [27.3, -14.6]]) {
+    go(S, x, z);
+    assert.deepEqual([S.leaving, S.near, S.lamp.lit, S.over, W.levelAt(S.x, S.z)], [null, null, true, null, -1]);
+  }
+  assert.equal(W.chalkShown(S, chalk), false, 'the chalk does not show from the way');
+  take();
+  go(S, 27.3, -16.1);
+  assert.equal(S.near, 'rope');
+  assert.equal(W.promptOf(S, W.MAP.objects.find(o => o.id === 'rope')), 'F: Pull the rope');
+  assert.equal(W.chalkShown(S, chalk), true);
+  assert.deepEqual(take('chalk', 'blow-out'), [{ t: 'chalk', id: 'chalk-rope', seconds: 0.6 }]);
+  // One pull: the group ends after 2 seconds, and no answer comes.
+  run(S, { use: true });
+  assert.deepEqual(take('pull'), [{ t: 'pull', id: 'rope', n: 1 }]);
+  let seen = watch(S, secs(8));
+  assert.deepEqual(seen.map(e => [e[1], e[2]]), [['pull-end', 1]]);
+  assert.ok(Math.abs(seen[0][0] - secs(2)) <= 1);
+  // Two pulls, 0.5 seconds apart: the group ends 2 seconds after the second pull. The answer starts 3 seconds later: two jerks, 0.5 seconds apart.
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true });
+  assert.deepEqual(take('pull').map(e => e.n), [1, 2]);
+  seen = watch(S, secs(8));
+  assert.deepEqual(seen.map(e => [e[1], e[2]]), [['pull-end', 2], ['answer', 1], ['answer', 2]]);
+  assert.ok(Math.abs(seen[0][0] - secs(2)) <= 1, `the group ends at step ${seen[0][0]}`);
+  assert.ok(Math.abs(seen[1][0] - seen[0][0] - secs(3)) <= 1, `the answer starts at step ${seen[1][0]}`);
+  assert.ok(Math.abs(seen[2][0] - seen[1][0] - secs(0.5)) <= 1);
+  assert.deepEqual([S.rope.n, S.rope.due, S.rope.jerks, S.flags.answered, S.over, S.lamp.lit], [0, null, 0, true, null, true]);
+  // Three pulls get no answer.
+  for (let n = 0; n < 3; n++) { run(S, { use: true }); run(S, {}, secs(0.4)); }
+  take();
+  assert.deepEqual(watch(S, secs(8)).map(e => [e[1], e[2]]), [['pull-end', 3]]);
+  // Two pulls that are 2.5 seconds apart are two groups of one pull: no answer.
+  run(S, { use: true }); take();
+  seen = watch(S, secs(2.5));
+  run(S, { use: true });
+  assert.deepEqual([...seen.map(e => [e[1], e[2]]), ...take('pull').map(e => ['pull', e.n])], [['pull-end', 1], ['pull', 1]]);
+  assert.deepEqual(watch(S, secs(8)).map(e => [e[1], e[2]]), [['pull-end', 1]]);
+  // Two pulls, and then one more pull in the 3 seconds of the wait: the answer does not come.
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true }); take();
+  seen = watch(S, secs(3.5));
+  assert.deepEqual(seen.map(e => [e[1], e[2]]), [['pull-end', 2]]);
+  assert.ok(S.rope.due > 0);
+  run(S, { use: true });
+  assert.equal(S.rope.due, null);
+  take();
+  assert.deepEqual(watch(S, secs(8)).map(e => [e[1], e[2]]), [['pull-end', 1]]);
+  // And two pulls again get the answer again.
+  run(S, { use: true }); run(S, {}, secs(1)); run(S, { use: true }); take();
+  assert.deepEqual(watch(S, secs(8)).map(e => e[1]), ['pull-end', 'answer', 'answer']);
+  // Around the shaft and back: the lantern is lit until the floor of the gallery.
+  for (const [x, z] of [[25.75, -16.15], [25.75, -19.25], [28.85, -19.25], [28.85, -16.15], [27.3, -16.1], [27.3, -9.8], [24.5, -9.8], [24.3, -9.1], [21.5, -9.1], [21.2, -9.8], [18.3, -9.8]]) go(S, x, z);
+  assert.deepEqual([S.lamp.lit, S.near, S.leaving], [true, null, null]);
+  go(S, 17.2, -9.8);
+  assert.equal(S.lamp.lit, false);
+  for (const [x, z] of [[16.2, -8.9], [13.8, -8.9], [13.8, 1.8], [5.5, 1.8], [5.2, 1.5]]) go(S, x, z);
+  run(S, { use: true }); run(S, {}, 50);
+  for (const [x, z] of [[3.4, 1.5], [0, 2.5], [0, 6]]) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  // With no lantern: the rope has its text, and the wall has no chalk. At the north end of the room, the ring is more than 1.5 m away.
+  const B = W.create(19);
+  Object.assign(B, { x: 27.3, z: -16.1 });
+  assert.equal(W.audit(B), '');
+  run(B, {});
+  assert.deepEqual([B.near, W.chalkShown(B, chalk)], ['rope', false]);
+  go(B, 25.75, -16.15); go(B, 25.75, -19.25);
   assert.equal(B.near, null);
 });

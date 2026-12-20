@@ -50,8 +50,8 @@ canon_since: world 22
 
 ## The way on
 
-- In the middle of the east wall is an open dark archway, 1.2 m wide and 2.2 m high. It goes 1.2 m east to an undefined area: no change has built the place behind it. The run ends there with "You went into the dark."[^notes22]
-- This is the one undefined area of the world since world 22.
+- In the middle of the east wall is an open dark archway, 1.2 m wide and 2.2 m high. In the worlds 22 and 23, an undefined area was behind it.[^notes22]
+- Since world 24, the way behind it goes 3 m east and 5 m north to [the Shaft Head](/lore/the-shaft-head.md), as her plan shows. No text shows there.
 
 # Where the text comes from
 
@@ -75,7 +75,7 @@ canon_since: world 22
 
 - Why does the tally stop at 26?
 - What more was in the satchel?
-- What is at the end of the way that her plan shows: the shaft itself, or a different thing with the same sign?
+- What is at the end of the way that her plan shows? Answered in world 24: [the Shaft Head](/lore/the-shaft-head.md), with a shaft and her rope.
 - Why did she leave her flint and steel, and her lantern, when she went into the dark?
 
 # A change must not contradict
@@ -83,9 +83,8 @@ canon_since: world 22
 - The tally has 26 strokes and no words. A change does not add a stroke without a reason in the story.
 - The camp has no torch. A carried lantern is not lit when the adventurer comes there: the gallery is the only way in, and it blows the lantern out. Only the flint lights it below.
 - The chalk of the camp has no words, and only the lit lantern shows it. The dashes on the plan go one way: to the east archway, north, and to the sign of the shaft.
-- A change that builds the place behind the east archway must agree with the plan, or must say why the plan is wrong.
+- The way behind the east archway agrees with the plan: 3 m east, then 5 m north, to the shaft (world 24). A change must keep that.
 - The Listener cannot come to the stair or to the camp.
-- A change that builds the place behind the east archway of the camp removes the undefined area there.
 
 [^notes22]: `worlds/22/notes.json`, features W69 to W74 and defaults D133 to D142.
 [^notes23]: `worlds/23/notes.json`, features W75 to W81 and defaults D143 to D151.
