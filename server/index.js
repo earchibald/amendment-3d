@@ -69,7 +69,8 @@ export async function createApp(overrides = {}) {
   };
   const started = Date.now();
   // The process loads the files in server/ one time. A newer file there means that this process runs old code.
-  const stale = () => { try { return fs.readdirSync(path.join(ROOT, 'server'), { recursive: true }).some(f => /\.(js|sql)$/.test(f) && fs.statSync(path.join(ROOT, 'server', f)).mtimeMs > started); } catch { return false; } };
+  // A test can give its own check in cfg.stale.
+  const stale = () => { if (cfg.stale) return !!cfg.stale(); try { return fs.readdirSync(path.join(ROOT, 'server'), { recursive: true }).some(f => /\.(js|sql)$/.test(f) && fs.statSync(path.join(ROOT, 'server', f)).mtimeMs > started); } catch { return false; } };
   const systemInfo = () => ({ server: SERVER_VERSION, build: build(), api: API_VERSION, node: process.version, schema: schemaVersion(db), host: cfg.host, port: cfg.port, dataDir: cfg.dataDir, startedAt: started, stale: stale(), canRestart: !!cfg.restart });
 
   const ASKS_PER_JOB = 12;
@@ -112,9 +113,21 @@ export async function createApp(overrides = {}) {
   on('GET', '/api/v1/bootstrap', {}, c => ({ ...me(c.s), active: worlds.active(), worlds: worlds.list(), options: options(db), agents: agents.list(), chat: chat.status(c.s.user.id), system: { ...system(), stale: isAdmin(c) && stale(), canRestart: isAdmin(c) && !!cfg.restart } }));
   // The stream also works with an API key: "node tools/session.js watch" reads the events "job", "job.tool", "change" and "world".
   // The first event, "hello", gives the state of the jobs at the time of the connection.
+  // An administrator also gets "stale" in "hello", and the event "system" when the files of the server become newer than the process.
+  // Thus the notice "Restart needed" in the top bar shows with no reload of the page.
+  const adminStreams = new Set();
+  let wasStale = false;
+  setInterval(() => {
+    if (!adminStreams.size) return;
+    const now = stale();
+    if (now === wasStale) return;
+    wasStale = now;
+    for (const res of adminStreams) res.write(`event: system\ndata: ${JSON.stringify({ stale: now, canRestart: !!cfg.restart })}\n\n`);
+  }, cfg.staleMs || 5000).unref();
   on('GET', '/api/v1/events', { raw: true }, c => {
     c.res.writeHead(200, { ...HEADERS, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
-    c.res.write(`retry: 2000\nevent: hello\ndata: ${JSON.stringify({ ...system(), active: worlds.active(), chat: chat.status(c.s.user.id) })}\n\n`);
+    c.res.write(`retry: 2000\nevent: hello\ndata: ${JSON.stringify({ ...system(), active: worlds.active(), chat: chat.status(c.s.user.id), ...(isAdmin(c) ? { stale: stale(), canRestart: !!cfg.restart } : {}) })}\n\n`);
+    if (isAdmin(c)) { adminStreams.add(c.res); c.res.on('close', () => adminStreams.delete(c.res)); }
     hub.add(c.s.user.id, c.res);
   });
 

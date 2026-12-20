@@ -423,10 +423,36 @@ function askBlock(a, ta, send, say, guideText, oldChecks) {
 
 /* ---------- The server version, and a restart of the server from the browser ---------- */
 const verText = S => `server ${S.server}${S.build ? ` · build ${S.build}` : ''}`;
+// The notice in the top bar. When the server needs a restart, an administrator gets a button there: one click, then a question, then the restart.
 function showVersion() {
   const el = $('ver'), S = boot.system;
-  el.textContent = verText(S) + (S.stale ? ' · restart needed' : '');
+  const can = S.stale && S.canRestart && isAdmin();
+  el.replaceChildren(verText(S), S.stale ? ' · ' : '', !S.stale ? '' : can
+    ? h('button', { class: 'ver-restart', type: 'button', 'data-tip': 'The files of the server changed after its start. The server runs the old code.\nClick to restart the server. A question comes first.', onclick: confirmRestart }, 'Restart needed')
+    : 'restart needed');
   el.classList.toggle('stale', !!S.stale);
+}
+// The question before a restart from the top bar.
+function confirmRestart() {
+  if (restarting || document.querySelector('dialog.restart-ask')) return;
+  const close = () => { dlg.close(); dlg.remove(); };
+  const dlg = h('dialog', { class: 'amend-dialog restart-ask', 'aria-label': 'Restart the server?' },
+    h('h2', {}, 'Restart the server?'),
+    h('p', {}, 'The files of the server changed after its start. The server stops and starts again with the files that are on the disk now.'),
+    h('p', { class: 'muted' }, 'The restart takes some seconds. Each browser stays signed in. A run that is in progress in a browser stops.'),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn primary', type: 'button', onclick: () => { close(); restartServer(); } }, 'Restart the server'),
+      h('button', { class: 'btn', type: 'button', onclick: close }, 'Cancel')));
+  dlg.addEventListener('cancel', () => dlg.remove());
+  document.body.append(dlg);
+  dlg.showModal();
+  dlg.querySelector('.btn:not(.primary)').focus();
+}
+// The server tells an administrator when its files become newer than its process.
+function setStale(d) {
+  if (typeof d.stale !== 'boolean' || restarting) return;
+  boot.system.stale = d.stale; boot.system.canRestart = !!d.canRestart;
+  showVersion(); strip(); fitTop();
 }
 // After a restart, the page loads again. This note then tells the user which version runs.
 const BACK = 'a3d-restart';
@@ -630,8 +656,10 @@ function connect() {
     if (restarting) return;
     refreshWorlds();
     if (d.api !== boot.system.api || d.server !== boot.system.server || (d.build || '') !== (boot.system.build || '')) return toast('The server changed. Load the page again.', { label: 'Reload', run: () => location.reload() });
+    setStale(d);
     loadChanges();
   });
+  on('system', setStale);
   on('change', a => {
     const i = changes.findIndex(x => x.id === a.id);
     const before = i >= 0 ? changes[i].state : null;

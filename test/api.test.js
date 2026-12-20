@@ -35,7 +35,7 @@ const replyFile = path.join(dir, 'reply.json'), promptFile = path.join(dir, 'pro
 Object.assign(process.env, { FAKE_REPLY_FILE: replyFile, FAKE_PROMPT_FILE: promptFile, FAKE_JOBS_FILE: jobsFile, FAKE_FAIL_FILE: failFile, FAKE_ASK_FILE: askFile, FAKE_ASK_OUT: askOut, FAKE_ASK_TOOL: new URL('../tools/ask.js', import.meta.url).pathname });
 const agent = (label, cmdArgs) => ({ label, name: label, cmd: process.execPath, args: cmdArgs, prompt: 'stdin', output: 'text', roles: ['advisor'] });
 const app = await createApp({
-  dataDir: path.join(dir, 'data'), port: 0, firstUser: 'tester', lockFile: path.join(dir, 'job.lock'), // the tests must not touch the lock of the repository
+  dataDir: path.join(dir, 'data'), port: 0, firstUser: 'tester', staleMs: 40, lockFile: path.join(dir, 'job.lock'), // the tests must not touch the lock of the repository
   agents: { fake: agent('Fake', [fake]), silent: agent('Silent', ['-e', '']) },
   implementor: { cmd: imp, readTools: 'Read', writeTools: 'Read,Edit', allowed: ['Read', 'Edit'], timeoutMin: 1 },
 });
@@ -545,4 +545,36 @@ test('the event stream gives each state of a job, and "tools/session.js watch" p
   await res.body.cancel().catch(() => {});
   assert.equal((await fetch(base + '/api/v1/events', { headers: { Authorization: 'Bearer a3k_wrong' } })).status, 401);
   await api('DELETE', `/api/v1/agent-sessions/${other}`);
+});
+
+test('the event stream tells an administrator when the server needs a restart', async () => {
+  const events = async headers => {
+    const res = await fetch(base + '/api/v1/events', { headers });
+    const reader = res.body.getReader(), text = new TextDecoder();
+    let buf = '';
+    const next = async type => {
+      for (;;) {
+        const m = buf.match(new RegExp(`event: ${type}\\ndata: (.*)\\n\\n`));
+        if (m) { buf = buf.slice(m.index + m[0].length); return JSON.parse(m[1]); }
+        const { value, done } = await reader.read();
+        if (done) throw new Error('The stream ended.');
+        buf += text.decode(value, { stream: true });
+      }
+    };
+    return { next, close: () => reader.cancel().catch(() => {}) };
+  };
+  const admin = await events({ Cookie: cookie });
+  try {
+    // The first event has the state. The server of the tests has no supervisor.
+    const hello = await admin.next('hello');
+    assert.equal(hello.stale, false);
+    assert.equal(hello.canRestart, false);
+    // The files become newer than the process: one event. With a supervisor, the browser can offer the restart.
+    app.cfg.restart = () => {};
+    app.cfg.stale = () => true;
+    assert.deepEqual(await admin.next('system'), { stale: true, canRestart: true });
+    // A second administrator stream gets the state in its first event.
+    const late = await events({ Cookie: cookie });
+    try { assert.equal((await late.next('hello')).stale, true); } finally { await late.close(); }
+  } finally { delete app.cfg.stale; delete app.cfg.restart; await admin.close(); }
 });
