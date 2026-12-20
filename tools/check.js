@@ -56,8 +56,15 @@ try {
 
   // 3. A bot leaves through the entrance. The world can give the bot its inputs with solve(S).
   // Without solve(), the bot searches a path on a grid and walks along it.
+  // An exit can ask for a confirmation (world 6 and later). Thus the bot presses "use" in each step in which it stands in a zone
+  // with "ends: 'exit'". This applies to the path search and to solve(). A world that ends the run on entry ends it before that step.
   const exits = (C.MAP.zones || []).filter(q => q.ends === 'exit');
   if (!exits.length) bad('The map has no zone that ends the run with "exit".');
+  for (const q of C.MAP.zones || []) {
+    const e = q.ends || (q.undefined === true ? 'unknown' : null);
+    if (e && !(C.ENDINGS && C.ENDINGS[e])) bad(`The zone "${q.id}" ends the run with "${e}", but ENDINGS has no text for it.`);
+  }
+  const inExit = R => exits.some(q => R.x >= q.x0 && R.x <= q.x1 && R.z >= q.z0 && R.z <= q.z1);
   const S = C.create(7);
   let plan = null;
   if (typeof C.solve !== 'function' && exits.length) {
@@ -93,6 +100,7 @@ try {
         const sin = Math.sin(S.yaw), cos = Math.cos(S.yaw);
         input = { f: (-sin * dx - cos * dz) / d, s: (cos * dx - sin * dz) / d };
       }
+      if (inExit(S)) input = { ...input, use: true };
       C.step(S, input, DT);
       steps++;
       const a = C.audit(S);

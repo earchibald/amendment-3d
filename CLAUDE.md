@@ -39,7 +39,7 @@ A world directory holds:
 A change can replace each part of the world, but not these points. If a change text is against one of them, keep the point, implement the rest, and say so.
 
 1. The player is an adventurer and sees the world in first person. W, A, S and D move the adventurer.
-2. The world has an entrance. The run ends with `over = 'exit'` when the adventurer goes out through it. This ending has no winner and no loser.
+2. The world has an entrance. The run ends with `over = 'exit'` when the adventurer goes out through it and confirms with E. This ending has no winner and no loser.
 3. The adventurer can always get to the entrance. A change can make this hard, but not impossible.
 
 ## Contracts that you must keep
@@ -48,12 +48,14 @@ A change can replace each part of the world, but not these points. If a change t
 
 - Prefer data to code. Put rooms, walls, doors, objects and lights in `MAP`. The view draws each entry, and `step()` reads each entry. Add code only for behaviour.
 - `MAP.zones` holds one zone or more with `ends: 'exit'`.
+- A zone with `ends` is an exit, and each exit asks for a confirmation (world 6 and later). Entry into the zone does not end the run. While the adventurer is in it, `S.leaving` holds its id, and the view shows its `prompt` (for example "E: Leave the dungeon"). The key E (`input.use === true`) ends the run with the value of `ends`. A step out of the zone sets `S.leaving` to `null`. An object in range wins over the exit: E uses the object.
+- An undefined area is an exit zone. An undefined area is a way into a place that no change has built, for example an open end of a passage. Mark it in `MAP.zones` with `undefined: true`. It ends the run with `unknown` (a text in `ENDINGS`) unless it has its own `ends`, and it shows "E: Go into the dark" unless it has its own `prompt`. Thus a new undefined area needs data only, no code. A change that builds the place behind it removes the zone.
 - `create(seed)` returns the state of one run. The state holds what the adventurer did. It holds no part of the map. It must be plain data that `JSON.stringify` can write.
 - `step(S, input, dt)` is the only function that changes the state. It must accept each input, also a wrong one (`NaN`, a large number, a missing field), and it must never throw. It returns a list of events.
 - All random numbers in `core.js` come from `rnd(S)`. Never call `Math.random()` or `Date.now()` in `core.js`. The same seed and the same inputs must give the same run.
 - `audit(S)` returns a text for each fault that it finds, and an empty text for a sound state. Extend it when the state gets a new part.
 - Each value of `S.over` needs a text in `ENDINGS`. A new ending (for example a death) is permitted. The ending `exit` must stay.
-- If the bot of the gate cannot find the way out by a path search (a locked door, a key, a moving wall), export `solve(S)` from `core.js`. It returns the input of the bot for the next step. With `solve()`, the bot must still end the run with `exit`.
+- If the bot of the gate cannot find the way out by a path search (a locked door, a key, a moving wall), export `solve(S)` from `core.js`. It returns the input of the bot for the next step. With `solve()`, the bot must still end the run with `exit`. In each step in which the bot stands in a zone with `ends: 'exit'`, the gate adds `use: true` to its input, also to the input from `solve()`. Thus the bot confirms the exit.
 
 `view.js` exports `mount(root, api)` and returns `{ start(run), stop(), prefs(p), snapshot() }`.
 

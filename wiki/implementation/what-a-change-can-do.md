@@ -8,6 +8,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T04:20:00Z }
 sources:
   - { id: guide, resource: amendment-3d/CLAUDE.md }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
+  - { id: core6, resource: amendment-3d/worlds/6/core.js }
 ---
 
 # Limits
@@ -21,7 +22,7 @@ sources:
 - The shell draws a crosshair in the middle of the view. A change can use "the point that the adventurer looks at" with that precision.
 - The server stores no state of the world between runs. Each run starts new. A thing that must stay from run to run needs a change to the server.
 
-# Building blocks that exist (world 5)
+# Building blocks that exist (world 6)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -35,15 +36,16 @@ sources:
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core5] |
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |
 | Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core5] |
-| Zone | `zones` | A rectangle on the floor. A zone with `ends` ends the run.[^core5] |
+| Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "E: Leave the dungeon"), and E ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
+| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "E: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 6 has none.[^core6] |
 | Light | `lights` | A torch, daylight or a glow.[^core5] |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |
-| Ending | `ENDINGS` | A title and a text for each way that a run can end. A new ending is permitted. The endings are `exit` and `caught`.[^guide] |
+| Ending | `ENDINGS` | A title and a text for each way that a run can end. A new ending is permitted. The endings are `exit`, `unknown` (an undefined area) and `caught`.[^guide] |
 
 The state of a run holds the state of the puzzle: the number of open eyes, the look that the adventurer holds, and the time of the slab. The view has sounds for a stone tone, a dull sound and a grinding sound, and a small shake of the view.
 
-The bot of the gate does not solve the puzzle. It leaves through the entrance, which is always open. A test in `test/world.test.js` solves the puzzle.
+The bot of the gate does not solve the puzzle. It leaves through the entrance, which is always open. It presses E in the exit zone to confirm. A test in `test/world.test.js` solves the puzzle.
 
 # What is cheap and what is costly
 
@@ -62,3 +64,4 @@ This list is a judgement of the session that wrote this page, from the code of w
 
 [^guide]: `CLAUDE.md` of the repository, sections "Contracts that you must keep" and "How to implement a change".
 [^core5]: `worlds/5/core.js`, `MAP`.
+[^core6]: `worlds/6/core.js`, `MAP.zones`, `zoneAt()` and `step()`.

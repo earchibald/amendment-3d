@@ -344,3 +344,116 @@ test('world 5: the Listener goes around the lectern, and it does not go into the
   go(S, 0, 6);
   assert.equal(S.over, 'exit');
 });
+
+test('world 6: the entrance asks for a confirmation, and a step back removes the prompt', async () => {
+  const W = await import('../worlds/6/core.js');
+  const { run, go, take } = w5(W);
+  const S = W.create(3);
+  const exit = W.MAP.zones.find(q => q.ends === 'exit');
+  assert.equal(exit.prompt, 'E: Leave the dungeon');
+  assert.equal(S.leaving, null);
+  // The adventurer walks into the exit zone. The run does not end, and the state names the zone.
+  go(S, 0, 6);
+  assert.equal(S.over, null);
+  assert.equal(S.leaving, 'exit');
+  assert.deepEqual(take('exit-near', 'exit-far', 'over'), [{ t: 'exit-near', id: 'exit' }]);
+  run(S, {}, 90);
+  assert.equal(S.over, null, 'a wait in the zone does not end the run');
+  // A step back out of the zone removes the prompt.
+  go(S, 0, 5);
+  assert.equal(S.leaving, null);
+  assert.deepEqual(take('exit-near', 'exit-far', 'over'), [{ t: 'exit-far', id: 'exit' }]);
+  // "Use" outside the zone does nothing.
+  run(S, { use: true });
+  assert.equal(S.over, null);
+  // "Use" in the same step as the entry does nothing: the prompt did not show before.
+  let entered = false;
+  for (let i = 0; i < 60 && !entered; i++) {
+    const was = S.leaving;
+    run(S, { f: -1, use: true });
+    entered = was === null && S.leaving === 'exit';
+  }
+  assert.ok(entered);
+  assert.equal(S.over, null);
+  // "Use" in the zone ends the run with "exit".
+  take('exit-near', 'exit-far', 'over');
+  run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.deepEqual(take('over'), [{ t: 'over', reason: 'exit' }]);
+  assert.ok(W.ENDINGS.exit.title);
+  assert.equal(W.audit(S), '');
+});
+
+test('world 6: an undefined area is an exit with its own ending, and an object in range wins over it', async () => {
+  const W = await import('../worlds/6/core.js');
+  // The pure helpers, with map entries that world 6 does not have.
+  const dark = { id: 'dark', x0: 2, z0: 1, x1: 3, z1: 2, undefined: true };
+  const own = { id: 'own', x0: -1, z0: -1, x1: 0, z1: 0, undefined: true, ends: 'exit', prompt: 'E: Climb out' };
+  const plain = { id: 'plain', x0: 2, z0: 1, x1: 3, z1: 2 };
+  assert.equal(W.endsOf(dark), 'unknown');
+  assert.equal(W.endsOf(own), 'exit');
+  assert.equal(W.endsOf(plain), null);
+  assert.equal(W.zonePrompt(dark), 'E: Go into the dark');
+  assert.equal(W.zonePrompt(own), 'E: Climb out');
+  assert.equal(W.zoneAt(2.5, 1.5, [plain, dark]), dark, 'a zone with no ending is not an exit');
+  assert.equal(W.zoneAt(2.5, 2.5, [plain, dark]), null);
+  assert.equal(W.zoneAt(-0.5, -0.5, [own]), own);
+  assert.equal(W.zoneAt(0, 0, null), null);
+  // The ending of an undefined area has a text, different from the entrance, with no winner and no loser.
+  assert.ok(W.ENDINGS.unknown.title && W.ENDINGS.unknown.title !== W.ENDINGS.exit.title);
+  assert.match(W.ENDINGS.unknown.text, /No player wins, and no player loses\./);
+  // World 6 has no undefined area. The test adds one to the map for the time of the test, as a later change does with data only.
+  // A second area is in front of the lectern, in the range of the journal.
+  const front = { id: 'front', x0: -0.5, z0: 0.4, x1: 0.5, z1: 1.2, undefined: true };
+  W.MAP.zones.push(dark, front);
+  try {
+    const { run, go, take } = w5(W);
+    const S = W.create(5);
+    go(S, 2.5, 1.5);
+    assert.equal(S.over, null);
+    assert.equal(S.leaving, 'dark');
+    assert.equal(S.near, null);
+    run(S, { use: true });
+    assert.equal(S.over, 'unknown');
+    assert.deepEqual(take('over'), [{ t: 'over', reason: 'unknown' }]);
+    assert.equal(W.audit(S), '');
+    // In front of the lectern, the journal is in range: E opens the journal and does not end the run.
+    const R = W.create(5);
+    go(R, 0, 0.8);
+    assert.deepEqual([R.leaving, R.near], ['front', 'journal']);
+    run(R, { use: true });
+    assert.equal(R.over, null);
+    assert.equal(R.reading, 'journal');
+    run(R, { use: true });
+    assert.equal(R.reading, null);
+    assert.equal(R.over, null, 'E closes the panel and does not end the run');
+  } finally {
+    W.MAP.zones.splice(W.MAP.zones.indexOf(dark), 1);
+    W.MAP.zones.splice(W.MAP.zones.indexOf(front), 1);
+  }
+  assert.deepEqual(W.MAP.zones.map(q => q.id), ['exit']);
+  // The audit finds a prompt state that does not agree with the map or with the place of the adventurer.
+  const B = W.create(5);
+  B.leaving = 'dark';
+  assert.match(W.audit(B), /not an exit zone/);
+  B.leaving = 'exit';
+  assert.match(W.audit(B), /not in it/);
+});
+
+test('world 6: with the Listener awake, the adventurer waits at the exit and then confirms', async () => {
+  const W = await import('../worlds/6/core.js');
+  const { run, face, stare, go, toLantern, WAY_OUT } = w5(W);
+  const S = W.create(3);
+  toLantern(S);
+  run(S, { use: true }); stare(S); run(S, {}, Math.ceil(2 / DT) + 1);
+  assert.equal(S.listener.awake, true);
+  for (const [x, z] of WAY_OUT) go(S, x, z, stare);
+  assert.equal(S.over, null);
+  assert.equal(S.leaving, 'exit');
+  // The adventurer turns the back to the room for 10 seconds. The Listener comes, but it cannot reach the exit.
+  face(S, 180); run(S, {}, 300);
+  assert.equal(S.over, null);
+  assert.ok(S.listener.z <= 2.6 + 1e-9);
+  run(S, { use: true });
+  assert.equal(S.over, 'exit');
+});

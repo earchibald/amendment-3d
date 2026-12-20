@@ -33,7 +33,7 @@ sources:
 # Fixed points
 
 1. First person. W, A, S and D move the adventurer.
-2. The world has an entrance. The run ends when the adventurer goes out through it, with no winner and no loser.
+2. The world has an entrance. The run ends when the adventurer goes out through it and confirms with E, with no winner and no loser.
 3. The adventurer can always get to the entrance.[^guide]
 
 # Worlds so far
@@ -44,7 +44,8 @@ sources:
 | 2 | 0.2.0 | The journal of Orla Venn | The lectern, the journal, the reading panel, the start line. |
 | 3 | 0.3.x | The compass | The first instrument of the head-up display. |
 | 4 | 0.4.x | The three sightings | The first puzzle: a torn page, three stone eyes, a slab that sinks, a dark passage. |
-| 4 | 0.4.0 | The three sightings | The first puzzle: a torn page, three stone eyes, a slab that sinks, and a dark passage behind the north wall. |
+| 5 | 0.5.0 | The Listening Chamber | The second room, the lantern (the first carried thing) and the Listener (the first adversary and the second ending). |
+| 6 | 0.6.0 | Exits that ask first | Each exit asks for a confirmation. An undefined area is an exit with its own ending. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

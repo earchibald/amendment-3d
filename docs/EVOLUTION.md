@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.5.0**
-- Current world: **5**
+- Current version: **0.6.0**
+- Current world: **6**
 
 ## Version scheme
 
@@ -20,17 +20,17 @@ A change can replace each part of the world, but not these three points. They ar
 | No. | Fixed point |
 |-----|-------------|
 | F1 | The player is an adventurer and sees the world in first person. |
-| F2 | The world has an entrance. A run ends when the adventurer goes out through it. That ending has no winner and no loser. |
+| F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with E. That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 5)
+## The world in force (world 6)
 
 | No. | Feature | Source |
 |-----|---------|--------|
 | W1 | The world is one stone room. It is 8 m wide, 6 m long and 3 m high. | Initial specification |
 | W2 | The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight. | Initial specification |
 | W3 | A run starts just inside the doorway. The adventurer looks into the room, and the entrance is behind. | Initial specification |
-| W4 | When the adventurer goes out through the entrance, the run ends. No player wins, and no player loses. | Initial specification |
+| W4 | When the adventurer goes out through the entrance and presses E, the run ends. No player wins, and no player loses. | Initial specification, issue 1 |
 | W5 | Two torches light the room. One is in the middle of the east wall, and one is in the middle of the west wall. | Initial build, change 4 |
 | W6 | After each run, the player can propose one addition or one change to the world. | Initial specification |
 | W7 | A stone lectern stands in the middle of the room. It is 1.1 m high. An open book lies on it, and a small warm light glows over the book. | Change 1 |
@@ -55,16 +55,18 @@ A change can replace each part of the world, but not these three points. They ar
 | W26 | While you do not look at it, the Listener walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you. | Change 5 |
 | W27 | If the Listener is 0.8 m or less from you while you do not look at it, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the compass pointer on the Listener. The lectern is in your way. | Change 5 |
+| W29 | No exit ends the run at once. At the end of the entrance passage, the text "E: Leave the dungeon" shows. E ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "E: Go into the dark" shows, and E ends the run with "You went into the dark." This ending has no winner and no loser. World 6 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 5)
+## Defaults (world 6)
 
 | No. | Default |
 |-----|---------|
 | D1 | The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m. |
 | D2 | The adventurer cannot go through a wall, the lectern or the Listener. The adventurer slides along them. |
-| D3 | The run ends 2.3 m after the doorway, in the passage. |
+| D3 | The exit starts 2.3 m after the doorway, in the passage. It is 0.9 m long, and the adventurer can stand in the first 0.6 m of it. |
 | D4 | The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern. |
 | D5 | The paper sound plays each time that the adventurer comes within 2 m of the lectern. It does not play when the panel opens, and it does not play at the torn page. |
 | D6 | W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. E does not open the panel while the adventurer moves. |
@@ -92,11 +94,19 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | Only the compass direction counts for a look at the Listener: a look up or down has no effect. The Listener can catch you while a journal panel is open. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
+| D31 | An object in range wins over the exit: E then uses the object. No exit of world 6 has an object in range. |
+| D32 | E confirms an exit only when the text already showed before the key press. E in the same moment as the step into the exit does nothing. |
+| D33 | The confirmation is the text and E. No second question follows. The text has the same place and style as the text of an object. |
+| D34 | An undefined area that has no text of its own shows "E: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
+| D35 | The Listener stops 0.4 m north of the south doorway (D27). The exit starts 3 m south of that line. Thus the Listener cannot reach the adventurer while the text "E: Leave the dungeon" shows. |
+| D36 | This change comes from GitHub issue 1 of the owner, not from a change in the queue. Claude Code wrote the texts "E: Leave the dungeon" and "E: Go into the dark", and the ending "You went into the dark." |
 
-## Known properties (world 5)
+## Known properties (world 6)
 
-- The gate bot leaves through the entrance after 1.1 s and 3.5 m. It uses the path search. It does not solve the puzzle, and it does not meet the Listener.
-- In 200 random walks of 30 s, 50 leave through the entrance. No random walk gets to the chamber.
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. It uses the path search. It does not solve the puzzle, and it does not meet the Listener. It presses E in the exit zone to confirm.
+- In 200 random walks of 30 s, 46 leave through the entrance. A random walk presses E in about one step of five, so some walks confirm the exit. No random walk gets to the chamber.
+- Three tests in `test/world.test.js` check the confirmation: an entry does not end the run, a step back removes the prompt, E ends the run, an undefined area ends with "unknown", and an object in range wins over an exit. The test adds the undefined areas to the map for its own time only.
+- With the Listener awake, the adventurer can wait in the exit with the back to the room. The Listener does not reach the exit.
 - Three tests in `test/world.test.js` open the wall, take the lantern and meet the Listener: a constant look brings the adventurer out, a turned back ends the run with "caught", and the Listener stops before the entrance passage.
 - The world has a second ending, "caught". It has no winner and no loser.
 - A player who takes the lantern and runs at once gets to the entrance before the Listener: it wakes after 2 seconds, and the way is 17 m.
@@ -112,6 +122,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 2 | 2 | earchibald | We should begin our HUD implementation. First: A compass! | 3 |
 | 4 | 4 | earchibald | Add the first puzzle, the three sightings. A torn journal page in the north-east corner gives the order: east, west, north. A stone eye is carved in the east wall, the west wall and the north wall. Near the lectern, a look of 1.5 seconds within 10 degrees of a direction opens its eye. A wrong direction or a distance of more than 2 m closes the eyes. The north eye opens a slab of 1.2 m by 2.2 m in the north wall. Behind it is a dark passage of 4 m that ends at a plain wall. The text that the job got stops at "The entran". | 4 |
 | 5 | 5 | earchibald | Add the next room, the Listening Chamber, with the lantern of Orla Venn and one adversary, the Listener. The chamber is 6 m wide and 5 m long, at the end of the dark passage. The lantern stands at the north wall, below chalk words of Orla Venn. E takes the lantern. Two seconds later, the Listener wakes. It stands still while the compass pointer is within 30 degrees of it. The server cut the text at this point (1500 characters). Claude Code wrote the rest of the rule: see D22. | 5 |
+| Issue 1 | - | earchibald | The source is GitHub issue 1, not a change of the queue. An undefined area (a way into a place that no change has built) is a dungeon exit for now. Each exit asks for a confirmation, so that a player does not leave by accident. | 6 |
 
 ## Technical changes
 
@@ -137,3 +148,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.4.2 | 4 | 1.2.0 | 2026-12-19 | T4: the restart in the browser, and the version in the header. |
 | 0.4.3 | 4 | 1.2.1 | 2026-12-19 | T5: the crosshair and its preference. |
 | 0.5.0 | 5 | 1.2.1 | 2026-12-19 | Change 5: the Listening Chamber, the lantern of Orla Venn (the first carried thing), and the Listener (the first adversary and the second ending). |
+| 0.6.0 | 6 | 1.2.1 | 2026-12-19 | Issue 1: each exit asks for a confirmation (a prompt and E). An undefined area is an exit with its own ending, "unknown". The gate bot confirms the exit. |

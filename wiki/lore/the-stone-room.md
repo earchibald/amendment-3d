@@ -8,6 +8,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 sources:
   - { id: notes5, resource: amendment-3d/worlds/5/notes.json }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
+  - { id: notes6, resource: amendment-3d/worlds/6/notes.json }
 canon_since: world 1
 ---
 
@@ -27,6 +28,7 @@ canon_since: world 1
 | A slab in the middle of the north wall, 1.2 m wide and 2.2 m high, sinks into the floor when [the three sightings](/lore/the-three-sightings.md) are complete.[^notes5] | world 4 |
 | Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into [the Listening Chamber](/lore/the-listening-chamber.md).[^notes5] | world 4, opened in world 5 |
 | After the adventurer takes the lantern in the chamber, the Listener can follow into the dark passage and into this room. It cannot go into the entrance passage.[^notes5] | world 5 |
+| At the end of the entrance passage, the text "E: Leave the dungeon" shows. The adventurer leaves only with E, and can step back.[^notes6] | world 6 |
 
 The paces of the journal agree with the room: 8 from east to west, 6 from south to north. Thus one pace of Orla Venn is 1 m.
 
@@ -46,9 +48,11 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 # A change must not contradict
 
 - The entrance stays in the world, and the adventurer can always get to it. This is a fixed point of the game.
+- Each exit asks for a confirmation. A way into a place that no change has built is an exit for now (world 6).
 - North is the wall opposite the entrance. The compass, the journal and the eyes use the same directions.
 - The dark passage is darker than the room and has no light of its own. A change that puts a light there must say where the light comes from.
 - Each run starts with the three eyes closed and the slab up. The room does not remember a run.
 
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.
 [^core5]: `worlds/5/core.js`, `MAP`.
+[^notes6]: `worlds/6/notes.json`, features W29 and W30.
