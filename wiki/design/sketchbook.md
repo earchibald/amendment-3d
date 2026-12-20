@@ -33,7 +33,7 @@ Sketches by the owner: empty for now. The owner can put a file in `wiki/design/i
 
 | Wireframe | Content |
 |---|---|
-| [The floor plan of world 22](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
+| [The floor plan of world 23](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
 | [The view during a run](/design/images/hud-wireframe.svg) | The places of the compass, the texts and the panel on the stage. |
 
 # Screenshots
@@ -73,6 +73,10 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The code draws the chalk map from the numbers of the map. | The drawing cannot disagree with the world, and a test checks its lines. | 21 |
 | The camp at the foot of the stair, with a tally in coal and no words. | The map promised the stair. The camp tells where she lived, and the 26 strokes stand against "one month ago". The player reads it with no sentence. | 22 |
 | A tally in coal, not in chalk. | No lit lantern gets to the camp, so chalk has no light there. She works "by phosphor coal". | 22 |
+| A flint and steel that lights the lantern below the draught. | The camp gets lamp-light, and the rule of the gallery stays whole: the draught still blows the lantern out above. | 23 |
+| A strike with no lantern gives a flash, and the chalk shows weakly in it. | A player with empty hands sees that the walls have chalk, with no words: a hint to bring the lantern. | 23 |
+| A closed eye for "sleep" before the tally. | It answers what a stroke counts, with one sign and no word. The eye is the motif of the rooms, and this is its first use by her hand for herself. | 23 |
+| A plan of the camp whose dashes go to the sign of the shaft. | It links the way into the dark to the shaft of the survey sheet, and it leaves the place itself open. | 23 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -104,6 +108,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The chalk map shows at each place within 5 m, also in the first room behind the wall. | The chalk sound then plays in the first room, where the player cannot see the map. The map shows only on the floor of the passage. | Not built (21) |
 | The camp on the chalk map. | The map is as she drew it in world 21. The stair on it is her sign, and the dashes end there. | Not built (22) |
 | A tally that glows only in "the dark" of the rules, as the seams do. | The camp has no lamp at any time, so the rule gives no difference. The tally glows at all times, as a lump of coal does. | Not built (22) |
+| A flap of the satchel that stands up behind it. | The flint and steel must lie on the flap. The flap lies flat on the floor. | Built in 22, changed in 23 |
+| One chalk sound for each of the two drawings of the camp. | The two show at the same moment, so two sounds are one loud sound. The two give one sound together. | Not built (23) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -117,7 +123,7 @@ These ideas are in the record or the lore, and no world has them. They are not c
 |---|---|
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
 | The place behind the east archway of the camp. It is the one undefined area. | The camp (world 22) |
-| A thing to use in the camp. The room has no action for F. | A reviewer of Improvement 1 |
+| The way on the plan of the camp: 3 m east, then 5 m north, to the sign of the shaft. | The plan of the camp (world 23) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |
 

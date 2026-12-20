@@ -1,5 +1,8 @@
 # Wiki update log
 
+## 2026-12-20
+* **Update**: World 23, from Improvement 2 of the autonomous improvement. [The camp of Orla Venn](/lore/the-camp.md) has the flint and steel, the closed chalk eye at the tally and the chalk plan with the way to the sign of the shaft. [Orla Venn](/lore/orla-venn.md) has two answered questions. The design guide has them in [line art](/design/line-art.md), [sound](/design/sound.md), [text and HUD](/design/text-and-hud.md), [geometry](/design/geometry.md), the [sketchbook](/design/sketchbook.md) and the floor plan. The [advisor brief](/advisor-brief.md) and the implementation pages follow.
+
 ## 2026-12-19
 * **Creation**: [The camp of Orla Venn](/lore/the-camp.md), for world 22: the stair, the room, the dish, the bedroll, the satchel, the tally of 26 strokes and the way into the dark. The source is Improvement 1 of the autonomous improvement.
 * **Update**: World 22. [The Survey Gallery](/lore/the-survey-gallery.md) has the stair behind its east archway. [Orla Venn](/lore/orla-venn.md) has the camp and the tally. The design guide has them in [line art](/design/line-art.md), [geometry](/design/geometry.md), [materials](/design/materials-and-textures.md), the [sketchbook](/design/sketchbook.md) and the floor plan. The [advisor brief](/advisor-brief.md) and the implementation pages follow.

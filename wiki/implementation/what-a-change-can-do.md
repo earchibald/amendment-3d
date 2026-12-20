@@ -33,7 +33,7 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 22)
+# Building blocks that exist (world 23)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -51,7 +51,8 @@ sources:
 | Thing to press | `objects`, with the use `press` | With `opens`, it is a latch that starts a gate one time. With `within`, it is in range only from one floor, so a door has a text on one side only: the bar of the service door (world 20). Without `opens`, it makes a sound and does nothing.[^core12] |
 | The dark | `dark` | A floor, an object and a distance. The adventurer is in the dark when the object stands on its shelf, the adventurer is on that floor, and the object is farther than the distance. The view then dims the light and shows the `veins` of an object and the coal of each pit.[^core12] |
 | Trail | `trails` | A line of chalk marks on the floor. A mark shows only in the light of the lantern.[^core12] |
-| Writing | `texts` | Lines of chalk on a wall (`lines`), or chalk drawings with no words (`signs`). The drawings that exist are an arrow to the west and an open eye (world 8), and a lantern and an arrow that points down (world 13). A writing is 4 times as wide as it is high, unless it has its own `height` (world 14). With `plan`, it is a chalk plan of the map itself, with signs, a route of dashes and a stair (world 21). With `lamp`, `floor` and `within`, it shows only while the adventurer carries the lit lantern on that floor, within that distance, and the event `chalk` comes one time (`chalkShown`, world 21). With `tally`, it is a tally of coal strokes in groups, which glows with no lamp (`tallyOf`, world 22).[^core5] |
+| Writing | `texts` | Lines of chalk on a wall (`lines`), or chalk drawings with no words (`signs`). The drawings that exist are an arrow to the west and an open eye (world 8), and a lantern and an arrow that points down (world 13). A writing is 4 times as wide as it is high, unless it has its own `height` (world 14). With `plan`, it is a chalk plan of the map itself, with signs, a route of dashes and a stair (world 21). With `lamp`, `floor` and `within`, it shows only while the adventurer carries the lit lantern on that floor, within that distance, and the event `chalk` comes one time (`chalkShown`, world 21). With `tally`, it is a tally of coal strokes in groups, which glows with no lamp (`tallyOf`, world 22). A plan can show a part of the map (`floors`), with `extra` lines, `waves` and `circles`; the writings of one `group` give one chalk sound; and with `flash`, a strike of the flint shows the writing weakly (world 23). The sign `sleep` is a closed eye (world 23).[^core5] |
+| Thing to strike | `objects`, with the use `strike` | The flint. Its text depends on the hand (`promptOf`): with the unlit lantern, F lights it after the time of the sparks; with no lantern, F gives sparks and a flash in the view. With the lit lantern, it is not in range (world 23). |
 | Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core5] |
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core5] |
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |

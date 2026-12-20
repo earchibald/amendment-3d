@@ -66,6 +66,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 20 | 0.20.0 | The south service door | A passage with a lower roof, a door that swings, a bar that is in range from one floor only, and dust that leaves a room. The rooms are a loop. |
 | 21 | 0.21.0 | The chalk map of Orla Venn | A writing that is a plan of the map (`planOf`), and that only the lit lantern shows (`chalkShown`). A stool, a lump of chalk and a smear of dust. |
 | 22 | 0.22.0 | The stair and the camp of Orla Venn | A floor with a level below the ground (`levelAt`), a stair of five steps, a fifth room, and a tally of coal strokes (`tallyOf`). The source is Improvement 1 of the autonomous improvement. |
+| 23 | 0.23.0 | The flint and steel of Orla Venn | A thing to strike whose text depends on the hand (`promptOf`), a lantern that lights below the draught, a flash, and two chalk drawings in the camp. The source is Improvement 2 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

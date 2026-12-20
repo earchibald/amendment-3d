@@ -88,6 +88,7 @@ The function is `chalkSigns`. A sign is a drawing with no words.
 |---|---|---|---|
 | `arrow-west` and `eye` | An arrow to the left on 60 % of the width, and an eye that looks along the arrow. 1.2 m by 0.3 m. | Beside the words in the Listening Chamber. It points to the Listener. | world 8 |
 | `lamp` | A lantern: a ring, a roof, a box, a foot and a flame. 0.3 m wide. | On the wall above the shelf in the Draught Room | world 13, alone since world 14 |
+| `sleep` | A closed eye: one arc that hangs down, 240 points wide, with five lashes below it. It has no iris. 0.12 m wide on the wall. | On the south wall of the camp, 0.1 m east of the first stroke of the tally. It says that a stroke is a sleep. Only the lit lantern shows it. | world 23 |
 | `arrow-down` | An arrow that points down. | Not in use. World 14 removed it: see the [sketchbook](/design/sketchbook.md). | world 13 only |
 
 ## The map
@@ -98,6 +99,8 @@ The function is `chalkSigns`. A sign is a drawing with no words.
 - The signs: a square for the plate and for each pit, an open eye for the Listener (round iris, filled round pupil), three wavy lines at the plug (as on the plug itself), a short line across the service door for the bar.
 - Her route is a line of dashes of 0.5 m with spaces of 0.4 m. It ends on a stair: five lines across the way, with smaller and smaller spaces. The map has no arrow, no words and no letters.
 - The map is on the north wall of the service passage. Only the carried, lit lantern shows it, within 5 m, with a fade of 0.5 seconds.
+- A second plan is on the north wall of the camp (world 23): 1.6 m by 1 m, on a canvas of 800 by 500 points. The same function draws it from the floors of the stair and the camp. It adds a circle for the dish, two side lines for a way that no world has built, and three wavy lines at its end: the sign of the shaft, as on the plug. The dashes go one way.
+- A closed eye is new in world 23. The rule of the eye says that an eye from a hand has a round iris and a round pupil. A closed eye has none of the two: it is the sign for sleep, and not a look.
 
 ## The floor marks
 
@@ -147,7 +150,7 @@ Rules for new coal:
 1. Coal marks a thing that the adventurer must find or must not step into. It is a signal, not a decoration.
 2. Do not use blue-green for a thing that is not coal.
 3. Coal does not show in the light of the lantern. A design that needs coal needs the dark.
-4. A mark of her hand in coal is permitted only in a place where no lit lantern can be. It has no words. The tally of the camp is the one such mark (world 22).
+4. A mark of her hand in coal is for a thing that she must see with no lamp. It has no words. The tally of the camp is the one such mark (world 22). Since world 23 a lantern can be lit in the camp, and her chalk there needs it, as chalk does in each other place.
 
 # The pages and the journal
 

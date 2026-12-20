@@ -39,6 +39,8 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Set down lantern | The shelf, with the lantern in the hand |
 | F: Press | A pedestal |
 | F: Lift bar | The bar of the service door, from the passage only (world 20) |
+| F: Light the lantern | The flint in the camp, with the unlit lantern in the hand (world 23) |
+| F: Strike the flint | The flint in the camp, with no lantern in the hand (world 23) |
 | F: Leave the dungeon | The exit at the entrance |
 | F: Go into the dark | An undefined area |
 

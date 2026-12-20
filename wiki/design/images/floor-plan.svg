@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 470" font-family="Georgia, 'Times New Roman', serif">
-  <title>The floor plan of world 22</title>
-  <desc>A wireframe from the numbers of MAP in worlds/22/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
+  <title>The floor plan of world 23</title>
+  <desc>A wireframe from the numbers of MAP in worlds/23/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
   <rect width="660" height="470" fill="#1c1a18"/>
-  <text x="14" y="24" fill="#ece7dc" font-size="15">The floor plan of world 22 (1 square = 1 m, north is up)</text>
+  <text x="14" y="24" fill="#ece7dc" font-size="15">The floor plan of world 23 (1 square = 1 m, north is up)</text>
   <!-- The group has metres: x from -4.3 to 26.4, z from -14.1 to 6.5. -->
   <g transform="translate(110,330) scale(20)">
     <g stroke="#2e2b28" stroke-width="0.02">
@@ -36,6 +36,10 @@
     <circle cx="22.9" cy="-9.8" r="0.14" fill="#2fae90"/>
     <rect x="22" y="-11.3" width="1.8" height="0.6" fill="#8b8882"/>
     <rect x="23.9" y="-11.15" width="0.35" height="0.15" fill="#6b4a2b"/>
+    <!-- World 23: the flap with the flint and steel, the chalk plan on the north wall and the chalk eye on the south wall. -->
+    <rect x="23.9" y="-11" width="0.35" height="0.18" fill="#523a22"/><rect x="24.12" y="-10.93" width="0.05" height="0.04" fill="#cfc8b8"/>
+    <path d="M22.1 -11.27 H23.7" stroke="#ece8dc" stroke-width="0.07" stroke-dasharray="0.2 0.1"/>
+    <path d="M23.475 -8.34 H23.595" stroke="#ece8dc" stroke-width="0.07"/>
     <path d="M22.425 -8.34 H23.375" stroke="#2fae90" stroke-width="0.07" stroke-dasharray="0.09 0.1"/>
     <!-- The doors and the gates. -->
     <g stroke="#f0a843" stroke-width="0.12">

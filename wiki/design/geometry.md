@@ -10,7 +10,7 @@ sources:
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 ---
 
-![The floor plan of world 22](/design/images/floor-plan.svg)
+![The floor plan of world 23](/design/images/floor-plan.svg)
 
 # Units and directions
 
@@ -88,7 +88,10 @@ sources:
 | Stool | 0.3 m by 0.3 m, 0.4 m high, 0.05 m from the wall (world 21) |
 | Chalk map | 2.6 m by 2 m on the wall, with its centre at 1.4 m. Its scale is 0.1 m for each metre (world 21) |
 | Bedroll | 1.8 m by 0.6 m, 0.08 m high, with a roll of 0.15 m at one end (world 22) |
-| Satchel | 0.35 m by 0.15 m, 0.25 m high, with an open flap (world 22) |
+| Satchel | 0.35 m by 0.15 m, 0.25 m high. Its open flap lies on the floor, 0.18 m long (world 22, flat since world 23) |
+| Flint and steel | A striker of 0.08 m and a flint of 0.04 m, on the flap (world 23) |
+| Chalk eye of the camp | 0.12 m wide, at the height of the tally (world 23) |
+| Chalk plan of the camp | 1.6 m by 1 m on the wall, with its centre 1.5 m above the floor. Its scale is 0.1 m for each metre (world 23) |
 | Tally | 0.95 m wide, strokes of 0.12 m, with its centre 1.3 m above the floor (world 22) |
 
 # Rules for new geometry

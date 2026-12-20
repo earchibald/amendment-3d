@@ -82,11 +82,13 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 - Since world 22, the stair of her map goes down to [her camp](/lore/the-camp.md): a dish of coal, a bedroll and a satchel with an open flap.
 - On the south wall of the camp is her tally in coal: 26 strokes, in groups of five, with no words. A small lump of coal lies below the last stroke.
 - The tally is her only mark in coal. Her chalk needs a lamp, and her lamp dies in the gallery.
+- Since world 23, her flint and steel lie on the flap of the satchel. They light the lantern in the camp. The lamp-light then shows two chalk drawings: a closed eye before the tally, and a plan of the camp.
+- The closed eye says that each stroke of the tally is one sleep. The dashes on the plan leave through the east archway, turn north and end at the sign of the shaft.
 
 # Open questions
 
-- What does the tally count, and why does it stop at 26? She went in one month ago.
-- Did she go through the east archway of the camp, into the dark?
+- Why does the tally stop at 26 sleeps? She went in one month ago.
+- Her plan shows that she went through the east archway of the camp, to the shaft. What did she find there?
 - What was in the room when she arrived?
 - Where is Orla Venn now? Is she alive? She was in the Listening Chamber and in the Draught Room, and she is not there now.
 - Did she go through the door of the Draught Room, into the dark?
@@ -105,6 +107,8 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 | Did she go on from the Listening Chamber? | Yes. Her chalk words and her chalk marks are in the Draught Room. | 12 |
 | Which way did she go from the Survey Gallery? | Her chalk map shows it: out through the east archway and down a stair. The map does not show that she came back. | 21 |
 | What is at the foot of the stair? | Her camp, with a tally of 26 strokes of coal. She is not there. | 22 |
+| What does the tally count? | Sleeps. A closed chalk eye is before the first stroke. | 23 |
+| Which way did she go from the camp? | Her plan shows it: out through the east archway, then north, to the sign of the shaft. | 23 |
 
 # A change must not contradict
 

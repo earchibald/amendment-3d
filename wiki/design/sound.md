@@ -50,6 +50,7 @@ sources:
 | Whoosh | A torch lights the lantern | Soft noise of 0.7 s that grows and goes | world 16 |
 | Bar and door | The adventurer lifts the bar of the service door | A scrape of wood of 0.3 s, a heavy clack at 300 Hz, and a low creak of 0.9 s while the door swings | world 20 |
 | Chalk | The chalk map shows for the first time in a run | Three short strokes of dry noise in 0.6 s, below 3200 Hz, quiet (level 0.07) | world 21 |
+| Steel | The adventurer strikes the flint in the camp | One sharp scrape of high noise of 0.11 s, below 5200 Hz. Two scrapes, 0.14 s apart, when the lantern lights; the whoosh follows after 0.3 s | world 23 |
 
 # The character
 
