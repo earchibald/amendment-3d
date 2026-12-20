@@ -13,6 +13,7 @@ sources:
   - { id: notes33, resource: amendment-3d/worlds/33/notes.json }
   - { id: notes35, resource: amendment-3d/worlds/35/notes.json }
   - { id: notes43, resource: amendment-3d/worlds/43/notes.json }
+  - { id: notes45, resource: amendment-3d/worlds/45/notes.json }
 canon_since: world 16
 ---
 
@@ -74,6 +75,7 @@ canon_since: world 16
 - With the lantern below, a turn to the left shows a second plinth, with less light. A sleeper of the same form is on it, and its tally has six strokes.[^notes35]
 - A turn to the right shows the source of the light: her brass lantern on the floor, lit, and her grey bedroll behind it, empty. On the floor in front of the lantern is her chalk: an open eye that looks up at the glass, and two short strokes beside it. It is the sign of her drawing in [the Shaft Head](/lore/the-shaft-head.md): two pulls, and an eye that is awake.[^notes35]
 - The glass does not show Orla Venn. No sleeper moves, and no eye of a sleeper opens.
+- Since world 45, a shadow passes one time in a run. After the lantern is below and the adventurer read the sheet by lamp-light, the look through the glass has, 1.5 seconds after it opens, a soft dark band that crosses the strip from the lamp at the right to the left end in 2.5 seconds. Each thing below it is dim for that moment, also the lamp. One soft step of a person plays near the middle. The band is no figure: the glass still does not show her.[^notes45]
 - In the middle of the east wall, an open archway goes 1.2 m east. In the worlds 16 to 21, an undefined area was there. Since world 22, a stair goes down from there to [the camp of Orla Venn](/lore/the-camp.md), and no text shows.[^notes16]
 
 # Where the text comes from
@@ -97,6 +99,7 @@ canon_since: world 16
 - The theodolite points at the plug. She measured the shaft before she opened it.
 - Since world 33: she did not break the seal, but she drilled a bore through it and set her glass on it. She looked before she went. With no lamp below, she saw only dust, as the adventurer does before the lowering.
 - The plinth in the glass has seven strokes, and the Listener of the rooms above has twelve on its back. Possibly each figure has the number of its plinth, as the hours of a clock. The world does not say it in words.
+- Since world 45: the shadow comes from the side of the lamp and goes to the side of the plinths, with a step of a person. The world does not say whose shadow it is. The reading of the improvement text, not canon: it is Orla Venn, who walks between her lamp and the sleepers.
 - Since world 35: the chalk eye on the floor looks up at the glass. She knows that a person can look down the bore, and she drew her answer where the glass sees it. The two strokes are the signal of the rope. Possibly she says: I am awake, pull two times.
 - The plinths with six and seven strokes stand side by side. With the twelve on the back of the Listener, the numbers agree with a ring of twelve, as the hours of a clock.
 - Her bedroll below is empty when the adventurer looks. She has a second bedroll, or she took the one from her first sheet: the camp above still has its bedroll.
@@ -126,6 +129,7 @@ canon_since: world 16
 - The stair behind the east archway agrees with her map: five steps that go down. A change must keep that.
 - The chalk map has no words. Only the lit lantern shows it. Its dashes go one way.
 
+[^notes45]: `worlds/45/notes.json`, features W180 to W182 and defaults D295 to D299. The source is Improvement 24 of the autonomous improvement: Hermes gave the idea, and three advisors ranked it first.
 [^notes43]: `worlds/43/notes.json`, features W171 to W175 and defaults D283 to D288. The source is Improvement 22 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes16]: `worlds/16/notes.json`, features W45 to W53 and defaults D86 to D93.
 [^notes33]: `worlds/33/notes.json`, features W131 to W136 and defaults D221 to D228.

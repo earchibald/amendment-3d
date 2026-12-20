@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3633,4 +3633,93 @@ test('world 44: the eye on the plate begins to open as the Listener comes near, 
     return same(T);
   };
   assert.equal(tour(W), tour(O));
+});
+
+test('world 45: after the last sheet, a dark band crosses the strip of the glass one time, only while the look is open, with one soft step', async () => {
+  const W = await import('../worlds/45/core.js'), O = await import('../worlds/44/core.js');
+  const glass = W.MAP.objects.find(o => o.id === 'glass'), SH = glass.shadow;
+  assert.deepEqual(SH, { after: 'maps', wait: 1.5, cross: 2.5, wide: 0.2, top: 0.75, dim: 0.35, step: 0.3, level: 0.5 });
+  assert.equal(W.MAP.objects.find(o => o.id === 'roll').flag, SH.after, 'the flag is that of the sheet by lamp-light');
+  // The map is that of world 44, with the shadow as one more part of the glass.
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'tallies', 'puzzle', 'actors', 'pits', 'footsteps', 'dying', 'gates', 'draught', 'plates']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  assert.deepEqual(W.MAP.objects.map(o => o.id === 'glass' ? { ...o, shadow: undefined } : o), O.MAP.objects.map(o => o.id === 'glass' ? { ...o, shadow: undefined } : o));
+  const KINDS = ['shade', 'shade-step'];
+  const run = (C, T, input, n = 1) => { const got = []; for (let i = 0; i < n && !T.over; i++) { got.push(...C.step(T, input, DT)); assert.equal(C.audit(T), ''); } return got.filter(e => KINDS.includes(e.t)); };
+  // A state after the lowering, at the glass, with the look closed. "read" tells if the last sheet was read.
+  const atGlass = (C, read) => {
+    const T = afterLowering(C, w5(C));
+    if (read) {
+      // The rope goes tight 10 seconds after the lantern is gone. Four hauls bring the roll up, and F opens it.
+      for (let i = 0; i < 330; i++) C.step(T, {}, DT);
+      for (let n = 0; n < 4; n++) { C.step(T, { use: true }, DT); for (let i = 0; i < 10; i++) C.step(T, {}, DT); }
+      assert.equal(T.rope.roll, 'up');
+      C.step(T, {}, DT); C.step(T, { use: true }, DT);
+      assert.deepEqual([T.reading, T.flags.maps], ['roll', true]);
+      C.step(T, { use: true }, DT);
+    }
+    Object.assign(T, { x: 16.2, z: -9.8 });
+    C.step(T, {}, DT);
+    assert.deepEqual([T.near, T.reading], ['glass', null]);
+    return T;
+  };
+  // With the last sheet not read, the glass is as in world 44: no band, also after a long look.
+  const N = atGlass(W, false);
+  assert.deepEqual(run(W, N, { use: true }), []);
+  assert.deepEqual([run(W, N, {}, 200), N.shade, W.shadeOf(N, glass)], [[], undefined, null]);
+  // With the sheet read: the look opens, and 1.5 seconds later the band starts at the right end of the strip.
+  const S = atGlass(W, true);
+  assert.equal(S.shade, undefined);
+  run(W, S, { use: true });
+  assert.equal(S.reading, 'glass');
+  assert.deepEqual(run(W, S, {}, 44), []);
+  assert.equal(W.shadeOf(S, glass), null);
+  assert.deepEqual(run(W, S, {}, 2), [{ t: 'shade', id: 'glass' }]);
+  const first = W.shadeOf(S, glass);
+  assert.ok(first.x > 1.5 && first.x < 1.6 && first.part > 0 && first.part < 0.05, JSON.stringify(first));
+  assert.deepEqual([first.wide, first.top, first.dim], [0.2, 0.75, 0.35]);
+  // It moves to the left. The pan does not move it: it lies on the strip.
+  run(W, S, { pan: 0.4 }, 1);
+  const moved = W.shadeOf(S, glass);
+  run(W, S, {}, 14);
+  const later = W.shadeOf(S, glass);
+  assert.ok(later.x < moved.x && Math.abs((moved.x - later.x) - 3.2 * (14 * DT) / 2.5) < 1e-6);
+  assert.equal(W.panOf(S), 0.4);
+  // The look closes: the band holds its place. At the next opening, it goes on from there, with no new wait.
+  assert.deepEqual(run(W, S, { use: true }), []);
+  assert.equal(S.reading, null);
+  const held = JSON.stringify(S.shade);
+  run(W, S, {}, 90);
+  assert.equal(JSON.stringify(S.shade), held);
+  run(W, S, { use: true });
+  assert.equal(S.reading, 'glass');
+  const again = W.shadeOf(S, glass).x;
+  run(W, S, {}, 3);
+  assert.ok(W.shadeOf(S, glass).x < again, 'the band goes on at once');
+  // 0.3 seconds after the middle of the band is at the middle of the strip, one step comes: at 1.55 seconds of the crossing.
+  let step = [];
+  for (let i = 0; i < 60 && !step.length; i++) step = run(W, S, {});
+  assert.deepEqual(step, [{ t: 'shade-step', id: 'glass' }]);
+  assert.ok(Math.abs(S.shade.t - 1.55) < DT + 1e-9 && W.shadeOf(S, glass).x < 0);
+  // The band leaves at the left end after 2.5 seconds, and it does not come again in this run.
+  assert.deepEqual(run(W, S, {}, 40), []);
+  assert.deepEqual([W.shadeOf(S, glass), S.shade], [null, { wait: 1.5, t: 2.5, step: true }]);
+  run(W, S, { use: true }); run(W, S, { use: true });
+  assert.deepEqual([run(W, S, {}, 200), W.shadeOf(S, glass)], [[], null]);
+  // A look that closes in the wait: the wait starts again at the next opening.
+  const Q = atGlass(W, true);
+  run(W, Q, { use: true }); run(W, Q, {}, 30);
+  assert.ok(Q.shade.wait > 0.9 && Q.shade.t === 0);
+  run(W, Q, { use: true }); run(W, Q, {}, 5); run(W, Q, { use: true });
+  assert.deepEqual([Q.reading, Q.shade], ['glass', { wait: 0, t: 0, step: false }]);
+  assert.deepEqual(run(W, Q, {}, 44), []);
+  assert.deepEqual(run(W, Q, {}, 2), [{ t: 'shade', id: 'glass' }]);
+  // No other value changes: the same inputs give the same state as in world 44, apart from the shadow, and the same events apart from the two new ones.
+  const same = T => { const U = { ...T, world: 0 }; delete U.shade; return JSON.stringify(U); };
+  const look = (C, read) => {
+    const T = atGlass(C, read), got = [];
+    for (let i = 0; i < 400; i++) got.push(...C.step(T, { use: i % 150 === 0, pan: Math.sin(i / 30) * 0.02, turn: i % 90 > 80 ? 0.5 : 0 }, DT));
+    return [same(T), JSON.stringify(got.filter(e => !KINDS.includes(e.t)))];
+  };
+  assert.deepEqual(look(W, true), look(O, true));
+  assert.deepEqual(look(W, false), look(O, false));
 });

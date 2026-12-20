@@ -117,6 +117,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The two torches die when the Listener hunts again, and the last crossing is in the dark. | The last crossing was the easiest one: a bright room and 4 m. The change removes light and adds no thing. The eye lamp, the steps with a direction and the footsteps are then the tools that the player must read. | 42 |
 | The flame leans and flutters in the draught, before the gallery blows it out. | The flame died at once, with no sign before. Now the danger shows before it hits: a signal with a direction and a strength. In the Draught Room, the flame points back to the shelf. | 43 |
 | The eye on the plate begins to open as the Listener comes near, and it is open while the plate holds it. | The plate gave no sign before the lock: the player turned the back and hoped. Now the player can look down at the plate and read how near the Listener is. The open eye agrees with her chalk drawing. | 44 |
+| A shadow passes the lamp in the glass, one time, after the last sheet, with one soft step. | She stays unseen: light and shadow are the reveal. It pays for the full chain of a run: the lowering, the last sheet, and one more look. It is an idea of Hermes. | 45 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -193,6 +194,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A closed eye on a locked plate. | The right plan of her chalk drawing shows the open eye in the square. The eye is open and orange while the plate holds the Listener. | 12 to 43, changed in 44 |
 | A lid on the plate for the step of the adventurer. | The text says that the plate does not answer to the adventurer: the scrape only. | Not built (44) |
 | A slower lid, so that it is a band also when the Listener walks straight to the plate. | The numbers of the text stay: 2 m at 6 m/s are about 0.3 seconds. A reviewer saw this. The idea is free for a later change. | Not built (44) |
+| A shadow in the glass with the form of a person. | The text says: no figure, no face. The band is a shape of light only. | Not built (45) |
+| A shadow that comes again at each look. | The text says one time in a run. A thing that comes one time stays in the memory. | Not built (45) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
