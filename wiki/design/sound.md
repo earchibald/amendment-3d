@@ -32,6 +32,9 @@ sources:
 | Footstep | The adventurer walks 0.8 m | Noise of 0.09 s, low pass at 520 to 680 Hz | world 1 |
 | Paper | Within 2 m of the lectern | Two swishes in 0.55 s, band pass at 3400 Hz | world 2 |
 | Stone tone | An eye opens | A low tone of 1.8 s: 65, 87 or 117 Hz. Each tone is higher than the one before. | world 4 |
+| Stone rasp | The lid of a wall eye lifts, while the adventurer holds a look at it | Noise in a loop behind a band filter that goes from 300 Hz to 600 Hz with the progress. Level 0.105: 25 % of the stone tone. It stops when the hold ends | world 39 |
+| Stone tick | A lid falls shut: the hold ended early | One knock of low noise of 0.07 s, below 900 Hz, level 0.16 | world 39 |
+| Stone tick, lower | The wall refuses a full look in a wrong direction, with no open eye | The same knock, below 720 Hz | world 39 |
 | Dull sound | The eyes close | Noise of 0.35 s, low pass at 150 Hz | world 4 |
 | Grind | The north slab sinks; a door slides | Noise, low pass at 340 Hz, quiet | world 4, quiet since version 0.5.1 |
 | Clink | The adventurer takes the lantern or sets it down | Two tones, 1480 and 2210 Hz, 0.4 s | world 5 |
@@ -87,7 +90,8 @@ Only the stone step of the Listener has a direction (world 38). Each other sound
 
 - The rooms are quiet. A sound is an answer to an action or a sign of danger.
 - A danger has a sound before it hits: the wake tone comes 2 seconds after the take, and each step of the Listener has a sound.
-- A refused action has an answer too: the dull sound, the clack.
+- A refused action has an answer too: the dull sound, the clack, the lower tick of the wall (world 39).
+- An action that takes time has a sound while it goes on: the rasp of the lid in the 1.5 seconds of a look (world 39).
 - Sounds in a row can rise: the three stone tones go up, so the player hears progress.
 - A far thing is quiet and low. A near thing is louder.
 - A thing behind the adventurer is dull, and a thing behind a wall is more quiet (the steps of the Listener, world 38).

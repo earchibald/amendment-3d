@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.38.0**
-- Current world: **38**
+- Current version: **0.39.0**
+- Current world: **39**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 38)
+## The world in force (world 39)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -180,10 +180,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W151 | Each heavy stone step of the Listener (W26) has a direction. It comes from the place of the Listener, the place of the adventurer and the compass direction of the look, at the moment of the step. The look up or down does not count. A Listener at the right plays in the right ear, and a Listener at the left plays in the left ear: the pan is 0.85 times the sine of its bearing from the look. In front or behind, the step is in the middle. | Improvement 17 |
 | W152 | A step in front, with a bearing of 90 degrees or less, plays through a low-pass filter at 3500 Hz. A step behind plays through the filter at 700 Hz: it is dull and low. If a wall hides the eye of the Listener at the moment of the step, the step has 60 % of its usual level: a step around a corner is more quiet than a step in the open. Each step has its own values: they do not glide between two steps. | Improvement 17 |
 | W153 | A nearer step is louder, as before. The listening at the bore still puts the steps to 30 %. If the browser has no stereo panner, the steps play as in world 37. No other sound has a direction. No rule of the Listener changes: its speed, the 0.8 m, the 0.25 seconds, the plate and the field of view are as before. No text shows, and the HUD does not change. | Improvement 17 |
+| W154 | A wall eye begins to open while the adventurer holds a look at it. The conditions: the adventurer is within 2 m of the lectern, the slab is not open, the compass pointer is within 10 degrees of E, W or N, the eye of that direction is closed, and the look can count (D16). Then the eye has a progress: it goes from 0 to 1 in the 1.5 seconds of the hold. It is the same for the three eyes, and for a right and a wrong direction. | Improvement 18 |
+| W155 | While the progress grows, the lid of the carved eye lifts: a slit of orange shows between the lids, in the middle of the eye. Its height is the progress times 60 % of the height of the open eye. Its light is the progress times 35 % of the glow of an open eye. A quiet stone rasp plays: noise behind a band filter that goes from 300 Hz to 600 Hz with the progress, at 25 % of the level of the stone tone. It stops when the hold ends. | Improvement 18 |
+| W156 | The end of a hold has three cases. The right direction, to the end: the eye opens fully with its tone, as in W15. A look away, or a step to more than 2 m from the lectern, before the end: the lid falls shut in 0.2 seconds with one soft stone tick, and no open eye closes for this reason. A wrong direction, to the end: if an eye is open, all eyes close with the dull sound, as in W16. If no eye is open, the lid falls shut in 0.2 seconds with the same tick, lower by one fifth: the wall refuses. | Improvement 18 |
+| W157 | No other rule changes: the order E, W, N, the 10 degrees, the 1.5 seconds, the 2 m, the tones, the orange compass marks and the slab are as before. An eye that is open does nothing. The compass does not show the progress. The view does not shake, and no text shows. The eyes do nothing after the slab is open. The lid shows that the wall hears the adventurer, and not which order is right. | Improvement 18 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 38)
+## Defaults (world 39)
 
 | No. | Default |
 |-----|---------|
@@ -203,7 +207,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D14 | The north eye is on the slab. It sinks with the slab. |
 | D15 | The torn page is 0.6 m from the east wall and 0.6 m from the north wall. Its glow is 0.4 m above the floor. The title of its panel is "A torn page of the journal". |
 | D16 | A look has one effect. After a sighting or a wrong look, the adventurer must look away before the same direction counts again. A direction whose eye is open does nothing. |
-| D17 | A wrong look makes the dull sound only when an eye is open. With no open eye, a wrong look does nothing. |
+| D17 | A wrong look makes the dull sound only when an eye is open. With no open eye, a wrong look closed no eye and had no answer before world 39. Since world 39 it has the tick of the refusal (W156). |
 | D18 | The puzzle also works while the adventurer moves and while a panel is open, if the adventurer is within 2 m of the lectern. Only the compass direction counts: a look up or down has no effect. |
 | D19 | The slab blocks the adventurer until it is fully down, 3 seconds after the north eye opens. The view shakes 8 mm at most during these 3 seconds. |
 | D20 | The passage starts behind the north wall, which is 0.3 m thick. Its walls, floor and roof are darker than the room, and it has no lamp. Its roof is 3 m high, and the opening in the wall is 2.2 m high. |
@@ -217,7 +221,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 38 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 39 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -444,8 +448,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D255 | The simulation computes the three values with the function `stepSound` and puts them in the event of the step. They change no state. "A wall hides the eye" is the line of D47 only: the field of view does not count for the level. Each solid that can hide the eye counts as a wall, also a slab that is not fully open. |
 | D256 | A bearing of exactly 90 degrees is "in front". A bearing of 180 degrees is behind, in the middle. The pan is at most 0.85, so each step plays a little in the two ears. |
 | D257 | The idea adds no lore. With one speaker, or with a mono output, the player hears only the dull step behind and the quiet step behind a wall. |
+| D258 | The source of world 39 is Improvement 18 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D259 | The progress is not a new value of the state. The simulation computes it from the time of the look, with the function `liftOf`, and a test reads it there. Thus the state of a run is the same as in world 38. Two events are new: "lid" for a lid that falls, and "refuse" for the refusal. |
+| D260 | The first moment of a look has a progress of 0, as the hold of world 4 starts with the next moment. D17 changes: a wrong look with no open eye now has an answer, the lower tick. It comes one time for one look. |
+| D261 | If the adventurer goes more than 2 m from the lectern while a lid is up and an eye is open, the lid falls with its tick, and the open eyes close with the dull sound: the rule of W16 is as before. After a wrong look closed the open eyes, the lid falls with no tick: the dull sound is the answer. |
+| D262 | The slit is a flat orange shape of the eye, behind the lines of the closed carving. The lines of the lids do not move. The slit has its own light, at 65 % of the orange of the open eye, so that it shows below a torch and stays below the bloom in the usual light of the room. The small glow and the lamp of the eye have 35 % of their open level at the end of the hold. In a dark-adapted view, a weak bloom is possible. |
+| D263 | The tick is a short knock of low noise, 0.07 seconds, below 900 Hz. The refusal has it below 720 Hz. The rasp has a level of 0.105. The lid of the view falls in 0.2 seconds from each height. |
 
-## Known properties (world 38)
+## Known properties (world 39)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 38.
+- A test reads the progress with `liftOf`. After 15 moments of a look east, it is 15/45. The first moment of a look has 0. The other two eyes have 0.
+- Case 1: after the full hold, the east eye opens, and the progress is 0. An open eye has no progress and no event.
+- Case 2: a look away before the end gives the event "lid", and the open east eye stays open. A step away gives "lid" and then the usual "reset".
+- Case 3: with the east eye open, a full look north gives "reset" and no tick. With no open eye, a full look north gives one event "refuse", and no value of the puzzle changes. A longer look gives no second event.
+- After a refusal, east, west and north open the wall as before. After the slab opens, no lid lifts.
+- The same inputs give the same state as in world 38, with no new value, and the same events apart from "lid" and "refuse": a walk of 1500 steps at the lectern.
+- The gate reads `view.js` for imports. A comment with the word "from" before a word in quotation marks counts as an import there. The comment of the rasp has other words for this reason.
+- No check looked at the slit or heard the rasp and the tick. A test in Node has no canvas and no sound.
+
+The properties below are from world 38.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 37.
 - A test checks the four cases of the text with a look north. East: pan 0.85, 3500 Hz. West: pan -0.85. South: pan 0, 700 Hz. North behind a wall: pan 0, 3500 Hz, level 0.6.
@@ -741,6 +763,7 @@ The properties below are from world 17.
 | Improvement 15 | - | (no player) | The source is Improvement 15 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Add a listening bore of the builders in the floor of the Listening Chamber, under the first place of the Listener: a square of lighter stone of 0.5 m, a black bore of 0.06 m, twelve short cuts in a ring, and dust that rises. Within 1.5 m, with the Listener more than 1 m away, "F: Listen" makes the other sounds drop to 30 %. From below come a breath of air and a cycle of 7 seconds: four soft steps and a scratch of coal. After the lantern is below, a clink of brass follows each scratch. F or a step ends the listening. The Listener hunts as before. No other rule changes. This row is a short form of the text. | 36 |
 | Improvement 16 | - | (no player) | The source is Improvement 16 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Cut a tally of the builders into the west wall of the entrance passage, 1.2 m south of the doorway and 1.4 m high. It has one upright stroke of 0.08 m at the start of a run. 2 seconds after the start, a second stroke is cut 0.03 m north of it, from top to foot in 0.2 seconds, with the chisel tap of W130 at 60 % and six stone chips. It stays for the run, and a new run starts with one stroke. The tally has no text, no line on the end screen and no effect on a rule. This row is a short form of the text. | 37 |
 | Improvement 17 | - | (no player) | The source is Improvement 17 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the stone steps of the Listener a direction. Each step plays through one stereo panner and one low-pass filter, with values from the moment of the step. The pan is 0.85 times the sine of the bearing of the Listener from the look. The filter is at 3500 Hz in front and at 700 Hz behind. A step whose Listener is behind a wall has 60 % of its level. A pure function `stepSound` gives the values, with four test cases. No other sound and no rule of the Listener changes. This row is a short form of the text. | 38 |
+| Improvement 18 | - | (no player) | The source is Improvement 18 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let a wall eye begin to open while the player holds a look at it. Near the lectern, a closed eye whose direction is in the look has a progress from 0 to 1 in the 1.5 seconds. A slit of orange grows between the lids, to 60 % of the height of the open eye and 35 % of its glow, with a stone rasp from 300 Hz to 600 Hz. A hold that ends early drops the lid in 0.2 seconds with a soft tick. A full wrong look with no open eye drops it with a lower tick. The order, the times, the tones and the slab do not change. This row is a short form of the text. | 39 |
 
 ## Technical changes
 
@@ -822,3 +845,4 @@ The properties below are from world 17.
 | 0.36.0 | 36 | 1.7.0 | 2026-12-20 | Improvement 15 of the autonomous improvement (an idea of Claude): a listening bore in the floor of the Listening Chamber, at the first place of the Listener. The adventurer listens there to soft steps and a scratch of coal from below. |
 | 0.37.0 | 37 | 1.7.0 | 2026-12-20 | Improvement 16 of the autonomous improvement (an idea of Claude): a tally of the builders on the west wall of the entrance passage. It has one stroke at the start of a run, and a second stroke is cut 2 seconds later, with a quiet chisel tap. |
 | 0.38.0 | 38 | 1.7.0 | 2026-12-20 | Improvement 17 of the autonomous improvement (an idea of Claude): each stone step of the Listener has a direction. It plays in the ear of its side, it is dull behind the adventurer, and it is more quiet behind a wall. |
+| 0.39.0 | 39 | 1.7.0 | 2026-12-20 | Improvement 18 of the autonomous improvement (an idea of Claude): the lid of a wall eye lifts while the adventurer holds a look at it, with a stone rasp. A hold that ends early, and a refused look, have a tick. |

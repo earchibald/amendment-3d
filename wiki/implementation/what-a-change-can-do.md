@@ -33,7 +33,9 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 38)
+# Building blocks that exist (world 39)
+
+A note for the implementor: the gate reads `view.js` for imports. A comment with the word "from" before a word in quotation marks counts as an import and fails the gate. Use other words in such a comment.
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -52,6 +54,7 @@ sources:
 | The dark | `dark` | A floor, an object and a distance. The adventurer is in the dark when the object stands on its shelf, the adventurer is on that floor, and the object is farther than the distance. The view then dims the light and shows the `veins` of an object and the coal of each pit.[^core12] |
 | Trail | `trails` | A line of chalk marks on the floor. A mark shows only in the light of the lantern.[^core12] |
 | Writing | `texts` | Lines of chalk on a wall (`lines`), or chalk drawings with no words (`signs`). The drawings that exist are an arrow to the west and an open eye (world 8), and a lantern and an arrow that points down (world 13). A writing is 4 times as wide as it is high, unless it has its own `height` (world 14). With `plan`, it is a chalk plan of the map itself, with signs, a route of dashes and a stair (world 21). With `lamp`, `floor` and `within`, it shows only while the adventurer carries the lit lantern on that floor, within that distance, and the event `chalk` comes one time (`chalkShown`, world 21). With `tally`, it is a tally of coal strokes in groups, which glows with no lamp (`tallyOf`, world 22). A plan can show a part of the map (`floors`), with `extra` lines, `waves` and `circles`; the writings of one `group` give one chalk sound; and with `flash`, a strike of the flint shows the writing weakly (world 23). The sign `sleep` is a closed eye (world 23). With `draw`, the view has a drawing of its own for the writing: `rope` (world 24) and `lock`, the two plans of the plate (world 31).[^core5] |
+| Progress of a hold | `puzzle.lift`, and `liftOf` | While a look is held at a closed eye, the simulation gives a progress from 0 to 1, as a function of the state. The view shows it (a slit in the carving) and plays a sound in a loop whose filter follows it. The events `lid` and `refuse` tell that a hold ended with no result (world 39). A change can ask for a progress for one more hold. |
 | Sound with a direction | `sound` of an actor, and `stepSound` | The simulation computes a pan, a filter frequency and a level factor from two places, the look and the line of sight, and puts them in an event. The view plays the sound through a stereo panner and a low-pass filter. Only the steps of the Listener use it (world 38). A change can ask for it for one more sound. |
 | Tally on a wall | `tallies` | Upright cuts of the builders, flat on a face of a solid, with light from lamps only. With `count`, one more stroke is cut at a time of the run: the event `count`, a chisel tap at a level, and chips. `strokesOf` gives the number in a state (world 37). |
 | Thing to listen at | `objects`, with the use `listen` | The listening bore. F starts the listening (`S.listening`), and F or a step ends it: the events `listen` and `listen-end`. With `clear`, the object is in range only while an actor is far from it. The view then sends each sound of the world through one level and makes it quiet, and it plays the sounds of `heardBelow` in a cycle (world 36). |

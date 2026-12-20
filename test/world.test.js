@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3157,4 +3157,81 @@ test('world 38: each step of the Listener has a pan, a filter and a level from t
   const steps = [0, 45, 90, 135, 180, 225, 270, 315].flatMap(look => hunt(W, look).got.filter(e => e.t === 'step'));
   assert.ok(steps.length > 3);
   for (const e of steps) assert.ok(Math.abs(e.pan) <= 0.85 && [700, 3500].includes(e.filter) && [0.6, 1].includes(e.level) && (Math.abs(e.bearing) <= 90) === (e.filter === 3500));
+});
+
+test('world 39: the lid of a wall eye lifts while the adventurer holds a look at it, and a hold that ends has an answer', async () => {
+  const W = await import('../worlds/39/core.js'), O = await import('../worlds/38/core.js');
+  const Q = W.MAP.puzzle, dirs = ['east', 'west', 'north'];
+  assert.deepEqual(Q.lift, { slit: 0.6, glow: 0.35, fall: 0.2, rasp: { from: 300, to: 600, level: 0.25 }, lower: 0.2 });
+  // No rule of the puzzle changes.
+  assert.deepEqual({ ...Q, lift: undefined }, { ...O.MAP.puzzle, lift: undefined });
+  assert.deepEqual(W.MAP.eyes, O.MAP.eyes);
+  const all = [];
+  const run = (S, input, n = 1) => { for (let i = 0; i < n && !S.over; i++) { all.push(...W.step(S, input, DT)); assert.equal(W.audit(S), ''); } };
+  const take = () => all.splice(0).filter(e => ['eye', 'reset', 'lid', 'refuse', 'door'].includes(e.t));
+  const face = (S, deg) => { S.yaw = -deg * Math.PI / 180; };
+  const lifts = S => dirs.map(d => +W.liftOf(S, d).toFixed(3));
+  const at = () => { const S = W.create(9); Object.assign(S, { x: Q.x, z: Q.z + 1 }); return S; };
+  // At the start, with a look north, the north lid lifts: the progress grows with the time of the hold. It is the same for a right and a wrong direction.
+  const S = at();
+  face(S, 45); run(S, {});
+  assert.deepEqual(lifts(S), [0, 0, 0]);
+  face(S, 90); run(S, {});
+  assert.deepEqual(lifts(S), [0, 0, 0], 'the first moment of a look has no progress');
+  run(S, {}, 15);
+  assert.deepEqual(lifts(S), [+(15 * DT / Q.hold).toFixed(3), 0, 0]);
+  assert.deepEqual(take(), []);
+  // Case 1: the right direction, to the end: the eye opens with its event, and the progress is 0 again.
+  run(S, {}, 30);
+  assert.deepEqual([S.puzzle.n, lifts(S), take()], [1, [0, 0, 0], [{ t: 'eye', dir: 'east', n: 1 }]]);
+  // An open eye does nothing: no progress and no event, also after a look away and back.
+  face(S, 45); run(S, {}); face(S, 90); run(S, {}, 60);
+  assert.deepEqual([lifts(S), take()], [[0, 0, 0], []]);
+  // Case 3 with an open eye: the north lid lifts, and at the end all eyes close with the event "reset". No tick comes.
+  face(S, 0); run(S, {}, 20);
+  assert.equal(+W.liftOf(S, 'north').toFixed(3), +(19 * DT / Q.hold).toFixed(3));
+  run(S, {}, 30);
+  assert.deepEqual([S.puzzle.n, lifts(S), take()], [0, [0, 0, 0], [{ t: 'reset', why: 'wrong' }]]);
+  // The look must leave the direction before it counts again (D16): no progress while the look stays.
+  run(S, {}, 60);
+  assert.deepEqual([lifts(S), take()], [[0, 0, 0], []]);
+  // Case 2: a look away before the end. The lid falls shut with the event "lid". No open eye closes.
+  const A = at();
+  face(A, 90); run(A, {}, 46);
+  face(A, 270); run(A, {}, 16);
+  assert.ok(W.liftOf(A, 'west') > 0.3);
+  face(A, 200); run(A, {});
+  assert.deepEqual([A.puzzle.n, lifts(A), take()], [1, [0, 0, 0], [{ t: 'eye', dir: 'east', n: 1 }, { t: 'lid', dir: 'west', why: 'away' }]]);
+  // Case 2: a step away from the lectern before the end. The lid falls, and the open eye closes by the rule of W16.
+  face(A, 270); run(A, {}, 10);
+  A.z = Q.z + Q.range + 0.5; run(A, {});
+  assert.deepEqual([A.puzzle.n, lifts(A), take()], [0, [0, 0, 0], [{ t: 'lid', dir: 'west', why: 'far' }, { t: 'reset', why: 'far' }]]);
+  // Away from the lectern, no lid lifts.
+  run(A, {}, 60);
+  assert.deepEqual([lifts(A), take()], [[0, 0, 0], []]);
+  // Case 3 with no open eye: a full hold of a wrong direction. The wall refuses with one event, and no value of the puzzle changes.
+  const R = at();
+  face(R, 0); run(R, {}, 45);
+  assert.ok(W.liftOf(R, 'north') > 0.9);
+  assert.deepEqual(take(), []);
+  run(R, {}, 2);
+  assert.deepEqual([R.puzzle.n, lifts(R), take()], [0, [0, 0, 0], [{ t: 'refuse', dir: 'north' }]]);
+  run(R, {}, 90);
+  assert.deepEqual(take(), [], 'the refusal comes one time for one look');
+  // Then east, west, north open the wall as before. After the slab opens, the eyes do nothing.
+  for (const [deg, n] of [[90, 1], [270, 2], [0, 3]]) { face(R, 45); run(R, {}); face(R, deg); run(R, {}, 47); assert.equal(R.puzzle.n, n); }
+  assert.deepEqual(take().map(e => e.t), ['eye', 'eye', 'eye', 'door']);
+  face(R, 45); run(R, {}); face(R, 270); run(R, {}, 60);
+  assert.deepEqual([lifts(R), take()], [[0, 0, 0], []]);
+  // The same inputs give the same state as in world 38, with no new value, and the same events apart from the two new ones.
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const walk = (C, seed) => {
+    const T = C.create(seed), got = [];
+    Object.assign(T, { x: C.MAP.puzzle.x, z: C.MAP.puzzle.z + 1 });
+    for (let i = 0; i < 1500 && !T.over; i++) got.push(...C.step(T, { turn: Math.sin(i / 90) * 0.9, f: i > 1200 ? 1 : 0, quarter: i % 130 === 0 ? 1 : 0 }, DT));
+    return [same(T), JSON.stringify(got.filter(e => e.t !== 'lid' && e.t !== 'refuse')), got.filter(e => e.t === 'lid' || e.t === 'refuse').length];
+  };
+  const a = walk(W, 21), b = walk(O, 21);
+  assert.deepEqual([a[0], a[1], b[2]], [b[0], b[1], 0]);
+  assert.ok(a[2] > 0, 'the walk has a lid that falls');
 });
