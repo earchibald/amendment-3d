@@ -33,7 +33,7 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 24)
+# Building blocks that exist (world 25)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -52,7 +52,8 @@ sources:
 | The dark | `dark` | A floor, an object and a distance. The adventurer is in the dark when the object stands on its shelf, the adventurer is on that floor, and the object is farther than the distance. The view then dims the light and shows the `veins` of an object and the coal of each pit.[^core12] |
 | Trail | `trails` | A line of chalk marks on the floor. A mark shows only in the light of the lantern.[^core12] |
 | Writing | `texts` | Lines of chalk on a wall (`lines`), or chalk drawings with no words (`signs`). The drawings that exist are an arrow to the west and an open eye (world 8), and a lantern and an arrow that points down (world 13). A writing is 4 times as wide as it is high, unless it has its own `height` (world 14). With `plan`, it is a chalk plan of the map itself, with signs, a route of dashes and a stair (world 21). With `lamp`, `floor` and `within`, it shows only while the adventurer carries the lit lantern on that floor, within that distance, and the event `chalk` comes one time (`chalkShown`, world 21). With `tally`, it is a tally of coal strokes in groups, which glows with no lamp (`tallyOf`, world 22). A plan can show a part of the map (`floors`), with `extra` lines, `waves` and `circles`; the writings of one `group` give one chalk sound; and with `flash`, a strike of the flint shows the writing weakly (world 23). The sign `sleep` is a closed eye (world 23).[^core5] |
-| Thing to pull | `objects`, with the use `pull` | The rope. Each F is one pull. The state counts the pulls of a group (`S.rope`), and a group with the right number gets an answer after a wait: the events `pull`, `pull-end` and `answer`. The answer changes no other rule (world 24). |
+| Thing to pull | `objects`, with the use `pull` | The rope. Each F is one pull. The state counts the pulls of a group (`S.rope`), and a group with the right number gets an answer after a wait: the events `pull`, `pull-end` and `answer`. The answer changes no other rule (world 24). With `brings`, the first answer of a run makes the rope tight: the text is then `haul`, and a number of hauls brings up an object with `from` (the events `catch`, `haul` and `tube-up`, world 25). |
+| Thing that comes later | `objects`, with `from`, `fresh`, `flag` and `again` | An object that is not in the world until the rope brings it up. Until the first read it wins over each other object in range. The first read sets a flag of the run, and the text changes to `again` (world 25). |
 | Shaft | `shafts` | A square hole in the floor and in the roof of a floor, with stone sides and a black end, and dust that rises. Solids of the map close it (world 24). |
 | Thing to strike | `objects`, with the use `strike` | The flint. Its text depends on the hand (`promptOf`): with the unlit lantern, F lights it after the time of the sparks; with no lantern, F gives sparks and a flash in the view. With the lit lantern, it is not in range (world 23). |
 | Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core5] |
@@ -68,7 +69,7 @@ sources:
 | Plane of light | `solids`, with the kind `daylight` | A solid that the view draws as a flat plane of warm light in an opening, with no box. It stops the adventurer as a wall does. It is the end of the entrance passage (world 15). |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |
-| Ending | `ENDINGS` | A title and a text for each way that a run can end. A new ending is permitted. The endings are `exit`, `unknown` (an undefined area) and `caught`. World 24 has no undefined area, so no run ends with `unknown` now.[^guide] |
+| Ending | `ENDINGS` | A title and a text for each way that a run can end. A new ending is permitted. The endings are `exit`, `unknown` (an undefined area) and `caught`. World 24 has no undefined area, so no run ends with `unknown` now. An ending can have one more line for a flag of the run: `endingOf(S, reason)` gives the title and the text of the end screen (world 25).[^guide] |
 
 The state of a run holds the state of the puzzle: the number of open eyes, the look that the adventurer holds, and the time of the slab. The view has sounds for a stone tone, a dull sound and a grinding sound, and a small shake of the view.
 

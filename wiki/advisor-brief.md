@@ -14,7 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
 - Fixed point 1: first person, with W, A, S and D. Q and E turn 90 degrees to the left and to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 24) has an entrance passage with daylight, four rooms in a loop, a camp and a shaft room below the fourth room, and a compass on the screen. The canon below names the rooms. The run has two endings: the entrance and the Listener. No undefined area is in the world now.
+- The world now (world 25) has an entrance passage with daylight, four rooms in a loop, a camp and a shaft room below the fourth room, and a compass on the screen. The canon below names the rooms. The run has two endings: the entrance and the Listener. No undefined area is in the world now.
 
 # The canon in six lines
 
@@ -24,9 +24,9 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
 - [The Draught Room](/lore/the-draught-room.md), east of the chamber: two pits, a shelf, three pedestals, and her chalk words "Lamp-light shows the chalk; only the dark shows the coal." The carried lantern shows chalk marks around the pits. With the lantern on the shelf, coal glows on the rims of the pits and on the one pedestal that opens the east door.
 - [The Survey Gallery](/lore/the-survey-gallery.md), east of the Draught Room: a draught blows a carried lantern out, and a torch in the stone room lights it again. Her survey sheet says: the draught comes from a deep shaft to the north, she will break its seal "tomorrow", and she will unbar the south service door. The seal is whole.
 - A dark service passage goes from the south wall of the gallery to that door, in the east wall of the stone room. The bar was still on it. The adventurer lifts it, and then the rooms are a loop. In that passage, the lit lantern shows her chalk map of the rooms, with no words: her dashes go out through the east archway of the gallery and end on a stair that goes down.
-- [Her camp](/lore/the-camp.md) is at the foot of that stair, 1 m below the gallery: a dish of coal, a bedroll, an open satchel, and a tally of 26 strokes of coal on the wall, with no words. Her flint and steel on the satchel light the lantern there. The lamp-light shows her chalk: a closed eye at the tally (a stroke is a sleep), and a plan whose dashes leave through the east archway of the camp and turn north to the sign of the shaft.
-- [The Shaft Head](/lore/the-shaft-head.md) is at the end of that way: a shaft with a curb, black inside, and her rope into it. Her chalk there, with no words: a ring, a rope, two strokes, and an open eye at the foot. Two pulls on the rope get two jerks from below. No other number gets an answer.
-- Open: who answers the rope, where she is, why the tally stops at 26, why the Listener wakes, who made the plate, and how deep the shaft is.
+- [Her camp](/lore/the-camp.md) is at the foot of that stair, 1 m below the gallery: a dish of coal, a bedroll, a satchel, and a tally of 26 coal strokes, with no words. Her flint and steel light the lantern there. The lamp-light shows her chalk: a closed eye at the tally (a stroke is a sleep), and a plan whose dashes go east and north to the sign of the shaft.
+- [The Shaft Head](/lore/the-shaft-head.md) is at the end of that way: a shaft with a curb, black inside, and her rope into it. Her chalk there, with no words: a ring, a rope, two strokes, and an open eye at the foot. Two pulls on the rope get two jerks from below. The first time in a run, four hauls then bring up a brass tube with her note in coal: "I am alive. The rope took me down and will not take me up... Do not climb... Something below counts for me. Tell them I am mapping." A player who read it and leaves by the entrance "carries word".
+- Open: what counts for her below, what she maps and who "them" are, why the Listener wakes, who made the plate, and how deep the shaft is. No world shows the foot of the shaft.
 
 # Limits of a change
 

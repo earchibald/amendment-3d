@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -1814,4 +1814,131 @@ test('world 24: one pull gets no answer, two pulls get two jerks after 3 seconds
   assert.deepEqual([B.near, W.chalkShown(B, chalk)], ['rope', false]);
   go(B, 25.75, -16.15); go(B, 25.75, -19.25);
   assert.equal(B.near, null);
+});
+
+test('world 25: the tube, the note and the line of the end screen have the numbers and the words of the text, and a run with no pull is as in world 24', async () => {
+  const W = await import('../worlds/25/core.js'), O = await import('../worlds/24/core.js');
+  const rope = W.MAP.objects.find(o => o.id === 'rope'), tube = W.MAP.objects.find(o => o.id === 'tube'), south = W.MAP.solids.find(s => s.id === 'curb-south');
+  // The rope: one second after the answer, it goes tight. Four hauls bring the tube up. The numbers of the pull and of the answer are as before.
+  assert.deepEqual([rope.brings, rope.catch, rope.haul, rope.hauls, rope.prompt], ['tube', 1, 'F: Haul the rope', 4, 'F: Pull the rope']);
+  const old = O.MAP.objects.find(o => o.id === 'rope');
+  for (const k of Object.keys(old)) assert.deepEqual(rope[k], old[k], `the value "${k}" of the rope is as in world 24`);
+  // The tube: 0.3 m long and 0.05 m thick, on top of the south curb, along it. Its west end is 0.2 m east of the ring. It is not solid.
+  assert.deepEqual([tube.long, tube.thick, tube.y, tube.z, +(tube.x - tube.long / 2 - rope.x).toFixed(2), tube.range, tube.from], [0.3, 0.05, south.y1, rope.z, 0.2, 1.5, 'rope']);
+  assert.ok(tube.x + tube.long / 2 < south.x1 && tube.z > south.z0 && tube.z < south.z1);
+  assert.equal(W.MAP.solids.some(s => s.id === 'tube'), false);
+  // The texts, the title and the words of the note.
+  assert.deepEqual([tube.prompt, tube.again, tube.title, tube.use], ['F: Open the tube', 'F: Read', 'A note in coal', 'read']);
+  assert.equal(tube.text.join(' '), 'Two pulls. Then you read my chalk, and you are no stone. I am alive. The rope took me down and will not take me up: it is frayed below the curb. Do not climb. I made twenty-six sleeps above before I went down. I have stopped the count here. Something below counts for me. Tell them I am mapping. O.V.');
+  // The end screen: one more line at the exit, only with the note. The other endings do not change.
+  const S = W.create(1), T = W.create(1);
+  T.flags.word = true;
+  assert.deepEqual(W.endingOf(S, 'exit'), { title: O.ENDINGS.exit.title, text: O.ENDINGS.exit.text });
+  assert.deepEqual(W.endingOf(T, 'exit'), { title: O.ENDINGS.exit.title, text: O.ENDINGS.exit.text + ' You carry word from Orla Venn.' });
+  assert.match(W.endingOf(T, 'exit').text, /No player wins, and no player loses\./);
+  for (const S of [W.create(1), T]) assert.deepEqual(W.endingOf(S, 'caught'), O.ENDINGS.caught);
+  assert.equal(W.endingOf(S, 'none'), null);
+  // The map is that of world 24, with the tube as one more object. The chalk drawing on the north wall is as before.
+  assert.deepEqual(W.MAP.floors, O.MAP.floors);
+  assert.deepEqual(W.MAP.solids, O.MAP.solids);
+  assert.deepEqual(W.MAP.texts, O.MAP.texts);
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== 'tube' && o.id !== 'rope'), O.MAP.objects.filter(o => o.id !== 'rope'));
+  // A run with no pull on the rope is the same as in world 24: the same inputs give the same state, apart from the new values of the rope.
+  const play = C => {
+    const S = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(S, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    const { n, quiet, due, jerks, next } = S.rope;
+    return JSON.stringify({ ...S, world: 0, rope: { n, quiet, due, jerks, next } });
+  };
+  assert.equal(play(W), play(O));
+});
+
+test('world 25: after the first answer the rope goes tight, four hauls bring up the tube, and the note gives the exit one more line', async () => {
+  const W = await import('../worlds/25/core.js');
+  const { run, go, take } = w5(W);
+  const rope = W.MAP.objects.find(o => o.id === 'rope'), tube = W.MAP.objects.find(o => o.id === 'tube');
+  const secs = s => Math.round(s / DT), KINDS = ['pull', 'pull-end', 'answer', 'catch', 'haul', 'tube-up'];
+  // Runs n steps and gives the events of the rope with the number of the step of each.
+  const watch = (S, n) => { const out = []; for (let i = 1; i <= n; i++) { run(S, {}); for (const e of take(...KINDS)) out.push([i, e.t, e.n]); } return out; };
+  const names = list => list.map(e => e[1]);
+  // To the Shaft Head, with the unlit lantern: the rope needs no light.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of [[13.4, -9.8], [14, -8.9], [16.2, -8.9], [17.2, -9.8], [21.2, -9.8], [21.5, -9.1], [24.3, -9.1], [24.5, -9.8], [27.3, -9.8], [27.3, -16.1]]) go(S, x, z);
+  assert.deepEqual([S.near, W.promptOf(S, rope), S.rope.tube], ['rope', 'F: Pull the rope', 'none']);
+  // One pull and three pulls bring no thing: the rope is as in world 24.
+  run(S, { use: true }); take();
+  assert.deepEqual(names(watch(S, secs(8))), ['pull-end']);
+  for (let n = 0; n < 3; n++) { run(S, { use: true }); run(S, {}, secs(0.4)); }
+  take();
+  assert.deepEqual(names(watch(S, secs(8))), ['pull-end']);
+  assert.equal(S.rope.tube, 'none');
+  // Two pulls: the two jerks, and one second after the second jerk the rope jerks a third time and stays tight.
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true }); take();
+  let seen = watch(S, secs(9));
+  assert.deepEqual(names(seen), ['pull-end', 'answer', 'answer', 'catch']);
+  assert.ok(Math.abs(seen[3][0] - seen[2][0] - secs(1)) <= 1, `the third jerk comes at step ${seen[3][0]}`);
+  assert.deepEqual([S.rope.tube, S.rope.hauls, S.near, W.promptOf(S, rope)], ['tight', 0, 'rope', 'F: Haul the rope']);
+  // Three hauls. A haul is not a pull: no group, and no answer.
+  for (let n = 1; n <= 3; n++) {
+    run(S, { use: true });
+    assert.deepEqual(take(...KINDS), [{ t: 'haul', id: 'rope', n }]);
+    run(S, {}, secs(0.3));
+  }
+  assert.deepEqual(names(watch(S, secs(8))), []);
+  assert.deepEqual([S.rope.n, S.rope.due, S.rope.tube, S.near], [0, null, 'tight', 'rope']);
+  // The state stays when the adventurer walks away.
+  go(S, 27.3, -12);
+  assert.equal(S.near, null);
+  go(S, 27.3, -16.1);
+  assert.deepEqual([S.rope.tube, S.rope.hauls, W.promptOf(S, rope)], ['tight', 3, 'F: Haul the rope']);
+  // The fourth haul brings the tube over the curb. The tube wins over the rope until the first read.
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take(...KINDS), [{ t: 'haul', id: 'rope', n: 4 }, { t: 'tube-up', id: 'tube' }]);
+  assert.equal(S.rope.tube, 'up');
+  run(S, {});
+  assert.deepEqual([S.near, W.promptOf(S, tube), S.flags.word], ['tube', 'F: Open the tube', undefined]);
+  assert.equal(W.endingOf(S, 'exit').text.includes('Orla Venn'), false);
+  // F opens the panel with the note. F closes it. Then the nearer thing counts: the rope at the ring, and the tube with "F: Read" to the east.
+  run(S, { use: true });
+  assert.deepEqual(take('open', 'close'), [{ t: 'open', id: 'tube' }]);
+  assert.deepEqual([S.reading, S.flags.word], ['tube', true]);
+  run(S, { use: true });
+  assert.deepEqual(take('open', 'close'), [{ t: 'close', id: 'tube' }]);
+  run(S, {});
+  assert.deepEqual([S.reading, S.near, W.promptOf(S, rope)], [null, 'rope', 'F: Pull the rope']);
+  go(S, 27.9, -16.1);
+  assert.deepEqual([S.near, W.promptOf(S, tube)], ['tube', 'F: Read']);
+  run(S, { use: true }); run(S, { f: 1 });
+  assert.deepEqual(take('open', 'close'), [{ t: 'open', id: 'tube' }, { t: 'close', id: 'tube' }], 'a movement closes the panel');
+  // The rope answers two pulls as before, and no second tube comes.
+  go(S, 27.3, -16.1);
+  run(S, {}, 2);
+  assert.equal(S.near, 'rope');
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true }); take();
+  assert.deepEqual(names(watch(S, secs(10))), ['pull-end', 'answer', 'answer']);
+  assert.deepEqual([S.rope.tube, S.rope.hauls], ['up', 4]);
+  // Back to the entrance. The end screen has the line.
+  for (const [x, z] of [[27.3, -9.8], [24.5, -9.8], [24.3, -9.1], [21.5, -9.1], [21.2, -9.8], [17.2, -9.8], [16.2, -8.9], [13.8, -8.9], [13.8, 1.8], [5.5, 1.8], [5.2, 1.5]]) go(S, x, z);
+  run(S, { use: true }); run(S, {}, 50);
+  for (const [x, z] of [[3.4, 1.5], [0, 2.5], [0, 6]]) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.ok(W.endingOf(S, S.over).text.endsWith('No player wins, and no player loses. You carry word from Orla Venn.'));
+  // A pull in the second before the third jerk gets no answer: its group ends at the third jerk.
+  const B = W.create(23);
+  Object.assign(B, { x: 27.3, z: -16.1 });
+  assert.equal(W.audit(B), '');
+  run(B, {}); run(B, { use: true }); run(B, {}, secs(0.5)); run(B, { use: true }); take();
+  seen = [];
+  for (let i = 0; i < secs(12) && B.rope.tube === 'none'; i++) { run(B, {}); }
+  assert.equal(B.rope.tube, 'coming');
+  run(B, {}, 5); run(B, { use: true });
+  assert.equal(B.rope.n, 1);
+  take();
+  assert.deepEqual(names(watch(B, secs(8))), ['catch']);
+  assert.deepEqual([B.rope.tube, B.rope.n, B.rope.due], ['tight', 0, null]);
+  // With the tube not up, it has no text, also at its place.
+  go(B, 27.9, -16.1);
+  assert.equal(B.near, 'rope');
 });

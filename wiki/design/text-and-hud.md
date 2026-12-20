@@ -19,7 +19,7 @@ sources:
 | Voice | Where | Style |
 |---|---|---|
 | The game | The prompts, the hints, the endings, the World tab, the shell | Simplified Technical English: one idea in each sentence, active voice, short. |
-| Orla Venn | The journal, the torn page, the survey sheet, the chalk words | Her own words, in the first person. Short lines. A text ends with "O.V." or stops in the middle of a sentence. |
+| Orla Venn | The journal, the torn page, the survey sheet, the chalk words, the note in coal (world 25) | Her own words, in the first person. Short lines. A text ends with "O.V." or stops in the middle of a sentence. |
 
 The game never speaks in the world. A wall, a page or a sign in the world has only the voice of Orla Venn, or no words.
 
@@ -34,7 +34,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 
 | Prompt | Where |
 |---|---|
-| F: Read | The journal, the torn page, the survey sheet |
+| F: Read | The journal, the torn page, the survey sheet, and the note in the tube after the first read |
 | F: Take the lantern | The lantern on the floor or on the shelf |
 | F: Set down lantern | The shelf, with the lantern in the hand |
 | F: Press | A pedestal |
@@ -43,6 +43,8 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Strike the flint | The flint in the camp, with no lantern in the hand (world 23) |
 | F: Leave the dungeon | The exit at the entrance |
 | F: Pull the rope | The ring of the rope in the Shaft Head (world 24) |
+| F: Haul the rope | The ring, while the rope is tight (world 25) |
+| F: Open the tube | The brass tube on the curb, before the first read (world 25). After it, the text is "F: Read" |
 | F: Go into the dark | An undefined area. World 24 has none, so this text is not in the world now |
 
 # The parchment panel
@@ -89,7 +91,8 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 4. Do not put a number that changes each step on the screen. A signal is a band or a direction, never the answer.
 5. Do not add a text when a visual hint can do the work: see [Taste of the owner](/design/taste.md).
 6. The words of Orla Venn that are in a world are final. A new text of hers comes from the change text of the player, or from an advisor through `tools/ask.js`.
-7. The journal text on the lectern is still a temporary text (default D9). Antigravity must write the final text.
+7. An ending can have one more line for a thing that the player did in the run. The line is a text of the game, it is one short sentence, and it does not name a winner: "You carry word from Orla Venn." (world 25).
+8. The journal text on the lectern is still a temporary text (default D9). Antigravity must write the final text.
 
 [^view18]: `worlds/18/view.js`, the start of `mount`: the compass, the prompt, the panel and `fillPanel`.
 [^core18]: `worlds/18/core.js`, `MAP.objects`, `MAP.zones`, `MAP.intro` and `UNDEFINED_PROMPT`.

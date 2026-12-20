@@ -89,14 +89,22 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 
 - Since world 24, the way of her plan goes to [the Shaft Head](/lore/the-shaft-head.md). Her rope goes from an iron ring down into the shaft.
 - Her chalk on the north wall there shows a ring, a rope, two short strokes and an open eye at the foot of the rope. It has no words.
-- Two pulls on the rope get an answer from below: two jerks. The world does not say who answers.
+- Two pulls on the rope get an answer from below: two jerks.
+
+## The note in coal (the Shaft Head)
+
+The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am alive. The rope took me down and will not take me up: it is frayed below the curb. Do not climb. I made twenty-six sleeps above before I went down. I have stopped the count here. Something below counts for me. Tell them I am mapping. O.V."
+
+- The words are final. They come from the text of Improvement 4 of the autonomous improvement (world 25).
+- The note is in a brass map tube that her rope brings up after the first answer of a run. The page of [the Shaft Head](/lore/the-shaft-head.md) has the details.
+- Thus she is alive, at the foot of the shaft. She answers the rope. She cannot come up, and she maps.
+- An adventurer who read the note and leaves through the entrance carries her word: the end screen says so.
 
 # Open questions
 
 - Why does the tally stop at 26 sleeps? She went in one month ago.
-- Who answers her rope in [the Shaft Head](/lore/the-shaft-head.md)? Is it Orla Venn?
+- What is the "something below" that counts for her? What does she map there, and who are "them"?
 - What was in the room when she arrived?
-- Where is Orla Venn now? Is she alive? She was in the Listening Chamber and in the Draught Room, and she is not there now.
 - Did she go through the door of the Draught Room, into the dark?
 - Why did she leave her lantern? Her survey sheet says that her lamp dies at the threshold of the Survey Gallery, so it was of no use to her there (world 16). This is a reading, not a full answer.
 - Did she break the seal on the shaft, as her survey sheet says that she will? The plug is closed in world 16.
@@ -115,12 +123,15 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 | What is at the foot of the stair? | Her camp, with a tally of 26 strokes of coal. She is not there. | 22 |
 | What does the tally count? | Sleeps. A closed chalk eye is before the first stroke. | 23 |
 | Which way did she go from the camp? | Her plan shows it: out through the east archway, then north, to the sign of the shaft. | 23 |
+| Where is Orla Venn, and is she alive? | Her note says: alive, at the foot of the shaft. The rope is frayed, and she cannot come up. | 25 |
+| Who answers the rope? | Orla Venn. | 25 |
+| Why does the tally stop at 26? | She made 26 sleeps above, and then she went down. | 25 |
 | What is at the end of that way? | The Shaft Head: a shaft, and her rope into it. Her chalk there shows the rope, two strokes and an open eye. Two pulls on the rope get two jerks from below. | 24 |
 
 # A change must not contradict
 
 - She is a mapmaker, so her things are instruments, measures and maps. The compass agrees with this, and the puzzle uses compass directions.
-- The words of the torn page, the chalk words and the survey sheet are final. The chalk map is final too: its dashes end on the stair behind the east archway. The tally has 26 strokes.
+- The words of the torn page, the chalk words and the survey sheet are final. The chalk map is final too: its dashes end on the stair behind the east archway. The tally has 26 strokes. The words of the note in coal are final: she is alive below, and she maps.
 - The run has no winner and no loser. To find her is not a win condition.
 
 [^notes5]: `worlds/5/notes.json`, summary, features W7 to W13, W20, W21 and default D9.
