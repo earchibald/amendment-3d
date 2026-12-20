@@ -75,6 +75,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 29 | 0.29.0 | A sheet by lamp-light | A rope that goes tight after a time, a third thing on the curb, and a second drawing in the panel: the round room with eleven sleeping figures. The source is Improvement 8 of the autonomous improvement. |
 | 30 | 0.30.0 | The number on the back of the Listener | A mark on an actor: a tally of twelve cuts on the back of the Listener. No rule changes: a held Listener did not turn before. The source is Improvement 9 of the autonomous improvement. |
 | 31 | 0.31.0 | The chalk drawing of the plate | One more writing with the lantern rule, in the first room: a drawing in two parts that shows the lock of the plate. No rule changes. The source is Improvement 10 of the autonomous improvement. |
+| 32 | 0.32.0 | The tally counts one time | A carving that changes in a run: one stroke is cut into the shaft tally when the lowered lantern passes 2 m, with chips and a sound. The source is Improvement 11 of the autonomous improvement, an idea of Hermes. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

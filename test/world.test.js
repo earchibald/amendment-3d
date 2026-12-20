@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2586,4 +2586,67 @@ test('world 31: the chalk drawing of the plate is on the north wall of the first
   h.run(S, {}); h.run(S, { use: true });
   assert.equal(S.over, 'exit');
   void face;
+});
+
+test('world 32: when the lowered lantern passes 2 m, one stroke is cut across the four strokes of the top row of the shaft tally, one time', async () => {
+  const W = await import('../worlds/32/core.js'), O = await import('../worlds/31/core.js');
+  const { run, take } = w5(W);
+  const shaft = W.MAP.shafts[0], K = shaft.cuts, c = W.countOf(shaft), rope = W.MAP.objects.find(o => o.id === 'rope');
+  // The numbers: 2 m, 0.2 seconds, six chips that drop 0.2 m and fade in 0.4 seconds. The rows of the tally are those of world 31.
+  assert.deepEqual(K.count, { depth: 2, time: 0.2, chips: 6, drop: 0.2, fade: 0.4 });
+  assert.deepEqual(W.cutRows(shaft), O.cutRows(O.MAP.shafts[0]));
+  assert.deepEqual(W.cutRows(shaft)[0], { depth: 1.2, full: 3, loose: 4 }, 'before the lowering, the top row ends in four strokes');
+  assert.deepEqual({ ...K, count: undefined }, { ...O.MAP.shafts[0].cuts, count: undefined });
+  // The new stroke goes across the four loose strokes of the top row, as the last stroke of a full group: 0.6 of a gap past the first and the last stroke.
+  const left = (shaft.x1 - shaft.x0 - ((K.groups - 1) * K.pitch + 3 * K.gap)) / 2, first = left + K.first.groups * K.pitch, last = first + 3 * K.gap;
+  assert.ok(c.x0 < first && c.x1 > last && Math.abs(first - c.x0 - 0.6 * K.gap) < 1e-9 && Math.abs(c.x1 - last - 0.6 * K.gap) < 1e-9);
+  assert.ok(c.top > K.top && c.foot < K.top + K.high && c.foot - c.top > K.high * 0.6, 'it is in the height of the strokes of the top row');
+  assert.ok(c.x1 < first + K.pitch - K.gap, 'it does not touch the place of the next group');
+  // The lantern still lights the top row at that moment: it is 0.8 m below it, with a light of 5 m. The stop is far below.
+  assert.ok(K.count.depth - K.top < 1 && K.count.depth < rope.stop && W.MAP.objects.find(o => o.id === 'lantern').carry === 5);
+  // The lowering. The event "cut" comes one time, 4 seconds after the start, when the depth passes 2 m.
+  const ready = C => {
+    const S = atGalleryDoor(C, 'hand');
+    Object.assign(S, { x: 26.2, z: -16.1 });
+    Object.assign(S.rope, { tube: 'up', load: 2, cargo: 'chalk', hauls: 4 });
+    Object.assign(S.flags, { word: true, map: true, sent: true });
+    return S;
+  };
+  const S = ready(W);
+  assert.equal(W.audit(S), '');
+  run(S, {}); take();
+  run(S, { use: true });
+  assert.deepEqual([S.lamp.down.phase, !!S.lamp.down.cut, S.flags.counted], ['going', false, undefined]);
+  const seen = [];
+  for (let i = 1; i <= 700 && S.lamp.down.phase !== 'gone'; i++) {
+    const before = S.lamp.down.depth;
+    run(S, {});
+    for (const e of take('cut')) seen.push([i, e, before, S.lamp.down.depth]);
+    assert.equal(!!S.lamp.down.cut, S.lamp.down.depth >= 2 - 1e-9);
+  }
+  assert.equal(seen.length, 1, 'the tally counts one time');
+  assert.deepEqual(seen[0][1], { t: 'cut', id: 'shaft' });
+  assert.ok(seen[0][2] < 2 && seen[0][3] >= 2 - 1e-9 && Math.abs(seen[0][0] - Math.round(4 / DT)) <= 2, `the cut comes at step ${seen[0][0]}`);
+  assert.deepEqual([S.lamp.down.cut, S.flags.counted, S.lamp.down.phase], [true, true, 'gone']);
+  // The stroke stays for the rest of the run, and no second cut comes: not with the release of the Listener, and not with the rolled sheet.
+  run(S, {}, Math.round(14 / DT));
+  assert.deepEqual(take('cut'), []);
+  assert.deepEqual([S.lamp.down.cut, S.listener.again, S.rope.roll], [true, true, 'tight']);
+  // The rope, the lantern, the Listener and the ending are as in world 31: the same inputs give the same state, apart from the record of the cut.
+  const same = T => { const flags = { ...T.flags }; delete flags.counted; const down = T.lamp.down ? { ...T.lamp.down } : null; if (down) delete down.cut; return JSON.stringify({ ...T, world: 0, flags, lamp: { ...T.lamp, down } }); };
+  const play = C => {
+    const T = ready(C);
+    const use = new Set([2, 900, 915, 930, 945, 1000]);
+    for (let i = 0; i < 1200; i++) C.step(T, { use: use.has(i) }, DT);
+    assert.equal(C.audit(T), '');
+    return T;
+  };
+  const A = play(W), B = play(O);
+  assert.equal(same(A), same(B));
+  assert.deepEqual([A.lamp.down.cut, B.lamp.down.cut, A.rope.roll], [true, undefined, 'up']);
+  assert.deepEqual(W.endingOf(A, 'exit'), O.endingOf(B, 'exit'));
+  // A run with no lowering has no cut.
+  const N = atGalleryDoor(W, 'hand');
+  for (let i = 0; i < 300; i++) W.step(N, { f: Math.sin(i / 40), turn: 0.2 }, DT);
+  assert.deepEqual([N.lamp.down, N.flags.counted], [null, undefined]);
 });

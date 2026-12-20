@@ -33,7 +33,7 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 31)
+# Building blocks that exist (world 32)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -56,7 +56,7 @@ sources:
 | Thing that comes later | `objects`, with `from`, `fresh`, `flag` and `again` | An object that is not in the world until the rope brings it up. Until the first read it wins over each other object in range. The first read sets a flag of the run, and the text changes to `again` (world 25). With `takes`, `send` and `second`, the adventurer sends a carried thing down in it: the event `send`, a wait, the jerks, the hauls, and a second page (`pageOf`, world 26). |
 | Page of a panel | `pageOf(S, o)` | The title and the text that the panel shows. A page can have a small drawing below the text (`sketch`), or it can be one drawing with no text (`sheet`). The view draws each on a canvas (world 26). |
 | Second thing to carry | `objects`, with the use `take` | The lump of chalk. A carried thing with no model shows nothing in the hand. A thing that went down in the tube is gone (`S.rope.cargo`, world 26). |
-| Shaft | `shafts` | A square hole in the floor and in the roof of a floor, with stone sides and a black end, and dust that rises. Solids of the map close it (world 24). With `cuts`, one face has a tally of straight cuts that takes light from lamps only (`cutRows`, world 27). |
+| Shaft | `shafts` | A square hole in the floor and in the roof of a floor, with stone sides and a black end, and dust that rises. Solids of the map close it (world 24). With `cuts`, one face has a tally of straight cuts that takes light from lamps only (`cutRows`, world 27). With `count`, one more stroke is cut when the lowered lantern passes a depth: the event `cut`, one time in a run (`countOf`, world 32). |
 | Thing that goes down on the rope | `objects` with `lowers`, and `S.lamp.down` | After a flag of the run, F at the rope puts the carried lit lantern on it. The state has its depth and its phase: going, hold, answer, sink, gone. Its light moves with it, and a weak light stays. The lantern is gone for the run (the events `lower`, `lamp-stop` and `lamp-gone`, world 27). |
 | Mark on an actor | `actors` with `mark` | A tally of straight cuts on a flat plane on the back of the body, as a child of the figure, lit by lamps only (`markOf`). A locked actor does not turn, so the adventurer can see its back (world 30). |
 | Actor that is free again | `actors` with `again`, and `frees` at the rope | After a time, the plate lets the actor go: the event `release`. The actor then hunts only while the adventurer is on one floor, it stays on that floor with a margin from the walls, and the event `warn` comes one time near a doorway. An ending can have a first sentence for a flag of the run (`lead`, world 28). |

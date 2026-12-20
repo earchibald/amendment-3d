@@ -12,6 +12,7 @@ sources:
   - { id: notes26, resource: amendment-3d/worlds/26/notes.json }
   - { id: notes27, resource: amendment-3d/worlds/27/notes.json }
   - { id: notes29, resource: amendment-3d/worlds/29/notes.json }
+  - { id: notes32, resource: amendment-3d/worlds/32/notes.json }
 canon_since: world 24
 ---
 
@@ -69,6 +70,7 @@ canon_since: world 24
 - Since world 27, a tally is cut into the north face of the shaft, below the floor. It is in the style of the builders: dark cuts with a light edge, each exactly straight.[^notes27]
 - A group is four strokes with a fifth across them. A row has 7 groups. The rows go from 1.2 m below the floor down to 6 m: 32 rows. The top row is not full: three groups, and then four strokes with no fifth across. These are the four strokes of her sheet.[^notes27]
 - The face takes light from lamps only. With no lamp it is black, so the adventurer does not see the tally from the curb.
+- Since world 32, the tally counts one time in a run. When the lowered lantern is 2 m below the floor, one more stroke is cut across the four strokes of the top row, with a quiet chisel tap and six chips of stone that drop. No thing shows at the face. The stroke stays for the rest of the run.[^notes32]
 - After the first read of the sheet, with the lit lantern in the hand, the text at the ring is "F: Lower the lantern". The lantern goes down on the rope, and its light shows the rows one after the other.[^notes27]
 - At 5.5 m below the floor the lantern stops for 4 seconds. Then the rope jerks two times, as an answer, and the lantern goes down and out of view. A weak warm light stays in the shaft to the end of the run.[^notes27]
 - The lantern does not come back. The adventurer walks out with no lamp: no lamp-light shows chalk, and the Draught Room is "the dark" at each place.
@@ -112,6 +114,7 @@ canon_since: world 24
 | The dark sheet, the upright eyes, the place of the four strokes | Claude Code (defaults D171 to D179) |
 | The tally in the shaft, the lowering of the lantern, the weak light, the cost, the sentence of the end screen | Improvement 6 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. |
 | The 0.2 m as the pitch of the groups, the side where the top row starts, the 2 seconds through the black end | Claude Code (defaults D180 to D189) |
+| The stroke that is cut while the lantern goes down, the tap and the chips | Improvement 11 of the autonomous improvement. Hermes gave the idea, and the advisors ranked it first. No player wrote it. Claude Code filled the gaps: defaults D216 to D220. |
 | The tight rope after the lantern, the roll, the last sheet and each thing on it, the line with two maps | Improvement 8 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. |
 | The rope that goes tight at each place of the adventurer, the three lashes of a small eye, the places on the sheet | Claude Code (defaults D198 to D204) |
 
@@ -125,6 +128,8 @@ canon_since: world 24
 - The last sheet puts an empty plinth at the north, below the open eye. The Listener of the rooms above has one eye, and it is awake. Possibly it is the twelfth, and its place below waits for it. The improvement text says so in its last part ("the twelfth stands there, awake"), but the sheet itself does not: this page keeps it as a reading.
 - On the first sheet, the twelve things in the ring were eyes: eleven closed and one open. On the last sheet they are figures with one eye each. She had no lamp for the first sheet. Possibly she saw only the eyes then.
 - The open eye stays above the empty plinth on the two sheets. Possibly an eye can be open with no figure: a carved eye, as on the walls of the first room.
+- The stroke of world 32 is cut at the moment that the lantern passes, and no cutter shows. Her note says: "Something below counts for me." Possibly the count is of the lanterns, or of the persons, that come down, and not of days. Then her four strokes were four earlier things. This is a guess.
+- With the new stroke, the top row has four full groups. Her two sheets show four loose strokes: she drew them before her lantern came down.
 - "She has her light again" is the voice of the game, not hers. The lantern is hers, and chalk needs lamp-light. Possibly she can now draw by her own lamp below.
 - The closed eyes of the first room open when a person looks in the right direction. Twelve eyes in a ring, as a clock, with one open: possibly the eyes open one after the other, and the room counts time. This page does not say what comes when each eye is open.
 - She asked for chalk with a drawing, and not with words. Possibly she does not want that the thing below reads her words. This is a guess.
@@ -142,7 +147,7 @@ canon_since: world 24
 - Is the Listener of the rooms above the twelfth? Since world 30, a tally of twelve strokes is cut into its back: see [the Listening Chamber](/lore/the-listening-chamber.md). Why is it above, and who put it there?
 - What does she map below? Answered in part in world 26: a round room north of the foot of the shaft. Who are "them"?
 - By what light does she draw below? Since world 27 the adventurer can give her the lantern.
-- Who cut the tally in the shaft, what does a stroke count, and does the count go on?
+- Who cut the tally in the shaft, and what does a stroke count? The count goes on: one stroke comes while the lantern goes down (world 32). Why at that moment, and by what hand?
 - Why are the four strokes on her sheet beside the open eye, and in the world on the wall of the shaft?
 - Can a person repair the rope, or is there a second way down?
 - How deep is the shaft, and what is above the hole in the roof?
@@ -159,7 +164,7 @@ canon_since: world 24
 - One tube comes in a run, after the first answer. The line of the end screen needs the read of the note, and it is not a win.
 - The sheet is final: a round room to the north of the foot of the shaft, twelve eyes in a ring with the north eye open, her bedroll in the middle, and four straight strokes that are not from her hand. A change that builds the place below must agree with the sheet, or must say why the sheet is wrong.
 - The chalk goes down one time in a run, and one sheet comes up. The sheet has no words apart from "O.V."
-- The tally in the shaft is a work of the builders or of the thing below, not of Orla Venn: its strokes are straight. Its top row ends in four strokes. A change that adds a stroke must give a reason in the story.
+- The tally in the shaft is a work of the builders or of the thing below, not of Orla Venn: its strokes are straight. Its top row ends in four strokes at the start of each run. One stroke comes in a run, when the lowered lantern passes 2 m (world 32). A change that adds a further stroke must give a reason in the story.
 - The last sheet is final: twelve plinths, eleven sleeping figures with one closed eye each, the north plinth empty, the open eye and the four strokes above it, her bedroll and her lit lantern in the middle. A change that builds the round room must agree with it.
 - The world does not say that the Listener above is the twelfth. A change that says it, or that wakes one of the eleven, is a large step of the story: it must say so.
 - A lowered lantern does not come back in that run. The lowering is a choice with a cost: a change must not take the cost away with no reason.
@@ -170,4 +175,5 @@ canon_since: world 24
 [^notes26]: `worlds/26/notes.json`, features W96 to W103 and defaults D171 to D179.
 [^notes27]: `worlds/27/notes.json`, features W104 to W109 and defaults D180 to D189.
 [^notes29]: `worlds/29/notes.json`, features W116 to W121 and defaults D198 to D204.
+[^notes32]: `worlds/32/notes.json`, features W129 and W130 and defaults D216 to D220.
 [^core24]: `worlds/24/core.js`, `MAP.objects` (the entry `rope`), `MAP.shafts`, `MAP.texts` (the entry `chalk-rope`) and the part of `step` for the rope.

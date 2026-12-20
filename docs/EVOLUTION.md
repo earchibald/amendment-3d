@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.31.0**
-- Current world: **31**
+- Current version: **0.32.0**
+- Current world: **32**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 31)
+## The world in force (world 32)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -155,10 +155,12 @@ A change can replace each part of the world, but not these three points. They ar
 | W126 | A chalk drawing by Orla Venn is on the north wall of the first room: 1.2 m wide and 0.6 m high. Its centre is 2 m from the west wall and 1.4 m above the floor, directly north of the plate, and west of the slab. It shows only while the adventurer carries the lit lantern on the floor of the first room, within 5 m of its centre. It fades in and out over 0.5 seconds, and the quiet chalk sound plays the first time in a run. With no lantern, with an unlit lantern or in the light of the torches only, the wall is plain stone. | Improvement 10 |
 | W127 | The drawing has no words, no letters and no arrow. It has two small plans, side by side, with north up. The left plan, from top to foot: an open eye, five short thick marks in a line that goes down (heavy steps), a square with a closed eye in it (the plate), and a small lantern with eight rays. The right plan has the same marks, the square and the lantern, and no eye above the marks: the open eye is in the square, and a short thick tick is at each corner of the square (the four bolts). | Improvement 10 |
 | W128 | The reading: put the plate between the lamp and the figure. Its steps come onto the plate, and the plate holds it. The drawing has no text for F, and it has no effect on the Listener, the plate, the sightings or the entrance. | Improvement 10 |
+| W129 | The tally of the shaft counts one time while the lantern goes down. When the foot of the lowered lantern is 2 m below the floor of the Shaft Head, one more stroke is cut across the four strokes of the top row. It is the usual fifth stroke of a group, from the lower left to the upper right: dark with a light edge, with the size of the other fifth strokes. It appears from left to right in 0.2 seconds. The four old strokes stay. | Improvement 11 |
+| W130 | At the same moment, one quiet sound plays: a short chisel tap on stone, with a small scrape. Six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and no light comes. The stroke stays for the rest of the run. The rope, the lantern, the other rows of the tally and the ending do not change. Before the lowering, the top row has only the four strokes. | Improvement 11 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 31)
+## Defaults (world 32)
 
 | No. | Default |
 |-----|---------|
@@ -192,7 +194,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 31 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 32 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -377,8 +379,22 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D213 | On the wall, the five marks are 0.036 m apart from top to top, and each is a thick line of 0.05 m. The closed eye in the square is 0.115 m wide. The four ticks are outside the corners of the square. The lantern is below the square, and its rays are short. The canvas has one point for each millimetre. |
 | D214 | The drawing shows the method and not the place where the adventurer must stand. It shows that the lamp is on the far side of the plate from the figure. The chalk sign of the Listening Chamber stays as it is. |
 | D215 | A reviewer saw a tension with the survey sheet, where she wants a way "so I need not pass that stone thing again". The drawing says that she knew how the plate holds it. The world does not say when she drew it, or why the Listener was free again when she wrote the sheet. One reading: the plate holds it only for one run, as for the adventurer. |
+| D216 | The source of world 32 is Improvement 11 of the autonomous improvement. Hermes gave the idea, and the advisors ranked it first. No player wrote the text. The change adds no text to the world. |
+| D217 | The lantern passes 2 m four seconds after the lowering starts. It is then 0.8 m below the top row, so its light shows the cut. The new stroke takes light from lamps only, as the tally: after the lantern is gone, the top row is dark again, and the stroke is in the dark with it. |
+| D218 | After the cut, the top row has four full groups: 20 strokes. The tally then has 1105 strokes. The world does not show who cuts the stroke: no thing is at the face, 1.2 m below the curb. The chips are pale points with no light of their own. The sound does not come from a place: it has the same level at each place. |
+| D219 | The stroke comes in each run with a lowering, also when the player does not look at the north face. A reviewer saw that a player can miss the 0.2 seconds. The stroke stays, but with no lamp it does not show after the lantern is gone. |
+| D220 | The first sheet and the last sheet of Orla Venn show four strokes. She drew them before the lantern came down. The world does not change the sheets after the cut. |
 
-## Known properties (world 31)
+## Known properties (world 32)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 31.
+- A test checks the place of the new stroke against the numbers of the tally: it goes across the four loose strokes of the top row, 0.6 of a gap past the first and the last stroke, in the height of the strokes, and it does not touch the place of the next group.
+- In a lowering, the event "cut" comes one time, 4 seconds after the start, in the step where the depth passes 2 m. No second cut comes in the next 14 seconds, in which the plate lets the Listener go and the rope goes tight for the roll.
+- The same inputs give the same state in world 31 and in world 32, apart from the record of the cut: for a run of 1200 steps with the lowering, the release and the hauls of the roll. The end text is the same.
+- A run with no lowering has no cut.
+- No check looked at the picture of world 32: the stroke that appears from left to right, the chips, and the light of the lantern on the top row at that moment.
+
+The properties below are from world 31.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 30.
 - A test checks the place and the numbers of the drawing: on the north wall, directly north of the plate, west of the slab, two parts of 0.5 m with 0.2 m between them.
@@ -597,6 +613,7 @@ The properties below are from world 17.
 | Improvement 8 | - | (no player) | The source is Improvement 8 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let Orla Venn send up one last sheet after her lantern is below. 10 seconds after the lantern is out of view, the rope goes tight, with the creak and the clink. Four hauls bring up a rolled sheet, a dark grey cylinder on the curb to the west of the ring. "F: Unroll the sheet" opens "A sheet by lamp-light": the round room, twelve plinths in a ring, eleven small figures with one closed eye, the north plinth empty below the open eye and the four straight strokes, and her bedroll and a lit lantern in the middle. At the exit, the line is "You carry word and two maps from Orla Venn. She has her light again." No other rule changes. This row is a short form of the text. | 29 |
 | Improvement 9 | - | (no player) | The source is Improvement 9 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Cut a number into the back of the Listener: a tally of the builders with twelve strokes in one row, two groups of five and two strokes, 0.05 m high, 1.2 m above the floor, on a plane of 0.3 m by 0.1 m, lit by lamps only. While the plate holds the Listener, it does not turn, so the player can walk around it and count. After the plate lets it go, it turns its eye to the player again. No text, no sound and no line of the end screen. This row is a short form of the text. | 30 |
 | Improvement 10 | - | (no player) | The source is Improvement 10 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Add one chalk drawing by Orla Venn on the north wall of the first room, 2 m from the west wall, directly north of the plate: 1.2 m by 0.6 m, shown only by the lit lantern in that room, within 5 m, with the usual fade and chalk sound. It has two small plans with no words: an open eye, five heavy steps, a square with a closed eye and a lantern below; and then the same steps, the open eye in the square with four ticks at its corners, and the lantern. It shows how the plate holds the Listener. No rule changes. This row is a short form of the text. | 31 |
+| Improvement 11 | - | (no player) | The source is Improvement 11 of the autonomous improvement: an idea of Hermes, which the advisors ranked first with no names. Let the shaft tally count one time while the lantern goes down. When the foot of the lowered lantern is 2 m below the floor of the Shaft Head, one more stroke is cut across the four strokes of the top row, from the lower left to the upper right, in 0.2 seconds. A quiet chisel tap with a small scrape plays, and six pale stone chips drop 0.2 m and fade in 0.4 seconds. No text, no light, and no change to the rope, the lantern, the rows or the ending. The stroke stays for the run. This row is a short form of the text. | 32 |
 
 ## Technical changes
 
@@ -671,3 +688,4 @@ The properties below are from world 17.
 | 0.29.0 | 29 | 1.7.0 | 2026-12-20 | Improvement 8 of the autonomous improvement (an idea of Claude): after the lantern is below, the rope brings up a rolled sheet, and Orla Venn shows by lamp-light that eleven Listeners sleep in the round room and that the north plinth is empty. |
 | 0.30.0 | 30 | 1.7.0 | 2026-12-20 | Improvement 9 of the autonomous improvement (an idea of Claude): a tally of twelve straight strokes on the back of the Listener, which shows while the plate holds the figure. No rule changes. |
 | 0.31.0 | 31 | 1.7.0 | 2026-12-20 | Improvement 10 of the autonomous improvement (an idea of Claude): a chalk drawing on the north wall of the first room shows with no words how the plate holds the Listener. Only the lit lantern shows it. No rule changes. |
+| 0.32.0 | 32 | 1.7.0 | 2026-12-20 | Improvement 11 of the autonomous improvement (an idea of Hermes): while the lowered lantern passes 2 m, one stroke is cut across the four strokes of the top row of the shaft tally, with a chisel tap and six chips. |

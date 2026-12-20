@@ -98,6 +98,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A number on the back of the Listener, which shows only while the plate holds it. | The player who locks the figure can walk around it and count twelve. With the last sheet, the player knows which plinth is empty, with no word. | 30 |
 | A chalk drawing in the first room that shows the lock of the plate, in two plans with no words. | Each later room needs the lock, and no hint for it was in the world. The drawing is on the wall that the player faces on the way back with the lantern, and only the lantern shows it. | 31 |
 | Hidden chalk in a room that has torches. | The rule "lamp-light shows the chalk" counts also where torches burn. The player learns that her lantern, not light in general, shows her hand. | 31 |
+| The tally of the shaft gets one stroke while the lantern goes down. | The wait of the lowering gets a moment that the player can see, and her line "Something below counts for me" gets a picture. It is an idea of Hermes. | 32 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -147,6 +148,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A cue that tells the player to look at the back of the held figure. | The text asks for no text and no sound. A reviewer saw the risk that a player does not look. The idea is free for a later change. | Not built (30) |
 | An arrow from the first plan to the second plan of the lock. | The owner does not want an arrow. The order from left to right tells the before and the after. | Not built (31) |
 | A mark on the drawing for the place where the player must stand. | A reviewer saw that the second plan is near to the answer already. The drawing shows the method only. | Not built (31) |
+| A light or a glow at the new cut, so that the player does not miss it. | The text asks for no light. A reviewer saw that a player can miss the 0.2 seconds. The idea is free for a later change. | Not built (32) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
