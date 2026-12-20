@@ -138,6 +138,8 @@ The tally in the shaft (`shaftCuts`, world 27) is the second carving of the buil
 
 Since world 32, one stroke of that tally is cut in a run: the stroke across the four loose strokes of the top row. It is on its own small plane, 2 mm in front of the tally, with the same dark cut and light edge, at 800 points for each metre. It appears from left to right in 0.2 seconds, and six pale chips (`#b9b2a6`) drop 0.2 m and fade. It is the first carving that changes while the player looks. A carving is "as old as the room": this stroke is the exception, and the exception is the message.
 
+A third use of the tally is in the picture of the glass (`glassPicture`, world 33): seven strokes of 14 points on the front of a plinth, 6 points apart, with a dark cut of 2.6 points and a light edge of 1 point. In the same picture, the sleeping figure is not a line drawing: it is a grey body and a grey ball with shade, as the model of the Listener, with a dark closed eye of three lashes.
+
 The mark on the back of the Listener (`backMark`, world 30) is the same tally at a smaller size: twelve strokes of 0.05 m in one row, on a canvas of 600 by 200 points (2000 points for each metre). Each cut is a dark line of 9 points with a light line of 3.4 points at its right side. It is on a plane of 0.3 m by 0.1 m, 0.005 m outside the back of the body, and it turns with the figure. It has no light of its own, as the tally of the shaft. It is the first carving on a thing that moves.
 
 Rules for a new carving:

@@ -62,6 +62,7 @@ sources:
 | Low tone, again | The adventurer comes within 3 m of the service door or the north doorway, after the release | The low tone of the waking, one time in the run: the sign before the danger | world 28 |
 | Rope tight, soft | The rope goes tight with the rolled sheet, 10 s after the lantern is gone | The creak and the clink of the ring, with no brass knock. Each haul has the creak only, and the roll comes over the curb with the paper sound | world 29 |
 | Chisel | One stroke is cut into the tally of the shaft, when the lowered lantern passes 2 m | One sharp tap of 0.045 s below 3600 Hz, and a small scrape of 0.18 s below 1500 Hz: quiet (levels 0.2 and 0.06) | world 32 |
+| Brass click | The adventurer puts the eye to the glass of the theodolite | Two high tones (2350 and 3520 Hz) of 0.09 s, quiet | world 33 |
 | Paper, at the tube | The panel of the note opens | The paper sound of the journal | world 25 |
 | Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
 

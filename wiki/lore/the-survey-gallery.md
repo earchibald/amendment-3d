@@ -10,6 +10,7 @@ sources:
   - { id: core16, resource: amendment-3d/worlds/16/core.js }
   - { id: notes20, resource: amendment-3d/worlds/20/notes.json }
   - { id: notes21, resource: amendment-3d/worlds/21/notes.json }
+  - { id: notes33, resource: amendment-3d/worlds/33/notes.json }
 canon_since: world 16
 ---
 
@@ -31,7 +32,7 @@ canon_since: world 16
 
 ## The survey table
 
-- A wooden survey table stands in the middle. On it are a lump of coal in a brass dish, which glows blue-green at all times, and a brass theodolite that points at the north wall.[^notes16]
+- A wooden survey table stands in the middle. On it are a lump of coal in a brass dish, which glows blue-green at all times, and a brass theodolite that points at the north wall. Since world 33 it points down, at a bore in the plug.[^notes16]
 - The survey sheet of [Orla Venn](/lore/orla-venn.md) lies on the table. Its full text is: "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V."[^core16]
 
 ## The service passage and the south service door
@@ -55,6 +56,16 @@ canon_since: world 16
 ## The shaft and the archway
 
 - In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it. It does not open in world 16.[^notes16]
+
+## The bore and the glass
+
+- Since world 33, a round black bore of 0.06 m is in the plug, in its middle, 0.15 m above the floor. A ring of pale dust is on the floor below it: Orla Venn drilled it. The plug does not open.[^notes33]
+- The tube of the theodolite on the survey table is tilted down and turned: it points at the bore.[^notes33]
+- At the east end of the table, the text is "F: Look through the glass". The look is one round picture on a black screen. F or a movement closes it.[^notes33]
+- Before the lantern is below, the glass is black: only the grey wall of the bore, and dust that drifts.
+- From the moment that the lowered lantern is out of view in [the Shaft Head](/lore/the-shaft-head.md), the glass shows a small warm patch of stone floor. One plinth stands on it, with a sleeping figure on it: a short body, a round head and one closed eye, as on her last sheet. A long shadow goes to the lower left.[^notes33]
+- On the front of the plinth is a tally of the builders with seven strokes: a group of five, and two.[^notes33]
+- This is the first look at the place below. It shows one plinth, and not the round room.
 - In the middle of the east wall, an open archway goes 1.2 m east. In the worlds 16 to 21, an undefined area was there. Since world 22, a stair goes down from there to [the camp of Orla Venn](/lore/the-camp.md), and no text shows.[^notes16]
 
 # Where the text comes from
@@ -76,11 +87,16 @@ canon_since: world 16
 - "That stone thing" is the Listener. She wanted a way that does not go past it.
 - She left her lantern in the Listening Chamber, because it is of no use in the gallery. This can be the answer to "Why did she leave her lantern?"
 - The theodolite points at the plug. She measured the shaft before she opened it.
+- Since world 33: she did not break the seal, but she drilled a bore through it and set her glass on it. She looked before she went. With no lamp below, she saw only dust, as the adventurer does before the lowering.
+- The plinth in the glass has seven strokes, and the Listener of the rooms above has twelve on its back. Possibly each figure has the number of its plinth, as the hours of a clock. The world does not say it in words.
+- Three reviewers of Improvement 12 saw tensions. The bore strains "the seal is whole": the plug is whole apart from the bore. A straight line from this plug to a plinth of the round room is doubtful, because the Shaft Head is 12 m to the east. And the light for the picture is the lantern at the foot of that shaft. The world does not explain these. One reading: the shaft behind the plug and the shaft of the Shaft Head meet below, in or near the round room.
 
 # Open questions
 
 - What is in the deep shaft to the north, and what makes the draught?
-- Did Orla Venn break the seal? The plug is closed.
+- Did Orla Venn break the seal? The plug is closed. Since world 33 it has a bore of 0.06 m that she drilled.
+- How does the glass see a plinth of the round room from the plug of the gallery?
+- Which plinth has the number seven, and what do the numbers of the plinths mean?
 - Why is the bar still on the service door? The sheet says that she will unbar it "tomorrow". The adventurer finds it barred (world 20).
 - What is behind the archway in the east wall? Answered in world 22: a stair, and her camp at its foot.
 - Why did she go down the stair, and not out through the service door? Her map has no dashes that come back.
@@ -90,12 +106,14 @@ canon_since: world 16
 
 - The words of the survey sheet are final.
 - No lit lantern can be in the gallery. A change that puts a light there must say why the draught does not blow it out.
+- The plug does not open. Its bore is 0.06 m wide. The glass shows the place below only after the lantern is there, and it shows one plinth with a sleeper and seven strokes. The sleeper does not move, and its eye does not open: a change that wakes it is a large step of the story.
 - The door of the Draught Room is in its east wall, and the gallery is to the east of it.
 - The service door is barred on the side of the passage at the start of each run. The first room has no use for it. The Listener cannot go into the service passage.
 - The stair behind the east archway agrees with her map: five steps that go down. A change must keep that.
 - The chalk map has no words. Only the lit lantern shows it. Its dashes go one way.
 
 [^notes16]: `worlds/16/notes.json`, features W45 to W53 and defaults D86 to D93.
+[^notes33]: `worlds/33/notes.json`, features W131 to W136 and defaults D221 to D228.
 [^notes20]: `worlds/20/notes.json`, features W59 to W63 and defaults D115 to D124.
 [^notes21]: `worlds/21/notes.json`, features W64 to W68 and defaults D125 to D132.
 [^core16]: `worlds/16/core.js`, `MAP.draught`, `MAP.vents`, `MAP.props`, the constant `SURVEY_SHEET` and `step()`.

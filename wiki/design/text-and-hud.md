@@ -48,6 +48,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Take the chalk | The lump of chalk on the stool in the service passage (world 26) |
 | F: Send the chalk down | The tube, after the note, with the chalk in the hand (world 26) |
 | F: Lower the lantern | The ring, after the sheet, with the lit lantern in the hand (world 27) |
+| F: Look through the glass | The theodolite on the survey table, at its east end (world 33) |
 | F: Unroll the sheet | The rolled sheet on the curb, before its first read (world 29). After it, the text is "F: Read" |
 | F: Go into the dark | An undefined area. World 24 has none, so this text is not in the world now |
 
@@ -58,6 +59,14 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 - The title is italic, 15 points, in the middle, with a thin line below it.
 - The foot says "F: Close", in a small sans-serif font. F closes the panel, and a movement closes it.
 - The panel has no button. Since world 26 it can have a drawing: a small coal drawing below a text (the stool below the note), or one drawing with no text (the sheet in chalk, on a dark sheet). The view draws each on a canvas, and each has a text for a screen reader.
+
+# The look through a glass
+
+- Since world 33, the theodolite has a look: the screen goes black, with one round picture in its middle. The width of the picture is 60 % of the height of the view. Below it is "F: Close", in the small sans-serif font of the foot of a panel.
+- The picture is a canvas of 512 points that the view draws again in each frame (`glassPicture`). It has a text for a screen reader.
+- The compass stays above the black screen. The prompt, the start line and the hint do not show. The crosshair of the shell stays.
+- F or a movement closes the look, as a panel. The mouse does not change the picture.
+- The picture has no words. It uses the forms that exist: the sleeping figure of her last sheet, and the tally of the builders. Its one colour of light is the colour of the lantern, `#ffb060`.
 
 # The compass
 

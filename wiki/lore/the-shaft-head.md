@@ -168,7 +168,7 @@ canon_since: world 24
 - The last sheet is final: twelve plinths, eleven sleeping figures with one closed eye each, the north plinth empty, the open eye and the four strokes above it, her bedroll and her lit lantern in the middle. A change that builds the round room must agree with it.
 - The world does not say that the Listener above is the twelfth. A change that says it, or that wakes one of the eleven, is a large step of the story: it must say so.
 - A lowered lantern does not come back in that run. The lowering is a choice with a cost: a change must not take the cost away with no reason.
-- No world shows the place below. A change that shows it is a large step of the story: it must say so.
+- Since world 33, the glass of the theodolite in [the Survey Gallery](/lore/the-survey-gallery.md) shows one plinth of the place below, after the lantern is there: a sleeper, and a tally of seven on the plinth. No world shows the round room itself. A change that shows more of it is a large step of the story: it must say so.
 
 [^notes24]: `worlds/24/notes.json`, features W82 to W89 and defaults D152 to D162.
 [^notes25]: `worlds/25/notes.json`, features W90 to W95 and defaults D163 to D170.

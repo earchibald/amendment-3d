@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.32.0**
-- Current world: **32**
+- Current version: **0.33.0**
+- Current world: **33**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 32)
+## The world in force (world 33)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -157,10 +157,16 @@ A change can replace each part of the world, but not these three points. They ar
 | W128 | The reading: put the plate between the lamp and the figure. Its steps come onto the plate, and the plate holds it. The drawing has no text for F, and it has no effect on the Listener, the plate, the sightings or the entrance. | Improvement 10 |
 | W129 | The tally of the shaft counts one time while the lantern goes down. When the foot of the lowered lantern is 2 m below the floor of the Shaft Head, one more stroke is cut across the four strokes of the top row. It is the usual fifth stroke of a group, from the lower left to the upper right: dark with a light edge, with the size of the other fifth strokes. It appears from left to right in 0.2 seconds. The four old strokes stay. | Improvement 11 |
 | W130 | At the same moment, one quiet sound plays: a short chisel tap on stone, with a small scrape. Six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and no light comes. The stroke stays for the rest of the run. The rope, the lantern, the other rows of the tally and the ending do not change. Before the lowering, the top row has only the four strokes. | Improvement 11 |
+| W131 | A round black bore, 0.06 m wide, is in the stone plug of the gallery, in its middle, 0.15 m above the floor. A ring of pale dust, 0.2 m wide, is on the floor below it: Orla Venn drilled it. It has no text. The tube of the theodolite is tilted down and turned, so that it points at the bore. | Improvement 12 |
+| W132 | Within 1.2 m of the theodolite, and nearer to it than to the coal dish, the text is "F: Look through the glass", not "F: Read". At each other place of the table, "F: Read" is as before. F plays a short click of brass. The screen goes black, with one round picture in the middle. Its width is 60 % of the height of the screen. Below it is "F: Close". F or a movement closes it. The compass stays, and the wind hum plays on. | Improvement 12 |
+| W133 | Before the lantern is lowered, the picture is black. A faint grey ring at the edge is the wall of the bore. Twelve pale dust points drift slowly from the middle to the edge. Nothing below shows. | Improvement 12 |
+| W134 | From the moment that the lowered lantern is out of view, to the end of the run, the picture has the same ring and dust, and in its middle a small warm patch of stone floor, orange in its middle and black at its edge. On it stands one square plinth of lighter stone, seen from the front and a little from above. On the plinth stands one figure, as on her last sheet: a short body and a round ball as its head, with one closed eye. A long dark shadow goes from the plinth to the lower left. The patch flickers a little, as the flame of the lantern. The figure does not move, and its eye does not open. | Improvement 12 |
+| W135 | On the front of the plinth is a tally in the style of the builders, dark cuts with a light edge, each exactly straight: one group of four strokes with a fifth across them, and then two strokes. It is seven. | Improvement 12 |
+| W136 | The look has no effect on the Listener, the rope, the sheets or the end screen. The plug does not open. A run with no look is the same as in world 32. The way out from the shaft goes past the table, so each run with a lowering passes the glass. | Improvement 12 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 32)
+## Defaults (world 33)
 
 | No. | Default |
 |-----|---------|
@@ -194,7 +200,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 32 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 33 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -384,8 +390,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D218 | After the cut, the top row has four full groups: 20 strokes. The tally then has 1105 strokes. The world does not show who cuts the stroke: no thing is at the face, 1.2 m below the curb. The chips are pale points with no light of their own. The sound does not come from a place: it has the same level at each place. |
 | D219 | The stroke comes in each run with a lowering, also when the player does not look at the north face. A reviewer saw that a player can miss the 0.2 seconds. The stroke stays, but with no lamp it does not show after the lantern is gone. |
 | D220 | The first sheet and the last sheet of Orla Venn show four strokes. She drew them before the lantern came down. The world does not change the sheets after the cut. |
+| D221 | The source of world 33 is Improvement 12 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The text "F: Look through the glass" is from that text. |
+| D222 | The glass is in range at the east end of the survey table. There it wins over the survey sheet, which is also in range. The look is open as a panel is: a step closes it. A look does not change the state of the world: only a record that the player looked. |
+| D223 | The bore is a flat black circle on the face of the plug. The ring of dust is on the floor of the gallery, in front of the plug. The text calls the dust "chalk dust". It is pale stone dust from the drill: the plug is stone. A reviewer saw this. |
+| D224 | On the picture, the plinth is 90 points wide and 50 high, with a top of 12 points above it. The figure is 50 by 80 points with a head of 44 points, and its closed eye has three lashes. The strokes of the tally are 14 points high and 6 points apart. The patch is 300 points wide, a little below the middle of the picture. The light changes by 7 % at most. |
+| D225 | The crosshair of the shell stays in the middle of the screen during the look. The mouse, Q and E do not change the picture. A quarter turn in the look turns the adventurer, as with a panel. |
+| D226 | This is the first look at the place below. Until world 32, no world showed it. The look shows one plinth of the round room, and not the room. The survey sheet says that she will "break the seal": the plug is whole apart from a bore of 0.06 m, and it does not open. |
+| D227 | The world does not say how a straight line goes from the plug of the gallery to a plinth of the round room. A reviewer saw this. The glass is an instrument of a mapmaker: the world says only what it shows. |
+| D228 | The plinth in the glass has seven strokes, and the back of the Listener has twelve. The world does not say in words that each figure has the number of its plinth. |
 
-## Known properties (world 32)
+## Known properties (world 33)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 32.
+- A test checks the numbers of the text: the bore, the ring of dust below it, the aim of the theodolite at the bore, and each size of the picture. Seven strokes are one group of five and two.
+- At the west end of the table, and at its south side near the dish, the survey sheet has its text. Nearer to the theodolite than to the dish, the glass has its text and wins over the sheet.
+- F opens the look, and the event names picture 1. The look stays open while the adventurer stands. F closes it, and a step closes it. The rope, the Listener, the lamp, the plate and the gates are the same after the look.
+- The picture is 1 while the lantern goes down, and 2 from the step in which the lantern is out of view. After the lowering, the look at the table opens with picture 2, and 10 seconds in the look change no rule and no end text.
+- A run with no look gives the same state as in world 32, with no new value: a run of 1200 steps with the lowering, and a walk from the start.
+- No check looked at the picture of the glass or at the 3D view: a test in Node has no canvas. The picture is drawn again in each frame.
+
+The properties below are from world 32.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 31.
 - A test checks the place of the new stroke against the numbers of the tally: it goes across the four loose strokes of the top row, 0.6 of a gap past the first and the last stroke, in the height of the strokes, and it does not touch the place of the next group.
@@ -614,6 +638,7 @@ The properties below are from world 17.
 | Improvement 9 | - | (no player) | The source is Improvement 9 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Cut a number into the back of the Listener: a tally of the builders with twelve strokes in one row, two groups of five and two strokes, 0.05 m high, 1.2 m above the floor, on a plane of 0.3 m by 0.1 m, lit by lamps only. While the plate holds the Listener, it does not turn, so the player can walk around it and count. After the plate lets it go, it turns its eye to the player again. No text, no sound and no line of the end screen. This row is a short form of the text. | 30 |
 | Improvement 10 | - | (no player) | The source is Improvement 10 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Add one chalk drawing by Orla Venn on the north wall of the first room, 2 m from the west wall, directly north of the plate: 1.2 m by 0.6 m, shown only by the lit lantern in that room, within 5 m, with the usual fade and chalk sound. It has two small plans with no words: an open eye, five heavy steps, a square with a closed eye and a lantern below; and then the same steps, the open eye in the square with four ticks at its corners, and the lantern. It shows how the plate holds the Listener. No rule changes. This row is a short form of the text. | 31 |
 | Improvement 11 | - | (no player) | The source is Improvement 11 of the autonomous improvement: an idea of Hermes, which the advisors ranked first with no names. Let the shaft tally count one time while the lantern goes down. When the foot of the lowered lantern is 2 m below the floor of the Shaft Head, one more stroke is cut across the four strokes of the top row, from the lower left to the upper right, in 0.2 seconds. A quiet chisel tap with a small scrape plays, and six pale stone chips drop 0.2 m and fade in 0.4 seconds. No text, no light, and no change to the rope, the lantern, the rows or the ending. The stroke stays for the run. This row is a short form of the text. | 32 |
+| Improvement 12 | - | (no player) | The source is Improvement 12 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player look through the brass theodolite in the Survey Gallery. A bore of 0.06 m is in the stone plug, with a ring of dust below it, and the tube points at it. Near the theodolite, "F: Look through the glass" shows a round picture on a black screen. Before the lowering it is black, with a grey ring and twelve dust points. After the lantern is out of view it shows a warm patch of floor, one plinth with a sleeping figure, a long shadow, and a tally of seven on the plinth. The plug does not open, and no other rule changes. This row is a short form of the text. | 33 |
 
 ## Technical changes
 
@@ -689,3 +714,4 @@ The properties below are from world 17.
 | 0.30.0 | 30 | 1.7.0 | 2026-12-20 | Improvement 9 of the autonomous improvement (an idea of Claude): a tally of twelve straight strokes on the back of the Listener, which shows while the plate holds the figure. No rule changes. |
 | 0.31.0 | 31 | 1.7.0 | 2026-12-20 | Improvement 10 of the autonomous improvement (an idea of Claude): a chalk drawing on the north wall of the first room shows with no words how the plate holds the Listener. Only the lit lantern shows it. No rule changes. |
 | 0.32.0 | 32 | 1.7.0 | 2026-12-20 | Improvement 11 of the autonomous improvement (an idea of Hermes): while the lowered lantern passes 2 m, one stroke is cut across the four strokes of the top row of the shaft tally, with a chisel tap and six chips. |
+| 0.33.0 | 33 | 1.7.0 | 2026-12-20 | Improvement 12 of the autonomous improvement (an idea of Claude): the look through the theodolite, down a bore in the plug. After the lantern is below, the glass shows one plinth with a sleeper and a tally of seven. |

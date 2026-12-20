@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2649,4 +2649,96 @@ test('world 32: when the lowered lantern passes 2 m, one stroke is cut across th
   const N = atGalleryDoor(W, 'hand');
   for (let i = 0; i < 300; i++) W.step(N, { f: Math.sin(i / 40), turn: 0.2 }, DT);
   assert.deepEqual([N.lamp.down, N.flags.counted], [null, undefined]);
+});
+
+test('world 33: the glass of the theodolite is in range at the east end of the table, and it shows picture 1 before the lantern is below and picture 2 after it', async () => {
+  const W = await import('../worlds/33/core.js'), O = await import('../worlds/32/core.js');
+  const helpers = w5(W), { run, go, take } = helpers;
+  const obj = id => W.MAP.objects.find(o => o.id === id), prop = id => W.MAP.props.find(p => p.id === id);
+  const glass = obj('glass'), sheet = obj('survey-sheet'), scope = prop('theodolite'), dish = prop('coal-dish'), plug = W.MAP.solids.find(s => s.id === 'shaft-plug'), dust = prop('bore-dust');
+  // The bore: 0.06 m wide, in the middle of the plug, 0.15 m above the floor. The ring of dust, 0.2 m wide, is on the floor below it, in front of the plug.
+  assert.deepEqual(plug.bore, { y: 0.15, wide: 0.06 });
+  assert.deepEqual([dust.x, dust.y, dust.size, dust.kind], [+((plug.x0 + plug.x1) / 2).toFixed(2), 0, 0.2, 'dust-ring']);
+  assert.ok(dust.z > plug.z1 && dust.z - plug.z1 <= 0.15);
+  // The tube of the theodolite points at the bore: down, and a little to the west.
+  assert.deepEqual(scope.aim, { x: +((plug.x0 + plug.x1) / 2).toFixed(2), y: plug.bore.y, z: plug.z1 });
+  assert.ok(scope.aim.y < scope.y + scope.tripod && scope.aim.z < scope.z && scope.aim.x < scope.x);
+  // The glass is at the theodolite. The numbers of the look and of the picture.
+  assert.deepEqual([glass.x, glass.z, glass.range, glass.use, glass.prompt, glass.wins], [scope.x, scope.z, 1.2, 'look', 'F: Look through the glass', true]);
+  assert.deepEqual(glass.nearer, { x: dish.x, z: dish.z });
+  assert.deepEqual([glass.size, glass.part, glass.dust, glass.patch, glass.plinth, glass.body, glass.head, glass.lashes, glass.stroke, glass.tally, glass.group, glass.flicker, glass.color],
+    [512, 0.6, 12, 300, [90, 50], [50, 80], 44, 3, 14, 7, 5, 0.07, '#ffb060']);
+  // Seven strokes are one group of four with a fifth across, and two strokes. The plinth has the place for them.
+  assert.deepEqual([Math.floor(glass.tally / glass.group), glass.tally % glass.group], [1, 2]);
+  assert.ok(glass.stroke < glass.plinth[1] && glass.body[0] < glass.plinth[0] && glass.patch < glass.size);
+  // The map is that of world 32, apart from the bore, the aim of the theodolite, the dust and the glass.
+  for (const k of ['floors', 'texts', 'plates', 'zones', 'shafts', 'actors', 'lights']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  assert.deepEqual(W.MAP.solids.map(s => ({ ...s, bore: undefined })), O.MAP.solids.map(s => ({ ...s, bore: undefined })));
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== 'glass'), O.MAP.objects);
+  assert.deepEqual(W.MAP.props.filter(p => p.id !== 'bore-dust').map(p => ({ ...p, aim: undefined })), O.MAP.props.map(p => ({ ...p, aim: undefined })));
+  // In the gallery. At the west end and at the south side of the table near the dish, the survey sheet has its text, as before.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of [[13.4, -9.8], [14, -9.8]]) go(S, x, z);
+  assert.deepEqual([S.near, W.promptOf(S, sheet)], ['survey-sheet', 'F: Read']);
+  go(S, 14, -8.9); go(S, 15.1, -8.9);
+  assert.ok(Math.hypot(S.x - glass.x, S.z - glass.z) < glass.range, 'the glass is within 1.2 m there');
+  assert.equal(S.near, 'survey-sheet', 'the dish is nearer than the theodolite, so the sheet has its text');
+  // Nearer to the theodolite than to the dish, and at the east end of the table: the glass wins over the sheet.
+  go(S, 15.7, -8.9);
+  assert.deepEqual([S.near, W.promptOf(S, glass)], ['glass', 'F: Look through the glass']);
+  go(S, 16.3, -8.9); go(S, 16.2, -9.8);
+  assert.equal(S.near, 'glass');
+  assert.ok(Math.hypot(S.x - sheet.x, S.z - sheet.z) < sheet.range, 'the sheet is also in range there');
+  // F opens the look, with picture 1: the lantern is not below. F closes it. A movement closes it too. The look changes no rule.
+  const before = JSON.stringify([S.rope, S.listener, S.lamp, S.plate, S.gates, S.carried]);
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take('open', 'close'), [{ t: 'open', id: 'glass', picture: 1 }]);
+  assert.deepEqual([S.reading, S.flags.looked, W.glassOf(S)], ['glass', true, 1]);
+  run(S, {}, 30);
+  assert.equal(S.reading, 'glass', 'the look stays open while the adventurer stands');
+  run(S, { use: true });
+  assert.deepEqual(take('open', 'close'), [{ t: 'close', id: 'glass' }]);
+  run(S, { use: true }); run(S, { f: -1 });
+  assert.deepEqual(take('open', 'close').map(e => e.t), ['open', 'close'], 'a movement closes the look');
+  assert.equal(S.reading, null);
+  assert.equal(JSON.stringify([S.rope, S.listener, S.lamp, S.plate, S.gates, S.carried]), before);
+  // More than 1.2 m from the theodolite, the glass has no text.
+  go(S, 17.2, -9.8);
+  assert.notEqual(S.near, 'glass');
+  // The picture: 1 while the lantern goes down, and 2 from the moment that it is out of view.
+  const L = atGalleryDoor(W, 'hand');
+  Object.assign(L, { x: 26.2, z: -16.1 });
+  Object.assign(L.rope, { tube: 'up', load: 2, cargo: 'chalk', hauls: 4 });
+  Object.assign(L.flags, { word: true, map: true, sent: true });
+  W.step(L, {}, DT); W.step(L, { use: true }, DT);
+  for (let i = 0; i < 700 && L.lamp.down.phase !== 'gone'; i++) { assert.equal(W.glassOf(L), 1); W.step(L, {}, DT); }
+  assert.deepEqual([L.lamp.down.phase, W.glassOf(L)], ['gone', 2]);
+  // Back at the table, after the lowering: the look has picture 2, to the end of the run. The Listener, the rope and the end text do not change with the look.
+  const F = afterLowering(W, w5(W)), h = w5(W);
+  Object.assign(F, { x: 16.2, z: -9.8 });
+  h.run(F, {});
+  assert.deepEqual([F.near, F.dark], ['glass', true]);
+  const end = JSON.stringify([W.endingOf(F, 'exit'), W.endingOf(F, 'caught'), F.listener, F.plate]);
+  h.take();
+  h.run(F, { use: true });
+  assert.deepEqual(h.take('open'), [{ t: 'open', id: 'glass', picture: 2 }]);
+  h.run(F, {}, 300);
+  assert.deepEqual([F.reading, W.glassOf(F), F.over], ['glass', 2, null]);
+  h.run(F, { use: true });
+  assert.equal(JSON.stringify([W.endingOf(F, 'exit'), W.endingOf(F, 'caught'), F.listener, F.plate]), end);
+  // A run with no look is the same as in world 32: the same inputs give the same state.
+  const play = C => {
+    const T = atGalleryDoor(C, 'hand');
+    Object.assign(T, { x: 26.2, z: -16.1 });
+    Object.assign(T.rope, { tube: 'up', load: 2, cargo: 'chalk', hauls: 4 });
+    Object.assign(T.flags, { word: true, map: true, sent: true });
+    const use = new Set([2, 900, 915, 930, 945, 1000]);
+    for (let i = 0; i < 1200; i++) C.step(T, { use: use.has(i) }, DT);
+    assert.equal(C.audit(T), '');
+    return JSON.stringify({ ...T, world: 0 });
+  };
+  assert.equal(play(W), play(O));
+  const walk = C => { const T = C.create(7); for (let i = 0; i < 400; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0 }, DT); return JSON.stringify({ ...T, world: 0 }); };
+  assert.equal(walk(W), walk(O));
 });

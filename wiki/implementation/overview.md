@@ -76,6 +76,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 30 | 0.30.0 | The number on the back of the Listener | A mark on an actor: a tally of twelve cuts on the back of the Listener. No rule changes: a held Listener did not turn before. The source is Improvement 9 of the autonomous improvement. |
 | 31 | 0.31.0 | The chalk drawing of the plate | One more writing with the lantern rule, in the first room: a drawing in two parts that shows the lock of the plate. No rule changes. The source is Improvement 10 of the autonomous improvement. |
 | 32 | 0.32.0 | The tally counts one time | A carving that changes in a run: one stroke is cut into the shaft tally when the lowered lantern passes 2 m, with chips and a sound. The source is Improvement 11 of the autonomous improvement, an idea of Hermes. |
+| 33 | 0.33.0 | The glass of the theodolite | A thing to look through: a round picture on a black screen that changes with the state, a bore in the plug, and a theodolite that points at it. The source is Improvement 12 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 
