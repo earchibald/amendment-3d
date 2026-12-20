@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -1941,4 +1941,149 @@ test('world 25: after the first answer the rope goes tight, four hauls bring up 
   // With the tube not up, it has no text, also at its place.
   go(B, 27.9, -16.1);
   assert.equal(B.near, 'rope');
+});
+
+test('world 26: the chalk, the send, the sheet and the line of the end screen have the numbers and the words of the text, and a run with no chalk is as in world 25', async () => {
+  const W = await import('../worlds/26/core.js'), O = await import('../worlds/25/core.js');
+  const obj = (M, id) => M.MAP.objects.find(o => o.id === id), chalk = obj(W, 'chalk'), tube = obj(W, 'tube'), stool = W.MAP.solids.find(s => s.id === 'stool');
+  // The chalk is the lump on the stool: an object to take, in the place of the old prop. The dust and the chalk map stay.
+  const lump = O.MAP.props.find(p => p.id === 'chalk-lump');
+  assert.deepEqual([chalk.x, chalk.y, chalk.z, chalk.size, chalk.use, chalk.range, chalk.prompt, chalk.tick], [lump.x, lump.y, lump.z, lump.size, 'take', 1.5, 'F: Take the chalk', true]);
+  assert.ok(chalk.x > stool.x0 && chalk.x < stool.x1 && chalk.z > stool.z0 && chalk.z < stool.z1 && chalk.y === stool.y1);
+  assert.deepEqual(W.MAP.props, O.MAP.props.filter(p => p.id !== 'chalk-lump'));
+  assert.deepEqual(W.MAP.texts, O.MAP.texts);
+  assert.deepEqual(W.MAP.solids, O.MAP.solids);
+  assert.deepEqual(W.MAP.floors, O.MAP.floors);
+  // The note: the same words. Below them, one small drawing of a stool.
+  assert.deepEqual([tube.text, tube.title, tube.prompt, tube.again], [obj(O, 'tube').text, 'A note in coal', 'F: Open the tube', 'F: Read']);
+  assert.equal(tube.sketch, 'stool');
+  // The send and the second load.
+  assert.deepEqual([tube.takes, tube.send, tube.below, tube.run, tube.over], ['chalk', 'F: Send the chalk down', 8, 3, 0.5]);
+  assert.deepEqual(tube.second, { title: 'A sheet in chalk', sheet: 'below', flag: 'map', eyes: 12, open: 'north', tally: 4 });
+  // The pages of the tube: the note the first time, and the sheet with no text the second time.
+  const A = W.create(1), B = W.create(1);
+  B.rope.load = 2;
+  assert.deepEqual(W.pageOf(A, tube), { key: 'tube', title: 'A note in coal', text: tube.text, sketch: 'stool', flag: 'word' });
+  assert.deepEqual(W.pageOf(B, tube), { key: 'tube-2', title: 'A sheet in chalk', text: [], sheet: 'below', flag: 'map' });
+  assert.deepEqual(W.pageOf(A, obj(W, 'journal')).text, obj(W, 'journal').text);
+  // The end screen: no line, the line of world 25 with the note, and the new line with the sheet. The new line replaces the old one.
+  const base = O.ENDINGS.exit.text, word = W.create(1), map = W.create(1);
+  word.flags.word = true; Object.assign(map.flags, { word: true, map: true });
+  assert.equal(W.endingOf(A, 'exit').text, base);
+  assert.equal(W.endingOf(word, 'exit').text, base + ' You carry word from Orla Venn.');
+  assert.equal(W.endingOf(map, 'exit').text, base + ' You carry word and a map from Orla Venn.');
+  assert.deepEqual(W.endingOf(map, 'caught'), O.ENDINGS.caught);
+  // A run with no chalk is the same as in world 25: two pulls, the hauls, the note and two more pulls, with the same inputs.
+  const play = C => {
+    const S = C.create(29);
+    Object.assign(S, { x: 27.3, z: -16.1 });
+    const use = new Set([5, 20, 400, 420, 440, 460, 500, 520, 700, 715, 1000]);
+    for (let i = 0; i < 1300; i++) C.step(S, { use: use.has(i), turn: i > 1100 ? 0.2 : 0 }, DT);
+    assert.equal(C.audit(S), '');
+    const { n, quiet, due, jerks, next, tube: t, catch: c, hauls } = S.rope;
+    return JSON.stringify({ ...S, world: 0, rope: { n, quiet, due, jerks, next, tube: t, catch: c, hauls } });
+  };
+  assert.equal(play(W), play(O));
+  assert.match(play(W), /"word":true/);
+});
+
+test('world 26: the adventurer reads the note, fetches the chalk, sends it down, hauls the tube up again and reads the sheet', async () => {
+  const W = await import('../worlds/26/core.js');
+  const { run, go, take } = w5(W);
+  const rope = W.MAP.objects.find(o => o.id === 'rope'), tube = W.MAP.objects.find(o => o.id === 'tube'), chalk = W.MAP.objects.find(o => o.id === 'chalk');
+  const secs = s => Math.round(s / DT), KINDS = ['pull', 'pull-end', 'answer', 'catch', 'haul', 'tube-up', 'send'];
+  const watch = (S, n) => { const out = []; for (let i = 1; i <= n; i++) { run(S, {}); for (const e of take(...KINDS)) out.push([i, e.t, e.n]); } return out; };
+  const names = list => list.map(e => e[1]);
+  const DOWN = [[13.4, -9.8], [14, -8.9], [16.2, -8.9], [17.2, -9.8], [21.2, -9.8], [21.5, -9.1], [24.3, -9.1], [24.5, -9.8], [27.3, -9.8], [27.3, -16.1]];
+  const UP = [[27.3, -9.8], [24.5, -9.8], [24.3, -9.1], [21.5, -9.1], [21.2, -9.8], [17.2, -9.8], [16.2, -8.9], [13.8, -8.9]];
+  // To the Shaft Head. Two pulls, four hauls, and the note.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of DOWN) go(S, x, z);
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true });
+  run(S, {}, secs(7.5));
+  assert.equal(S.rope.tube, 'tight');
+  for (let n = 0; n < 4; n++) { run(S, { use: true }); run(S, {}, secs(0.3)); }
+  assert.deepEqual([S.rope.tube, S.rope.load, S.near, W.promptOf(S, tube)], ['up', 1, 'tube', 'F: Open the tube']);
+  run(S, { use: true }); run(S, { use: true });
+  assert.deepEqual([S.flags.word, S.reading], [true, null]);
+  // With no chalk in the hand, the tube has "F: Read", as in world 25.
+  go(S, 27.9, -16.1);
+  assert.deepEqual([S.near, W.promptOf(S, tube)], ['tube', 'F: Read']);
+  // Up through the gallery and into the service passage. At the stool, the text shows, and F takes the chalk.
+  for (const [x, z] of [...UP, [13.8, 1.8], [9.2, 1.8]]) go(S, x, z);
+  assert.equal(S.near, null);
+  go(S, 7.6, 1.8);
+  assert.deepEqual([S.near, W.promptOf(S, chalk)], ['chalk', 'F: Take the chalk']);
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take('take', 'wake'), [{ t: 'take', id: 'chalk' }]);
+  assert.deepEqual([S.carried.includes('chalk'), S.carried.includes('lantern'), S.near, S.listener.locked], [true, true, null, true]);
+  run(S, { use: true }, 3);
+  assert.deepEqual(take('take'), [], 'the lump is gone from the stool');
+  // Back to the Shaft Head. The tube wins over the ring, with the text for the send.
+  for (const [x, z] of [[13.8, 1.8], [13.8, -8.9], [16.2, -8.9], [17.2, -9.8], ...DOWN.slice(4)]) go(S, x, z);
+  assert.deepEqual([S.near, W.promptOf(S, tube)], ['tube', 'F: Send the chalk down']);
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take('send', 'open'), [{ t: 'send', id: 'tube', cargo: 'chalk' }]);
+  assert.deepEqual([S.carried.includes('chalk'), S.rope.tube, S.rope.cargo, S.reading], [false, 'down', 'chalk', null]);
+  // While the tube is below, the ring has no text, and F does nothing.
+  run(S, {});
+  assert.equal(S.near, null);
+  run(S, { use: true }, 3);
+  // 8 seconds after the send: two jerks, and one second later the third jerk. Then four hauls bring the tube up, also after a walk away.
+  let seen = watch(S, secs(11));
+  assert.deepEqual(names(seen), ['answer', 'answer', 'catch']);
+  assert.ok(Math.abs(seen[0][0] + 4 - secs(8)) <= 2, `the first jerk comes at step ${seen[0][0]}`);
+  assert.ok(Math.abs(seen[1][0] - seen[0][0] - secs(0.5)) <= 1 && Math.abs(seen[2][0] - seen[1][0] - secs(1)) <= 1);
+  assert.deepEqual([S.rope.tube, S.near, W.promptOf(S, rope)], ['tight', 'rope', 'F: Haul the rope']);
+  run(S, { use: true }); run(S, {}, secs(0.3));
+  go(S, 27.3, -12); go(S, 27.3, -16.1);
+  assert.deepEqual([S.rope.tube, S.rope.hauls], ['tight', 1]);
+  take();
+  for (let n = 0; n < 3; n++) { run(S, { use: true }); run(S, {}, secs(0.3)); }
+  assert.deepEqual(take('haul', 'tube-up').map(e => [e.t, e.n || e.load]), [['haul', 2], ['haul', 3], ['haul', 4], ['tube-up', 2]]);
+  // The tube has "F: Open the tube" again, and it opens the sheet. The sheet has no words in the state: it is a drawing.
+  assert.deepEqual([S.rope.tube, S.rope.load, S.near, W.promptOf(S, tube)], ['up', 2, 'tube', 'F: Open the tube']);
+  assert.deepEqual([W.pageOf(S, tube).title, W.pageOf(S, tube).sheet, W.pageOf(S, tube).text], ['A sheet in chalk', 'below', []]);
+  assert.match(W.endingOf(S, 'exit').text, /You carry word from Orla Venn\.$/);
+  run(S, { use: true });
+  assert.deepEqual(take('open'), [{ t: 'open', id: 'tube' }]);
+  assert.deepEqual([S.reading, S.flags.map], ['tube', true]);
+  run(S, { use: true });
+  go(S, 27.9, -16.1);
+  assert.deepEqual([S.near, W.promptOf(S, tube)], ['tube', 'F: Read']);
+  // The rope answers two pulls as before. No third tube comes, and the chalk does not come back.
+  go(S, 27.3, -16.1); run(S, {}, 2);
+  assert.deepEqual([S.near, W.promptOf(S, rope)], ['rope', 'F: Pull the rope']);
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true }); take();
+  assert.deepEqual(names(watch(S, secs(10))), ['pull-end', 'answer', 'answer']);
+  assert.deepEqual([S.rope.tube, S.rope.load, S.rope.cargo, S.carried.includes('chalk')], ['up', 2, 'chalk', false]);
+  // Out through the service passage and the entrance. The stool is empty. The end screen has the new line, and not the old one.
+  for (const [x, z] of [...UP, [13.8, 1.8], [7.6, 1.8]]) go(S, x, z);
+  assert.equal(S.near, null);
+  for (const [x, z] of [[5.5, 1.8], [5.2, 1.5]]) go(S, x, z);
+  run(S, { use: true }); run(S, {}, 50);
+  for (const [x, z] of [[3.4, 1.5], [0, 2.5], [0, 6]]) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  const end = W.endingOf(S, S.over).text;
+  assert.ok(end.endsWith('No player wins, and no player loses. You carry word and a map from Orla Venn.'));
+  assert.equal(end.includes('You carry word from Orla Venn.'), false);
+  // With the chalk in the hand before the note: the tube opens the note first, and then it has the text for the send.
+  const B = W.create(31);
+  Object.assign(B, { x: 7.6, z: 1.8 });
+  assert.equal(W.audit(B), '');
+  run(B, {}); run(B, { use: true });
+  assert.deepEqual(B.carried, ['chalk']);
+  assert.equal(B.listener.since, null, 'the chalk does not wake the Listener');
+  Object.assign(B, { x: 27.3, z: -16.1 });
+  run(B, {}); run(B, { use: true }); run(B, {}, secs(0.5)); run(B, { use: true }); run(B, {}, secs(7.5));
+  for (let n = 0; n < 4; n++) { run(B, { use: true }); run(B, {}, secs(0.3)); }
+  assert.deepEqual([B.near, W.promptOf(B, tube)], ['tube', 'F: Open the tube']);
+  take();
+  run(B, { use: true });
+  assert.deepEqual(take('open', 'send'), [{ t: 'open', id: 'tube' }]);
+  run(B, { use: true }); run(B, {});
+  assert.deepEqual([B.reading, B.near, W.promptOf(B, tube)], [null, 'tube', 'F: Send the chalk down']);
 });

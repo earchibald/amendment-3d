@@ -33,7 +33,7 @@ Sketches by the owner: empty for now. The owner can put a file in `wiki/design/i
 
 | Wireframe | Content |
 |---|---|
-| [The floor plan of world 25](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp, the Shaft Head and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
+| [The floor plan of world 26](/design/images/floor-plan.svg) | The four rooms, the service passage, the stair, the camp, the Shaft Head and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
 | [The view during a run](/design/images/hud-wireframe.svg) | The places of the compass, the texts and the panel on the stage. |
 
 # Screenshots
@@ -84,6 +84,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The rope brings up a brass tube with a note, after the first answer. | The two-pull signal gets a thing that the player can hold in the hand. The note answers who is below, in her own words, and it opens a new question. | 25 |
 | The haul: four presses of F, with a knock that gets louder. | The player feels the weight come up. The geometry is one cylinder. | 25 |
 | One more line on the end screen for a player who read the note. | The way back to the entrance gets a meaning, and the run still has no winner. | 25 |
+| The chalk on the stool is a thing to take and to send down. | A thing that was only a picture gets a use, and the loop through the service passage gets a purpose. The hint is a drawing of a stool, with no words. | 26 |
+| The sheet in chalk: a plan of a round room with twelve eyes, and four strokes of a different hand. | It is the first look at the place below, and it does not build it. Two hands on one sheet tell that she is not alone, with no sentence. | 26 |
+| White chalk on a dark sheet in the parchment panel. | A reviewer saw that white chalk has no contrast on parchment. | 26 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -121,6 +124,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A shaft that the adventurer can fall into. | The text asks for a solid curb. A way down must be a decision of the player. | Not built (24) |
 | The nearer of the ring and the tube has the text, from the moment that the tube is up. | The player stands at the ring then, and the text would stay "F: Pull the rope". The tube wins until the first read. | Not built (25) |
 | The line of the end screen as a second paragraph. | The shell shows the text of an ending as one paragraph, and a world change does not change the shell. The line is the last sentence. | Not built (25) |
+| A model of the chalk in the hand. | The text asks for no model. The lantern is the one thing that shows in the hand. | Not built (26) |
+| Eyes on the sheet that turn to the middle of the circle. | Upright eyes are simpler to draw with no look at the picture, and each eye reads as an eye. | Not built (26) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -133,8 +138,8 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | Idea | Source |
 |---|---|
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
-| The foot of the shaft, where Orla Venn maps, and the "something below" that counts for her. | The note in coal (world 25) |
-| A way to send a thing down the rope to her. | The tube and the rope (world 25) |
+| The round room below, with its twelve eyes, and the one who cuts the straight strokes. | The sheet in chalk (world 26) |
+| A second thing to send down to her, or a way to answer her sheet. | The tube and the rope (world 26) |
 | The place above the hole in the roof of the Shaft Head. | The Shaft Head (world 24) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |

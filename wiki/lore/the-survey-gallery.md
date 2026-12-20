@@ -45,6 +45,7 @@ canon_since: world 16
 ## The chalk map in the service passage
 
 - Since world 21, a stool of pale wood stands at the north wall of the passage, 3 m east of the service door. A white lump of chalk lies on it, and chalk dust is on the floor around it. The adventurer sees them with no lantern.[^notes21]
+- Since world 26, the adventurer can take the lump of chalk: "F: Take the chalk". It is the second thing that the adventurer can carry. It goes down the shaft in the brass tube: see [the Shaft Head](/lore/the-shaft-head.md). The stool, the dust and the map stay.
 - Above the stool, the wall has a chalk map by [Orla Venn](/lore/orla-venn.md), 2.6 m wide and 2 m high. Only the light of the lit lantern shows it, within 5 m. With no lit lantern, the wall is plain stone.[^notes21]
 - The map is a plan of the rooms with north up, at 0.1 m for each metre. It has no words and no letters. Its signs are a square at the plate, an open eye at the place of the Listener, two squares for the pits, three wavy lines at the plug, and a short line across the service door: the bar.[^notes21]
 - A line of chalk dashes goes from the entrance through the first room, the chamber, the Draught Room and the gallery, and out through the east archway. Behind the archway, the map has five steps of a stair that goes down. The dashes end on the stair. No dashes come back, and no dashes are in the service passage.[^notes21]

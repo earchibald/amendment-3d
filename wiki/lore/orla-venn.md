@@ -100,10 +100,18 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 - Thus she is alive, at the foot of the shaft. She answers the rope. She cannot come up, and she maps.
 - An adventurer who read the note and leaves through the entrance carries her word: the end screen says so.
 
+## The sheet in chalk (the Shaft Head)
+
+- Since world 26, a small coal drawing below her name on the note shows a stool with a lump on it: she asks for her chalk, with no words.
+- The adventurer takes the chalk from her stool in the service passage and sends it down in the tube. She sends back a sheet in chalk. The page of [the Shaft Head](/lore/the-shaft-head.md) has each thing on it.
+- The sheet is her second map in a world. It shows a round room north of the foot of the shaft, twelve eyes in a ring with one open, and her bedroll in the middle. It has no words apart from "O.V."
+- Four straight strokes beside the open eye are not from her hand.
+- An adventurer who read the sheet and leaves through the entrance carries her word and a map.
+
 # Open questions
 
 - Why does the tally stop at 26 sleeps? She went in one month ago.
-- What is the "something below" that counts for her? What does she map there, and who are "them"?
+- Who cut the four straight strokes beside the open eye, and what do they count? What are the twelve eyes? Who are "them"?
 - What was in the room when she arrived?
 - Did she go through the door of the Draught Room, into the dark?
 - Why did she leave her lantern? Her survey sheet says that her lamp dies at the threshold of the Survey Gallery, so it was of no use to her there (world 16). This is a reading, not a full answer.
@@ -126,12 +134,13 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 | Where is Orla Venn, and is she alive? | Her note says: alive, at the foot of the shaft. The rope is frayed, and she cannot come up. | 25 |
 | Who answers the rope? | Orla Venn. | 25 |
 | Why does the tally stop at 26? | She made 26 sleeps above, and then she went down. | 25 |
+| What does she map below? | A round room north of the foot of the shaft, with twelve eyes in a ring. One eye is open. Her bedroll is in the middle. | 26 |
 | What is at the end of that way? | The Shaft Head: a shaft, and her rope into it. Her chalk there shows the rope, two strokes and an open eye. Two pulls on the rope get two jerks from below. | 24 |
 
 # A change must not contradict
 
 - She is a mapmaker, so her things are instruments, measures and maps. The compass agrees with this, and the puzzle uses compass directions.
-- The words of the torn page, the chalk words and the survey sheet are final. The chalk map is final too: its dashes end on the stair behind the east archway. The tally has 26 strokes. The words of the note in coal are final: she is alive below, and she maps.
+- The words of the torn page, the chalk words and the survey sheet are final. The chalk map is final too: its dashes end on the stair behind the east archway. The tally has 26 strokes. The words of the note in coal are final: she is alive below, and she maps. The sheet in chalk is final too.
 - The run has no winner and no loser. To find her is not a win condition.
 
 [^notes5]: `worlds/5/notes.json`, summary, features W7 to W13, W20, W21 and default D9.

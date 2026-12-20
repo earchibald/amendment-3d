@@ -44,7 +44,9 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Leave the dungeon | The exit at the entrance |
 | F: Pull the rope | The ring of the rope in the Shaft Head (world 24) |
 | F: Haul the rope | The ring, while the rope is tight (world 25) |
-| F: Open the tube | The brass tube on the curb, before the first read (world 25). After it, the text is "F: Read" |
+| F: Open the tube | The brass tube on the curb, before the first read of the note (world 25) and of the sheet (world 26). After it, the text is "F: Read" |
+| F: Take the chalk | The lump of chalk on the stool in the service passage (world 26) |
+| F: Send the chalk down | The tube, after the note, with the chalk in the hand (world 26) |
 | F: Go into the dark | An undefined area. World 24 has none, so this text is not in the world now |
 
 # The parchment panel
@@ -53,7 +55,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 - The background is a gradient from `#ecdcb2` to `#c9b07c`. The text is `#2e2013`, in Georgia, 18 points, with a line height of 1.5.
 - The title is italic, 15 points, in the middle, with a thin line below it.
 - The foot says "F: Close", in a small sans-serif font. F closes the panel, and a movement closes it.
-- The panel has no picture and no button.
+- The panel has no button. Since world 26 it can have a drawing: a small coal drawing below a text (the stool below the note), or one drawing with no text (the sheet in chalk, on a dark sheet). The view draws each on a canvas, and each has a text for a screen reader.
 
 # The compass
 
@@ -91,7 +93,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 4. Do not put a number that changes each step on the screen. A signal is a band or a direction, never the answer.
 5. Do not add a text when a visual hint can do the work: see [Taste of the owner](/design/taste.md).
 6. The words of Orla Venn that are in a world are final. A new text of hers comes from the change text of the player, or from an advisor through `tools/ask.js`.
-7. An ending can have one more line for a thing that the player did in the run. The line is a text of the game, it is one short sentence, and it does not name a winner: "You carry word from Orla Venn." (world 25).
+7. An ending can have one more line for a thing that the player did in the run. The line is a text of the game, it is one short sentence, and it does not name a winner: "You carry word from Orla Venn." (world 25). A stronger line replaces a weaker one, and the end screen has one such line at most: "You carry word and a map from Orla Venn." (world 26).
 8. The journal text on the lectern is still a temporary text (default D9). Antigravity must write the final text.
 
 [^view18]: `worlds/18/view.js`, the start of `mount`: the compass, the prompt, the panel and `fillPanel`.

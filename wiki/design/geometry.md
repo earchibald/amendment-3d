@@ -10,7 +10,7 @@ sources:
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 ---
 
-![The floor plan of world 25](/design/images/floor-plan.svg)
+![The floor plan of world 26](/design/images/floor-plan.svg)
 
 # Units and directions
 

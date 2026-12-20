@@ -9,6 +9,7 @@ sources:
   - { id: notes24, resource: amendment-3d/worlds/24/notes.json }
   - { id: core24, resource: amendment-3d/worlds/24/core.js }
   - { id: notes25, resource: amendment-3d/worlds/25/notes.json }
+  - { id: notes26, resource: amendment-3d/worlds/26/notes.json }
 canon_since: world 24
 ---
 
@@ -50,6 +51,17 @@ canon_since: world 24
 - After the tube is up, two pulls get two jerks as before. No second tube comes in the run.
 - An adventurer who read the note and leaves through the entrance gets one more line on the end screen: "You carry word from Orla Venn." The run still has no winner and no loser.
 
+## The chalk goes down, and the sheet comes up
+
+- Since world 26, the panel of the note has one small coal drawing below "O.V.": a stool with three legs and a lump on it. It has no words. The words of the note are the same.[^notes26]
+- The stool is in the service passage, below her chalk map: see [the Survey Gallery](/lore/the-survey-gallery.md). The adventurer can take the lump of chalk there.
+- After the note, with the chalk in the hand, the adventurer sends the tube down with the chalk in it: "F: Send the chalk down". The chalk does not come back.[^notes26]
+- 8 seconds later the rope jerks two times and then goes tight. Four hauls bring the tube up again. It holds "A sheet in chalk", a plan with no words, north up.[^notes26]
+- The sheet shows: a small square with three wavy lines at its foot (the shaft); two side lines to the north that open into a large circle (a round room); twelve eyes in a ring in the circle, as the hours of a clock, eleven closed and the north one open; her dashes from the square to a small rectangle in the middle (her bedroll); and the letters "O.V." at the lower right.
+- Beside the open eye, outside the circle, are four strokes of a tally. They are not from her hand: each is exactly straight, with the same length and the same space, dark with a light edge, as a cut in stone.
+- An adventurer who read the sheet and leaves through the entrance gets the line "You carry word and a map from Orla Venn." It replaces the line of the note.
+- No world has built the round room. It is on the sheet only.
+
 ## What the note answers
 
 - Orla Venn is alive. She is below, at the foot of the shaft. She answers the rope.
@@ -71,12 +83,17 @@ canon_since: world 24
 | The exact places, the levels of the hum, the rule for a pull in the wait, the place of the two strokes | Claude Code (defaults D152 to D162) |
 | The third jerk, the hauls, the tube, the words of the note, the texts for F, the line of the end screen | Improvement 4 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. |
 | The place of the tube, the rule that the tube wins until the first read, the place of the line on the end screen | Claude Code (defaults D163 to D170) |
+| The take of the chalk, the stool in the note, the send, the sheet and each thing on it, the new line of the end screen | Improvement 5 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. The server cut the last part of the text. |
+| The dark sheet, the upright eyes, the place of the four strokes | Claude Code (defaults D171 to D179) |
 
 # Readings of the session that wrote this page (not canon)
 
 - The drawing is an instruction with no words: the ring, the rope, two strokes. Pull two times. The open eye at the foot says who gets the signal: one who is awake, below.
 - In world 24, this page said that the one below was possibly Orla Venn. The note of world 25 says that it is she.
-- "Something below counts for me" is new and open. Possibly a thing below makes marks or sounds in a rhythm, as the Listener walks in steps. The world does not show it.
+- "Something below counts for me" has a picture since world 26: four straight strokes beside the one open eye. Possibly the open eye cuts one stroke for each of her sleeps below. Then she slept four times below, and 26 times above: 30 sleeps, and the journal says "one month ago".
+- The closed eyes of the first room open when a person looks in the right direction. Twelve eyes in a ring, as a clock, with one open: possibly the eyes open one after the other, and the room counts time. This page does not say what comes when each eye is open.
+- She asked for chalk with a drawing, and not with words. Possibly she does not want that the thing below reads her words. This is a guess.
+- A reviewer of Improvement 5 saw a tension: chalk needs lamp-light, and her lamp is in the Listening Chamber. Possibly the open eye gives light below, as the open eyes of the first room glow. The world does not say.
 - "Tell them" names persons outside: the ones who sent her, or the ones who wait for the apprentice. The world does not say who they are.
 - The journal says that her apprentice will come to look for her. The note does not ask for help. She does not ask the apprentice to come down.
 - The plug in the gallery has the same wavy lines as the end of her plan, and the plug is whole. The shaft of this room is 12 m east of the plug. Possibly the two are parts of one work of the builders, and the wind of the gallery comes from here.
@@ -85,8 +102,10 @@ canon_since: world 24
 # Open questions
 
 - Who or what answers the rope? Answered in world 25: Orla Venn.
-- What is the "something below" that counts for her?
-- What does she map below, and who are "them"?
+- What is the "something below" that counts for her? The sheet shows four cut strokes beside an open eye (world 26). Who cut them, and what do they count?
+- What are the twelve eyes of the round room, and what comes when more of them open?
+- What does she map below? Answered in part in world 26: a round room north of the foot of the shaft. Who are "them"?
+- By what light does she draw below?
 - Can a person repair the rope, or is there a second way down?
 - How deep is the shaft, and what is above the hole in the roof?
 - Is this the "deep shaft to the north" of the survey sheet, or a second one?
@@ -100,8 +119,11 @@ canon_since: world 24
 - The Listener cannot come here.
 - The words of the note are final. Orla Venn is alive, below, and she maps. The rope is frayed below the curb: it does not carry a person.
 - One tube comes in a run, after the first answer. The line of the end screen needs the read of the note, and it is not a win.
-- The world does not show the foot of the shaft or the thing that counts. A change that shows one of them is a large step of the story: it must say so.
+- The sheet is final: a round room to the north of the foot of the shaft, twelve eyes in a ring with the north eye open, her bedroll in the middle, and four straight strokes that are not from her hand. A change that builds the place below must agree with the sheet, or must say why the sheet is wrong.
+- The chalk goes down one time in a run, and one sheet comes up. The sheet has no words apart from "O.V."
+- No world shows the place below. A change that shows it is a large step of the story: it must say so.
 
 [^notes24]: `worlds/24/notes.json`, features W82 to W89 and defaults D152 to D162.
 [^notes25]: `worlds/25/notes.json`, features W90 to W95 and defaults D163 to D170.
+[^notes26]: `worlds/26/notes.json`, features W96 to W103 and defaults D171 to D179.
 [^core24]: `worlds/24/core.js`, `MAP.objects` (the entry `rope`), `MAP.shafts`, `MAP.texts` (the entry `chalk-rope`) and the part of `step` for the rope.

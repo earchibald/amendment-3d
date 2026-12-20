@@ -69,6 +69,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 23 | 0.23.0 | The flint and steel of Orla Venn | A thing to strike whose text depends on the hand (`promptOf`), a lantern that lights below the draught, a flash, and two chalk drawings in the camp. The source is Improvement 2 of the autonomous improvement. |
 | 24 | 0.24.0 | The Shaft Head and the rope | A way and a sixth room, a shaft in the floor and the roof, a thing to pull with groups of pulls and an answer, a hum with levels, and a flame that flickers more on one floor. No undefined area. The source is Improvement 3 of the autonomous improvement. |
 | 25 | 0.25.0 | The brass tube and the note of Orla Venn | A rope that goes tight and brings up an object after four hauls, an object that comes later, a text that changes after the first read, and an ending with one more line (`endingOf`). The source is Improvement 4 of the autonomous improvement. |
+| 26 | 0.26.0 | The chalk goes down, and a sheet comes up | A second thing to carry, a thing that goes down in the tube, a second load of the rope, a panel with a drawing (`pageOf`), and a second line for the exit. The source is Improvement 5 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

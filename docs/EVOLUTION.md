@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.25.0**
-- Current world: **25**
+- Current version: **0.26.0**
+- Current world: **26**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 25)
+## The world in force (world 26)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -90,7 +90,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W61 | At the west end of the passage is a wooden service door with two iron bands, 1.2 m wide and 2.1 m high. It is in the east wall of the first room, 1.5 m north of the south wall. A wooden bar lies across the door on the side of the passage. | Change 18 |
 | W62 | Within 1.5 m of the bar, in the passage, the text "F: Lift bar" shows. F slides the bar aside with a heavy clack, and the door swings open into the passage. It stays open until the run ends. Then the passage connects the gallery and the first room. | Change 18 |
 | W63 | From the first room, the closed wooden door shows in the east wall, south of the eye and the torch. It has no text and no use from that side. The Listener cannot go into the service passage. | Change 18 |
-| W64 | A wooden stool stands at the north wall of the service passage, 3 m east of the service door: 0.3 m square, 0.4 m high, of pale wood. A white lump of chalk lies on it, and a pale smear of chalk dust is on the floor around it. They show with no lantern. The stool is solid, and it has no text. | Change 19 |
+| W64 | A wooden stool stands at the north wall of the service passage, 3 m east of the service door: 0.3 m square, 0.4 m high, of pale wood. A white lump of chalk lies on it, and a pale smear of chalk dust is on the floor around it. They show with no lantern. The stool is solid. Since world 26, the adventurer can take the lump of chalk. | Change 19, improvement 5 |
 | W65 | Above the stool, the wall has a chalk map by Orla Venn: 2.6 m wide and 2 m high, with its centre 1.4 m above the floor. It shows only while the adventurer carries the lit lantern in the west part of the passage, within 5 m of its centre. It fades in over 0.5 seconds and fades out over 0.5 seconds. With no lit lantern, the wall is plain stone. | Change 19 |
 | W66 | The map is a plan of the rooms, with north up, at 0.1 m for each metre, with no words and no letters. White lines of an unsteady hand show each room and each passage, with gaps for the doorways. Signs: a square at the plate, an open eye in the north-west corner of the chamber, two squares for the pits, three wavy lines at the plug, and a short line across the service door. | Change 19 |
 | W67 | A line of chalk dashes on the map goes from the entrance through the first room, the chamber, the Draught Room and the gallery, and out through the east archway. Behind the archway are five steps of a stair that goes down, and the dashes end on it. No dashes come back, and no dashes are in the service passage. | Change 19 |
@@ -118,14 +118,22 @@ A change can replace each part of the world, but not these three points. They ar
 | W89 | The world has no undefined area. The text "F: Go into the dark" is not in the world. The Listener cannot come to the Shaft Head. The way back to the entrance is as before. | Improvement 3 |
 | W90 | The first time in a run that the answer of two jerks comes, the rope brings up a thing. One second after the second jerk, the rope jerks down 0.15 m a third time and stays tight, with a small knock of brass on stone, far below. From then, the text at the ring is "F: Haul the rope". | Improvement 4 |
 | W91 | Each F is one haul: the rope goes up 0.1 m and back in 0.4 seconds, with the creak, and the brass knock plays again, louder each time. A haul is not a pull, and no answer comes in this state. The state stays if the adventurer walks away. At the fourth haul, a brass tube comes over the curb with a clink of the ring. | Improvement 4 |
-| W92 | The tube is a brass cylinder, 0.3 m long and 0.05 m thick, with a cap at each end. It lies on top of the south curb, 0.2 m east of the iron ring, along the curb. A loop of the pale rope is around its middle. It has a weak glint, and it shows with no lantern. It is not solid. It stays on the curb until the run ends. | Improvement 4 |
+| W92 | The tube is a brass cylinder, 0.3 m long and 0.05 m thick, with a cap at each end. It lies on top of the south curb, 0.2 m east of the iron ring, along the curb. A loop of the pale rope is around its middle. It has a weak glint, and it shows with no lantern. It is not solid. It stays on the curb until the run ends, unless the adventurer sends it down with the chalk. | Improvement 4, improvement 5 |
 | W93 | Within 1.5 m of the tube, the text "F: Open the tube" shows. F plays the paper sound and opens the parchment panel "A note in coal", with a note from Orla Venn. F or a movement closes the panel. After the first read, the text at the tube is "F: Read". | Improvement 4 |
-| W94 | After the tube is up, the rope has the text "F: Pull the rope" again. Two pulls get the two jerks as before. No second tube comes in the run. A run with no pull on the rope is the same as in world 24. | Improvement 4 |
+| W94 | After the tube is up, the rope has the text "F: Pull the rope" again. Two pulls get the two jerks as before. A pull brings no second tube. A run with no pull on the rope is the same as in world 24. | Improvement 4 |
 | W95 | If the adventurer read the note in a run and then leaves with F at the entrance, the end screen has one more line: "You carry word from Orla Venn." The run still has no winner and no loser. With no read of the note, the ending is as before. The ending of the Listener does not change. | Improvement 4 |
+| W96 | Within 1.5 m of the stool in the service passage, the text "F: Take the chalk" shows. F takes the lump, with a short tick of chalk on wood. The lump is gone from the stool, and the adventurer carries it. It shows no model in the hand. It is the second thing that the adventurer can carry. The smear of dust and the chalk map stay. | Improvement 5 |
+| W97 | Below "O.V.", the panel of the note has one small coal drawing with no words and no arrow: a stool with three legs and a lump on it. The words of the note do not change. | Improvement 5 |
+| W98 | After the read of the note, while the adventurer carries the chalk, the text at the tube is "F: Send the chalk down", and it wins over the ring. F plays the brass clink. The tube goes over the curb and out of view in 0.5 seconds, and the rope runs with the creak for 3 seconds. The adventurer does not carry the chalk from then. While the tube is below, the ring has no text. | Improvement 5 |
+| W99 | 8 seconds after the send, the rope jerks two times, and one second later it jerks a third time and stays tight, with the brass knock. The text at the ring is "F: Haul the rope". Four hauls bring the tube up, to the same place on the curb. The state stays if the adventurer walks away. | Improvement 5 |
+| W100 | Within 1.5 m of the tube, the text "F: Open the tube" shows again. F plays the paper sound and opens the panel "A sheet in chalk": a plan in white chalk lines with no words, north up. At its foot is a small square with three wavy lines: the shaft. Two side lines go north from it and open into a large circle: a round room. In the circle, twelve eyes stand in a ring, as the hours of a clock. Eleven are closed. The eye at the north is open. Her dashes go from the square to a small rectangle in the middle of the circle: her bedroll. At the lower right are the letters "O.V." | Improvement 5 |
+| W101 | On the sheet, beside the open eye and outside the circle, are four strokes of a tally. They are not from her hand: each is exactly straight, with the same length and the same space. They are dark with a light edge, as a cut in stone. | Improvement 5 |
+| W102 | After the first read of the sheet, the text at the tube is "F: Read", and it opens the sheet. The rope has "F: Pull the rope" again, and two pulls get two jerks. No third tube comes. | Improvement 5 |
+| W103 | If the adventurer read the sheet and then leaves with F at the entrance, the line of the end screen is "You carry word and a map from Orla Venn." It replaces the line "You carry word from Orla Venn." The run still has no winner and no loser. A run with no chalk is the same as in world 25. | Improvement 5 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 25)
+## Defaults (world 26)
 
 | No. | Default |
 |-----|---------|
@@ -159,7 +167,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 25 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 26 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -258,7 +266,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D127 | The map shows only while the adventurer is on the floor of the west part of the passage. In the first room, behind the wall, it does not show and its sound does not play, also within 5 m. The distance is from the adventurer to the centre of the map, on the floor plan. |
 | D128 | The stair on the map is five lines across the way behind the archway. Each space between two lines is smaller than the last one, which shows that the stair goes down. The map has no arrow. No line closes the end of the stair. |
 | D129 | The dashes are 0.5 m long on the scale of the map, with spaces of 0.4 m. The line goes around the lectern and around the survey table. The open eye is 1.1 m wide on that scale. The wavy lines are 0.9 m long, in the gallery at the plug. |
-| D130 | The stool leaves a way of 0.85 m to its south. The adventurer must go around it. The lump of chalk and the smear of dust have no effect on the rules. |
+| D130 | The stool leaves a way of 0.85 m to its south. The adventurer must go around it. The smear of dust has no effect on the rules. |
 | D131 | The map shows the three closed doors as gaps, as each other doorway. It does not change when a door opens or when the bar is lifted. |
 | D132 | Claude suggested the change text of world 21, and the player selected it. The stair behind the archway is on the map only: no world has built it, and the archway is still an undefined area. World 22 built the stair. |
 | D133 | The source of world 22 is Improvement 1 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. |
@@ -298,9 +306,27 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D167 | A pull in the one second before the third jerk has its creak, but its group ends at the third jerk and gets no answer. In the tight state, the rope stays 0.15 m lower, and it goes back to its place when the tube is up. |
 | D168 | The line "You carry word from Orla Venn." is the last sentence of the text of the end screen, before the time and the distance of the run. The shell shows that text as one paragraph. The first read sets the condition: the panel must open one time. The function `endingOf` gives the text, and `ENDINGS` keeps the line. |
 | D169 | The brass knock is a made sound: three short tones behind a filter. Its level goes up with each haul. The paper sound plays when the panel of the note opens, not when the adventurer comes near the tube. |
-| D170 | The note is in coal, as the tally: she has no chalk light below. The world still does not show the foot of the shaft, the fray of the rope or the thing that "counts" for her. |
+| D170 | The note is in coal, as the tally: she has no chalk below. The world still does not show the foot of the shaft or the fray of the rope. |
+| D171 | The source of world 26 is Improvement 5 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The server cut the text in its last part, "To confirm in the next run". Each rule of the text was complete, so Claude Code built it. The texts for F, the title of the sheet and the line of the end screen are from that text. |
+| D172 | The adventurer can take the chalk at each time of a run, also before the read of the note. The take has no effect on the Listener. The distance of 1.5 m is from the adventurer to the lump on the stool. |
+| D173 | The send needs three things: the tube came up one time, the adventurer read the note, and the adventurer carries the chalk. Then F at the tube sends, and it does not open the note. Before the send, with no chalk, the tube has "F: Read", as in world 25. |
+| D174 | The chalk is gone for the rest of the run after the send. The stool stays empty. The first second after the two jerks, the ring has its text "F: Pull the rope", as the first time, and a pull in that second gets no answer. |
+| D175 | The sheet is white chalk on a dark sheet, in the parchment panel. White chalk does not show on parchment, so the sheet itself is dark. The panel has the title, the drawing and "F: Close", and no other text. The drawing has a text for a screen reader. |
+| D176 | On the sheet, each eye stands upright. The open eye has an outline, a round iris and a filled round pupil. A closed eye is an arc with five lashes, as the closed eye in the camp. The four straight strokes are above the circle, to the right of the open eye. The square of the shaft has three wavy lines, as the plug and her plans. |
+| D177 | The sheet shows a place that no world has built: a round room to the north of the foot of the shaft, with twelve eyes. The world does not say who cut the four strokes. In her note, "Something below counts for me." |
+| D178 | The small coal drawing in the note is dark on the parchment, 84 points wide. The tick of the chalk is a made sound of 0.05 seconds. For the send, the creak plays about each 0.4 seconds for 3 seconds, and the rope shakes a little. |
+| D179 | The line of the end screen needs the first read of the sheet. With the note only, the line is that of world 25. |
 
-## Known properties (world 25)
+## Known properties (world 26)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 25. The gate does not get to the stool or to the rope: the tests do.
+- A test checks the numbers and the words of the text: the chalk on the stool, the send, the second load, the two pages of the tube, and the three forms of the end text. The floors, the solids, the writings and the words of the note are those of world 25.
+- The same test plays 1300 steps with the same inputs in world 25 and in world 26, with two pulls, four hauls and the note, and with no chalk. The two states are the same.
+- A second test walks the full loop with inputs only: the note at the Shaft Head, up through the gallery to the stool, the take of the chalk, back down, the send, the wait of 8 seconds with no text at the ring, the two jerks and the third jerk, four hauls with a walk away between them, the sheet, two more pulls with no third tube, and out through the entrance. The end text ends with the new line and does not have the old one.
+- With the chalk in the hand before the note, F at the tube opens the note first. Then the tube has the text for the send.
+- No check looked at the picture of world 26, and no check looked at the two drawings: the stool in the note and the sheet in chalk. The view draws them on a canvas, and a test in Node has no canvas.
+
+The properties below are from world 25.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 24. The gate does not get to the rope: the tests do.
 - A test checks the numbers and the words of the text: the tube, the three texts, the title, each word of the note, and the line of the end screen with and without the note. The floors, the solids and the writings are those of world 24.
@@ -454,6 +480,7 @@ The properties below are from world 17.
 | Improvement 2 | - | (no player) | The source is Improvement 2 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Add the flint and steel of Orla Venn on the open flap of the satchel in the camp. With the unlit lantern, "F: Light the lantern" lights it after two scrapes and six sparks. With no lantern, "F: Strike the flint" gives a flash in which the chalk shows at half strength. The lantern stays lit below the gallery, and the gallery still blows it out. The lit lantern shows two chalk drawings in the camp: a closed eye before the tally, and a plan whose dashes leave through the east archway, turn north and end at the sign of the shaft. No other rule changes. This row is a short form of the text. | 23 |
 | Improvement 3 | - | (no player) | The source is Improvement 3 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Build the way behind the east archway of the camp, as her plan shows it (3 m east, 5 m north), and the Shaft Head at its end, in place of the last undefined area. The room is 4 m by 4 m, with a shaft of 1.6 m square in its middle, a solid curb, and dust that rises. A rope goes from a ring in the curb down into the black. "F: Pull the rope": a group of exactly two pulls gets an answer after 3 seconds, two jerks from below. A chalk drawing on the north wall shows the ring, the rope, two strokes and an open eye, only in the light of the lit lantern. This row is a short form of the text. | 24 |
 | Improvement 4 | - | (no player) | The source is Improvement 4 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the rope of the Shaft Head bring up a brass map tube with a note from Orla Venn. The first answer of two jerks in a run is the trigger: a third jerk comes, the rope stays tight, and "F: Haul the rope", four times, brings the tube onto the curb. "F: Open the tube" opens the panel "A note in coal": she is alive below, the rope is frayed, she made twenty-six sleeps above, and "Something below counts for me." An adventurer who read the note and leaves through the entrance gets one more line: "You carry word from Orla Venn." No other rule changes. This row is a short form of the text. | 25 |
+| Improvement 5 | - | (no player) | The source is Improvement 5 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the player send the chalk of Orla Venn down the shaft in the brass tube. "F: Take the chalk" at the stool in the service passage. A small coal drawing of a stool is below the note. After the note, with the chalk, "F: Send the chalk down" at the tube. 8 seconds later the rope jerks and goes tight, and four hauls bring the tube up again with "A sheet in chalk": a plan with no words of a round room below, with twelve eyes in a ring (one open), her bedroll in the middle, and four straight strokes that are not from her hand. With the sheet, the line of the end screen is "You carry word and a map from Orla Venn." No other rule changes. This row is a short form of the text. | 26 |
 
 ## Technical changes
 
@@ -522,3 +549,4 @@ The properties below are from world 17.
 | 0.23.0 | 23 | 1.7.0 | 2026-12-20 | Improvement 2 of the autonomous improvement (an idea of Claude): the flint and steel in the camp, which lights the lantern below the draught, and two chalk drawings that the lamp-light shows: a closed eye at the tally and a plan with the way to the shaft. |
 | 0.24.0 | 24 | 1.7.0 | 2026-12-20 | Improvement 3 of the autonomous improvement (an idea of Claude): the way behind the east archway of the camp and the Shaft Head, with a shaft, a rope that answers two pulls, and a chalk drawing. The world has no undefined area. |
 | 0.25.0 | 25 | 1.7.0 | 2026-12-20 | Improvement 4 of the autonomous improvement (an idea of Claude): the rope brings up a brass map tube with a note from Orla Venn, and the exit has one more line for an adventurer who read it. |
+| 0.26.0 | 26 | 1.7.0 | 2026-12-20 | Improvement 5 of the autonomous improvement (an idea of Claude): the adventurer takes the chalk from the stool and sends it down in the tube, and Orla Venn sends back a sheet in chalk that shows a round room with twelve eyes below. |
