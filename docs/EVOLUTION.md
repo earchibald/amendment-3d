@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.19.0**
-- Current world: **19**
+- Current version: **0.20.0**
+- Current world: **20**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 19)
+## The world in force (world 20)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -56,7 +56,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 18 has one undefined area: the way behind the archway in the east wall of the Survey Gallery. | Issue 1, change 12 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 20 has one undefined area: the way behind the archway in the east wall of the Survey Gallery. | Issue 1, change 12 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
@@ -85,10 +85,15 @@ A change can replace each part of the world, but not these three points. They ar
 | W56 | The lantern in your hand lights the room around you, to its walls. Its light is at your right hand, so you see the shadows that it makes. A lantern that stands lights the area around it. | Request of the owner |
 | W57 | The light of the lantern is at its flame, in the cage. The four posts make shadows from it: four faint, soft lines go out from the lantern across the floor and the walls. With the lantern in your hand, the lines sway on the walls as you walk. The base makes no shadow. | Change 17 |
 | W58 | Each bright thing has a soft light around it, a bloom: the flames of the torches, the flame and the panes of the lantern, the plane of daylight, the coal, the open eyes of the walls and the eye of the Listener. The bloom is weak. A wall in the light of a lamp does not bloom. | Request of the owner |
+| W59 | In the south wall of the Survey Gallery, 0.6 m from the west wall, is an open dark doorway: 1.2 m wide and 2.1 m high. A part of the pale dust from the vents turns there and drifts through the doorway. The doorway has no lamp and no text. | Change 18 |
+| W60 | Behind the doorway is the service passage: 1.2 m wide and 2.5 m high, of plain dark stone. It goes 7.3 m south, and then 9.2 m west. It has no lamp. | Change 18 |
+| W61 | At the west end of the passage is a wooden service door with two iron bands, 1.2 m wide and 2.1 m high. It is in the east wall of the first room, 1.5 m north of the south wall. A wooden bar lies across the door on the side of the passage. | Change 18 |
+| W62 | Within 1.5 m of the bar, in the passage, the text "F: Lift bar" shows. F slides the bar aside with a heavy clack, and the door swings open into the passage. It stays open until the run ends. Then the passage connects the gallery and the first room. | Change 18 |
+| W63 | From the first room, the closed wooden door shows in the east wall, south of the eye and the torch. It has no text and no use from that side. The Listener cannot go into the service passage. | Change 18 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 19)
+## Defaults (world 20)
 
 | No. | Default |
 |-----|---------|
@@ -122,7 +127,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 18 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 20 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -178,7 +183,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D84 | "Within 0.5 m of the daylight plane" is the distance from the centre of the adventurer to the plane. The wind sounds one time in a run. It is a made sound of 2 seconds, and it is quiet. |
 | D85 | No step ends the run. Only F in an exit, and the Listener, end it. A test walks into the plane of daylight and into the end of the undefined area: the run goes on, and the texts stay. |
 | D86 | Antigravity (Gemini) suggested the change text of world 16, and the player selected it. The words of the survey sheet come from that text. The text named a north door of the Draught Room. The door is in the east wall, and the owner decided that it stays there. Thus the gallery is to the east, as the text describes it. |
-| D87 | The change text also asked for a passage from the gallery to a barred wooden door in the first room. With the numbers of the text, that passage does not get to the first room: the way is about 16 m. The owner decided that world 16 has no such passage. A later change can add it. The survey sheet names the door, so the story has it before the world does. |
+| D87 | The change text also asked for a passage from the gallery to a barred wooden door in the first room. With the numbers of the text, that passage does not get to the first room: the way is about 16 m. The owner decided that world 16 has no such passage. The survey sheet names the door. World 20 has the passage and the door, with a way of 16.5 m. |
 | D88 | The draught blows the lantern out when the centre of the adventurer is on the floor of the gallery, 1.5 m behind the door. The lantern does not light again by itself, and no thing in the gallery or the Draught Room lights it. An unlit lantern can stand on the shelf: it stays unlit there. |
 | D89 | With an unlit lantern, the adventurer has no light and sees no chalk marks. In the Draught Room, the adventurer is then in the dark at each place, so the coal shows there. In the gallery, the adventurer is in the dark at each place. |
 | D90 | The long side of the survey table is from west to east. The table is in the line from the passage to the archway, so the adventurer walks around it. The coal dish is at its west end, and the theodolite is at its east end. |
@@ -206,8 +211,28 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D112 | The glow of an open eye was a picture that always looked at the camera. It went into the wall, and the wall cut a part of it, a different part from each place. The glow is now flat on the wall. The flame of a torch is 0.2 m from its wall and at most 0.38 m wide for the same reason. The halo of world 17 around a torch is gone: the bloom does this work. The halo of the lantern is not wider than twice its height above the foot of the lantern, so the floor does not cut it. |
 | D113 | Claude Code wrote the bloom as one file of the world, `bloom.js`, with three.js only. No file came into `public/vendor/`. The bloom has a strength of 0.3 and starts at a light of 1.1 after the exposure. One point gives at most a light of 3 to the bloom, so the brass of the lantern near its flame does not fill the view with glare. A graphics card that cannot make the bloom shows the view with no bloom. |
 | D114 | Not repaired: the glow of the Listener, the halo over the veined pedestal and the halo of the coal lump are still pictures that look at the camera. The head, the pedestal or the table can cut a small part of them. |
+| D115 | Hermes suggested the change text of world 20, and the player selected it. Claude Code wrote no text for the world: "F: Lift bar" is from the change text. |
+| D116 | The numbers of the text fit the map. "7.3 m south" is from the south wall of the gallery to the middle line of the west part. "9.2 m west" is from the west side of the south part to the east wall of the first room. "1.5 m north of the south wall" is the middle of the door. |
+| D117 | The walls of the passage are 0.3 m thick. Its roof is at 2.5 m, and the two doorways are 2.1 m high. The roof of the first room and of the gallery stays at 3 m. |
+| D118 | The door is a slab of wood, 0.1 m thick, at the room side of the wall. It swings about its north edge, to the east, in 1 second. Before that, the bar slides to the north for 0.4 seconds. The open door lies along the north wall of the passage and does not stop the adventurer. The door stops the adventurer until it is fully open. |
+| D119 | The bar is 1.1 m above the floor and 1.4 m long, in two iron brackets. The text for it shows only while the adventurer is on the floor of the west part of the passage. Thus no text shows in the first room, also directly at the door. After the door starts, the bar has no text. |
+| D120 | One point in four of the dust turns: at the west side of the gallery, it goes south, through the doorway and 2.5 m into the passage. The dust has no effect on the rules. |
+| D121 | The draught blows the lantern out only on the floor of the gallery, as before. A lit lantern stays lit in the service passage. So the adventurer can carry a lit lantern from the first room into the passage, up to the doorway of the gallery. |
+| D122 | The passage is not "the dark" of the rules: no coal is in it. With no lantern, it has only the weak cool light of a dark place. The wind hum of the gallery stops in the passage. |
+| D123 | The Listener cannot go through the service door, also when it is open, and it cannot go into the gallery. In a usual run, it is locked on the plate before the adventurer gets to the gallery. |
+| D124 | The sound of the bar is a made sound: a short scrape of wood, a heavy clack, and a low creak while the door swings. |
 
-## Known properties (world 19)
+## Known properties (world 20)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the service passage: the tests do.
+- A test walks the loop with inputs only, from the door of the Draught Room: through the gallery, 7.3 m south and 9.2 m west to the bar, F, through the open door into the first room, to the east torch (which lights the lantern again) and out through the entrance.
+- The same test checks the numbers of the text against the map: the doorway, the two parts of the passage, the sum of 16.5 m, and the place and the size of the door.
+- From the first room, the closed door stops the adventurer, and no text shows, also with F at the door.
+- A second test puts a free Listener in the first room and the adventurer in the passage with the door open. After 10 seconds with no look at it, the Listener is still in the room. In the room, the same Listener ends the run.
+- The world now has a loop: first room, dark passage, Listening Chamber, Draught Room, Survey Gallery, service passage, first room. The loop opens only from the side of the gallery.
+- No check looked at the picture of world 20: the wooden door, the bar, the swing, the roof at 2.5 m and the dust that turns.
+
+The properties below are from world 19.
 
 - World 19 comes from requests of the owner in a terminal session. It changes only the view: `core.js` differs from world 18 in its number, its version and its first comment. The world has one more file, `bloom.js`.
 - A check in a headless browser with the graphics card of one computer took pictures of world 18 and of world 19. With the lantern in the hand and a look down at the floor, 55 % of the picture of world 18 was almost black, because of the shadow of the base. In world 19, it is 1 %. The time of a frame did not change in that measurement (2.2 ms).
@@ -300,6 +325,7 @@ The properties below are from world 17.
 | Request | - | earchibald | The source is a request of the owner in a terminal session, not a change of the queue: tune the lighting, which was not smooth and was "irritatingly dark" when it was dark, and give more attention to the rendering. | 17 |
 | 17 | 25 | earchibald | Rebuild the lantern of Orla Venn as a real lamp in the world, with no rule changes. The model: a brass base, four corner posts, a pyramid roof, a wire ring, and four glass panes. One pane has soot with an open eye that a finger rubbed into it. A flame of 0.06 m with a glow of 0.4 m is in the cage, and the warm orange light is at the flame, with a flicker of 7 %. The posts and the base make shadows. In the hand, the same model hangs in the world, 0.35 m right, 0.35 m below and 0.5 m in front of the eye: it bobs, swings, follows a turn late and comes to rest. When the draught blows it out, the wick is a red point that fades, and smoke rises. A new flame grows in 0.4 seconds. Claude suggested the text, and the player selected it. This row is a short form of the text. | 18 |
 | Request | - | earchibald | The source is three requests of the owner in a terminal session: "yes, add bloom"; the shadows from the lantern cage are much too harsh, wash them out; and the halo of the activated eyes in the first room has a cut-off segment that changes as the viewer moves. | 19 |
+| 18 | 27 | earchibald | Open the south service door of Orla Venn: a loop of 16 m from the Survey Gallery back to the first room. A dark doorway (1.2 m by 2.1 m) is in the south wall of the gallery, 0.6 m from the west wall, and dust drifts through it. A passage, 1.2 m wide and 2.5 m high, goes 7.3 m south and 9.2 m west. At its west end, in the east wall of the first room, 1.5 m north of the south wall, is a wooden door with two iron bands. A bar holds it on the side of the passage: "F: Lift bar" opens it until the run ends. The room side has no prompt. The Listener cannot enter the passage. Hermes suggested the text, and the player selected it. This row is a short form of the text. | 20 |
 
 ## Technical changes
 
@@ -357,3 +383,4 @@ The properties below are from world 17.
 | 0.17.0 | 17 | 1.5.2 | 2026-12-19 | Request of the owner: a new light. Shadows from the torches, the lantern and the daylight; a weak, cool fill light in the dark places; an exposure that adapts; a softer falloff; a lighter stone for the carved things. The map and the rules are those of world 16. |
 | 0.18.0 | 18 | 1.5.2 | 2026-12-19 | Change 17: the lantern is a real lamp in the view, with a flame, shadows of its posts, a place at the hand in the world, and an ember and smoke when the draught blows it out. |
 | 0.19.0 | 19 | 1.5.2 | 2026-12-19 | Requests of the owner: a bloom around each bright thing (`bloom.js`, three.js only); faint, soft shadows of the posts of the lantern, and no shadow of its base; the glow of an open eye flat on its wall, so that the wall does not cut it. The map and the rules are those of world 18. |
+| 0.20.0 | 20 | 1.5.2 | 2026-12-19 | Change 18: the south service door. A dark passage of 16.5 m goes from the Survey Gallery to a barred wooden door in the east wall of the first room, and "F: Lift bar" opens it. |

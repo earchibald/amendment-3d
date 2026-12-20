@@ -33,7 +33,7 @@ Sketches by the owner: empty for now. The owner can put a file in `wiki/design/i
 
 | Wireframe | Content |
 |---|---|
-| [The floor plan of world 18](/design/images/floor-plan.svg) | The four rooms and the things in them, from the numbers of the map. |
+| [The floor plan of world 20](/design/images/floor-plan.svg) | The four rooms, the service passage and the things in them, from the numbers of the map. |
 | [The view during a run](/design/images/hud-wireframe.svg) | The places of the compass, the texts and the panel on the stage. |
 
 # Screenshots
@@ -65,6 +65,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The lantern as a model in the world, with its light at its flame and shadows from its posts. | The lamp is a thing of Orla Venn, and its shadows show that the light is real. | 18 |
 | The rules of the keys of the shell in a module with tests. | A browser test does not exist, so the rules need a test in Node. | 0.15.1 |
 | A weak bloom around each bright thing. | It makes a flame and an eye read as a source of light, and the owner asked for it. | 19 |
+| The south service door: a loop back to the first room, with a bar on the far side. | The player sees the closed door from the first room as a promise, and opens it at the end of the way. A loop is better than a dead end. | 20 |
+| A door with a text on one side only. | The bar is on one side, so only that side has a use. The other side is silent. | 20 |
+| Dust that drifts into a doorway. | It shows the doorway in the dark with no text and no arrow: a visual hint. | 20 |
 
 # Ideas that we did not keep
 
@@ -87,7 +90,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A grind sound with a level of 0.5. | It was too loud, and it clipped. | 4 and 5, quiet in 0.5.1 |
 | A dark with almost no light. | The owner: "irritatingly dark". The player fell into the pits. | 12, changed in 13 and 17 |
 | A door in the north wall of the Draught Room. | The door is in the east wall. A text asked for the north; the owner decided for the east. | Not built (16) |
-| A passage of 2.5 m from the Survey Gallery to a barred door in the first room. | The two places are 16 m apart. The owner moved the shortcut to a later change. The survey sheet names the door. | Not built (16) |
+| A passage of 2.5 m from the Survey Gallery to a barred door in the first room. | The two places are 16 m apart. The owner moved the shortcut to a later change. World 20 has it, with a passage of 16.5 m. | Not built (16) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -99,7 +102,6 @@ These ideas are in the record or the lore, and no world has them. They are not c
 
 | Idea | Source |
 |---|---|
-| "The south service door back to the entry hall", barred, as a shortcut. | The survey sheet of Orla Venn (world 16) |
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
 | A map by Orla Venn. She is a mapmaker, and no world shows a map. | The lore of Orla Venn |
 | The final text of the journal, from Antigravity. | Default D9 |

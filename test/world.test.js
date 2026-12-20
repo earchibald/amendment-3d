@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -934,7 +934,11 @@ for (const n of [12, 13, 14, 15, 16, 17, 18, 19]) test(`world ${n}: the south pi
   assert.match(W.audit(B), /does not agree/);
   // A new run starts with the plate up, the gates closed, the lantern at its first place and no pit.
   const N = W.create(9);
-  assert.deepEqual([N.plate, N.gates, N.placed, N.pit, N.dark], [{ pressed: false, locked: false }, { 'slab-east': null, 'door-draught': null }, {}, null, false]);
+  assert.deepEqual([N.plate, N.placed, N.pit, N.dark], [{ pressed: false, locked: false }, {}, null, false]);
+  // Each gate of the map is closed. World 20 has a third gate, the service door.
+  assert.deepEqual(Object.keys(N.gates), W.MAP.gates.map(g => g.id));
+  assert.ok(Object.keys(N.gates).includes('slab-east') && Object.keys(N.gates).includes('door-draught'));
+  assert.ok(Object.values(N.gates).every(v => v === null));
   assert.equal(N.listener.locked, false);
   // Wrong parts of the state do not break a step.
   for (const k of ['plate', 'gates', 'placed', 'pit']) { const X = W.create(2); X[k] = k === 'pit' ? 'no-pit' : null; assert.doesNotThrow(() => W.step(X, { f: 1, use: true }, DT)); assert.equal(W.audit(X), ''); }
@@ -1224,4 +1228,105 @@ test('world 18: the map has the form of the lantern, and the rules are those of 
     return JSON.stringify({ ...S, world: 0 });
   };
   assert.equal(play(W), play(O));
+});
+
+test('world 20: the service passage goes from the gallery to a barred door in the first room, and F lifts the bar', async () => {
+  const W = await import('../worlds/20/core.js');
+  const { run, face, go, take } = w5(W);
+  const R = W.PLAYER.radius, floor = id => W.MAP.floors.find(f => f.id === id), solid = id => W.MAP.solids.find(s => s.id === id);
+  const hall = floor('gallery'), south = floor('service-south'), west = floor('service-west'), door = solid('service-door'), room = floor('room');
+  // The doorway is in the south wall of the gallery, 0.6 m from the west wall: 1.2 m wide and 2.1 m high.
+  assert.deepEqual([+(south.x0 - hall.x0).toFixed(2), +(south.x1 - south.x0).toFixed(2), south.z0, solid('gallery-south-lintel').y0], [0.6, 1.2, hall.z1, 2.1]);
+  // The passage is 1.2 m wide and 2.5 m high. It goes 7.3 m south, to the middle line of the west part, and then 9.2 m west, to the wall of the first room.
+  const mid = (west.z0 + west.z1) / 2;
+  assert.deepEqual([+(mid - hall.z1).toFixed(2), +(south.x0 - room.x1).toFixed(2), +(west.z1 - west.z0).toFixed(2), south.height, west.height], [7.3, 9.2, 1.2, 2.5, 2.5]);
+  assert.equal(+(mid - hall.z1 + south.x0 - room.x1).toFixed(2), 16.5);
+  // The door is in the east wall of the first room, 1.5 m north of the south wall: 1.2 m wide and 2.1 m high. Its west face is the face of the wall.
+  assert.deepEqual([door.x0, +(room.z1 - (door.z0 + door.z1) / 2).toFixed(2), +(door.z1 - door.z0).toFixed(2), door.y1], [room.x1, 1.5, 1.2, 2.1]);
+  // The door is south of the east eye and the east torch.
+  const eye = W.MAP.eyes.find(e => e.id === 'eye-east'), torch = W.MAP.lights.find(l => l.id === 'torch-east');
+  assert.ok(door.z0 > eye.z + 0.25 && door.z0 > torch.z);
+  // From the first room, the door is closed, and it has no text: also directly at the door, and also with F.
+  const A = W.create(3);
+  go(A, 3.6, 1.5);
+  assert.equal(A.near, null);
+  face(A, 90); run(A, { f: 1, use: true }, 30);
+  assert.ok(A.x <= door.x0 - R + 1e-9, 'the closed door stops the adventurer');
+  assert.equal(A.gates['service-door'], null);
+  assert.deepEqual(take('latch', 'gate'), []);
+  // From the gallery: through the doorway, 7.3 m south, then west to the bar. No text shows on the way.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of [[13.4, -9.8], [13.8, -7], [13.8, -5]]) go(S, x, z);
+  assert.equal(S.lamp.lit, false, 'the draught of the gallery blew the lantern out');
+  assert.equal(S.dark, false, 'the passage is not the dark of the rules');
+  go(S, 13.8, 1.5); go(S, 6.5, 1.5);
+  assert.equal(S.near, null);
+  // The walls of the passage stop the adventurer at its corner and at its sides.
+  assert.equal(W.blocked(13.8, 2.3, R, S), true);
+  assert.equal(W.blocked(10, 0.7, R, S), true);
+  assert.equal(W.blocked(10, 2.3, R, S), true);
+  // Within 1.5 m of the bar, the text shows. The closed door stops the adventurer.
+  go(S, 5.5, 1.5);
+  assert.equal(S.near, 'service-bar');
+  assert.equal(W.MAP.objects.find(o => o.id === 'service-bar').prompt, 'F: Lift bar');
+  face(S, 270); run(S, { f: 1 }, 40);
+  assert.ok(S.x >= door.x1 + R - 1e-9 && S.x < door.x1 + R + 0.1, `the door stops the adventurer at x ${S.x}`);
+  // F lifts the bar. The door needs 1.4 seconds, and then it is open for the rest of the run.
+  take('latch', 'gate', 'gate-move', 'gate-open', 'clack');
+  run(S, { use: true });
+  assert.deepEqual(take('latch', 'gate', 'clack'), [{ t: 'latch', id: 'service-bar' }, { t: 'gate', id: 'service-door' }]);
+  assert.equal(S.near, null, 'the bar has no more use');
+  run(S, {}, 30);
+  assert.equal(W.blocked(4.05, 1.5, R, S), true, 'the door is not open after 1 second');
+  run(S, {}, 15);
+  assert.equal(W.blocked(4.05, 1.5, R, S), false);
+  assert.deepEqual(take('gate-move', 'gate-open'), [{ t: 'gate-move', id: 'service-door' }, { t: 'gate-open', id: 'service-door' }]);
+  run(S, { use: true }, 3);
+  assert.deepEqual(take('latch', 'gate', 'clack'), [], 'F at the open door does nothing');
+  // The adventurer walks into the first room, south of the east torch. The torch lights the lantern again.
+  go(S, 3.4, 1.5);
+  assert.ok(S.x < room.x1);
+  go(S, 3, 0.9);
+  assert.equal(S.lamp.lit, true);
+  // The adventurer leaves by the entrance.
+  for (const [x, z] of [[0, 2.5], [0, 6]]) go(S, x, z);
+  assert.equal(S.leaving, 'exit');
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  // The loop in the other direction: with the door open, a lit lantern stays lit in the passage, and the gallery blows it out.
+  const B = W.create(7);
+  Object.assign(B, { x: 3, z: 1.5 });
+  B.carried = ['lantern']; B.flags.took = true;
+  Object.assign(B.listener, { since: 2, awake: true, lit: 0.25, locked: true, x: -2, z: 0.8 });
+  B.plate.locked = true; B.gates['slab-east'] = 3.5; B.gates['service-door'] = 1.4;
+  assert.equal(W.audit(B), '');
+  for (const [x, z] of [[6, 1.5], [13.8, 1.5], [13.8, -5.2]]) go(B, x, z);
+  assert.equal(B.lamp.lit, true);
+  go(B, 13.8, -6.6);
+  assert.equal(B.lamp.lit, false);
+});
+
+test('world 20: the Listener cannot go into the service passage, also when the door is open', async () => {
+  const W = await import('../worlds/20/core.js');
+  const { run, face } = w5(W);
+  // The Listener is awake and free in the first room, near the open service door. The adventurer is in the passage and looks away from it.
+  const S = W.create(11);
+  Object.assign(S, { x: 8, z: 1.5 });
+  S.carried = ['lantern']; S.flags.took = true;
+  Object.assign(S.listener, { since: 2, awake: true, lit: 0.25, x: 2.5, z: 1.5 });
+  S.gates['service-door'] = 1.4;
+  assert.equal(W.audit(S), '');
+  face(S, 90);
+  run(S, {}, 300);
+  assert.equal(S.over, null);
+  assert.equal(S.listener.seen, false);
+  assert.ok(S.listener.x < 4 - 0.25, `the Listener is at x ${S.listener.x}`);
+  // In the first room, the same Listener walks to an adventurer who looks away.
+  const T = W.create(11);
+  Object.assign(T, { x: -2, z: -2 });
+  T.carried = ['lantern']; T.flags.took = true;
+  Object.assign(T.listener, { since: 2, awake: true, lit: 0.25, x: 2.5, z: 1.5 });
+  face(T, 270);
+  run(T, {}, 300);
+  assert.equal(T.over, 'caught');
 });

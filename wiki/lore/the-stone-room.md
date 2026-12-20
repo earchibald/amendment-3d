@@ -11,6 +11,7 @@ sources:
   - { id: notes6, resource: amendment-3d/worlds/6/notes.json }
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
   - { id: notes15, resource: amendment-3d/worlds/15/notes.json }
+  - { id: notes20, resource: amendment-3d/worlds/20/notes.json }
 canon_since: world 1
 ---
 
@@ -38,6 +39,8 @@ canon_since: world 1
 | The adventurer is too light to lock the plate: it sinks 0.01 m and comes back.[^notes12] | world 12 |
 | The Listener locks the plate when it comes within 0.5 m of its centre. The plate sinks, and iron bolts hold it. The Listener then stands on it for the rest of the run, with a dim amber eye. It cannot walk, and it cannot end the run.[^notes12] | world 12 |
 | The lock of the plate opens a slab in the Listening Chamber, on the way to [the Draught Room](/lore/the-draught-room.md).[^notes12] | world 12 |
+| A wooden door with two iron bands is in the east wall, 1.5 m north of the south wall, south of the eye and the torch. From the room, it is closed, and it has no text and no use.[^notes20] | world 20 |
+| The door is the south service door of the survey sheet. A bar holds it on the other side. The adventurer opens it from the service passage, which comes from [the Survey Gallery](/lore/the-survey-gallery.md). Then it stays open until the run ends.[^notes20] | world 20 |
 
 The paces of the journal agree with the room: 8 from east to west, 6 from south to north. Thus one pace of Orla Venn is 1 m.
 
@@ -67,6 +70,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 
 [^notes12]: `worlds/12/notes.json`, features W33 to W36 and defaults D58 to D60.
 [^notes15]: `worlds/15/notes.json`, feature W2 and defaults D3 and D79 to D85.
+[^notes20]: `worlds/20/notes.json`, features W61 to W63 and defaults D118, D119 and D123.
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.
 [^core5]: `worlds/5/core.js`, `MAP`.
 [^notes6]: `worlds/6/notes.json`, features W29 and W30.

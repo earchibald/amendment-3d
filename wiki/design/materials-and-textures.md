@@ -36,6 +36,7 @@ sources:
 | Carved stone | `carvedStone` | 256 | One lighter grey with specks. No joints: one piece of stone. |
 | Wood | `woodPlanks` | 256 | 5 planks, each with its own brown and short dark lines. |
 | Door with iron | `ironDoor` | 256 | Stone with three iron bands and six rivets on each band. |
+| Wooden door | `woodDoor` | 256 | The planks of `woodPlanks`, with two iron bands and six rivets on each band, in the colours of the stone door (world 20). |
 | The lines and the pictures | See [Line art](/design/line-art.md) | 256, or 1024 by 256 | Transparent between the lines. |
 | The lights | `flameSprite`, `glowSprite`, `emberSprite`, `frostSprite`, `daylight` | 128 or 256 | A round gradient that goes to nothing at the edge. |
 
