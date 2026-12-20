@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.2.0**
-- Current world: **2**
+- Current version: **0.3.0**
+- Current world: **3**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it. That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 2)
+## The world in force (world 3)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -38,10 +38,11 @@ A change can replace each part of the world, but not these three points. They ar
 | W9 | E opens a parchment panel in the middle of the screen. E again closes the panel, and a movement closes it. | Change 1 |
 | W10 | The panel shows the last page of the field journal of Orla Venn. The page says that the room was not empty when she arrived, and that the north wall was a door. The page ends in the middle of a sentence. | Change 1 |
 | W11 | At the start of each run, one line of text shows: "Find out what happened to Orla Venn." | Change 1 |
+| W12 | A compass is at the top of the view during a run. It is the first instrument of the head-up display (HUD). Its marks move when the adventurer turns, and the pointer in the middle shows the direction of the look. At the start of a run, the adventurer looks north. | Change 2 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 2)
+## Defaults (world 3)
 
 | No. | Default |
 |-----|---------|
@@ -51,11 +52,14 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D4 | The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern. |
 | D5 | The paper sound plays each time that the adventurer comes within 2 m. It does not play when the panel opens. |
 | D6 | W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. E does not open the panel while the adventurer moves. |
-| D7 | The start line shows for the first 8 seconds of a run, at the top of the view. |
+| D7 | The start line shows for the first 8 seconds of a run, below the compass. |
 | D8 | The north wall is a usual wall. It is a door in the journal only. No thing other than the adventurer is in the room. |
 | D9 | The journal text is a temporary text of 84 words. Claude Code wrote it from the outline, because the job could not run agy. Gemini must write the final text. |
+| D10 | The compass is a strip, not a dial. It shows 120 degrees of the horizon, with a mark each 15 degrees and the names N, NE, E, SE, S, SW, W and NW. The mark for north is orange. |
+| D11 | The compass shows always during a run, also when the journal panel is open. It shows only the direction. It does not show the entrance or the lectern. |
+| D12 | The HUD has only the compass. Each other instrument needs its own change. |
 
-## Known properties (world 2)
+## Known properties (world 3)
 
 - The gate bot leaves through the entrance after 1.1 s and 3.5 m.
 - In 200 random walks of 30 s, about 50 leave through the entrance.
@@ -66,11 +70,13 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | Change | Run | Player | Text | World |
 |--------|-----|--------|------|-------|
 | 1 | 1 | earchibald | Add a stone lectern, 1.1 m high, in the middle of the room, with an open book and a small warm light. Within 2 m, a paper sound plays and "E: Read" shows. E opens a parchment panel with the last page of the field journal of Orla Venn, at most 90 words. E again or a movement closes it. Show "Find out what happened to Orla Venn." at the start of each run. The entrance stays the same. | 2 |
+| 2 | 2 | earchibald | We should begin our HUD implementation. First: A compass! | 3 |
 
 ## Technical changes
 
 | No. | Change | Version |
 |-----|--------|---------|
+| T1 | A job of the implementor can ask an advisor for text through the server: the route `POST /api/v1/job/ask`, the tool `tools/ask.js`, and a token for each job. The implementor had no permission to run `agy` (change 1, default D9). | 0.2.1 |
 
 ## Version history
 
@@ -78,3 +84,5 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 |---------|-------|--------|------|---------|
 | 0.1.0 | 1 | 1.0.0 | 2026-12-19 | The first room, the web service, the change procedure and the gate. |
 | 0.2.0 | 2 | 1.0.0 | 2026-12-19 | Change 1: the lectern, the field journal of Orla Venn, the reading panel and the start line. |
+| 0.2.1 | 2 | 1.1.0 | 2026-12-19 | T1: a job can ask an advisor for text. |
+| 0.3.0 | 3 | 1.1.0 | 2026-12-19 | Change 2: the compass, the first instrument of the HUD. |

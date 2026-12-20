@@ -107,3 +107,27 @@ test('world 2: the adventurer reads the journal on the lectern and then leaves',
   assert.equal(S.over, 'exit');
   assert.equal(S.flags.read, true);
 });
+
+test('world 3: the compass heading follows the look direction', async () => {
+  const W = await import('../worlds/3/core.js');
+  assert.ok(W.MAP.hud.some(h => h.kind === 'compass'));
+  const S = W.create(1);
+  // A run starts with a look to the north.
+  assert.equal(W.heading(S.yaw), 0);
+  // A turn to the right goes from north to east.
+  W.step(S, { dyaw: -Math.PI / 4 }, DT);
+  W.step(S, { dyaw: -Math.PI / 4 }, DT);
+  assert.ok(Math.abs(W.heading(S.yaw) - 90) < 1e-6);
+  // The entrance is to the south: a walk on the heading 180 ends the run.
+  W.step(S, { dyaw: -Math.PI / 4 }, DT);
+  W.step(S, { dyaw: -Math.PI / 4 }, DT);
+  assert.ok(Math.abs(W.heading(S.yaw) - 180) < 1e-6);
+  for (let i = 0; i < 300 && !S.over; i++) W.step(S, { f: 1 }, DT);
+  assert.equal(S.over, 'exit');
+  // The heading is always from 0 to 360, also for a wrong value.
+  for (const yaw of [0, -0, Math.PI, -Math.PI, 2 * Math.PI, 7, -7, 1e9, NaN, Infinity, undefined, 'x']) {
+    const h = W.heading(yaw);
+    assert.ok(h >= 0 && h < 360, `heading(${yaw}) is ${h}`);
+  }
+  assert.ok(Math.abs(W.heading(Math.PI / 2) - 270) < 1e-6);
+});
