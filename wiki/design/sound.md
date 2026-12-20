@@ -61,6 +61,8 @@ sources:
 | Chalk | The chalk map shows for the first time in a run | Three short strokes of dry noise in 0.6 s, below 3200 Hz, quiet (level 0.07) | world 21 |
 | Steel | The adventurer strikes the flint in the camp | One sharp scrape of high noise of 0.11 s, below 5200 Hz. Two scrapes, 0.14 s apart, when the lantern lights; the whoosh follows after 0.3 s | world 23 |
 | Creak | The adventurer pulls the rope, and each jerk of the answer | A noise of 0.38 s below 900 Hz, whose level shakes fast: fibre under load | world 24 |
+| Creak and clink, too few | One pull: the rope goes tight and trembles, 3 s after the group ends | The creak at 50 % and one fifth lower (below 720 Hz), at the start. The clink of the ring at 30 % when the rope lets go, 1.7 s later. No thud | world 52 |
+| Creaks and clink, too many | Three pulls or more: the rope swings, 3 s after the group ends | Two creaks at 50 %, 0.3 s apart, and the clink of the ring at 30 % with the first. No thud | world 52 |
 | Ring | Each jerk of the answer | One quiet high tone of 0.3 s, at 1960 Hz | world 24 |
 | Thud | Each jerk of the answer | A low noise of 0.7 s below 80 Hz: far, from below | world 24 |
 | Brass knock | The rope goes tight, and each haul | Three short tones (540, 812 and 1290 Hz) behind a filter at 1400 Hz, for 0.45 s: brass on stone, far below. The level goes up with each haul | world 25 |
@@ -122,7 +124,7 @@ The rules of the step:
 
 - The rooms are quiet. A sound is an answer to an action or a sign of danger.
 - A danger has a sound before it hits: the wake tone comes 2 seconds after the take, and each step of the Listener has a sound. Since world 43, the draught has the flutter of the flame before it blows the lantern out.
-- A refused action has an answer too: the dull sound, the clack, the lower tick of the wall (world 39), the knock and the rattle of the barred door (world 47).
+- A refused action has an answer too: the dull sound, the clack, the lower tick of the wall (world 39), the knock and the rattle of the barred door (world 47), the hold and the swing of the rope (world 52). The far thud is only for the true answer of the rope.
 - An action that takes time has a sound while it goes on: the rasp of the lid in the 1.5 seconds of a look (world 39).
 - Sounds in a row can rise: the three stone tones go up, so the player hears progress.
 - A far thing is quiet and low. A near thing is louder.

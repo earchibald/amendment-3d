@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.51.0**
-- Current world: **51**
+- Current version: **0.52.0**
+- Current world: **52**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 51)
+## The world in force (world 52)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -113,7 +113,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W84 | A lit lantern stays lit in the Shaft Head. Its flame flickers more there: 20 % and not 7 %. | Improvement 3 |
 | W85 | An iron ring of 0.12 m is in the top of the south curb, in its middle. A pale rope, 0.03 m thick, goes from the ring over the curb and straight down into the black. It shows with no lantern. | Improvement 3 |
 | W86 | Within 1.5 m of the ring, the text "F: Pull the rope" shows. Each F is one pull: the rope goes up 0.1 m and back in 0.4 seconds, with a creak of fibre. Pulls that are less than 2 seconds apart are one group. A group ends 2 seconds after its last pull. | Improvement 3 |
-| W87 | If a group has exactly two pulls, an answer comes 3 seconds after the group ends: the rope jerks down 0.15 m two times by itself, 0.5 seconds apart. Each jerk has the creak, a clink of the ring and a low, far thud from below. Each other number of pulls gets no answer. The adventurer can pull again as often as the player wants. The answer changes no other rule. | Improvement 3 |
+| W87 | If a group has exactly two pulls, an answer comes 3 seconds after the group ends: the rope jerks down 0.15 m two times by itself, 0.5 seconds apart. Each jerk has the creak, a clink of the ring and a low, far thud from below. Before world 52, each other number of pulls got no answer. Since world 52, one pull gets a hold, and three pulls or more get a swing (W203, W204). The adventurer can pull again as often as the player wants. The answer changes no other rule. | Improvement 3 |
 | W88 | On the north wall of the Shaft Head, opposite the way, 1.4 m above the floor, is a chalk drawing by Orla Venn of 0.5 m by 0.9 m. It shows only while the adventurer carries the lit lantern in the room. It fades over 0.5 seconds, and the chalk sound plays the first time. It has no words and no arrow: a small circle at the top, a line straight down from it, two short strokes beside the circle, and an open eye at the foot of the line. | Improvement 3 |
 | W89 | The world has no undefined area. The text "F: Go into the dark" is not in the world. The Listener cannot come to the Shaft Head. The way back to the entrance is as before. | Improvement 3 |
 | W90 | The first time in a run that the answer of two jerks comes, the rope brings up a thing. One second after the second jerk, the rope jerks down 0.15 m a third time and stays tight, with a small knock of brass on stone, far below. From then, the text at the ring is "F: Haul the rope". | Improvement 4 |
@@ -229,10 +229,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W200 | The far grind of the east slab (W36) has a direction. Its source is one point in the middle of the east slab of the Listening Chamber, at the height of the eye. The bearing is the angle on the floor plan from the compass direction of the look to the line from the centre of the adventurer to the source. The look up or down does not count. The pan is 0.85 times the sine of the bearing: a source at the right plays in the right ear. In front or behind, it is in the middle. With a bearing of 90 degrees or less, the grind goes through a low-pass filter at 1800 Hz. Behind the adventurer, the filter is at 500 Hz: dull and low. | Improvement 30 |
 | W201 | The grind follows the adventurer. It lasts 2.5 seconds, and in that time the pan and the filter follow the look and the place, and they glide to each new value in 0.1 seconds. With a turn of the head, the sound moves across the ears. When it is in the middle and clear, the adventurer faces the slab. The level is as before at 8 m or more from the source. Nearer than 8 m it grows in a straight line, up to 2 times that level at 1 m. | Improvement 30 |
 | W202 | The heavy clunk of the lock stays in the middle of both ears: the plate is at the feet of the adventurer. The delay of 1 second, the 2.5 seconds and the view with no shake are as before. No rule changes: the grind does not wake, call or free the Listener. No text shows. The listening at the bore still puts the grind to 30 %. If the browser has no stereo panner, the grind plays as in world 50. | Improvement 30 |
+| W203 | The rope of the Shaft Head answers a wrong number of pulls. It acts only while the ring has the text "F: Pull the rope". Too few (a group of exactly one pull): 3 seconds after the group ends, the rope goes down 0.05 m in 0.2 seconds and stays tight for 1.5 seconds. In that time it trembles: 0.004 m up and down, 8 times each second. Then it goes back in 0.3 seconds. At the start, the creak plays at 50 % of its level and one fifth lower in pitch. At the end, the ring clinks one time, at 30 %. No thud plays. The reading: a hand below takes the rope and waits for more. | Improvement 31 |
+| W204 | Too many (a group of three or more pulls): 3 seconds after the group ends, the part of the rope below the curb swings to the east and to the west, 0.04 m to each side, two full swings in 1.2 seconds. The second swing has half the size. Then the rope hangs still. Two creaks play at 50 %, 0.3 seconds apart, and the ring clinks one time at 30 % with the first one. No thud plays. The reading: the hand shakes the rope off. | Improvement 31 |
+| W205 | For the two answers: a pull before the 3 seconds end starts a new group, and the answer that was due does not come. A pull while the rope holds or swings ends that motion at once and is the first pull of a new group. If the rope goes tight for a tube or for the roll, the hold or the swing ends at once. No other rule changes. The two jerks with their thud stay the one true answer, and only they bring the tube. No text shows. The world still does not show who holds the rope. | Improvement 31 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 51)
+## Defaults (world 52)
 
 | No. | Default |
 |-----|---------|
@@ -266,7 +269,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 51 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 52 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -566,8 +569,24 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D328 | Before world 51, the grind was noise below 170 Hz. A filter at 1800 Hz or at 500 Hz changes such a sound very little, so the front and the back would sound the same. Thus the grind now has a quiet rough part above 400 Hz, at 35 % of the level of the noise, together with its heavy body, as the step of the Listener has since world 38 (D254). In front, the filter keeps that part. Behind, the filter removes most of it. The grind in front is thus a little more rough than in world 50. |
 | D329 | A bearing of exactly 90 degrees is "in front". The level is 2 also nearer than 1 m. A wall between the adventurer and the slab does not change the sound: the text gives no rule for a wall here. Only this slab has a direction: the slab of the north wall and the door of the Draught Room open near the adventurer, and they sound as before. |
 | D330 | With one speaker, or with a mono output, the player hears only the dull grind behind, the clear grind in front, and the level. The idea adds no lore. |
+| D331 | The source of world 52 is Improvement 31 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D332 | The state of the rope has two new values: the answer to a wrong number that is due (`reply`: too few or too many), and the motion in progress with the time that is left (`motion`). The text asks for one value: the second one is necessary, because the 3 seconds of the wait must know which answer comes. Two events are new: "rope-hold" and "rope-shake". The function `ropeOf` gives the way of the rope down and to the side. |
+| D333 | The 0.04 m of the swing are the way of the rope at 1 m below the lip of the curb. The rope is one straight cylinder that turns about its top end, so its lower end, 6 m down in the dark, moves more. The first swing goes to the east. The hold is 2 seconds together, and the tremble is a sine wave around the 0.05 m. |
+| D334 | The clink of a hold plays at the moment that the rope starts to go back, 1.7 seconds after the start. If a pull ends the hold before that moment, no clink plays. If a pull ends a swing, the second creak does not play. |
+| D335 | The answers act also after the tube and the roll are up, and after the lowering, while the ring has its text for a pull. A group that ends while the rope is tight, while the tube is below or while the lantern is on the rope gets no answer, as before. |
 
-## Known properties (world 51)
+## Known properties (world 52)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 51.
+- One pull: the group ends after 2 seconds, and the event "rope-hold" comes 3 seconds later. The hold lasts 2 seconds. In its middle part, the rope is within 0.004 m of 0.05 m down, with values above 0.052 m and below 0.048 m. In its last part it goes back. No tube comes.
+- Three pulls and four pulls: the event "rope-shake" comes 3 seconds after the group ends. The swing lasts 1.2 seconds. Its first half goes to more than 0.038 m to each side, the east first. Its second half goes to more than 0.018 m and not more than 0.02 m.
+- Two pulls: the two events "answer" and then "catch", as before, with no hold and no swing.
+- A pull in the 3 seconds of the wait takes the answer away and starts a group of one. A pull in a hold ends the hold at once, and a second pull then gives the true answer.
+- While the rope is tight for the tube, a haul gives no hold and no swing. A hold in progress ends when the rope goes tight.
+- With groups of two pulls and hauls only, the same inputs give the same state as in world 51, apart from the two new values, and the same events.
+- No check looked at the rope or heard the sounds: the tremble, the swing about the lip of the curb, the lower creak and the quiet clink. A test in Node has no canvas and no sound.
+
+The properties below are from world 51.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 50.
 - A test reads `grindSound`. The source is at x 3.15, z -9.8: the middle of the slab in the east wall of the chamber.
@@ -1032,6 +1051,7 @@ The properties below are from world 17.
 | Improvement 28 | - | (no player) | The source is Improvement 28 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the apprentice a field sheet. After a run that ends with F in the exit, the end screen shows a parchment "Your field sheet" above the text: a plan of the floors where the centre of the adventurer was, 640 by 440 points, north up, in dark brown ink of 2 points, with one scale for the full map. An open opening is a gap. A closed door is a short thick line. A slab that did not open is plain wall. A floor that was not walked is empty parchment. A small circle is at each thing that the adventurer used with F. The paper sound plays one time. A run that the Listener ended has no sheet. No state stays between runs. This row is a short form of the text. | 49 |
 | Improvement 29 | - | (no player) | The source is Improvement 29 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player see the Listener at the moment of the catch. The condition does not change. When it is true, a state "caught" starts and stays for 1.2 seconds, and then the run ends as before. In the state, no input has an effect. In the first 0.4 seconds the view turns by itself to the eye of the Listener, on the shortest way: slow, fast, slow. One heavy step plays, and each other sound goes to 0 in 0.4 seconds. A lit lantern in the hand dies at 0.4 seconds, with the hiss at 50 %. From 0.7 to 1.2 seconds the picture fades to black. One new value in the state, and one new event "caught" with the bearing. This row is a short form of the text. | 50 |
 | Improvement 30 | - | (no player) | The source is Improvement 30 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the far grind of the east slab (W36) a direction. The source is the middle of the east slab of the Listening Chamber. The pan is 0.85 times the sine of the bearing from the look. The filter is at 1800 Hz in front and at 500 Hz behind. In the 2.5 seconds of the grind, the pan and the filter follow the look and the place, with a glide of 0.1 seconds. The level is as before at 8 m or more, and it grows to 2 times at 1 m. The clunk of the lock stays in the middle. A function `grindSound` gives the values, with no new state. No rule changes. This row is a short form of the text. | 51 |
+| Improvement 31 | - | (no player) | The source is Improvement 31 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the rope of the Shaft Head answer a wrong number of pulls, only while the ring has the text "F: Pull the rope". Too few (one pull): 3 seconds after the group ends, the rope goes down 0.05 m, stays tight for 1.5 seconds with a tremble, and goes back, with a low creak and a quiet clink. Too many (three or more): the hanging part swings two times, 0.04 m to each side, with two creaks and one clink. No thud plays. A pull ends the motion and starts a new group. A rope that goes tight for a thing ends it. The two jerks stay the one true answer. Two new events, "rope-hold" and "rope-shake". This row is a short form of the text. | 52 |
 
 ## Technical changes
 
@@ -1127,3 +1147,4 @@ The properties below are from world 17.
 | 0.49.0 | 49 | 1.7.0 | 2026-12-20 | Improvement 28 of the autonomous improvement (an idea of Claude): the field sheet. After a run that ends at the exit, the end screen shows a plan in ink of the places where the adventurer walked. A run that the Listener ended has no sheet. With a small change to the shell (T18). |
 | 0.50.0 | 50 | 1.7.0 | 2026-12-20 | Improvement 29 of the autonomous improvement (an idea of Claude): the catch has a moment of 1.2 seconds. The look turns by itself to the eye of the Listener, the lantern dies, the picture goes black, and then the run ends as before. |
 | 0.51.0 | 51 | 1.7.0 | 2026-12-20 | Improvement 30 of the autonomous improvement (an idea of Claude): the grind of the east slab of the Listening Chamber has a direction. It plays in the ear of its side, it is dull behind and clear in front, it is louder near the slab, and it follows the look while it plays. |
+| 0.52.0 | 52 | 1.7.0 | 2026-12-20 | Improvement 31 of the autonomous improvement (an idea of Claude): the rope of the Shaft Head answers a wrong number of pulls. One pull gets a hold with a tremble, and three pulls or more get a swing. Two pulls get the two jerks, as before. |

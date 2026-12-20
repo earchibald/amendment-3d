@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4204,3 +4204,98 @@ test('world 51: the grind of the east slab has a pan, a filter and a level from 
 });
 // The numbers of the direction of the steps of the Listener in a world.
 function actorSound(W) { return W.MAP.actors[0].sound; }
+
+test('world 52: the rope answers a wrong number of pulls: a hold after one pull, a swing after three or more, and the two jerks after two', async () => {
+  const W = await import('../worlds/52/core.js'), O = await import('../worlds/51/core.js');
+  const rope = W.MAP.objects.find(o => o.id === 'rope'), old = O.MAP.objects.find(o => o.id === 'rope');
+  assert.deepEqual(rope.wrong, { few: { down: 0.05, in: 0.2, hold: 1.5, tremble: 0.004, rate: 8, out: 0.3, creak: 0.5, lower: 0.2, clink: 0.3 },
+    many: { swing: 0.04, swings: 2, time: 1.2, less: 0.5, creaks: 2, apart: 0.3, creak: 0.5, clink: 0.3 } });
+  assert.deepEqual({ ...rope, wrong: undefined }, { ...old, wrong: undefined });
+  assert.deepEqual([rope.pulls, rope.group, rope.wait, rope.jerks], [2, 2, 3, 2]);
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'puzzle', 'pits', 'footsteps', 'dying', 'draught', 'plates', 'rests', 'tallies', 'sheet', 'actors', 'gates']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  const KINDS = ['pull', 'pull-end', 'rope-hold', 'rope-shake', 'answer', 'catch'];
+  const at = C => { const T = C.create(3); Object.assign(T, { x: 27.3, z: -16.1 }); C.step(T, {}, DT); assert.equal(T.near, 'rope'); return T; };
+  const run = (S, input, n = 1) => { const got = []; for (let i = 0; i < n && !S.over; i++) { for (const e of W.step(S, input, DT)) if (KINDS.includes(e.t)) got.push(e.t); assert.equal(W.audit(S), ''); } return got; };
+  const secs = s => Math.round(s * 30);
+  const none = { kind: null, part: 0, down: 0, side: 0, let: false };
+  // Too few: one pull. The group ends after 2 seconds, and 3 seconds later the rope goes tight: the event "rope-hold". No answer with a thud comes.
+  const S = at(W);
+  assert.deepEqual([S.rope.reply, S.rope.motion, W.ropeOf(S, rope)], [null, null, none]);
+  assert.deepEqual(run(S, { use: true }), ['pull']);
+  assert.deepEqual(run(S, {}, secs(2) - 2), []);
+  assert.deepEqual(run(S, {}, 3), ['pull-end']);
+  assert.deepEqual([S.rope.reply, S.rope.motion], ['few', null]);
+  assert.deepEqual(run(S, {}, secs(3) - 4), []);
+  let start = [];
+  for (let i = 0; i < 6 && !S.rope.motion; i++) start = run(S, {});
+  assert.deepEqual(start, ['rope-hold']);
+  assert.equal(S.rope.motion.kind, 'hold');
+  // The hold: down 0.05 m in 0.2 seconds, tight for 1.5 seconds with a tremble of 0.004 m, and back in 0.3 seconds. 2 seconds together.
+  const hold = [];
+  let moves = 0;
+  while (S.rope.motion && moves < 90) { hold.push(W.ropeOf(S, rope)); run(S, {}); moves++; }
+  assert.ok(moves >= 58 && moves <= 61, `the hold lasts 2 seconds: ${moves}`);
+  assert.ok(hold.every(m => m.kind === 'hold' && m.side === 0 && m.down >= -1e-9 && m.down <= 0.054 + 1e-9));
+  const tight = hold.filter(m => m.part > 0.11 && m.part < 0.84);
+  assert.ok(tight.every(m => Math.abs(m.down - 0.05) <= 0.004 + 1e-9) && tight.some(m => m.down > 0.052) && tight.some(m => m.down < 0.048), 'the rope trembles');
+  assert.ok(hold[2].down > hold[1].down && hold[hold.length - 1].down < 0.02 && hold[hold.length - 1].let === true && hold[10].let === false);
+  assert.deepEqual([W.ropeOf(S, rope), S.rope.motion, S.rope.tube], [none, null, 'none'], 'the rope hangs still, and no tube comes');
+  assert.deepEqual(run(S, {}, secs(4)), []);
+  // Too many: three pulls and four pulls. 3 seconds after the group ends, the rope swings: the event "rope-shake".
+  for (const pulls of [3, 4]) {
+    const T = at(W), got = [];
+    for (let i = 0; i < pulls; i++) { got.push(...run(T, { use: true })); got.push(...run(T, {}, 6)); }
+    for (let i = 0; i < secs(5) + 4 && !T.rope.motion; i++) got.push(...run(T, {}));
+    assert.deepEqual(got, [...Array(pulls).fill('pull'), 'pull-end', 'rope-shake'], `${pulls} pulls`);
+    // The swing: first to the east, to 0.04 m, then to the west. The second swing has half the size. 1.2 seconds together.
+    const swing = [];
+    let n = 0;
+    while (T.rope.motion && n < 60) { swing.push(W.ropeOf(T, rope)); run(T, {}); n++; }
+    assert.ok(n >= 34 && n <= 37, `the swing lasts 1.2 seconds: ${n}`);
+    const one = swing.filter(m => m.part < 0.5), two = swing.filter(m => m.part >= 0.5);
+    const top = list => Math.max(...list.map(m => m.side)), low = list => Math.min(...list.map(m => m.side));
+    assert.ok(top(one) > 0.038 && top(one) <= 0.04 + 1e-9 && low(one) < -0.038, 'the first swing goes 0.04 m to each side');
+    assert.ok(top(two) > 0.018 && top(two) <= 0.02 + 1e-9 && low(two) < -0.018, 'the second swing has half the size');
+    assert.ok(swing[1].side > 0 && swing.every(m => m.kind === 'shake' && m.down === 0));
+    assert.deepEqual([W.ropeOf(T, rope), T.rope.tube], [none, 'none']);
+  }
+  // Two pulls: the two jerks of the true answer, as before, and then the rope goes tight for the tube. No hold and no swing.
+  const A = at(W), ans = [];
+  ans.push(...run(A, { use: true }), ...run(A, {}, 6), ...run(A, { use: true }), ...run(A, {}, secs(8)));
+  assert.deepEqual(ans, ['pull', 'pull', 'pull-end', 'answer', 'answer', 'catch']);
+  assert.deepEqual([A.rope.tube, A.rope.reply, A.rope.motion], ['tight', null, null]);
+  // A pull before the 3 seconds end starts a new group, and the answer that was due does not come.
+  const B = at(W);
+  run(B, { use: true }); run(B, {}, secs(2) + 2);
+  assert.equal(B.rope.reply, 'few');
+  run(B, {}, secs(1));
+  assert.deepEqual(run(B, { use: true }), ['pull']);
+  assert.deepEqual([B.rope.reply, B.rope.due, B.rope.n], [null, null, 1]);
+  // A pull while the rope holds ends the hold at once, and it is the first pull of a new group: a second pull then gives the true answer.
+  run(B, {}, secs(5) + 4);
+  assert.equal(B.rope.motion.kind, 'hold');
+  run(B, {}, 10);
+  assert.ok(W.ropeOf(B, rope).down > 0.04);
+  assert.deepEqual(run(B, { use: true }), ['pull']);
+  assert.deepEqual([B.rope.motion, W.ropeOf(B, rope), B.rope.n], [null, none, 1]);
+  const then = [...run(B, {}, 6), ...run(B, { use: true }), ...run(B, {}, secs(7.5))];
+  assert.deepEqual(then, ['pull', 'pull-end', 'answer', 'answer', 'catch']);
+  // While the rope is tight for the tube, a haul is not a pull: no hold and no swing come.
+  assert.equal(B.rope.tube, 'tight');
+  run(B, { use: true });
+  assert.deepEqual([run(B, {}, secs(6)), B.rope.reply, B.rope.motion], [[], null, null]);
+  // A hold that is in progress ends at once when the rope goes tight for a thing.
+  const C2 = at(W);
+  Object.assign(C2.rope, { motion: { kind: 'hold', left: 1.5 }, tube: 'coming', catch: 0.05 });
+  assert.equal(W.audit(C2), '');
+  assert.deepEqual(run(C2, {}, 3), ['catch']);
+  assert.deepEqual([C2.rope.tube, C2.rope.motion, W.ropeOf(C2, rope)], ['tight', null, none]);
+  // No other rule changes: with groups of two pulls only, the same inputs give the same state as in world 51, apart from the two new values, and the same events.
+  const same = T => { const U = JSON.parse(JSON.stringify({ ...T, world: 0 })); delete U.rope.reply; delete U.rope.motion; return JSON.stringify(U); };
+  const twos = C => {
+    const T = at(C), list = [];
+    for (let i = 0; i < 600; i++) list.push(...C.step(T, { use: i === 5 || i === 15 || i === 400 || i === 410 || i === 420 || i === 430 }, DT));
+    return [same(T), JSON.stringify(list)];
+  };
+  assert.deepEqual(twos(W), twos(O));
+});

@@ -13,6 +13,7 @@ sources:
   - { id: notes27, resource: amendment-3d/worlds/27/notes.json }
   - { id: notes29, resource: amendment-3d/worlds/29/notes.json }
   - { id: notes32, resource: amendment-3d/worlds/32/notes.json }
+  - { id: notes52, resource: amendment-3d/worlds/52/notes.json }
 canon_since: world 24
 ---
 
@@ -37,7 +38,8 @@ canon_since: world 24
 - An iron ring is in the top of the south curb. A pale rope goes from the ring over the curb and straight down into the black. The adventurer sees it with no lantern.[^notes24]
 - "F: Pull the rope" is one pull. Pulls that are less than 2 seconds apart are one group.[^core24]
 - A group of exactly two pulls gets an answer: 3 seconds after the group ends, the rope jerks down two times by itself, with a creak, a clink of the ring and a low, far thud from below.[^core24]
-- Each other number of pulls gets no answer. The answer changes no other rule, and the adventurer can pull again.
+- Before world 52, each other number of pulls got no answer. Since world 52, the hand below answers each group. After one pull, the rope goes tight 3 seconds after the group ends, trembles for 1.5 seconds and lets go: the hand takes the rope and waits for more. After three pulls or more, the rope swings two times: the hand shakes it off. These answers have a creak and a clink, and no thud. Only the two jerks bring the tube.[^notes52]
+- The answer changes no other rule, and the adventurer can pull again. A pull ends a hold or a swing at once.
 
 ## The chalk
 
@@ -92,6 +94,7 @@ canon_since: world 24
 ## What the note answers
 
 - Orla Venn is alive. She is below, at the foot of the shaft. She answers the rope.
+- Since world 52 the one below answers also a wrong number, with "more" or "less", and does not give the number. The world does not say that the hand is that of Orla Venn. Her note says "Two pulls. Then you read my chalk": the number is in her chalk, and the rope only says that a number is wrong.
 - The two pulls are her test: one who read her chalk is "no stone", so not the Listener and not a thing of the rooms.
 - The tally of the camp is her count of 26 sleeps above. It stops because she went down.
 - She cannot come up: the rope is frayed below the curb. The adventurer must not climb.
@@ -170,6 +173,7 @@ canon_since: world 24
 - A lowered lantern does not come back in that run. The lowering is a choice with a cost: a change must not take the cost away with no reason.
 - Since world 33, the glass of the theodolite in [the Survey Gallery](/lore/the-survey-gallery.md) shows one plinth of the place below, after the lantern is there: a sleeper, and a tally of seven on the plinth. Since world 35 the glass turns, and it shows a second plinth with six strokes, her lamp, her empty bedroll and her chalk eye. No world shows the round room as a whole, and no world shows Orla Venn. A change that shows more is a large step of the story: it must say so.
 
+[^notes52]: `worlds/52/notes.json`, features W203 to W205 and defaults D331 to D335. The source is Improvement 31 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes24]: `worlds/24/notes.json`, features W82 to W89 and defaults D152 to D162.
 [^notes25]: `worlds/25/notes.json`, features W90 to W95 and defaults D163 to D170.
 [^notes26]: `worlds/26/notes.json`, features W96 to W103 and defaults D171 to D179.

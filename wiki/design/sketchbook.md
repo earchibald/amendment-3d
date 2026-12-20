@@ -125,6 +125,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A slab that did not open is plain wall on the sheet, and a way that was not walked is empty parchment behind a gap. | The sheet shows no secret, and it shows what is still to find. | 49 |
 | The catch has a moment: the look turns by itself to the eye of the Listener, the lantern dies, and the picture goes black. | A catch that ended at once taught nothing: the player did not see where the Listener came from. The side of the turn tells it, with no shake and no word. | 50 |
 | The far grind of the east slab has a direction and follows the look while it plays. | The grind said that a thing opened, and not where. The player often looks south at that moment. Now the ear finds the slab: a direction, not the answer. | 51 |
+| The rope answers a wrong number of pulls: a hold after one pull, a swing after three or more. | One pull got silence, and a new player went away. The chalk hint needs a lit lantern. Now the hand below answers each group, with a direction (more, or less) and not the number. | 52 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -216,6 +217,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A black panel over the view for the fade. | The fade of the exposure lets the glow of the eye go last, as the text asks. | Not built (50) |
 | A direction for the clunk of the lock. | The text says that the clunk stays in the middle: the plate is at the feet of the adventurer. | Not built (51) |
 | A grind that a wall makes more quiet, as a step of the Listener. | The text gives no rule for a wall. The slab is two rooms away at each time, so a wall is always between. | Not built (51) |
+| A thud from below for a wrong number of pulls. | The text says that no thud plays. The thud is the sign of the true answer only. | Not built (52) |
+| A rope of more than one part, so that the swing has a curve. | The text says that the rope is one straight cylinder, as before. It turns about its top end. | Not built (52) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
