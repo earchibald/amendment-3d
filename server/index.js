@@ -70,6 +70,7 @@ export async function createApp(overrides = {}) {
   const stale = () => { try { return fs.readdirSync(path.join(ROOT, 'server'), { recursive: true }).some(f => /\.(js|sql)$/.test(f) && fs.statSync(path.join(ROOT, 'server', f)).mtimeMs > started); } catch { return false; } };
   const systemInfo = () => ({ server: SERVER_VERSION, build: build(), api: API_VERSION, node: process.version, schema: schemaVersion(db), host: cfg.host, port: cfg.port, dataDir: cfg.dataDir, startedAt: started, stale: stale() });
 
+  const ASKS_PER_JOB = 12;
   const routes = [];
   const on = (method, pattern, opts, fn) => routes.push({ method, re: new RegExp('^' + pattern.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), opts, fn });
   const admin = { admin: true };
@@ -163,6 +164,27 @@ export async function createApp(overrides = {}) {
     const r = await agents.ask(c.params.id, 'This is a connection test. Reply with the one word: ok', { timeoutSec: 90 });
     audit(db, c.s.user.id, 'agent.test', `${c.params.id}: ${r.ok ? 'ok' : r.error}`, c.ip);
     return { ok: r.ok, text: r.text.slice(0, 300), error: r.error, ms: r.ms };
+  });
+  // A running job of the implementor asks an advisor for text (tools/ask.js). The job has no session: its token is the proof.
+  // The advisor runs as for a suggestion: no code tools, in an empty directory. An advisor that the administrator turned off gives no answer.
+  on('POST', '/api/v1/job/ask', { open: true }, async c => {
+    if (!/^(::ffff:)?127\.|^::1$/.test(c.ip)) return { code: 403, error: 'Only a job on this computer can do this.' };
+    const job = chat.jobFor(c.body.token);
+    if (!job) return { code: 403, error: 'No job runs with this token.' };
+    const list = changes.advisors();
+    const who = list.find(a => a.id === c.body.agent);
+    if (!who) return { code: 400, error: `This advisor is not known, or it is off. The advisors are: ${list.map(a => a.id).join(', ') || 'none'}.` };
+    const prompt = typeof c.body.prompt === 'string' ? c.body.prompt.trim() : '';
+    if (prompt.length < 10 || prompt.length > 20000) return { code: 400, error: 'The prompt must have 10 to 20000 characters.' };
+    if (job.asks >= ASKS_PER_JOB) return { code: 429, error: `One job can ask the advisors ${ASKS_PER_JOB} times.` };
+    job.asks++;
+    hub.send(job.userId, 'chat.tool', { job: job.id, note: `Ask ${who.name}` });
+    // With no such start, an advisor can try to run a command or to write a file. It has no permission for that, and then it gives no text.
+    const lead = 'You give text for the game Amendment 3D, a first-person 3D world in a web browser. Claude Code, the programmer of the game, sends this request and puts your answer in the game. '
+      + 'Give your full answer as text in this reply. Do not use a tool, do not run a command, do not read or write a file, and do not make a plan. Give the text only, with no introduction.\n\nThe request:\n\n';
+    const r = await agents.ask(who.id, lead + prompt, { timeoutSec: 240, task: 'write' });
+    audit(db, job.userId, 'job.ask', `job ${job.id}, ${who.id}: ${r.ok ? `${r.text.length} characters` : r.error}`, c.ip);
+    return r.ok ? { ok: true, agent: who.id, text: r.text.slice(0, 60000), ms: r.ms } : { code: 502, error: `${who.name} gave no text: ${r.error}` };
   });
   on('POST', '/api/v1/admin/worlds/:n/activate', admin, async c => {
     const r = await worlds.activate(+c.params.n, c.s.user.id, c.ip);
@@ -263,6 +285,7 @@ export async function createApp(overrides = {}) {
     }
   });
   server.headersTimeout = 15e3;
+  chat.url = () => { const at = server.address(); return `http://127.0.0.1:${at && at.port ? at.port : cfg.port}`; };
   return { server, cfg, db, auth, runs, worlds, agents, chat, changes, hub };
 }
 

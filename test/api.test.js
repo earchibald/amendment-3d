@@ -12,9 +12,26 @@ const fake = path.join(dir, 'fake-agent.js');
 fs.writeFileSync(fake, `let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const fs=require('fs');fs.writeFileSync(process.env.FAKE_PROMPT_FILE,s);const f=process.env.FAKE_REPLY_FILE;console.log(fs.existsSync(f)?fs.readFileSync(f,'utf8'):'no reply')})`);
 // A stand-in implementor: it has the output form of "claude -p --output-format stream-json". It changes no file.
 const imp = path.join(dir, 'fake-claude.js');
-fs.writeFileSync(imp, `#!/usr/bin/env node\nif(process.argv.includes('--help')){console.log('--strict-mcp-config');process.exit(0)}\nlet s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const fs=require('fs');fs.appendFileSync(process.env.FAKE_JOBS_FILE,JSON.stringify({args:process.argv.slice(2),prompt:s})+'\\n');const bad=fs.existsSync(process.env.FAKE_FAIL_FILE);console.log(JSON.stringify({type:'system',subtype:'init',session_id:'s1'}));console.log(JSON.stringify({type:'result',is_error:bad,result:bad?'I could not do it.':'Done. No file changed.',session_id:'s1',total_cost_usd:0}))})`, { mode: 0o755 });
-const replyFile = path.join(dir, 'reply.json'), promptFile = path.join(dir, 'prompt.txt'), jobsFile = path.join(dir, 'jobs.txt'), failFile = path.join(dir, 'fail');
-Object.assign(process.env, { FAKE_REPLY_FILE: replyFile, FAKE_PROMPT_FILE: promptFile, FAKE_JOBS_FILE: jobsFile, FAKE_FAIL_FILE: failFile });
+// When the file FAKE_ASK_FILE exists, it first asks the advisor in that file through tools/ask.js, as a real job does.
+fs.writeFileSync(imp, `#!/usr/bin/env node
+const fs = require('fs'), cp = require('child_process');
+if (process.argv.includes('--help')) { console.log('--strict-mcp-config'); process.exit(0); }
+let s = '';
+process.stdin.on('data', d => s += d).on('end', () => {
+  const E = process.env;
+  fs.appendFileSync(E.FAKE_JOBS_FILE, JSON.stringify({ args: process.argv.slice(2), prompt: s, token: !!E.A3D_JOB_TOKEN }) + '\\n');
+  const done = () => {
+    const bad = fs.existsSync(E.FAKE_FAIL_FILE);
+    console.log(JSON.stringify({ type: 'system', subtype: 'init', session_id: 's1' }));
+    console.log(JSON.stringify({ type: 'result', is_error: bad, result: bad ? 'I could not do it.' : 'Done. No file changed.', session_id: 's1', total_cost_usd: 0 }));
+  };
+  if (!fs.existsSync(E.FAKE_ASK_FILE)) return done();
+  const ask = (agent, env, next) => cp.execFile(process.execPath, [E.FAKE_ASK_TOOL, agent, 'Write one line for the journal.'], { env }, (err, out, errText) => next({ code: err ? err.code : 0, out: out.trim(), err: errText.trim() }));
+  ask(fs.readFileSync(E.FAKE_ASK_FILE, 'utf8').trim(), E, a => ask('fake', { ...E, A3D_JOB_TOKEN: 'wrong' }, b => { fs.writeFileSync(E.FAKE_ASK_OUT, JSON.stringify([a, b])); done(); }));
+});
+`, { mode: 0o755 });
+const replyFile = path.join(dir, 'reply.json'), promptFile = path.join(dir, 'prompt.txt'), jobsFile = path.join(dir, 'jobs.txt'), failFile = path.join(dir, 'fail'), askFile = path.join(dir, 'ask'), askOut = path.join(dir, 'ask-out.json');
+Object.assign(process.env, { FAKE_REPLY_FILE: replyFile, FAKE_PROMPT_FILE: promptFile, FAKE_JOBS_FILE: jobsFile, FAKE_FAIL_FILE: failFile, FAKE_ASK_FILE: askFile, FAKE_ASK_OUT: askOut, FAKE_ASK_TOOL: new URL('../tools/ask.js', import.meta.url).pathname });
 const agent = (label, cmdArgs) => ({ label, name: label, cmd: process.execPath, args: cmdArgs, prompt: 'stdin', output: 'text', roles: ['advisor'] });
 const app = await createApp({
   dataDir: path.join(dir, 'data'), port: 0, firstUser: 'tester', lockFile: path.join(dir, 'job.lock'), // the tests must not touch the lock of the repository
@@ -194,6 +211,33 @@ test('the implementor builds a queued change; with no new world, the active worl
   const chat = await req('GET', '/api/v1/chat');
   assert.ok(chat.messages.some(m => m.role === 'agent' && m.text === 'Done. No file changed.'));
   assert.equal(fs.existsSync(path.join(dir, 'job.lock')), false);
+});
+
+test('a running job can ask an advisor through the server; no other caller can', async () => {
+  // With no job, no token is valid.
+  const none = await fetch(base + '/api/v1/job/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: 'x'.repeat(48), agent: 'fake', prompt: 'Write one line for the journal.' }) });
+  assert.equal(none.status, 403);
+  const jobAsk = async who => {
+    fs.writeFileSync(askFile, who);
+    fs.rmSync(askOut, { force: true });
+    await req('POST', '/api/v1/chat', { text: 'Ask an advisor for one line.', write: true });
+    await until(async () => fs.existsSync(askOut) && !(await req('GET', '/api/v1/chat')).status.busy, 30000);
+    return JSON.parse(fs.readFileSync(askOut, 'utf8'));
+  };
+  fs.writeFileSync(replyFile, 'The lamp is low, and the door is not a door.');
+  const [good, wrong] = await jobAsk('fake');
+  assert.deepEqual(good, { code: 0, out: 'The lamp is low, and the door is not a door.', err: '' });
+  assert.match(fs.readFileSync(promptFile, 'utf8'), /Write one line for the journal/);
+  assert.equal(wrong.code, 1);
+  assert.match(wrong.err, /No job runs with this token/);
+  // An advisor that is off, and a name that is not an advisor, give no text.
+  assert.equal((await req('PUT', '/api/v1/admin/options', { advisors: { fake: false } })).status, 200);
+  assert.match((await jobAsk('fake'))[0].err, /not known, or it is off/);
+  assert.equal((await req('PUT', '/api/v1/admin/options', { advisors: { fake: true } })).status, 200);
+  assert.match((await jobAsk('nobody'))[0].err, /not known, or it is off/);
+  fs.rmSync(askFile, { force: true });
+  const jobs = fs.readFileSync(jobsFile, 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  assert.ok(jobs.every(j => j.token));
 });
 
 test('a failed build keeps the change; an administrator can try again or mark it as done', async () => {

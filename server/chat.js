@@ -1,6 +1,7 @@
 // The bridge to the Claude Code command line. Claude Code is the only agent that changes code.
 // One process runs at a time. The server streams its text to the Chat tab.
 import { spawn, execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './config.js';
@@ -67,15 +68,31 @@ export class Chat {
     return true;
   }
 
+  // True when the lock file belongs to another server process that is alive.
+  foreign() {
+    try { const l = JSON.parse(fs.readFileSync(this.lock, 'utf8')); if (l.pid === process.pid) return false; process.kill(l.pid, 0); return true; } catch { return false; }
+  }
+
+  // The address of this server for a job. index.js replaces it when the server listens on another port.
+  url() { return `http://127.0.0.1:${this.cfg.port}`; }
+  // A running job gets a token in its environment. With the token, the job can ask an advisor through the server (tools/ask.js).
+  // The token dies with the job.
+  jobFor(token) {
+    const c = this.current, t = Buffer.from(String(token || ''));
+    if (!c || !c.token || t.length !== c.token.length) return null;
+    return crypto.timingSafeEqual(t, Buffer.from(c.token)) ? c : null;
+  }
+
   pump() {
     if (this.current || !this.queue.length) return;
     const job = this.queue.shift();
     this.current = job;
     // The lock file tells other sessions in this working copy that a job can change files now.
-    try { fs.writeFileSync(this.lock, JSON.stringify({ job: job.id, kind: job.kind, write: job.write, pid: process.pid, at: new Date().toISOString() }) + '\n'); } catch { /* the lock is a courtesy */ }
+    // A second server in this working copy (a check on another port) must not replace or remove the lock of the first one.
+    if (!this.foreign()) try { fs.writeFileSync(this.lock, JSON.stringify({ job: job.id, kind: job.kind, write: job.write, pid: process.pid, at: new Date().toISOString() }) + '\n'); } catch { /* the lock is a courtesy */ }
     this.exec(job, true).then(result => {
       this.current = null;
-      try { fs.rmSync(this.lock, { force: true }); } catch { /* gone */ }
+      if (!this.foreign()) try { fs.rmSync(this.lock, { force: true }); } catch { /* gone */ }
       this.db.prepare('UPDATE jobs SET state = ?, output = ?, error = ?, ended_at = ? WHERE id = ?').run(result.state, result.text.slice(0, 200000), result.error || null, Date.now(), job.id);
       const meta = { job: job.id, kind: job.kind, state: result.state, tools: result.tools.slice(-40), cost: result.cost };
       if (result.text) this.post(job.userId, 'agent', result.text, meta, 'claude');
@@ -101,7 +118,8 @@ export class Chat {
     return new Promise(done => {
       const out = { state: 'failed', text: '', error: '', tools: [], cost: null };
       let child;
-      try { child = spawn(imp.cmd, args, { cwd: ROOT, stdio: ['pipe', 'pipe', 'pipe'], env: process.env }); }
+      job.token = crypto.randomBytes(24).toString('hex'); job.asks = 0;
+      try { child = spawn(imp.cmd, args, { cwd: ROOT, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, A3D_JOB_TOKEN: job.token, A3D_URL: this.url() } }); }
       catch (e) { out.error = e.message; return done(out); }
       job.child = child;
       let buf = '', err = '', sawInit = false, live = '';

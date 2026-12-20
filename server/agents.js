@@ -63,6 +63,8 @@ export class Agents {
         const wrap = { 'claude-json': ['result', j => j.is_error], 'agy-json': ['response', j => j.status !== 'SUCCESS'] }[a.output];
         if (wrap) {
           const j = extractJson(text);
+          // agy in plan mode refuses each tool. An answer with a refused tool and no text needs a prompt that asks for text only.
+          if (j && j[wrap[0]] === '' && Array.isArray(j.denied_actions) && j.denied_actions.length) return finish({ ok: false, text: '', error: `The agent tried to use a tool (${j.denied_actions.map(d => d.display_name || d.action).join(', ')}) and gave no text. Ask for text only.` });
           if (j && typeof j[wrap[0]] === 'string') { if (wrap[1](j)) return finish({ ok: false, text: '', error: String(j[wrap[0]] || j.error || `The agent reported the status ${j.status}.`).slice(0, 500) }); text = j[wrap[0]].trim(); }
         }
         if (code !== 0 && !text) return finish({ ok: false, text: '', error: (err.trim() || `The command ended with code ${code}.`).slice(-500) });
