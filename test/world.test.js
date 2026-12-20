@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3478,4 +3478,79 @@ test('world 42: the two torches of the first room die after the low tone at a do
   const tw = tour(W);
   assert.deepEqual(tw.torches, { since: null, dead: [] });
   assert.equal(same(tw), same(tour(O)));
+});
+
+test('world 43: the draught has a value and a direction near each opening of the Survey Gallery, before it blows the lantern out', async () => {
+  const W = await import('../worlds/43/core.js'), O = await import('../worlds/42/core.js');
+  const D = W.MAP.draught, gallery = W.MAP.floors.find(f => f.id === 'gallery');
+  assert.deepEqual([D.reach, D.lean, D.flicker, D.flutter], [4, 35, 0.18, { band: 500, pulse: 9, level: 0.3 }]);
+  // The three openings are lines on the edge of the gallery floor: the west passage, the south doorway and the east archway. Each is 1.2 m wide.
+  assert.deepEqual(D.openings.map(o => o.id), ['west', 'south', 'east']);
+  for (const o of D.openings) {
+    assert.equal(+Math.hypot(o.x1 - o.x0, o.z1 - o.z0).toFixed(2), 1.2);
+    assert.ok(o.x0 === gallery.x0 || o.x0 === gallery.x1 || o.z0 === gallery.z1, `${o.id} is on the edge of the gallery`);
+    for (const id of o.floors) assert.ok(W.MAP.floors.some(f => f.id === id), id);
+  }
+  assert.equal(D.openings[0].gate, 'door-draught');
+  // The rest of the map is that of world 42, and the old numbers of the draught stay.
+  for (const n of ['floors', 'solids', 'texts', 'props', 'plates', 'zones', 'shafts', 'lights', 'objects', 'tallies', 'puzzle', 'actors', 'pits', 'footsteps', 'dying', 'gates']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  assert.deepEqual({ ...D, reach: undefined, lean: undefined, flicker: undefined, flutter: undefined, openings: undefined }, { ...O.MAP.draught, reach: undefined, lean: undefined, flicker: undefined, flutter: undefined, openings: undefined });
+  const at = (S, x, z) => { Object.assign(S, { x, z }); const r = W.draughtOf(S); return [+r.d.toFixed(4), +r.x.toFixed(3) || 0, +r.z.toFixed(3) || 0, r.from]; };
+  // With the door of the Draught Room closed, the room and its passage have no draught.
+  const S = atGalleryDoor(W, 'hand');
+  const shut = { ...S, gates: { ...S.gates, 'door-draught': null } };
+  assert.deepEqual(at(shut, 10.4, -9.8), [0, 0, 0, null]);
+  // From the moment that the door starts to slide, the draught counts: also before the door is fully open.
+  const slides = { ...S, gates: { ...S.gates, 'door-draught': 0.05 } };
+  assert.deepEqual(at(slides, 10.4, -9.8), [0.45, -1, 0, 'west']);
+  // In the Draught Room, the lean starts 4 m from the gallery floor: 2.5 m west of the east face of the door. The wind goes west, to the shelf.
+  assert.deepEqual(at(S, 8.5, -9.8), [0, 0, 0, null]);
+  assert.deepEqual(at(S, 8.6, -9.8), [0, 0, 0, null]);
+  assert.deepEqual(at(S, 9.6, -9.8), [0.25, -1, 0, 'west']);
+  assert.deepEqual(at(S, 10.6, -9.8), [0.5, -1, 0, 'west']);
+  // In the east passage it is strongest, and on the gallery floor it is 1.
+  assert.deepEqual(at(S, 12, -9.8), [0.85, -1, 0, 'west']);
+  assert.deepEqual(at(S, 12.5, -9.8), [0.975, -1, 0, 'west']);
+  assert.equal(at(S, 13.5, -9.8)[0], 1);
+  assert.equal(at(S, 16, -7)[0], 1);
+  // At the side of the doorway, the nearest point of the opening counts, and the direction is away from it.
+  const side = at(S, 9.6, -8);
+  assert.equal(side[0], +(1 - Math.hypot(3, 1.2) / 4).toFixed(4));
+  assert.ok(side[1] < -0.9 && side[2] > 0.3);
+  // In the service passage, the last 4 m before the gallery doorway: the wind goes south.
+  assert.deepEqual(at(S, 13.8, -1.8), [0, 0, 0, null]);
+  assert.deepEqual(at(S, 13.8, -3.8), [0.5, 0, 1, 'south']);
+  assert.deepEqual(at(S, 13.8, -5), [0.8, 0, 1, 'south']);
+  assert.deepEqual(at(S, 8, 1.5), [0, 0, 0, null]);
+  // On the stair and in the camp: the wind goes east, away from the gallery. In the camp it starts 1.3 m east of the last step.
+  assert.deepEqual(at(S, 18.6, -9.8), [0.75, 1, 0, 'east']);
+  assert.deepEqual(at(S, 19.85, -9.8), [0.4375, 1, 0, 'east']);
+  assert.deepEqual(at(S, 21.2, -9.8), [0.1, 1, 0, 'east']);
+  assert.deepEqual(at(S, 21.6, -9.8), [0, 0, 0, null]);
+  assert.equal(+(21.6 - W.MAP.floors.find(f => f.id === 'stair-5').x0).toFixed(2), 1.3);
+  // No draught in the first room, the chamber, the dark passage, the way to the Shaft Head and the Shaft Head.
+  for (const [x, z] of [[0, 2], [3, 1.5], [0, -10], [0, -5], [27.3, -13], [27.3, -17], [23.5, -9.8]]) assert.deepEqual(at(S, x, z), [0, 0, 0, null], `${x}, ${z}`);
+  // An opening counts only from its own way: in the camp, the west opening and the south opening do not count, also when they are near on the plan.
+  assert.equal(at(S, 13.8, -5.9)[0], 1);
+  assert.deepEqual(at(shut, 12, -9.8), [0, 0, 0, null], 'the passage behind the closed door has no draught');
+  // The function changes no value, and it has no new state: the same inputs give the same state and the same events as in world 42.
+  const before = JSON.stringify(S);
+  W.draughtOf(S);
+  assert.equal(JSON.stringify(S), before);
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand'), got = [];
+    for (let i = 0; i < 900; i++) got.push(...C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT));
+    return [same(T), JSON.stringify(got)];
+  };
+  assert.deepEqual(tour(W), tour(O));
+  // The draught still blows the lantern out only on the gallery floor, at once.
+  const B = atGalleryDoor(W, 'hand');
+  Object.assign(B, { x: 12.3, z: -9.8 });
+  B.yaw = -Math.PI / 2;
+  assert.equal(B.lamp.lit, true);
+  let out = [];
+  for (let i = 0; i < 2 && B.x <= gallery.x0; i++) out = W.step(B, { f: 1 }, DT);
+  for (let i = 0; i < 10 && !out.some(e => e.t === 'blow-out'); i++) { assert.equal(B.lamp.lit, !(B.x >= gallery.x0)); out = W.step(B, { f: 1 }, DT); }
+  assert.ok(out.some(e => e.t === 'blow-out') && B.x >= gallery.x0 && B.lamp.lit === false);
 });

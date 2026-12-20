@@ -12,6 +12,7 @@ sources:
   - { id: notes21, resource: amendment-3d/worlds/21/notes.json }
   - { id: notes33, resource: amendment-3d/worlds/33/notes.json }
   - { id: notes35, resource: amendment-3d/worlds/35/notes.json }
+  - { id: notes43, resource: amendment-3d/worlds/43/notes.json }
 canon_since: world 16
 ---
 
@@ -27,6 +28,8 @@ canon_since: world 16
 ## The draught and the lantern
 
 - The draught blows a carried lantern out at the threshold of the gallery, with a sharp hiss.[^core16]
+- Since world 43, the draught shows before it hits. Within 4 m of an opening of the gallery, the flame of the lit lantern in the hand leans away from the opening, its shadows shake, and a quiet flutter plays. The nearer the gallery is, the stronger the lean is. The gallery has three openings: the passage from the Draught Room (from the moment that its door starts to slide), the south doorway to the service passage, and the east archway to the stair.[^notes43]
+- In the Draught Room, the flame points back west, to the shelf. In the service passage it leans south. On the stair and at the west end of the camp it leans east. A lantern on the shelf does not lean.[^notes43]
 - The lantern lights again at a wall torch of [the stone room](/lore/the-stone-room.md), within 1.5 m.[^core16]
 - A lantern that stands on the shelf of the Draught Room stays lit.[^notes16]
 - Thus no lit lantern is in the gallery at any time. The light there is coal.
@@ -114,6 +117,7 @@ canon_since: world 16
 # A change must not contradict
 
 - The words of the survey sheet are final.
+- The draught comes out of the gallery through each of its three openings, and it gets weaker with the distance: 0 at 4 m. A change that adds an opening to the gallery must give it a draught too.
 - No lit lantern can be in the gallery. A change that puts a light there must say why the draught does not blow it out.
 - The plug does not open. Its bore is 0.06 m wide. The glass shows the place below only after the lantern is there, and it shows one plinth with a sleeper and seven strokes. The sleeper does not move, and its eye does not open: a change that wakes it is a large step of the story.
 - The glass shows two plinths, with six and seven strokes, her lamp, her empty bedroll and her chalk eye with two strokes. It does not show Orla Venn. A change that shows her is a large step of the story: it must say so.
@@ -122,6 +126,7 @@ canon_since: world 16
 - The stair behind the east archway agrees with her map: five steps that go down. A change must keep that.
 - The chalk map has no words. Only the lit lantern shows it. Its dashes go one way.
 
+[^notes43]: `worlds/43/notes.json`, features W171 to W175 and defaults D283 to D288. The source is Improvement 22 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes16]: `worlds/16/notes.json`, features W45 to W53 and defaults D86 to D93.
 [^notes33]: `worlds/33/notes.json`, features W131 to W136 and defaults D221 to D228.
 [^notes35]: `worlds/35/notes.json`, features W139 to W143 and defaults D234 to D240.

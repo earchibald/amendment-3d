@@ -115,6 +115,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | Footsteps that tell the kind of the place with an echo: open, tight, dry, the shaft, wood. | The player walks backward for much of a run and cannot see the way. The step is a band that the ear reads: it says "a narrow way", and not which one. | 41 |
 | The steps from below with the tap of a person. | The ear knows a step of a person from a step of stone, with no word. | 41 |
 | The two torches die when the Listener hunts again, and the last crossing is in the dark. | The last crossing was the easiest one: a bright room and 4 m. The change removes light and adds no thing. The eye lamp, the steps with a direction and the footsteps are then the tools that the player must read. | 42 |
+| The flame leans and flutters in the draught, before the gallery blows it out. | The flame died at once, with no sign before. Now the danger shows before it hits: a signal with a direction and a strength. In the Draught Room, the flame points back to the shelf. | 43 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -186,6 +187,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A reverb for each room. | The text asks for one echo, a copy of the tap. It is simple to make and clear to read. | Not built (41) |
 | A first room that is "the dark" of the rules after the torches die. | The text says that it is not. It is a dark place for the view only: dim and cool. | Not built (42) |
 | A reason in the world for the death of the torches. | The text says that the world does not say why. The lore has two readings, not canon. | Not built (42) |
+| A lantern that the draught blows out by degrees, before the gallery floor. | The text says that no rule changes. The lean is the warning, and the gallery floor is the line. | Not built (43) |
+| A lean of the lantern on the shelf, and a lean in the Shaft Head. | The text gives the lean to the lantern in the hand only. The Shaft Head keeps its flicker of 20 %. | Not built (43) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

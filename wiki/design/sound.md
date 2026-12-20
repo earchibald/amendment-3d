@@ -49,6 +49,7 @@ sources:
 | Fall | The adventurer falls into a pit | Noise of 0.32 s at 190 Hz | world 12 |
 | Wind in leaves | The first time near the daylight | High noise of 2 s that rustles, very quiet | world 15 |
 | Hum | In the Survey Gallery | Low noise in a loop, below 150 Hz, without end | world 16 |
+| Flutter | The lit lantern in the hand is in the draught, within 4 m of an opening of the gallery | White noise in a loop through a band filter at 500 Hz, with 9 pulses each second. The mean level is the draught value times 0.084: 30 % of the hiss. No direction. It stops with the draught, the flame or the hand | world 43 |
 | Hiss | The draught blows the lantern out | High noise of 0.4 s, above 3200 Hz | world 16 |
 | Hiss, soft | A torch of the first room dies, two times, 0.7 s apart | The hiss of the lantern at 50 % of its level (0.14), with no direction | world 42 |
 | Whoosh | A torch lights the lantern | Soft noise of 0.7 s that grows and goes | world 16 |
@@ -107,7 +108,7 @@ Only the stone step of the Listener has a direction (world 38). Each other sound
 # The character
 
 - The rooms are quiet. A sound is an answer to an action or a sign of danger.
-- A danger has a sound before it hits: the wake tone comes 2 seconds after the take, and each step of the Listener has a sound.
+- A danger has a sound before it hits: the wake tone comes 2 seconds after the take, and each step of the Listener has a sound. Since world 43, the draught has the flutter of the flame before it blows the lantern out.
 - A refused action has an answer too: the dull sound, the clack, the lower tick of the wall (world 39).
 - An action that takes time has a sound while it goes on: the rasp of the lid in the 1.5 seconds of a look (world 39).
 - Sounds in a row can rise: the three stone tones go up, so the player hears progress.
