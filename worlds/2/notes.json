@@ -1,0 +1,38 @@
+{
+  "world": 2,
+  "version": "0.2.0",
+  "title": "The journal of Orla Venn",
+  "summary": "You are the apprentice of the mapmaker Orla Venn. She went into this stone room one month ago to map it, and she did not come out. Her field journal lies open on a lectern in the middle of the room. The entrance that you came through is behind you.",
+  "features": [
+    { "id": "W1", "html": "The world is one stone room. It is 8 m wide, 6 m long and 3 m high." },
+    { "id": "W2", "html": "The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight." },
+    { "id": "W3", "html": "A run starts just inside the doorway. You look into the room, and the entrance is behind you." },
+    { "id": "W4", "html": "When you go out through the entrance, the run ends. No player wins, and no player loses." },
+    { "id": "W5", "html": "Two torches on the east wall and the west wall light the room." },
+    { "id": "W6", "html": "After each run, you can propose one addition or one change to the world." },
+    { "id": "W7", "html": "A stone lectern stands in the middle of the room. It is 1.1 m high. An open book lies on it, and a small warm light glows over the book." },
+    { "id": "W8", "html": "When you come within 2 m of the lectern, a soft paper sound plays and the text \"E: Read\" shows." },
+    { "id": "W9", "html": "<kbd>E</kbd> opens a parchment panel in the middle of the screen. <kbd>E</kbd> again closes the panel, and a movement closes it." },
+    { "id": "W10", "html": "The panel shows the last page of the field journal of Orla Venn. The page says that the room was not empty when she arrived, and that the north wall was a door. The page ends in the middle of a sentence." },
+    { "id": "W11", "html": "At the start of each run, one line of text shows: \"Find out what happened to Orla Venn.\"" }
+  ],
+  "defaults": [
+    { "id": "D1", "html": "The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m." },
+    { "id": "D2", "html": "The adventurer cannot go through a wall or through the lectern. The adventurer slides along them." },
+    { "id": "D3", "html": "The run ends 2.3 m after the doorway, in the passage." },
+    { "id": "D4", "html": "The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern." },
+    { "id": "D5", "html": "The paper sound plays each time that the adventurer comes within 2 m. It does not play when the panel opens." },
+    { "id": "D6", "html": "W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. E does not open the panel while the adventurer moves." },
+    { "id": "D7", "html": "The start line shows for the first 8 seconds of a run, at the top of the view." },
+    { "id": "D8", "html": "The north wall is a usual wall. It is a door in the journal only. No thing other than the adventurer is in the room." },
+    { "id": "D9", "html": "The journal text is a temporary text of 84 words. Claude Code wrote it from the outline, because the job could not run agy. Gemini must write the final text." }
+  ],
+  "note": "The defaults fill gaps in the description of the world. A change can replace them.",
+  "controls": [
+    { "term": "<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>", "html": "Go forward, left, back and right." },
+    { "term": "Mouse", "html": "Click the view, then move the mouse to look around. <kbd>Esc</kbd> gives the mouse pointer back." },
+    { "term": "<kbd>←</kbd> <kbd>→</kbd>", "html": "Turn left and right with the keyboard. <kbd>↑</kbd> and <kbd>↓</kbd> go forward and back." },
+    { "term": "<kbd>Shift</kbd>", "html": "Hold to run." },
+    { "term": "<kbd>E</kbd>", "html": "Use. Near the lectern, <kbd>E</kbd> opens the journal, and <kbd>E</kbd> again closes it." }
+  ]
+}

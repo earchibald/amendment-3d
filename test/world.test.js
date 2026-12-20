@@ -67,3 +67,43 @@ test('world 1: the adventurer leaves through the entrance behind the start', asy
   assert.deepEqual(events, [{ t: 'over', reason: 'exit' }]);
   assert.ok(W.ENDINGS.exit.title);
 });
+
+test('world 2: the adventurer reads the journal on the lectern and then leaves', async () => {
+  const W = await import('../worlds/2/core.js');
+  const book = W.MAP.objects.find(o => o.id === 'journal');
+  const words = [book.title, ...book.text].join(' ').split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 90, `the panel has ${words.length} words`);
+  assert.ok(!/[.!?]$/.test(book.text[book.text.length - 1]), 'the page ends in the middle of a sentence');
+  assert.equal(W.MAP.intro, 'Find out what happened to Orla Venn.');
+  const S = W.create(1);
+  assert.equal(S.near, null);
+  // "Use" does nothing when the lectern is out of range.
+  assert.deepEqual(W.step(S, { use: true }, DT), []);
+  assert.equal(S.reading, null);
+  // The first steps forward put the adventurer within 2 m.
+  let near = [];
+  for (let i = 0; i < 3 && !near.length; i++) near = W.step(S, { f: 1 }, DT);
+  assert.deepEqual(near, [{ t: 'near', id: 'journal' }]);
+  // The lectern stops the adventurer.
+  for (let i = 0; i < 90; i++) W.step(S, { f: 1 }, DT);
+  assert.ok(S.z > 0.5 && S.z < 0.7, `z is ${S.z}`);
+  // "Use" opens the panel, and "use" again closes it. A look change does not close it.
+  assert.deepEqual(W.step(S, { use: true }, DT), [{ t: 'open', id: 'journal' }]);
+  assert.equal(S.reading, 'journal');
+  assert.deepEqual(W.step(S, { dyaw: 0.1 }, DT), []);
+  assert.equal(S.reading, 'journal');
+  assert.deepEqual(W.step(S, { use: true }, DT), [{ t: 'close', id: 'journal' }]);
+  assert.equal(S.reading, null);
+  // A movement closes the panel.
+  W.step(S, { dyaw: -0.1 }, DT);
+  W.step(S, { use: true }, DT);
+  assert.equal(S.reading, 'journal');
+  assert.deepEqual(W.step(S, { f: -1 }, DT), [{ t: 'close', id: 'journal' }]);
+  assert.equal(W.audit(S), '');
+  // The entrance is the same, and the run ends there.
+  let far = false;
+  for (let i = 0; i < 300 && !S.over; i++) for (const e of W.step(S, { f: -1 }, DT)) if (e.t === 'far') far = true;
+  assert.ok(far);
+  assert.equal(S.over, 'exit');
+  assert.equal(S.flags.read, true);
+});
