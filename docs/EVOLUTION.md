@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.14.1**
-- Current world: **14**
+- Current version: **0.15.0**
+- Current world: **15**
 
 ## Version scheme
 
@@ -23,12 +23,12 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 14)
+## The world in force (world 15)
 
 | No. | Feature | Source |
 |-----|---------|--------|
 | W1 | The world is one stone room. It is 8 m wide, 6 m long and 3 m high. | Initial specification |
-| W2 | The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight. | Initial specification |
+| W2 | The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight. The passage is 1.2 m wide and 3 m high. A stone door frame closes its south end, 3 m from the doorway. The opening of the frame is 0.8 m wide and 2.2 m high. A plane of warm white-gold light fills it: the daylight. It is brighter in the middle and softer at the edges. The adventurer cannot go through it. | Initial specification, change 15 |
 | W3 | A run starts just inside the doorway. The adventurer looks into the room, and the entrance is behind. | Initial specification |
 | W4 | When the adventurer goes out through the entrance and presses F, the run ends. No player wins, and no player loses. | Initial specification, issue 1 |
 | W5 | Two torches light the room. One is in the middle of the east wall, and one is in the middle of the west wall. | Initial build, change 4 |
@@ -56,7 +56,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 14 has one undefined area: the way behind the door of the Draught Room. | Issue 1, change 12 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 15 has one undefined area: the way behind the door of the Draught Room. | Issue 1, change 12 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
@@ -75,13 +75,13 @@ A change can replace each part of the world, but not these three points. They ar
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 14)
+## Defaults (world 15)
 
 | No. | Default |
 |-----|---------|
 | D1 | The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m. |
 | D2 | The adventurer cannot go through a wall, the lectern or the Listener. The adventurer slides along them. |
-| D3 | The exit starts 2.3 m after the doorway, in the passage. It is 0.9 m long, and the adventurer can stand in the first 0.6 m of it. |
+| D3 | The exit starts 2.3 m after the doorway, in the passage. It is 0.7 m long and goes to the plane of daylight. The body of the adventurer can be at each place of it, up to the plane. The centre of the adventurer stops 0.3 m before the plane, because the adventurer has a radius of 0.3 m. |
 | D4 | The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern. |
 | D5 | The paper sound plays each time that the adventurer comes within 2 m of the lectern. It does not play when the panel opens, and it does not play at the torn page. |
 | D6 | W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. F does not open the panel while the adventurer moves. |
@@ -109,7 +109,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 14 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 15 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -157,8 +157,21 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D76 | The dark is a little less dark than in world 12. The rules did not change: the places of the pits, the latch, the texts for F and the 3 m of the dark are the same. |
 | D77 | The drawn lantern is 0.3 m wide and 0.44 m high. "0.3 m above its top" is the distance from the top of the shelf to the foot of the drawn lantern. The lantern on the shelf is 0.24 m high, so it stands below the drawing and does not cover it. |
 | D78 | The change of world 14 comes from a message of the owner in the Chat tab, not from a change in the queue. |
+| D79 | "The doorway of the first room" is the south face of the south wall, as for the start of the exit (D3). The back of the door frame and the plane of daylight are 3 m from it. |
+| D80 | The change text says that the opening of the frame has the size of the doorway of the first room. That doorway is 1.2 m wide and 2.1 m high, and it did not change. The frame has the numbers of the text: jambs of 0.2 m, a lintel of 0.2 m, and an opening of 0.8 m by 2.2 m. |
+| D81 | The lintel is from 2.2 m to 2.4 m. Above it, stone closes the passage up to the roof at 3 m. |
+| D82 | In the middle of the frame, the centre of the adventurer goes to 2.7 m from the doorway, and the body touches the plane at 3 m. At the sides, the jambs stop the adventurer 0.2 m earlier. |
+| D83 | The light of the daylight replaces the light of world 14, which was at the same end of the passage and reached 12 m. The new light reaches 2.5 m, as the text says. Thus the south part of the first room gets no light from the entrance now. From the room, the bright plane shows through the doorway. |
+| D84 | "Within 0.5 m of the daylight plane" is the distance from the centre of the adventurer to the plane. The wind sounds one time in a run. It is a made sound of 2 seconds, and it is quiet. |
+| D85 | No step ends the run. Only F in an exit, and the Listener, end it. A test walks into the plane of daylight and into the end of the undefined area: the run goes on, and the texts stay. |
 
-## Known properties (world 14)
+## Known properties (world 15)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. In world 14, the number was 46: the exit is shorter now, so fewer random walks press F in it.
+- A test checks the entrance of world 15: the numbers of the frame, the light and the exit; a walk of 10 seconds into the daylight with no ending and no step past the plane; the text "F: Leave the dungeon" from the start of the exit to the frame; the wind one time; and F for the ending "exit".
+- The same test walks into the end of the undefined area behind the door of the Draught Room. The run goes on, the text stays, and F ends the run with "unknown".
+- In the worlds 6 to 14, the same was true: no step ended a run, and "unknown" came only from F in an undefined area. Before world 15, the end of the entrance passage was a plane of light with no frame at the edge of the map, where the adventurer stopped with no visible cause.
+- The two tests of world 12 for the plate and the Draught Room run for the worlds 12 to 15.
 
 - World 14 changes one drawing. A test checks that the drawing is a lantern only, 0.3 m wide, with its foot 0.3 m above the shelf, and that each other part of the map is the same as in world 13.
 - The same inputs give the same run in world 13 and world 14. The two tests of world 12 run for the worlds 12, 13 and 14.
@@ -220,6 +233,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 11 | 17 | earchibald | add Q and E controls to turn 90 degrees CCW and CW respectively. | 10 |
 | 12 | 18 | earchibald | Add a stone pressure plate in the first room and the Draught Room east of the Listening Chamber. The plate is 1.2 m square, in the south-west part of the first room. The adventurer is too light to lock it. The Listener locks it, and then the Listener stands still for the rest of the run, with an amber eye. A slab in the east wall of the chamber rises, and an east passage of 1.5 m goes to the Draught Room (6 m by 5 m). The room has a stone door with iron bands and an undefined exit behind it, chalk words above the door, three pedestals, two pits with wooden steps, chalk marks on the floor that the lantern shows, and a shelf for the lantern. In the dark, veins of coal show on the south pedestal, which is the latch of the door. Antigravity suggested the text, and the player selected it. This row is a short form of the text. | 12 |
 | 14 | 20 | earchibald | Clean up the experience of the Draught Room. It is still a bit too much bouncing around in the dark to be entertaining. There needs to be some way beyond muscle memory and luck to get a glimpse of the pits. The player pressed the pillar by luck, after the option to press showed: there was not enough guidance. | 13 |
+| 15 | 22 | earchibald | Close the entrance with a daylight door, so that the end of a run is a place and not the end of the world. A stone door frame closes the south end of the entrance passage, 3 m from the doorway, with jambs of 0.2 m, a lintel of 0.2 m and an opening of 0.8 m by 2.2 m. A solid plane of warm white-gold light fills it and stops the adventurer. A soft light at 2.6 m, 2 m high, reaches 2.5 m. The exit starts at 2.3 m and is 0.7 m long, and "F: Leave the dungeon" shows in all of it. No step ends the run. The first time within 0.5 m of the plane, wind in leaves sounds for 2 seconds. This row is a short form of the text. | 15 |
 
 ## Technical changes
 
@@ -269,3 +283,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.13.0 | 13 | 1.5.1 | 2026-12-19 | Change 14: in the dark of the Draught Room, coal glows on the rims of the pits, and the latch glows more. A chalk drawing above the shelf shows where the lantern goes. |
 | 0.14.0 | 14 | 1.5.1 | 2026-12-19 | Owner request: the chalk drawing above the shelf has no arrow. It is a small lantern, 0.3 m wide, directly above the shelf. |
 | 0.14.1 | 14 | 1.5.2 | 2026-12-19 | T12: the server runs the gate and activates a new world after a chat job, as after a job of the queue. |
+| 0.15.0 | 15 | 1.5.2 | 2026-12-19 | Change 15: a stone door frame with a plane of daylight closes the entrance passage. The exit goes to the frame. Wind in leaves sounds one time near the light. |

@@ -10,6 +10,7 @@ sources:
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
   - { id: notes6, resource: amendment-3d/worlds/6/notes.json }
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
+  - { id: notes15, resource: amendment-3d/worlds/15/notes.json }
 canon_since: world 1
 ---
 
@@ -19,6 +20,9 @@ canon_since: world 1
 |---|---|
 | The room is of stone, 8 m wide, 6 m long and 3 m high.[^notes5] | world 1 |
 | The entrance is a doorway in the south wall. A passage of 3 m goes from it to the daylight.[^notes5] | world 1 |
+| A stone door frame closes the south end of the entrance passage, 3 m from the doorway. A plane of warm white-gold light fills the frame: the daylight. The adventurer cannot go through it. The run ends there only with the key for "use".[^notes15] | world 15 |
+| The daylight lights the last part of the passage. From the room, the bright frame shows through the doorway.[^notes15] | world 15 |
+| The first time in a run that the adventurer is within 0.5 m of the daylight, a quiet sound of wind in leaves plays one time.[^notes15] | world 15 |
 | A run starts just inside the doorway. The adventurer looks north, into the room.[^notes5] | world 1 |
 | Two torches light the room. One is in the middle of the east wall, and one is in the middle of the west wall, at 2.3 m.[^notes5] | world 1, moved in world 4 |
 | A stone lectern, 1.1 m high, stands in the middle. An open book lies on it, below a small warm light.[^notes5] | world 2 |
@@ -41,7 +45,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 
 - Who built the room and carved the eyes, and for what?
 - Who put the torches there, and who keeps them alight?
-- What is outside the entrance, other than daylight?
+- What is outside the entrance, other than daylight? Since world 15, the adventurer hears wind in leaves there: trees are near.
 - Who made the plate, and why does it hold the Listener? The same closed eye is on the plate, on the walls and on the Listener.
 
 # Answered questions
@@ -54,6 +58,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 # A change must not contradict
 
 - The entrance stays in the world, and the adventurer can always get to it. This is a fixed point of the game.
+- The end of a run at the entrance is a place: the door frame with the daylight. The light has no sky and no other detail. A change must not show the outside through it without a request.
 - Each exit asks for a confirmation. A way into a place that no change has built is an exit for now (world 6).
 - North is the wall opposite the entrance. The compass, the journal and the eyes use the same directions.
 - The dark passage is darker than the room and has no light of its own. A change that puts a light there must say where the light comes from.
@@ -61,6 +66,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - The adventurer cannot lock the plate. Only the Listener is heavy enough.
 
 [^notes12]: `worlds/12/notes.json`, features W33 to W36 and defaults D58 to D60.
+[^notes15]: `worlds/15/notes.json`, feature W2 and defaults D3 and D79 to D85.
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.
 [^core5]: `worlds/5/core.js`, `MAP`.
 [^notes6]: `worlds/6/notes.json`, features W29 and W30.

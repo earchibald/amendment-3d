@@ -790,8 +790,8 @@ test('world 11: F is "use", and E is a quarter turn to the right at each place',
   assert.equal(W.audit(S), '');
 });
 
-// The worlds 13 and 14 have the same rules as world 12, so the two tests of world 12 run for the three worlds.
-for (const n of [12, 13, 14]) test(`world ${n}: the plate locks the Listener, and the Draught Room opens to the dark`, async () => {
+// The worlds 13, 14 and 15 have the same rules as world 12 for the plate and the Draught Room, so the two tests of world 12 run for the four worlds.
+for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener, and the Draught Room opens to the dark`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, stare, go, take, toLantern } = w5(W);
   const R = W.PLAYER.radius, L = W.MAP.actors[0], plate = W.MAP.plates[0];
@@ -896,7 +896,7 @@ for (const n of [12, 13, 14]) test(`world ${n}: the plate locks the Listener, an
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -999,4 +999,69 @@ test('world 14: the drawing above the shelf is a small lantern with no arrow, an
   // The same inputs give the same run in the two worlds.
   const play = C => { const S = C.create(42); for (let i = 0; i < 400; i++) C.step(S, { f: Math.sin(i / 9), s: Math.cos(i / 7), turn: Math.sin(i / 30), use: i % 40 === 0, quarter: i % 55 === 0 ? 1 : 0 }, DT); return JSON.stringify({ ...S, world: 0 }); };
   assert.equal(play(W), play(O));
+});
+
+test('world 15: a door frame with daylight closes the entrance passage, and only F in the exit ends the run there', async () => {
+  const W = await import('../worlds/15/core.js');
+  const { run, face, go, take } = w5(W);
+  const R = W.PLAYER.radius, door = 3.3, solid = id => W.MAP.solids.find(s => s.id === id);
+  // The frame: its back is 3 m from the doorway. Each jamb is 0.2 m wide and 0.2 m deep, and the lintel is 0.2 m high.
+  const west = solid('frame-west'), east = solid('frame-east'), lintel = solid('frame-lintel'), plane = solid('daylight');
+  for (const j of [west, east]) assert.deepEqual([+(j.x1 - j.x0).toFixed(3), +(j.z1 - j.z0).toFixed(3), +(j.z1 - door).toFixed(3)], [0.2, 0.2, 3]);
+  assert.deepEqual([+(east.x0 - west.x1).toFixed(3), lintel.y0, +(lintel.y1 - lintel.y0).toFixed(3)], [0.8, 2.2, 0.2]);
+  assert.equal(+(plane.z0 - door).toFixed(3), 3);
+  assert.deepEqual(plane.opening, { x0: -0.4, x1: 0.4, y0: 0, y1: 2.2 });
+  // The light of the daylight: 2.6 m from the doorway, in the middle, 2 m high, with a reach of 2.5 m.
+  const light = W.MAP.lights.find(l => l.id === 'daylight');
+  assert.deepEqual([light.x, light.y, +(light.z - door).toFixed(3), light.reach], [0, 2, 2.6, 2.5]);
+  // The exit starts 2.3 m from the doorway and is 0.7 m long. The entrance passage has no undefined area.
+  const exit = W.MAP.zones.find(q => q.id === 'exit');
+  assert.deepEqual([+(exit.z0 - door).toFixed(3), +(exit.z1 - exit.z0).toFixed(3), exit.prompt], [2.3, 0.7, 'F: Leave the dungeon']);
+  assert.deepEqual(W.MAP.zones.filter(q => q.undefined).map(q => q.id), ['dark-east']);
+  // The adventurer walks south into the light for 10 seconds. No step ends the run, and no step goes past the plane.
+  const S = W.create(3);
+  face(S, 180);
+  let wind = 0, far = 0;
+  for (let i = 0; i < 300; i++) {
+    run(S, { f: 1 });
+    assert.equal(S.over, null);
+    assert.ok(S.z + R <= plane.z0 + 1e-9, `z is ${S.z}`);
+    // The text shows from the start of the exit up to the frame.
+    assert.equal(S.leaving, S.z >= exit.z0 ? 'exit' : null);
+    far = Math.max(far, S.z);
+  }
+  assert.ok(Math.abs(far + R - plane.z0) < 0.05, 'in the middle of the frame, the body of the adventurer gets to the plane');
+  // The wind sounds one time, when the centre of the adventurer is within 0.5 m of the plane.
+  const winds = take('wind', 'over');
+  assert.deepEqual(winds, [{ t: 'wind', id: 'daylight', seconds: 2 }]);
+  go(S, 0, 4.5); face(S, 180); run(S, { f: 1 }, 90);
+  assert.deepEqual(take('wind', 'over'), [], 'the wind does not sound a second time');
+  // At the side of the passage, a jamb stops the adventurer 0.2 m earlier. The text still shows.
+  go(S, 0, 5); go(S, 0.3, 5); face(S, 180); run(S, { f: 1 }, 90);
+  assert.ok(S.z > 5.7 && S.z < 5.9 && S.z < far - 0.1, `at the jamb, z is ${S.z}`);
+  assert.equal(S.leaving, 'exit');
+  // A quarter turn and a wait do not end the run. F ends it with "exit".
+  run(S, { quarter: 1 }); run(S, {}, 60);
+  assert.equal(S.over, null);
+  run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.deepEqual(take('over'), [{ t: 'over', reason: 'exit' }]);
+  // A new run has no wind yet: before the first step near the plane, the flag is not set.
+  assert.equal(W.create(4).flags.wind, undefined);
+  // The undefined area behind the door of the Draught Room. The adventurer walks into its end for 5 seconds:
+  // the run goes on, and the text stays. F ends the run with "unknown".
+  const D = W.create(5);
+  Object.assign(D, { x: 10.2, z: -9.8 });
+  D.carried = ['lantern']; D.flags.took = true;
+  Object.assign(D.listener, { since: 2, awake: true, lit: 0.25, locked: true, x: -2, z: 0.8 });
+  D.plate.locked = true; D.gates['slab-east'] = 3.5; D.gates['door-draught'] = 2;
+  assert.equal(W.audit(D), '');
+  const dark = W.MAP.zones.find(q => q.id === 'dark-east');
+  face(D, 90);
+  for (let i = 0; i < 150; i++) { run(D, { f: 1 }); assert.equal(D.over, null); if (D.x >= dark.x0) assert.equal(D.leaving, 'dark-east'); }
+  assert.ok(D.x > 11.9 && D.x + R <= W.MAP.bounds.x1 + 1e-9);
+  assert.equal(W.zonePrompt(dark), 'F: Go into the dark');
+  run(D, { use: true });
+  assert.equal(D.over, 'unknown');
+  assert.equal(W.ENDINGS.unknown.title, 'You went into the dark.');
 });

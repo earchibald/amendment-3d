@@ -32,7 +32,7 @@ sources:
 - Q is a quarter turn to the left, and E is a quarter turn to the right, at each place. A quarter turn is 90 degrees in 0.2 seconds.
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 
-# Building blocks that exist (world 14)
+# Building blocks that exist (world 15)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -56,8 +56,9 @@ sources:
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |
 | Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core5] |
 | Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "F: Leave the dungeon"), and F ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
-| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "F: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 14 has one, behind the door of the Draught Room.[^core6] |
-| Light | `lights` | A torch, daylight or a glow.[^core5] |
+| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "F: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 15 has one, behind the door of the Draught Room.[^core6] |
+| Light | `lights` | A torch, daylight or a glow. Since world 15, the daylight is a soft light with a reach, and it names a solid as its plane. The first time that the adventurer is near that plane, the event `wind` comes one time.[^core5] |
+| Plane of light | `solids`, with the kind `daylight` | A solid that the view draws as a flat plane of warm light in an opening, with no box. It stops the adventurer as a wall does. It is the end of the entrance passage (world 15). |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |
 | Ending | `ENDINGS` | A title and a text for each way that a run can end. A new ending is permitted. The endings are `exit`, `unknown` (an undefined area) and `caught`.[^guide] |

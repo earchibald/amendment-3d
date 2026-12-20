@@ -54,6 +54,7 @@ sources:
 | 12 | 0.12.0 | The plate and the Draught Room | A plate that locks the Listener, a second slab, and the third room: pits, a shelf for the lantern, the dark, a latch, and a door to an undefined area. |
 | 13 | 0.13.0 | Coal on the pits | More guidance in the Draught Room: coal on the rims of the pits and a stronger glow on the latch in the dark, and a chalk drawing above the shelf. The rules are the same. |
 | 14 | 0.14.0 | A quieter hint | The chalk drawing above the shelf is only a small lantern, with no arrow. A writing on a wall can have its own height. |
+| 15 | 0.15.0 | The daylight door | A door frame with a solid plane of daylight closes the entrance passage. The exit goes to the frame. A sound plays one time near the light. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

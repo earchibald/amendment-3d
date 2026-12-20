@@ -14,7 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 - Fixed point 1: first person, with W, A, S and D. Q turns 90 degrees to the left, and E turns 90 degrees to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 14): a stone room with a journal, a torn page, three stone eyes that open a slab, and a pressure plate; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; the Draught Room with two pits, a shelf, three pedestals and a door to an undefined area; a compass on the screen. Three endings exist: the entrance, the Listener reaches the adventurer, and the adventurer goes into the dark.
+- The world now (world 15): an entrance passage that ends at a door frame with daylight; a stone room with a journal, a torn page, three stone eyes that open a slab, and a pressure plate; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; the Draught Room with two pits, a shelf, three pedestals and a door to an undefined area; a compass on the screen. Three endings exist: the entrance, the Listener reaches the adventurer, and the adventurer goes into the dark.
 
 # The canon in six lines
 
