@@ -135,6 +135,8 @@ The function is `chalkSigns`. A sign is a drawing with no words.
 
 The tally in the shaft (`shaftCuts`, world 27) is the second carving of the builders that the code draws on a wall. It is on the north face of the shaft, below the floor of the Shaft Head, on a canvas of 640 by 2400 points (400 points for each metre). Each cut is a dark line of 4 points with a light line of 1.6 points at its right side. Each stroke is exactly straight: the code uses no random number for it. A group is four strokes with a fifth across them, from the lower left to the upper right. The rows and the groups come from `cutRows` in `core.js`. The material has no light of its own, so the tally shows only in the light of a lamp: this is new for a carving. The closed eyes show in the weak light of a dark place, and this tally does not.
 
+The mark on the back of the Listener (`backMark`, world 30) is the same tally at a smaller size: twelve strokes of 0.05 m in one row, on a canvas of 600 by 200 points (2000 points for each metre). Each cut is a dark line of 9 points with a light line of 3.4 points at its right side. It is on a plane of 0.3 m by 0.1 m, 0.005 m outside the back of the body, and it turns with the figure. It has no light of its own, as the tally of the shaft. It is the first carving on a thing that moves.
+
 Rules for a new carving:
 
 1. A carving is a dark cut with a light edge. It has no colour and no glow.

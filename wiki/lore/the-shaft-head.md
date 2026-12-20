@@ -139,7 +139,7 @@ canon_since: world 24
 - Who or what answers the rope? Answered in world 25: Orla Venn.
 - What is the "something below" that counts for her? The sheet shows four cut strokes beside an open eye (world 26). Who cut them, and what do they count?
 - What are the twelve eyes of the round room? Answered in world 29: twelve plinths, and eleven Listeners asleep on them. What comes when more of them wake?
-- Is the Listener of the rooms above the twelfth? Why is it above, and who put it there?
+- Is the Listener of the rooms above the twelfth? Since world 30, a tally of twelve strokes is cut into its back: see [the Listening Chamber](/lore/the-listening-chamber.md). Why is it above, and who put it there?
 - What does she map below? Answered in part in world 26: a round room north of the foot of the shaft. Who are "them"?
 - By what light does she draw below? Since world 27 the adventurer can give her the lantern.
 - Who cut the tally in the shaft, what does a stroke count, and does the count go on?

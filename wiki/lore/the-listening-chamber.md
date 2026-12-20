@@ -13,6 +13,7 @@ sources:
   - { id: notes9, resource: amendment-3d/worlds/9/notes.json }
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
   - { id: notes28, resource: amendment-3d/worlds/28/notes.json }
+  - { id: notes30, resource: amendment-3d/worlds/30/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -48,6 +49,8 @@ canon_since: world 5
 - If it is 0.8 m or less from the adventurer while its eye is not in view, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
 - It follows through the dark passage and the stone room. It cannot go into the entrance passage.[^notes5]
 - Since world 12, a stone plate in [the stone room](/lore/the-stone-room.md) can lock it. When its centre comes within 0.5 m of the centre of the plate, the plate sinks and iron bolts hold it. Its eye changes from pale blue to dim amber. It then stands still: it does not walk, and it cannot end the run. It stays solid.[^notes12]
+- While the plate holds it, it does not turn. It looks to the place where the adventurer was at the lock. The adventurer can walk around it.[^notes30]
+- Since world 30, a tally is cut into the back of its body, in the style of the builders: twelve exactly straight strokes in one row, two groups of five and two strokes, 1.2 m above the floor. It has no colour and no glow, and it shows only in the light of a lamp. The adventurer sees it while the plate holds the figure.[^notes30]
 - Since world 28, the plate lets it go in one case. When the adventurer lowers the lantern down the shaft of [the Shaft Head](/lore/the-shaft-head.md), and the lantern is out of view, two far bolts draw back 2 seconds later. The plate comes up, with no bolts, and it does not lock again in that run. The eye of the Listener is pale blue again.[^notes28]
 - From then it hunts again, with two limits. It hunts only while the adventurer is on the floor of the stone room. And it stays in the stone room, 0.4 m from each wall: it does not go through a doorway. In each passage, the adventurer is safe.[^notes28]
 - It turns its eye to the adventurer at each time, also while it stands. The first time that the adventurer comes within 3 m of the service door or of the north doorway from outside, the low tone of the waking plays.[^notes28]
@@ -68,6 +71,7 @@ The server cut the change text of world 5 at 1500 characters, after the words "W
 | The chalk sign | Change 9 of the player asked for a hint in the message (world 8). Claude Code made the drawing: defaults D41 to D44 |
 | The wait of 0.25 seconds, and the line of sight | Change 10 of the player (world 9). Claude Code filled the gaps: defaults D45 to D49 |
 | The plate that locks the Listener, the amber eye, the east slab | Change 12 of the player (world 12), from a suggestion of Antigravity. Claude Code filled the gaps: defaults D58 to D61 |
+| The tally of twelve strokes on the back of the Listener | Improvement 9 of the autonomous improvement (world 30). Claude gave the idea, and the advisors ranked it first. No player wrote it. Claude Code filled the gaps: defaults D205 to D210 |
 | The plate that lets the Listener go after the lowering, the two limits, the low tone at the doorways, the sentence of the end screen | Improvement 7 of the autonomous improvement (world 28). Claude gave the idea, and three advisors ranked it first. No player wrote it. Claude Code filled the gaps: defaults D190 to D197 |
 
 A later change can replace the second part.
@@ -92,7 +96,9 @@ A later change can replace the second part.
 - What does the amber eye mean? Is the Listener asleep, held, or at rest?
 - Why do the bolts let go when the lantern is at the foot of the shaft? Who draws them back?
 - Why does the Listener stay in the stone room after that?
-- The last sheet of Orla Venn (world 29) shows eleven figures as the Listener, asleep on plinths in a round room below, and one empty plinth at the north. Is the Listener of these rooms the twelfth? See [the Shaft Head](/lore/the-shaft-head.md).
+- The last sheet of Orla Venn (world 29) shows eleven figures as the Listener, asleep on plinths in a round room below, and one empty plinth at the north. The Listener of these rooms has the number twelve on its back (world 30). The world does not say in words that it is the twelfth. See [the Shaft Head](/lore/the-shaft-head.md).
+- Who cut the number into its back? The strokes have the form of the tally in the shaft.
+- Do the eleven sleepers have the numbers one to eleven?
 
 # Answered questions
 
@@ -108,10 +114,12 @@ A later change can replace the second part.
 - The words on the wall are final. The chalk sign is a drawing, and it must stay true: its arrow points to the place where the Listener sleeps.
 - The Listener sleeps while the lantern is in its place, and a look stops it. A change can make the look harder, but the look must stay the defence.
 - A locked Listener stays locked until the run ends, with one exception: the lowering of the lantern down the shaft (world 28). Only the plate locks it, and the plate locks it one time in a run.
+- The Listener has the number twelve on its back, in straight cuts. A held Listener does not turn. A change must keep the two, or the player cannot count the strokes.
 - After the plate lets it go, the Listener hunts only in the stone room, and each passage is safe. The look stays the defence. A change must not make the way from the service door to the entrance impossible.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes30]: `worlds/30/notes.json`, features W122 to W125 and defaults D205 to D210.
 [^notes28]: `worlds/28/notes.json`, features W110 to W115 and defaults D190 to D197.
 [^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.
 [^core5]: `worlds/5/core.js`, `MAP.actors`, `MAP.texts`, `MAP.objects` and `ENDINGS`.

@@ -98,6 +98,7 @@ sources:
 | Ring and rope | A ring of 0.12 m in the top of the curb, and a rope of 0.03 m (world 24) |
 | Chalk drawing of the rope | 0.5 m by 0.9 m, with its centre 1.4 m above the floor (world 24) |
 | Tally in the shaft | Strokes of 0.08 m, 0.03 m apart, in groups of five; 7 groups in a row with a pitch of 0.2 m; 32 rows, 0.15 m apart, from 1.2 m to 6 m below the floor (world 27) |
+| Mark on the back of the Listener | Twelve strokes of 0.05 m, 0.015 m apart, in groups with a pitch of 0.1 m: a row of about 0.23 m, with its centre 1.2 m above the floor (world 30) |
 | Rolled sheet | A dark grey cylinder, 0.25 m long and 0.04 m thick, on the south curb. Its east end is 0.2 m west of the ring (world 29) |
 | Brass map tube | 0.3 m long and 0.05 m thick, with a cap at each end, on the south curb. Its west end is 0.2 m east of the ring (world 25) |
 | Tally | 0.95 m wide, strokes of 0.12 m, with its centre 1.3 m above the floor (world 22) |

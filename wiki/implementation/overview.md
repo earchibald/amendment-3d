@@ -73,6 +73,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 27 | 0.27.0 | The lantern goes down the shaft | A lantern that moves on the rope with its light, a tally of cuts on a face of the shaft, a light that stays, a cost (no lamp for the rest of the run), and one more sentence for the exit. The source is Improvement 6 of the autonomous improvement. |
 | 28 | 0.28.0 | The Listener wakes again | A plate that lets the Listener go, a hunt that is limited to one floor, a warning tone near a doorway, and a first sentence for the ending "caught". The source is Improvement 7 of the autonomous improvement. |
 | 29 | 0.29.0 | A sheet by lamp-light | A rope that goes tight after a time, a third thing on the curb, and a second drawing in the panel: the round room with eleven sleeping figures. The source is Improvement 8 of the autonomous improvement. |
+| 30 | 0.30.0 | The number on the back of the Listener | A mark on an actor: a tally of twelve cuts on the back of the Listener. No rule changes: a held Listener did not turn before. The source is Improvement 9 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

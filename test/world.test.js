@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2445,4 +2445,77 @@ test('world 29: ten seconds after the lantern is out of view the rope goes tight
   for (let i = 0; i < secs(9); i++) W.step(B, {}, DT);
   assert.equal(W.audit(B), '');
   assert.deepEqual([B.rope.roll, B.near], ['tight', null]);
+});
+
+test('world 30: the back of the Listener has a tally of twelve strokes, and the held Listener does not turn, so the adventurer can walk around it', async () => {
+  const W = await import('../worlds/30/core.js'), O = await import('../worlds/29/core.js');
+  const helpers = w5(W), { run, face, go, take } = helpers;
+  const actor = W.MAP.actors[0], K = actor.mark, marks = W.markOf(actor);
+  // The mark: twelve strokes in one row, two groups of four with a fifth across them, and then two strokes. No group of two has a stroke across it.
+  assert.deepEqual([K.strokes, K.group, K.high, K.gap, K.pitch, K.y, K.wide, K.tall, K.off], [12, 5, 0.05, 0.015, 0.1, 1.2, 0.3, 0.1, 0.005]);
+  assert.equal(marks.length, 12);
+  assert.equal(marks.map(s => s.cross ? 'x' : 'i').join(''), 'iiiixiiiixii');
+  // The strokes are 0.015 m apart, and the groups are 0.1 m apart from start to start. The row is in the middle of the plane.
+  const ups = marks.filter(s => !s.cross);
+  assert.deepEqual(ups.map((s, n) => n ? +(s.x - ups[n - 1].x).toFixed(4) : 0), [0, 0.015, 0.015, 0.015, 0.055, 0.015, 0.015, 0.015, 0.055, 0.015]);
+  assert.deepEqual([+(ups[4].x - ups[0].x).toFixed(4), +(ups[8].x - ups[4].x).toFixed(4), +(ups[0].x + ups[9].x).toFixed(6)], [0.1, 0.1, 0]);
+  // With the two strokes across, the row is about 0.23 m wide. It is on the plane, and the plane is on the back of the body, below the head.
+  const crosses = marks.filter(s => s.cross), left = Math.min(ups[0].x, ...crosses.map(s => s.x0)), right = Math.max(ups[9].x, ...crosses.map(s => s.x1));
+  assert.ok(right - left > 0.21 && right - left < 0.24, `the row is ${(right - left).toFixed(3)} m wide`);
+  for (const s of crosses) assert.ok(s.x0 < s.x && s.x1 > s.x && s.x1 - s.x0 > 3 * K.gap, 'a stroke across a group is wider than the group');
+  assert.ok(right - left < K.wide && K.high < K.tall && K.wide < actor.body.w && K.y + K.tall / 2 < actor.body.h && K.y > 1);
+  // The rules and the map are those of world 29: the same inputs give the same state, for a walk and for a hunt.
+  for (const k of ['floors', 'solids', 'texts', 'plates', 'zones', 'shafts', 'objects']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  assert.deepEqual({ ...actor, mark: undefined }, { ...O.MAP.actors[0], mark: undefined });
+  const same = S => JSON.stringify({ ...S, world: 0 });
+  const walk = C => {
+    const S = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(S, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return same(S);
+  };
+  assert.equal(walk(W), walk(O));
+  // The hunt and the lock. The adventurer stands south of the plate with the back to the Listener, which comes from the north and turns its eye to the adventurer.
+  const hunted = C => {
+    const S = C.create(43);
+    Object.assign(S, { x: -2, z: 2.5 });
+    S.carried = ['lantern']; S.flags.took = true;
+    Object.assign(S.listener, { since: 2, awake: true, lit: 0.25, x: -2, z: -2 });
+    S.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    S.yaw = Math.PI;
+    assert.equal(C.audit(S), '');
+    const seen = [];
+    for (let i = 0; i < 90 && !S.listener.locked && !S.over; i++) { seen.push(...C.step(S, {}, DT)); if (!S.listener.locked) assert.ok(Math.abs(S.listener.yaw - Math.atan2(S.listener.x - S.x, S.listener.z - S.z)) < 1e-9, 'it turns its eye to the adventurer while it walks'); }
+    return { S, seen };
+  };
+  const { S, seen } = hunted(W);
+  assert.equal(same(S), same(hunted(O).S));
+  assert.ok(seen.some(e => e.t === 'lock'));
+  assert.deepEqual([S.listener.locked, S.plate.locked, S.over], [true, true, null]);
+  // The held Listener looks south, to the place of the adventurer at the lock. Its back is to the north.
+  const L = S.listener, yaw = L.yaw, at = [L.x, L.z], front = [-Math.sin(yaw), -Math.cos(yaw)];
+  assert.ok(front[1] > 0.99, 'the front of the held Listener is to the south');
+  // The adventurer walks around it, to its north side, with no look at it and with a look at it. It does not turn, it does not walk, and it does not end the run.
+  for (const [x, z, deg] of [[-0.8, 2.5, 90], [-0.8, 0.2, 0], [-2, -0.2, 180], [-3.2, 0.2, 90], [-3.2, 2.4, 0], [-3.2, 0.2, 90], [-2, -0.2, 180]]) {
+    go(S, x, z);
+    face(S, deg); run(S, {}, 20);
+    assert.deepEqual([S.listener.yaw, S.listener.x, S.listener.z, S.listener.locked, S.over], [yaw, ...at, true, null], `the held Listener does not turn while the adventurer is at ${x}, ${z}`);
+  }
+  // On the north side, the adventurer is behind the figure, 1.5 m or less from its back, and looks at it: the place to count the strokes.
+  const to = [S.x - L.x, S.z - L.z], far = Math.hypot(...to);
+  assert.ok((to[0] * front[0] + to[1] * front[1]) / far < -0.95 && far < 1.5, 'the adventurer is behind the Listener');
+  assert.deepEqual(take('over', 'step'), []);
+  // The body is solid there, and the adventurer leaves through the entrance.
+  assert.equal(W.blocked(L.x, L.z + 0.1, W.PLAYER.radius, S), true);
+  for (const [x, z] of [[-0.8, 0.2], [0, 2.5], [0, 6]]) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  // After the plate lets it go, it turns its eye to the adventurer at each time again, also while it stands.
+  const F = afterLowering(W, w5(W)), turned = P => Math.abs(F.listener.yaw - Math.atan2(F.listener.x - P.x, F.listener.z - P.z)) < 1e-9;
+  const before = F.listener.yaw;
+  F.gates['service-door'] = 1.4;
+  Object.assign(F, { x: 4.6, z: 1.5 }); W.step(F, {}, DT);
+  assert.ok(turned(F));
+  Object.assign(F, { x: 0, z: -3.6 }); W.step(F, {}, DT);
+  assert.ok(turned(F) && F.listener.yaw !== before);
+  assert.equal(W.audit(F), '');
 });
