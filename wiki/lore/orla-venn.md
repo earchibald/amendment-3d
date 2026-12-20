@@ -71,6 +71,12 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 - The sheet lies on her survey table in [the Survey Gallery](/lore/the-survey-gallery.md), beside her theodolite and a lump of coal that glows.
 - Thus she worked in the gallery, she knew the Listener ("that stone thing"), and she had two plans: the shaft to the north, and a door back to the first room.
 
+## The drawing of the plate (the stone room)
+
+- Since world 31, a chalk drawing of hers is on the north wall of [the stone room](/lore/the-stone-room.md), north of the plate. Only the lit lantern shows it.
+- It has no words. Two small plans show the method: heavy steps come to a square with a closed eye, with a lantern on its far side; then the open eye is in the square, with four ticks at its corners.
+- Thus she knew how the plate holds the Listener, and she left the method for the next person.
+
 ## The chalk map (the service passage)
 
 - Since world 21, a chalk map of the rooms is on the north wall of the service passage, above her stool and her chalk. Only the light of the lit lantern shows it. The page of [the Survey Gallery](/lore/the-survey-gallery.md) has the details.

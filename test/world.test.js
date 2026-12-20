@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2518,4 +2518,72 @@ test('world 30: the back of the Listener has a tally of twelve strokes, and the 
   Object.assign(F, { x: 0, z: -3.6 }); W.step(F, {}, DT);
   assert.ok(turned(F) && F.listener.yaw !== before);
   assert.equal(W.audit(F), '');
+});
+
+test('world 31: the chalk drawing of the plate is on the north wall of the first room, and only the lit lantern in that room shows it', async () => {
+  const W = await import('../worlds/31/core.js'), O = await import('../worlds/30/core.js');
+  const { run, face, stare, go, take, toLantern } = w5(W);
+  const room = W.MAP.floors.find(f => f.id === 'room'), plate = W.MAP.plates[0], slab = W.MAP.solids.find(s => s.id === 'door-north'), chalk = W.MAP.texts.find(t => t.id === 'chalk-plate');
+  // The place: flat on the north wall, 2 m from the west wall and 1.4 m above the floor, directly north of the plate and west of the slab. 1.2 m by 0.6 m, with no words.
+  assert.deepEqual([chalk.z, chalk.face, chalk.x - room.x0, chalk.y, chalk.width, chalk.height, chalk.lines, chalk.signs], [room.z0, 'south', 2, 1.4, 1.2, 0.6, undefined, undefined]);
+  assert.ok(chalk.x === plate.x && chalk.x + chalk.width / 2 < slab.x0 && chalk.y + chalk.height / 2 < W.MAP.height);
+  // The two parts fill the width: each 0.5 m, with 0.2 m between them. The numbers of the drawing.
+  assert.equal(+(2 * chalk.part + chalk.between).toFixed(2), chalk.width);
+  assert.deepEqual([chalk.draw, chalk.eye, chalk.steps, chalk.mark, chalk.square, chalk.lantern, chalk.rays, chalk.bolts], ['lock', 0.12, 5, 0.05, 0.16, 0.06, 8, 4]);
+  // The rule is that of her other chalk: the lit lantern, the floor of the first room, 5 m, a fade of 0.5 seconds and a sound of 0.6 seconds.
+  assert.deepEqual([chalk.lamp, chalk.floor, chalk.within, chalk.fade, chalk.sound], ['lantern', 'room', 5, 0.5, 0.6]);
+  // The map and the rules are those of world 30. The chalk map in the service passage is the same.
+  for (const k of ['floors', 'solids', 'plates', 'zones', 'shafts', 'objects', 'actors', 'lights']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  assert.deepEqual(W.MAP.texts.filter(t => t.id !== 'chalk-plate'), O.MAP.texts);
+  // The run of the text. Open the north wall, take the lantern, and walk backward to the first room with the Listener on the screen.
+  const play = C => {
+    const h = w5(C), S = C.create(3), log = [];
+    h.toLantern(S);
+    h.run(S, { use: true });
+    for (let i = 0; i < Math.ceil(2.4 / DT); i++) { h.stare(S); h.run(S, {}); }
+    h.go(S, 0, -8, h.stare); h.go(S, 0, -3.5, h.stare);
+    log.push(C.chalkShown ? ['passage', C.MAP.texts.filter(t => t.lamp).map(t => C.chalkShown(S, t))] : null);
+    h.go(S, 0, -2.6, h.stare);
+    // To the south wall, directly south of the plate, with the look to the Listener. Then the adventurer turns the back to it.
+    for (const [x, z] of [[-1, -1.2], [-1, 2.4], [-2, 2.5]]) h.go(S, x, z, h.stare);
+    h.face(S, 180);
+    for (let i = 0; i < 150 && !S.listener.locked && !S.over; i++) h.run(S, {});
+    return { S, h, log };
+  };
+  const { S, h } = play(W);
+  assert.deepEqual([S.over, S.listener.locked, S.plate.locked, S.lamp.lit], [null, true, true, true], 'the plate locks the Listener, as in the right part of the drawing');
+  // The same inputs give the same state in world 30, apart from the record that the drawing showed.
+  const same = T => { const flags = { ...T.flags }; delete flags['saw-chalk-plate']; return JSON.stringify({ ...T, world: 0, flags }); };
+  assert.equal(same(S), same(play(O).S));
+  assert.equal(S.flags['saw-chalk-plate'], true);
+  // The chalk sound came one time in that run, when the adventurer came onto the floor of the first room. In the dark passage, the drawing did not show.
+  const B = W.create(3);
+  toLantern(B); run(B, { use: true });
+  for (let i = 0; i < Math.ceil(2.4 / DT); i++) { stare(B); run(B, {}); }
+  go(B, 0, -8, stare); go(B, 0, -3.5, stare);
+  assert.ok(Math.hypot(B.x - chalk.x, B.z - chalk.z) < chalk.within);
+  assert.equal(W.chalkShown(B, chalk), false, 'in the dark passage, the wall is plain stone');
+  take();
+  go(B, 0, -2.6, stare);
+  assert.equal(W.chalkShown(B, chalk), true);
+  assert.deepEqual(take('chalk'), [{ t: 'chalk', id: 'chalk-plate', seconds: 0.6 }]);
+  // With the Listener locked: at the east torch, the drawing is more than 5 m away. Back near the plate, it shows again, with no second sound.
+  h.take();
+  h.go(S, -0.8, 2.5); h.go(S, 3, 0.9);
+  assert.ok(Math.hypot(S.x - chalk.x, S.z - chalk.z) > chalk.within);
+  assert.equal(W.chalkShown(S, chalk), false);
+  h.go(S, -0.8, 0.2);
+  assert.equal(W.chalkShown(S, chalk), true);
+  assert.deepEqual(h.take('chalk'), []);
+  // With an unlit lantern, or with no lantern in the hand, the wall is plain stone, also in the light of the torches.
+  const U = JSON.parse(JSON.stringify(S)); U.lamp.lit = false;
+  assert.equal(W.chalkShown(U, chalk), false);
+  const N = W.create(1); Object.assign(N, { x: -2, z: -2 });
+  for (let i = 0; i < 30; i++) W.step(N, {}, DT);
+  assert.deepEqual([W.chalkShown(N, chalk), N.flags['saw-chalk-plate']], [false, undefined]);
+  // The adventurer leaves through the entrance.
+  for (const [x, z] of [[0, 2.5], [0, 6]]) h.go(S, x, z);
+  h.run(S, {}); h.run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  void face;
 });

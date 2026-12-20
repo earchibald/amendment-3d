@@ -74,6 +74,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 28 | 0.28.0 | The Listener wakes again | A plate that lets the Listener go, a hunt that is limited to one floor, a warning tone near a doorway, and a first sentence for the ending "caught". The source is Improvement 7 of the autonomous improvement. |
 | 29 | 0.29.0 | A sheet by lamp-light | A rope that goes tight after a time, a third thing on the curb, and a second drawing in the panel: the round room with eleven sleeping figures. The source is Improvement 8 of the autonomous improvement. |
 | 30 | 0.30.0 | The number on the back of the Listener | A mark on an actor: a tally of twelve cuts on the back of the Listener. No rule changes: a held Listener did not turn before. The source is Improvement 9 of the autonomous improvement. |
+| 31 | 0.31.0 | The chalk drawing of the plate | One more writing with the lantern rule, in the first room: a drawing in two parts that shows the lock of the plate. No rule changes. The source is Improvement 10 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

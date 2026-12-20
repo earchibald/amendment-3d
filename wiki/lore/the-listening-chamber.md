@@ -55,6 +55,7 @@ canon_since: world 5
 - From then it hunts again, with two limits. It hunts only while the adventurer is on the floor of the stone room. And it stays in the stone room, 0.4 m from each wall: it does not go through a doorway. In each passage, the adventurer is safe.[^notes28]
 - It turns its eye to the adventurer at each time, also while it stands. The first time that the adventurer comes within 3 m of the service door or of the north doorway from outside, the low tone of the waking plays.[^notes28]
 - If it reaches the adventurer after the read of the note of Orla Venn, the end screen says: "The word of Orla Venn stays below."[^notes28]
+- Since world 31, a chalk drawing by Orla Venn on the north wall of the stone room shows the method of the lock, with no words: see [the stone room](/lore/the-stone-room.md). Before world 31, no hint for the lock was in the world.
 - Since world 12, the lock of the plate opens a slab in the middle of the east wall of the chamber. The slab is 1.2 m wide and 2.2 m high, and it rises into the roof. Behind it, a passage goes east to [the Draught Room](/lore/the-draught-room.md).[^notes12]
 - Since world 12, the lantern can stand on a shelf in the Draught Room. It cannot go back to its first place.[^notes12]
 - A new run starts with the lantern in its place and the Listener asleep in its corner.[^notes5]
