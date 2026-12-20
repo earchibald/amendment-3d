@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.39.0**
-- Current world: **39**
+- Current version: **0.40.0**
+- Current world: **40**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 39)
+## The world in force (world 40)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -184,10 +184,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W155 | While the progress grows, the lid of the carved eye lifts: a slit of orange shows between the lids, in the middle of the eye. Its height is the progress times 60 % of the height of the open eye. Its light is the progress times 35 % of the glow of an open eye. A quiet stone rasp plays: noise behind a band filter that goes from 300 Hz to 600 Hz with the progress, at 25 % of the level of the stone tone. It stops when the hold ends. | Improvement 18 |
 | W156 | The end of a hold has three cases. The right direction, to the end: the eye opens fully with its tone, as in W15. A look away, or a step to more than 2 m from the lectern, before the end: the lid falls shut in 0.2 seconds with one soft stone tick, and no open eye closes for this reason. A wrong direction, to the end: if an eye is open, all eyes close with the dull sound, as in W16. If no eye is open, the lid falls shut in 0.2 seconds with the same tick, lower by one fifth: the wall refuses. | Improvement 18 |
 | W157 | No other rule changes: the order E, W, N, the 10 degrees, the 1.5 seconds, the 2 m, the tones, the orange compass marks and the slab are as before. An eye that is open does nothing. The compass does not show the progress. The view does not shake, and no text shows. The eyes do nothing after the slab is open. The lid shows that the wall hears the adventurer, and not which order is right. | Improvement 18 |
+| W158 | The open eye of the Listener is a weak lamp: one point of light, 0.15 m in front of the surface of the head, at the height of the eye (1.9 m). It moves and turns with the Listener. It reaches 3.5 m. Its strength is 35 % of the lantern in the hand. It does not flicker: stone light is steady. A wall stops it, and the lectern has a second shadow from it. The body and the head of the Listener make no shadow from this lamp. | Improvement 19 |
+| W159 | The colour follows the eye. Closed (asleep): the lamp is off. Awake: pale blue, the colour of the eye. Held by the plate: dim amber, at 40 % of the awake strength. When the eye opens (W24), the lamp grows from 0 to full in 0.25 seconds. When the plate locks (W35) or lets go (W111), the colour changes in 0.3 seconds. | Improvement 19 |
+| W160 | What the player sees: the Listener walks only while the adventurer does not see its eye. When it is 3.5 m behind, the floor and the walls in front start to turn pale blue. The blue gets stronger with each step, and it is stronger on the side of the Listener. The shadow of the lectern from this lamp moves over the floor as the Listener walks. When the adventurer turns and sees the eye, the light stands still. Around a corner, the blue light comes through the doorway before the figure does. The amber light of a held Listener lies on the plate in front of it. | Improvement 19 |
+| W161 | The lamp changes no rule: the speed, the 0.8 m, the 0.25 seconds, the field of view, the plate and the steps with their direction are as before. The lamp is not lamp-light for chalk: only the lit lantern shows chalk. It has no effect on "the dark" of the Draught Room. The tallies of the builders take its light as from each other lamp. The glow picture of the eye and its bloom are as before. No text shows, and no sound is new. | Improvement 19 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 39)
+## Defaults (world 40)
 
 | No. | Default |
 |-----|---------|
@@ -221,7 +225,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 39 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 40 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -454,8 +458,24 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D261 | If the adventurer goes more than 2 m from the lectern while a lid is up and an eye is open, the lid falls with its tick, and the open eyes close with the dull sound: the rule of W16 is as before. After a wrong look closed the open eyes, the lid falls with no tick: the dull sound is the answer. |
 | D262 | The slit is a flat orange shape of the eye, behind the lines of the closed carving. The lines of the lids do not move. The slit has its own light, at 65 % of the orange of the open eye, so that it shows below a torch and stays below the bloom in the usual light of the room. The small glow and the lamp of the eye have 35 % of their open level at the end of the hold. In a dark-adapted view, a weak bloom is possible. |
 | D263 | The tick is a short knock of low noise, 0.07 seconds, below 900 Hz. The refusal has it below 720 Hz. The rasp has a level of 0.105. The lid of the view falls in 0.2 seconds from each height. |
+| D264 | The source of world 40 is Improvement 19 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D265 | Before world 40, the eye had a small lamp already: weaker, with a flicker of 10 %, with no shadow, so a wall did not stop it. The lamp of world 40 replaces it. The function `lampOf` of the simulation gives the state, the level and the place of the lamp. It changes no value of the state. |
+| D266 | "It reaches 3.5 m" is as for the lantern: the range of the light in the view is 1.6 times the distance, because the light is weak at its edge. The lamp has the fall of the lantern. The growth in 0.25 seconds is the time in which the Listener does not hunt (W24). |
+| D267 | The shadow picture of the lamp gets a new picture only when the lamp is on and the Listener moved or turned, or a door, a gate or a plate moved. The body and the head still make their shadows from the torches and the lantern. |
+| D268 | When the Listener stands with its face directly at a wall, the place 0.15 m in front of the head can be in the wall. Then the lamp is at the surface of the head, so its light does not go through the wall. |
+| D269 | The view does not measure the speed of the graphics card. The lamp has its shadow on each device. The form with no shadow is in the view as one number of the light table (`eye.shadow`): with it, the lamp is on only while no wall is between it and the adventurer. The lamp does not count for the exposure of the view, so the view does not get darker when the Listener comes near. |
 
-## Known properties (world 39)
+## Known properties (world 40)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 39.
+- A test reads the lamp with `lampOf`. Asleep: off, 0.15 m in front of the eye, at 1.9 m. After the eye opens, the level grows from 0 to 1 in 0.25 seconds.
+- After the Listener walked, the lamp is 0.15 m in front of the eye in the direction of the face.
+- Held by the plate: the state is "held" with a level of 0.4, and the lamp is over the plate. After the plate let the Listener go: "awake" with a level of 1.
+- With the face 0.3 m from a wall, the lamp is at the surface of the head, in the room.
+- The same inputs give the same state and the same events as in world 39: a chase of 400 steps, and a walk of 900 steps from the gallery door.
+- No check looked at the picture: the blue light on the floor and the walls, the shadows from the lamp, the amber on the plate, and the cost of the second moving shadow picture. A test in Node has no canvas.
+
+The properties below are from world 39.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 38.
 - A test reads the progress with `liftOf`. After 15 moments of a look east, it is 15/45. The first moment of a look has 0. The other two eyes have 0.
@@ -764,6 +784,7 @@ The properties below are from world 17.
 | Improvement 16 | - | (no player) | The source is Improvement 16 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Cut a tally of the builders into the west wall of the entrance passage, 1.2 m south of the doorway and 1.4 m high. It has one upright stroke of 0.08 m at the start of a run. 2 seconds after the start, a second stroke is cut 0.03 m north of it, from top to foot in 0.2 seconds, with the chisel tap of W130 at 60 % and six stone chips. It stays for the run, and a new run starts with one stroke. The tally has no text, no line on the end screen and no effect on a rule. This row is a short form of the text. | 37 |
 | Improvement 17 | - | (no player) | The source is Improvement 17 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the stone steps of the Listener a direction. Each step plays through one stereo panner and one low-pass filter, with values from the moment of the step. The pan is 0.85 times the sine of the bearing of the Listener from the look. The filter is at 3500 Hz in front and at 700 Hz behind. A step whose Listener is behind a wall has 60 % of its level. A pure function `stepSound` gives the values, with four test cases. No other sound and no rule of the Listener changes. This row is a short form of the text. | 38 |
 | Improvement 18 | - | (no player) | The source is Improvement 18 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let a wall eye begin to open while the player holds a look at it. Near the lectern, a closed eye whose direction is in the look has a progress from 0 to 1 in the 1.5 seconds. A slit of orange grows between the lids, to 60 % of the height of the open eye and 35 % of its glow, with a stone rasp from 300 Hz to 600 Hz. A hold that ends early drops the lid in 0.2 seconds with a soft tick. A full wrong look with no open eye drops it with a lower tick. The order, the times, the tones and the slab do not change. This row is a short form of the text. | 39 |
+| Improvement 19 | - | (no player) | The source is Improvement 19 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Make the open eye of the Listener a weak lamp: one point light 0.15 m in front of the head at 1.9 m, with a reach of 3.5 m and 35 % of the strength of the lantern in the hand, with no flicker and with shadows of 512 points. The body and the head make no shadow from it. Off while asleep, pale blue while awake, dim amber at 40 % while the plate holds it. It grows in 0.25 seconds, and the colour changes in 0.3 seconds. It changes no rule, it is not lamp-light for chalk, and it has no effect on "the dark". On a slow graphics card it can have no shadow, and then it is on only with a free line to the adventurer. This row is a short form of the text. | 40 |
 
 ## Technical changes
 
@@ -846,3 +867,4 @@ The properties below are from world 17.
 | 0.37.0 | 37 | 1.7.0 | 2026-12-20 | Improvement 16 of the autonomous improvement (an idea of Claude): a tally of the builders on the west wall of the entrance passage. It has one stroke at the start of a run, and a second stroke is cut 2 seconds later, with a quiet chisel tap. |
 | 0.38.0 | 38 | 1.7.0 | 2026-12-20 | Improvement 17 of the autonomous improvement (an idea of Claude): each stone step of the Listener has a direction. It plays in the ear of its side, it is dull behind the adventurer, and it is more quiet behind a wall. |
 | 0.39.0 | 39 | 1.7.0 | 2026-12-20 | Improvement 18 of the autonomous improvement (an idea of Claude): the lid of a wall eye lifts while the adventurer holds a look at it, with a stone rasp. A hold that ends early, and a refused look, have a tick. |
+| 0.40.0 | 40 | 1.7.0 | 2026-12-20 | Improvement 19 of the autonomous improvement (an idea of Claude): the open eye of the Listener is a weak lamp with shadows, pale blue while it is awake and dim amber while the plate holds it. |

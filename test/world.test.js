@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3234,4 +3234,77 @@ test('world 39: the lid of a wall eye lifts while the adventurer holds a look at
   const a = walk(W, 21), b = walk(O, 21);
   assert.deepEqual([a[0], a[1], b[2]], [b[0], b[1], 0]);
   assert.ok(a[2] > 0, 'the walk has a lid that falls');
+});
+
+test('world 40: the open eye of the Listener is a lamp: off while it sleeps, pale blue while it is awake, and dim amber while the plate holds it', async () => {
+  const W = await import('../worlds/40/core.js'), O = await import('../worlds/39/core.js');
+  const { run, face, take, toLantern } = w5(W);
+  const actor = W.MAP.actors[0], K = actor.lamp;
+  assert.deepEqual(K, { front: 0.15, reach: 3.5, part: 0.35, held: 0.4, change: 0.3, map: 512 });
+  // The map and the rules are those of world 39: the actor has only one more part.
+  assert.deepEqual({ ...actor, lamp: undefined }, { ...O.MAP.actors[0], lamp: undefined });
+  for (const n of ['floors', 'solids', 'texts', 'props', 'plates', 'zones', 'shafts', 'lights', 'objects', 'tallies', 'puzzle']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  // Asleep: the lamp is off. Its place is 0.15 m in front of the eye, at the height of the eye (1.9 m). At the start, the Listener looks south.
+  const S = W.create(3);
+  const off = W.lampOf(S), eye = W.eyeOf(S.listener);
+  assert.deepEqual([off.state, off.level, off.near], ['off', 0, false]);
+  assert.deepEqual([+off.y.toFixed(3), +(off.x - eye.x).toFixed(3), +(off.z - eye.z).toFixed(3)], [1.9, 0, 0.15]);
+  assert.equal(+Math.hypot(off.x - S.listener.x, off.z - S.listener.z).toFixed(3), actor.head / 2 + 0.15);
+  // The take of the lantern with the Listener on the screen: after 2 seconds the eye opens, and the lamp grows from 0 to full in 0.25 seconds.
+  toLantern(S);
+  const stare = () => { S.yaw = Math.atan2(-(S.listener.x - S.x), -(S.listener.z - S.z)); };
+  stare(); run(S, {}); run(S, { use: true });
+  assert.ok(S.carried.includes('lantern'));
+  let waited = 0;
+  while (!S.listener.awake && waited < 90) { assert.equal(W.lampOf(S).state, 'off'); stare(); run(S, {}); waited++; }
+  assert.ok(waited >= 58 && waited <= 61, `the eye opens after 2 seconds: ${waited}`);
+  assert.deepEqual([S.listener.awake, W.lampOf(S).state, W.lampOf(S).level], [true, 'awake', 0]);
+  const grow = [];
+  for (let i = 0; i < 9; i++) { stare(); run(S, {}); grow.push(+W.lampOf(S).level.toFixed(3)); }
+  assert.ok(grow.every((v, i) => i === 0 || v >= grow[i - 1]) && grow[2] > 0.3 && grow[2] < 0.5, `the lamp grows: ${grow}`);
+  assert.deepEqual([grow[7], grow[8]], [1, 1]);
+  // The lamp moves and turns with the Listener: it is always 0.15 m in front of the eye, in the direction of the face.
+  face(S, 0);
+  run(S, {}, 6);
+  const L = S.listener, at = W.lampOf(S), e2 = W.eyeOf(L);
+  assert.ok(Math.hypot(L.x - actor.x, L.z - actor.z) > 0.3, 'the Listener walked');
+  assert.equal(at.state, 'awake');
+  assert.deepEqual([+(at.x - e2.x).toFixed(4), +(at.z - e2.z).toFixed(4)], [+(-Math.sin(L.yaw) * 0.15).toFixed(4), +(-Math.cos(L.yaw) * 0.15).toFixed(4)]);
+  // Held by the plate: dim amber, at 40 % of the awake strength. After the plate lets it go: pale blue again.
+  const H = atGalleryDoor(W, 'hand');
+  assert.deepEqual([W.lampOf(H).state, W.lampOf(H).level], ['held', 0.4]);
+  const plate = W.MAP.plates[0], held = W.lampOf(H);
+  assert.ok(Math.hypot(held.x - plate.x, held.z - plate.z) < plate.size, 'the amber lamp is over the plate');
+  const F = afterLowering(W, w5(W));
+  assert.deepEqual([F.listener.locked, W.lampOf(F).state, W.lampOf(F).level], [false, 'awake', 1]);
+  // With the face at a wall, the lamp is at the surface of the head, and not in the wall.
+  const N = W.create(5), room = W.MAP.floors.find(f => f.id === 'room');
+  Object.assign(N.listener, { since: 2, awake: true, lit: 0.25, x: 0.9, z: room.z0 + 0.3, yaw: 0 });
+  const near = W.lampOf(N);
+  assert.deepEqual([near.near, near.state], [true, 'awake']);
+  assert.ok(near.z > room.z0 + 0.05, 'the lamp is in the room');
+  Object.assign(N.listener, { z: room.z0 + 1 });
+  assert.equal(W.lampOf(N).near, false);
+  // The lamp is not lamp-light for chalk, and it is not a part of "the dark": the same inputs give the same state and the same events as in world 39.
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const chase = C => {
+    const T = C.create(41), got = [];
+    Object.assign(T, { x: 0, z: -8 });
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 400 && !T.over; i++) got.push(...C.step(T, { f: 1, turn: Math.sin(i / 20) }, DT));
+    return [same(T), JSON.stringify(got)];
+  };
+  assert.deepEqual(chase(W), chase(O));
+  const walk = C => {
+    const T = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return same(T);
+  };
+  assert.equal(walk(W), walk(O));
+  // lampOf() changes no value of the state.
+  const before = JSON.stringify(F);
+  W.lampOf(F);
+  assert.equal(JSON.stringify(F), before);
 });

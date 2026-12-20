@@ -111,6 +111,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | Steps of the Listener with a direction: the ear of its side, dull behind, quiet behind a wall. | The steps said that it walks, and not where. Now they are a signal that the player can read: a direction, not the answer. It pays most on the way out with no lamp. | 38 |
 | A step with a heavy body and a quiet rough part. | A filter can only remove what is in the sound. The rough part is the difference between the front and the back. | 38 |
 | The lid of a wall eye lifts while the look holds, with a rasp, and a refused look gets a tick. | The 1.5 seconds of the first puzzle were silent, and a wrong look had no answer. Now the wall answers each look. The lid is the same for a right and a wrong eye: a signal, not the answer. | 39 |
+| The open eye of the Listener is a weak lamp with shadows: pale blue, and amber on the plate. | A Listener that came from behind showed nothing in the view. Now its light comes first: a signal with a direction and a strength, as its steps are for the ear. | 40 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -175,6 +176,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A mark on the compass or the screen for the place of the Listener. | The text says that the HUD does not change. The ear has the signal, and the eye has the rule. | Not built (38) |
 | The progress of the lid on the compass. | The text says that the compass does not show it. Orange on the compass means an open eye and nothing else. | Not built (39) |
 | Lid lines that move up with the progress, or two eye textures that blend. | A slit behind the fixed lines is the smaller form, and it needs no look at the picture. The idea is free for a later change. | Not built (39) |
+| An eye lamp that flickers, and that shines through a wall. | The eye had such a lamp before world 40. Stone light is steady, and a light that a wall does not stop tells a wrong place. | 5 to 39, replaced in 40 |
+| A measure of the speed of the graphics card that turns the shadow of the eye lamp off. | The text only permits the form with no shadow. A switch in the middle of a run makes a jump in the picture. The form is one number in the light table. | Not built (40) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

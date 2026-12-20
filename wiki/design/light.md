@@ -26,6 +26,7 @@ sources:
 | `torch`, `lamp`, `day`, `glow`, `lump`, `veins` | The lamps. |
 | `coal` | The colour of the coal, and how much of it shows. |
 | `shadow` | The two numbers that keep a shadow clean. |
+| `eye` | The two colours of the lamp of the Listener, and `shadow`: with `false`, the lamp makes no shadow and is on only while no wall is between it and the adventurer (for a slow graphics card). Its strength and its reach are in the map (`lamp` of the actor). |
 
 # The lamps of the world
 
@@ -39,6 +40,7 @@ sources:
 | Glow | `#ffd29a` | A small light with no source, over the book and over the torn page. | world 2 |
 | Coal lump | Blue-green | Weak, on the survey table. It is the only lamp of its room. | world 16 |
 | Open eye | Orange, pale blue or amber | A small lamp at an eye that glows. | world 4 |
+| Eye of the Listener | Pale blue `#9fd0ff`, or dim amber `#c98a3a` while the plate holds it | A point light 0.15 m in front of the head, at 1.9 m. It reaches 3.5 m, with 35 % of the strength of the lantern in the hand (40 % of that in amber). No flicker: stone light is steady. It makes shadows with a picture of 512 points. The body and the head of the Listener make no shadow from it. It is a warning with a direction and a strength: its light is in the view before the figure is. | world 40 (a weaker lamp with no shadow before) |
 
 # The shadows
 
@@ -48,6 +50,7 @@ sources:
 - Since world 19, the four posts of the lantern make only faint, soft lines: see "Shadows of the lantern" below. The base, the roof and the ring of the lantern make no shadow.
 - The shelf makes no shadow, because the lantern stands on it.
 - A lamp that does not move gets a new shadow picture only when a door, a gate or a plate moves.
+- Since world 40, the lamp of the eye of the Listener makes shadows too. Its picture is new only when the lamp is on and the Listener moved or turned, or a door moved. The body and the head of the Listener draw no triangle into that picture (the hooks `onBeforeShadow` and `onAfterShadow`), so they make no shadow from their own lamp, and they keep their shadows from each other lamp.
 
 # The dark
 

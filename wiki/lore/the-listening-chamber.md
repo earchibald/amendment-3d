@@ -16,6 +16,7 @@ sources:
   - { id: notes30, resource: amendment-3d/worlds/30/notes.json }
   - { id: notes36, resource: amendment-3d/worlds/36/notes.json }
   - { id: notes38, resource: amendment-3d/worlds/38/notes.json }
+  - { id: notes40, resource: amendment-3d/worlds/40/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -42,6 +43,7 @@ canon_since: world 5
 - The Listener is a stone figure in the north-west corner: a box 1.7 m high with a stone ball as its head. One closed eye is carved on the head. It is the same eye as on the walls of [the stone room](/lore/the-stone-room.md).[^notes5]
 - It does not move while the lantern is in its place.[^notes5]
 - Two seconds after the adventurer takes the lantern, a low tone plays, and the eye opens and glows pale blue.[^notes5]
+- Since world 40, the open eye is a weak lamp. Its pale blue light reaches 3.5 m, it is steady, and a wall stops it. It lies on the floor and the walls in front of the figure, so the adventurer sees the light of a Listener that comes from behind, or around a corner, before the figure. While the plate holds the Listener, the light is dim amber and lies on the plate. A closed eye gives no light. The light is not lamp-light for chalk.[^notes40]
 - Since world 9, it does not hunt for 0.25 seconds after its eye opens: it does not walk, and it does not end the run.[^notes9]
 - Since world 7, the adventurer sees it when its eye is in the field of view: the eye is in the picture on the screen. While the adventurer sees its eye, it stands still and is silent.[^notes7]
 - Since world 9, a wall hides its eye. With no line of sight, it walks, also when the adventurer looks in its direction. It walks until the adventurer sees its eye again. In worlds 5 to 8, walls did not count.[^notes9]
@@ -133,6 +135,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes40]: `worlds/40/notes.json`, features W158 to W161 and defaults D264 to D269. The source is Improvement 19 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes38]: `worlds/38/notes.json`, features W151 to W153 and defaults D253 to D257. The source is Improvement 17 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes36]: `worlds/36/notes.json`, features W144 to W147 and defaults D241 to D246.
 [^notes30]: `worlds/30/notes.json`, features W122 to W125 and defaults D205 to D210.
