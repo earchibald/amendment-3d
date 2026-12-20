@@ -51,6 +51,7 @@ sources:
 | 9 | 0.9.0 | The line of sight | The Listener waits 0.25 seconds after it wakes. A wall hides its eye, and then it walks. The simulation knows the line of sight. |
 | 10 | 0.10.0 | Quarter turns | Q turns 90 degrees to the left. E turns 90 degrees to the right when no text for E shows. |
 | 11 | 0.11.0 | The key F | F is the new key for "use". E always turns 90 degrees to the right. |
+| 12 | 0.12.0 | The plate and the Draught Room | A plate that locks the Listener, a second slab, and the third room: pits, a shelf for the lantern, the dark, a latch, and a door to an undefined area. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

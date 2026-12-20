@@ -9,6 +9,7 @@ sources:
   - { id: notes5, resource: amendment-3d/worlds/5/notes.json }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
   - { id: notes6, resource: amendment-3d/worlds/6/notes.json }
+  - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
 canon_since: world 1
 ---
 
@@ -29,6 +30,10 @@ canon_since: world 1
 | Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into [the Listening Chamber](/lore/the-listening-chamber.md).[^notes5] | world 4, opened in world 5 |
 | After the adventurer takes the lantern in the chamber, the Listener can follow into the dark passage and into this room. It cannot go into the entrance passage.[^notes5] | world 5 |
 | At the end of the entrance passage, the text "F: Leave the dungeon" shows ("E:" before world 11). The adventurer leaves only with that key, and can step back.[^notes6] | world 6 |
+| A square stone plate, 1.2 m by 1.2 m, is in the floor in the south-west part, 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it.[^notes12] | world 12 |
+| The adventurer is too light to lock the plate: it sinks 0.01 m and comes back.[^notes12] | world 12 |
+| The Listener locks the plate when it comes within 0.5 m of its centre. The plate sinks, and iron bolts hold it. The Listener then stands on it for the rest of the run, with a dim amber eye. It cannot walk, and it cannot end the run.[^notes12] | world 12 |
+| The lock of the plate opens a slab in the Listening Chamber, on the way to [the Draught Room](/lore/the-draught-room.md).[^notes12] | world 12 |
 
 The paces of the journal agree with the room: 8 from east to west, 6 from south to north. Thus one pace of Orla Venn is 1 m.
 
@@ -37,6 +42,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - Who built the room and carved the eyes, and for what?
 - Who put the torches there, and who keeps them alight?
 - What is outside the entrance, other than daylight?
+- Who made the plate, and why does it hold the Listener? The same closed eye is on the plate, on the walls and on the Listener.
 
 # Answered questions
 
@@ -51,8 +57,10 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - Each exit asks for a confirmation. A way into a place that no change has built is an exit for now (world 6).
 - North is the wall opposite the entrance. The compass, the journal and the eyes use the same directions.
 - The dark passage is darker than the room and has no light of its own. A change that puts a light there must say where the light comes from.
-- Each run starts with the three eyes closed and the slab up. The room does not remember a run.
+- Each run starts with the three eyes closed, the slab up and the plate up. The room does not remember a run.
+- The adventurer cannot lock the plate. Only the Listener is heavy enough.
 
+[^notes12]: `worlds/12/notes.json`, features W33 to W36 and defaults D58 to D60.
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.
 [^core5]: `worlds/5/core.js`, `MAP`.
 [^notes6]: `worlds/6/notes.json`, features W29 and W30.

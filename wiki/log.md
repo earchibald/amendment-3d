@@ -1,6 +1,8 @@
 # Wiki update log
 
 ## 2026-12-19
+* **Creation**: [The Draught Room](/lore/the-draught-room.md), for world 12: the third room, its pits, pedestals, shelf, chalk and coal, and the door to an undefined area.
+* **Update**: World 12, from change 12. [The stone room](/lore/the-stone-room.md) has the pressure plate. [The Listening Chamber](/lore/the-listening-chamber.md) has the lock of the Listener and the east slab. [Orla Venn](/lore/orla-venn.md) has her chalk words in the Draught Room. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 11, from a request of the owner. F is the key for "use", and E always turns right. No lore changed: two lore pages name the new key. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 10, from change 11. Q and E make quarter turns. No lore changed. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 9, from change 10. The Listener waits 0.25 seconds after it wakes, and a wall hides its eye. [The Listening Chamber](/lore/the-listening-chamber.md), the [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.

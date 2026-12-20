@@ -11,6 +11,7 @@ sources:
   - { id: notes7, resource: amendment-3d/worlds/7/notes.json }
   - { id: notes8, resource: amendment-3d/worlds/8/notes.json }
   - { id: notes9, resource: amendment-3d/worlds/9/notes.json }
+  - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
 canon_since: world 5
 ---
 
@@ -42,6 +43,9 @@ canon_since: world 5
 - While its eye is not in view, it walks to the adventurer at 6 m/s, with one heavy stone step each 0.5 m. This is faster than the run of the adventurer.[^notes5]
 - If it is 0.8 m or less from the adventurer while its eye is not in view, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
 - It follows through the dark passage and the stone room. It cannot go into the entrance passage.[^notes5]
+- Since world 12, a stone plate in [the stone room](/lore/the-stone-room.md) can lock it. When its centre comes within 0.5 m of the centre of the plate, the plate sinks and iron bolts hold it. Its eye changes from pale blue to dim amber. It then stands still for the rest of the run: it does not walk, and it cannot end the run. It stays solid.[^notes12]
+- Since world 12, the lock of the plate opens a slab in the middle of the east wall of the chamber. The slab is 1.2 m wide and 2.2 m high, and it rises into the roof. Behind it, a passage goes east to [the Draught Room](/lore/the-draught-room.md).[^notes12]
+- Since world 12, the lantern can stand on a shelf in the Draught Room. It cannot go back to its first place.[^notes12]
 - A new run starts with the lantern in its place and the Listener asleep in its corner.[^notes5]
 
 # Where the rule comes from
@@ -55,6 +59,7 @@ The server cut the change text of world 5 at 1500 characters, after the words "W
 | The eye in the field of view in place of the look of 30 degrees | Change 8 of the player (world 7). Claude Code filled the gaps: defaults D37 to D40 |
 | The chalk sign | Change 9 of the player asked for a hint in the message (world 8). Claude Code made the drawing: defaults D41 to D44 |
 | The wait of 0.25 seconds, and the line of sight | Change 10 of the player (world 9). Claude Code filled the gaps: defaults D45 to D49 |
+| The plate that locks the Listener, the amber eye, the east slab | Change 12 of the player (world 12), from a suggestion of Antigravity. Claude Code filled the gaps: defaults D58 to D61 |
 
 A later change can replace the second part.
 
@@ -70,19 +75,28 @@ A later change can replace the second part.
 
 - Why does it wake when the lantern goes away? Does it guard the lantern, or does the light of the lantern hold it asleep?
 - Why did Orla Venn leave her lantern? Where did she go from here without a light?
-- What does the lantern do outside the chamber? It has no use other than its light now.
 - Is the Listener the thing that was in the room when she arrived?
-- Does a way go on from the chamber? It has four plain walls now.
+- What does the amber eye mean? Is the Listener asleep, held, or at rest?
+
+# Answered questions
+
+| Question | Answer | World |
+|---|---|---|
+| Does a way go on from the chamber? | Yes. A slab in the east wall opens when the plate locks the Listener. | 12 |
+| What does the lantern do outside the chamber? | Its light shows the chalk marks in the Draught Room, and its absence shows the coal. | 12 |
+| Can a thing other than a look stop the Listener? | Yes. The plate in the stone room locks it for the rest of the run. | 12 |
 
 # A change must not contradict
 
 - The words on the wall are final. The chalk sign is a drawing, and it must stay true: its arrow points to the place where the Listener sleeps.
 - The Listener sleeps while the lantern is in its place, and a look stops it. A change can make the look harder, but the look must stay the defence.
+- A locked Listener stays locked until the run ends. Only the plate locks it.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
 [^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.
 [^core5]: `worlds/5/core.js`, `MAP.actors`, `MAP.texts`, `MAP.objects` and `ENDINGS`.
+[^notes12]: `worlds/12/notes.json`, features W35 to W37, W42 and defaults D26 and D58 to D61.
 [^notes9]: `worlds/9/notes.json`, features W24 to W28 and defaults D39 and D45 to D49.
 [^notes8]: `worlds/8/notes.json`, feature W21 and defaults D41 to D44.
 [^notes7]: `worlds/7/notes.json`, features W25 to W28 and defaults D25, D29 and D37 to D40.

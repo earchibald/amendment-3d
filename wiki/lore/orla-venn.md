@@ -8,6 +8,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 sources:
   - { id: notes5, resource: amendment-3d/worlds/5/notes.json }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
+  - { id: core12, resource: amendment-3d/worlds/12/core.js }
 canon_since: world 2
 ---
 
@@ -52,10 +53,19 @@ The full text is: "It walks when you do not look. Do not turn your back. O.V."[^
 - They show that she got through the north wall and met [the Listener](/lore/the-listening-chamber.md).
 - Since world 8, a chalk sign is beside the words: an open eye, and an arrow that points to the corner of the Listener. Thus she knew where it stands, and she left a warning for the next person.
 
+## The chalk words (the Draught Room)
+
+The full text is: "Lamp-light shows the chalk; only the dark shows the coal. O.V."[^core12]
+
+- The words are final. They come from the change text of the player for world 12, which Antigravity (Gemini) suggested.
+- They are above the door of [the Draught Room](/lore/the-draught-room.md). They tell the method of that room: the lantern shows her chalk marks on the floor, and the dark shows the coal on the latch.
+- Thus she was in the Draught Room, and she marked a safe way for the next person.
+
 # Open questions
 
 - What was in the room when she arrived?
-- Where is Orla Venn now? Is she alive? She was in the Listening Chamber, and she is not there now.
+- Where is Orla Venn now? Is she alive? She was in the Listening Chamber and in the Draught Room, and she is not there now.
+- Did she go through the door of the Draught Room, into the dark?
 - Why did she leave her lantern?
 - Who tore the page out, and why does it lie in the corner?
 - Why does she say that the wall "hears", when the eyes react to a look?
@@ -67,6 +77,7 @@ The full text is: "It walks when you do not look. Do not turn your back. O.V."[^
 |---|---|---|
 | What opens the north wall? | Three looks from the lectern: east, then west, then north. | 4 |
 | Did she go through the north wall? | Yes. Her lantern and her chalk words are in the chamber behind it. | 5 |
+| Did she go on from the Listening Chamber? | Yes. Her chalk words and her chalk marks are in the Draught Room. | 12 |
 
 # A change must not contradict
 
@@ -76,3 +87,4 @@ The full text is: "It walks when you do not look. Do not turn your back. O.V."[^
 
 [^notes5]: `worlds/5/notes.json`, summary, features W7 to W13, W20, W21 and default D9.
 [^core5]: `worlds/5/core.js`, the constants `JOURNAL`, `TORN_PAGE`, `MAP.intro` and `MAP.texts`.
+[^core12]: `worlds/12/core.js`, `MAP.texts` (the entry `chalk-coal`) and `MAP.trails`.

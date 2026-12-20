@@ -789,3 +789,152 @@ test('world 11: F is "use", and E is a quarter turn to the right at each place',
   assert.equal(S.over, 'exit');
   assert.equal(W.audit(S), '');
 });
+
+test('world 12: the plate locks the Listener, and the Draught Room opens to the dark', async () => {
+  const W = await import('../worlds/12/core.js');
+  const { run, face, stare, go, take, toLantern } = w5(W);
+  const R = W.PLAYER.radius, L = W.MAP.actors[0], plate = W.MAP.plates[0];
+  const all = ['plate-down', 'plate-up', 'lock', 'gate', 'gate-move', 'gate-open', 'fall', 'climb', 'set', 'take', 'latch', 'clack', 'dark', 'light', 'over'];
+  // Each prompt names the key F. The plate is 2 m from the west wall and 1.8 m from the south wall.
+  for (const o of W.MAP.objects) assert.match(o.prompt, /^F: /);
+  assert.deepEqual([plate.x, plate.z, plate.size], [-2, 1.2, 1.2]);
+  const S = W.create(3);
+  // The adventurer presses the plate and does not lock it.
+  go(S, -2, 1.2);
+  assert.equal(S.plate.pressed, true);
+  go(S, -0.5, 1.2);
+  assert.deepEqual([S.plate.pressed, S.plate.locked], [false, false]);
+  assert.deepEqual(take(...all), [{ t: 'plate-down', id: 'plate' }, { t: 'plate-up', id: 'plate' }]);
+  // The slab in the east wall of the chamber is closed, and the door of the Draught Room too.
+  assert.equal(W.blocked(3.15, -9.8, R, S), true);
+  assert.equal(W.blocked(10.95, -9.8, R, S), true);
+  // The adventurer takes the lantern, and the Listener wakes.
+  toLantern(S);
+  stare(S); run(S, { use: true }); for (let i = 0; i < 90; i++) { stare(S); run(S, {}); }
+  assert.equal(S.listener.awake, true);
+  // The adventurer goes back to the first room with the look on the Listener, to the place south of the plate.
+  for (const [x, z] of [[0, -8], [0, -2.6], [-2, -2], [-2, 2.6]]) go(S, x, z, stare);
+  assert.equal(S.over, null);
+  assert.equal(S.listener.locked, false);
+  take(...all);
+  // The adventurer turns the back. The Listener walks to the adventurer, over the plate. The plate locks it before it reaches the adventurer.
+  face(S, 180); run(S, {}, 150);
+  assert.equal(S.over, null);
+  assert.equal(S.listener.locked, true);
+  assert.equal(S.plate.locked, true);
+  assert.ok(Math.hypot(S.listener.x - plate.x, S.listener.z - plate.z) <= plate.radius + 1e-9);
+  assert.ok(Math.hypot(S.listener.x - S.x, S.listener.z - S.z) > L.reach);
+  const events = take(...all);
+  assert.deepEqual(events.slice(0, 2), [{ t: 'lock', id: 'plate', actor: 'listener' }, { t: 'gate', id: 'slab-east' }]);
+  assert.deepEqual(events.slice(2), [{ t: 'gate-move', id: 'slab-east' }, { t: 'gate-open', id: 'slab-east' }]);
+  assert.equal(S.gates['slab-east'], 3.5);
+  // The locked Listener stands still, also with no look at it and with the adventurer next to it. It stays solid.
+  const at = [S.listener.x, S.listener.z];
+  go(S, S.listener.x, S.listener.z + 0.55);
+  face(S, 180); run(S, {}, 120);
+  assert.equal(S.over, null);
+  assert.deepEqual([S.listener.x, S.listener.z], at);
+  assert.equal(W.blocked(at[0], at[1], R, S), true);
+  // The slab is open. The adventurer goes through the chamber and the east passage into the Draught Room, with the lantern.
+  assert.equal(W.blocked(3.15, -9.8, R, S), false);
+  for (const [x, z] of [[-0.8, 2.4], [1.5, 1], [1.5, -2], [0, -2.6], [0, -8], [0, -9.8], [4, -9.8], [5.6, -9.8]]) go(S, x, z);
+  assert.deepEqual(S.carried, ['lantern']);
+  assert.equal(S.dark, false);
+  // At the shelf, "use" puts the lantern down. Then the lantern is in range, with the prompt to take it.
+  go(S, 5.6, -8.6);
+  assert.equal(S.near, 'shelf');
+  take(...all);
+  run(S, { use: true }); run(S, {});
+  assert.deepEqual(S.carried, []);
+  assert.deepEqual(S.placed, { lantern: 'shelf' });
+  assert.equal(S.near, 'lantern');
+  assert.deepEqual(W.placeOf(S, W.MAP.objects.find(o => o.id === 'lantern')), { x: 5, y: 1, z: -8.2 });
+  assert.deepEqual(take(...all), [{ t: 'set', id: 'lantern', on: 'shelf' }]);
+  // More than 3 m from the lantern, the adventurer is in the dark.
+  go(S, 5.6, -9.8); go(S, 6.6, -9.8);
+  assert.equal(S.dark, false);
+  go(S, 8, -9.8);
+  assert.equal(S.dark, true);
+  // The north pit. The adventurer falls in, cannot go out to the east, the north or the south, and climbs out to the west.
+  go(S, 6.6, -9.8); go(S, 6.6, -11);
+  assert.equal(S.pit, 'pit-north');
+  face(S, 90); run(S, { f: 1 }, 60);
+  assert.ok(S.x < 7.4 && S.pit === 'pit-north', 'the east edge is a wall');
+  face(S, 0); run(S, { f: 1 }, 60); face(S, 180); run(S, { f: 1 }, 90);
+  assert.equal(S.pit, 'pit-north');
+  face(S, 270); run(S, { f: 1 }, 60);
+  assert.equal(S.pit, null);
+  assert.ok(S.x < 5.8);
+  assert.deepEqual(take('fall', 'climb'), [{ t: 'fall', id: 'pit-north' }, { t: 'climb', id: 'pit-north' }]);
+  // The way of the chalk marks goes between the pits to the pedestals. The north and the middle pedestal do nothing.
+  for (const [x, z] of [[5.3, -9.8], [8, -9.8], [8, -10.6], [9.6, -10.6]]) go(S, x, z);
+  assert.equal(S.pit, null);
+  assert.equal(S.near, 'pedestal-north');
+  run(S, { use: true });
+  go(S, 9.6, -9.8);
+  assert.equal(S.near, 'pedestal-middle');
+  run(S, { use: true });
+  assert.equal(S.gates['door-draught'], null);
+  assert.deepEqual(take('latch', 'clack', 'gate'), [{ t: 'clack', id: 'pedestal-north' }, { t: 'clack', id: 'pedestal-middle' }]);
+  // The south pedestal is the latch. The door slides open in 2 seconds.
+  go(S, 9.6, -8.3);
+  assert.equal(S.near, 'pedestal-south');
+  assert.equal(S.dark, true);
+  run(S, { use: true });
+  assert.deepEqual(take('latch', 'clack', 'gate', 'gate-move'), [{ t: 'latch', id: 'pedestal-south' }, { t: 'gate', id: 'door-draught' }, { t: 'gate-move', id: 'door-draught' }]);
+  run(S, {}, 30);
+  assert.equal(W.blocked(10.95, -9.8, R, S), true, 'the door is not open after 1 second');
+  run(S, {}, 35);
+  assert.equal(W.blocked(10.95, -9.8, R, S), false);
+  assert.equal(S.near, null, 'the latch has no more use');
+  // Behind the door is an undefined area. "Use" there ends the run with "unknown".
+  go(S, 9.6, -9.8); go(S, 11.7, -9.8);
+  assert.equal(S.leaving, 'dark-east');
+  assert.equal(W.zonePrompt(W.MAP.zones.find(q => q.id === 'dark-east')), 'F: Go into the dark');
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'unknown');
+});
+
+test('world 12: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed', async () => {
+  const W = await import('../worlds/12/core.js');
+  const { run, face, go, take } = w5(W);
+  const R = W.PLAYER.radius;
+  // The test puts the adventurer in the Draught Room with the lantern. The way there has its own test.
+  const S = W.create(5);
+  Object.assign(S, { x: 5.6, z: -9.8 });
+  S.carried = ['lantern']; S.flags.took = true;
+  Object.assign(S.listener, { since: 2, awake: true, lit: 0.25, locked: true, x: -2, z: 0.8 });
+  S.plate.locked = true; S.gates['slab-east'] = 3.5;
+  assert.equal(W.audit(S), '');
+  // With the lantern in the hand, the adventurer is not in the dark at any place.
+  go(S, 8, -9.8);
+  assert.equal(S.dark, false);
+  // The south pit is in front of the south pedestal. From its wooden floor, the latch is in range.
+  go(S, 8, -8.6);
+  assert.equal(S.pit, 'pit-south');
+  assert.equal(S.near, 'pedestal-south');
+  face(S, 90); run(S, { f: 1 }, 60);
+  assert.equal(S.pit, 'pit-south');
+  assert.ok(S.x < 8.6 - R * 0.9, `the pedestal stands in the pit and stops the adventurer, at x ${S.x}`);
+  go(S, 7.6, -8.6); face(S, 270); run(S, { f: 1 }, 30);
+  assert.equal(S.pit, null);
+  // The adventurer sets the lantern down and takes it again. The Listener stays locked.
+  go(S, 7, -8.6); go(S, 5.6, -8.6);
+  run(S, { use: true }); run(S, {});
+  assert.deepEqual([S.carried, S.placed], [[], { lantern: 'shelf' }]);
+  run(S, { use: true }); run(S, {});
+  assert.deepEqual([S.carried, S.placed], [['lantern'], {}]);
+  assert.equal(S.near, 'shelf');
+  assert.equal(S.listener.locked, true);
+  assert.deepEqual(take('set', 'take', 'wake'), [{ t: 'set', id: 'lantern', on: 'shelf' }, { t: 'take', id: 'lantern' }]);
+  // The audit finds a state that does not agree.
+  const B = W.create(1);
+  B.plate.locked = true;
+  assert.match(W.audit(B), /does not agree/);
+  // A new run starts with the plate up, the gates closed, the lantern at its first place and no pit.
+  const N = W.create(9);
+  assert.deepEqual([N.plate, N.gates, N.placed, N.pit, N.dark], [{ pressed: false, locked: false }, { 'slab-east': null, 'door-draught': null }, {}, null, false]);
+  assert.equal(N.listener.locked, false);
+  // Wrong parts of the state do not break a step.
+  for (const k of ['plate', 'gates', 'placed', 'pit']) { const X = W.create(2); X[k] = k === 'pit' ? 'no-pit' : null; assert.doesNotThrow(() => W.step(X, { f: 1, use: true }, DT)); assert.equal(W.audit(X), ''); }
+});

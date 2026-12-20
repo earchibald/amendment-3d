@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.11.0**
-- Current world: **11**
+- Current version: **0.12.0**
+- Current world: **12**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 11)
+## The world in force (world 12)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -56,13 +56,26 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 11 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 12 has one undefined area: the way behind the door of the Draught Room. | Issue 1, change 12 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
+| W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
+| W34 | When the adventurer steps on the plate, it sinks 0.01 m with a brief stone scrape. When the adventurer steps off, it comes back. The adventurer is too light to lock it. | Change 12 |
+| W35 | When the centre of the Listener comes within 0.5 m of the centre of the plate, the plate sinks 0.08 m below the floor with a heavy stone clunk, and iron bolts lock it. The eye of the Listener changes from pale blue to dim amber. The Listener then stands still for the rest of the run: it does not hunt, it does not walk, and it cannot end the run. It stays solid. | Change 12 |
+| W36 | One second after the clunk, a stone grind plays for 2.5 seconds, far away. In the middle of the east wall of the Listening Chamber, a slab of 1.2 m by 2.2 m rises into the roof. The view does not shake. | Change 12 |
+| W37 | Behind the slab is a dark east passage, 1.2 m wide, 1.5 m long and 3 m high. It goes into the Draught Room, the third room. The room is 6 m from west to east, 5 m from north to south and 3 m high. It is as dark as the Listening Chamber. The passage meets the middle of its west wall. | Change 12 |
+| W38 | A stone door with iron bands, 1.2 m wide and 2.2 m high, is in the middle of the east wall of the Draught Room. Chalk words are above it: "Lamp-light shows the chalk; only the dark shows the coal. O.V." | Change 12 |
+| W39 | Three stone pedestals, 0.4 m square and 1 m high, stand in a line from north to south, 2 m from the east wall. Their centres are 1.5 m apart. In the light, the three look the same: plain grey. | Change 12 |
+| W40 | The floor has two open pits, each 1.6 m by 1.6 m. The first is 1.8 m east and 1.2 m north of the west doorway. The second is 3.4 m east and 1.2 m south of it, in front of the south pedestal. In a pit, the eye of the adventurer is 1.2 m lower. Wooden steps at the west edge go out. | Change 12 |
+| W41 | Chalk marks on the floor show the way between the pits, to the pedestals and to the door. A mark shows only in the light of the lantern: within 5 m of the adventurer who carries it, or within 3 m of the lantern that stands. | Change 12 |
+| W42 | A stone shelf, 0.5 m wide, 0.4 m deep and 1 m high, stands at the west wall, 1 m south of the passage. Within 1.5 m, while the adventurer carries the lantern, the text "F: Set down lantern" shows. F puts the lantern on the shelf, where its light reaches 3 m. Then the text "F: Take the lantern" shows, and F takes it again. | Change 12 |
+| W43 | When the lantern stands on the shelf and the adventurer is more than 3 m from it in the Draught Room, the adventurer is in the dark. Then veins of coal glow blue-green on one pedestal only, the south one. They mark the latch. | Change 12 |
+| W44 | Within 1.5 m of a pedestal, the text "F: Press" shows. At the south pedestal, F clicks a latch, and the door slides open in 2 seconds. At the north or the middle pedestal, F gives a hollow clack and does nothing. | Change 12 |
+| W45 | Behind the open door is an undefined area. The text "F: Go into the dark" shows there, and F ends the run with "You went into the dark." This ending has no winner and no loser. The entrance in the first room works as before. | Change 12 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 11)
+## Defaults (world 12)
 
 | No. | Default |
 |-----|---------|
@@ -96,7 +109,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 11 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 12 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -122,8 +135,30 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D54 | A quarter turn has no sound. It can take the eye of the Listener out of the view, and then the Listener walks. |
 | D55 | The owner asked for a new key for "use" and gave no name. Claude Code selected F: it is adjacent to D, and no other function has it. The texts of world 10 stay, with "F:" in the place of "E:". |
 | D56 | E does not close a panel now. F closes it, and a movement closes it. A quarter turn with Q or E leaves the panel open. |
+| D57 | Antigravity (Gemini) wrote the change text of world 12 as a suggestion, and the player selected it. The chalk words above the door come from that text. Claude Code wrote the text "F: Press". |
+| D58 | To lock the Listener, the adventurer must bring it over the plate. It walks to the adventurer on the shortest way while the adventurer does not see its eye. A good place is directly south of the plate, at the south wall, with the back to the room: the Listener then comes over the plate from the north. The plate locks it before it can reach the adventurer, if the adventurer is more than 1.3 m from the centre of the plate. |
+| D59 | The plate locks the Listener also when the adventurer sees it, if it stands within 0.5 m of the centre. The lock comes before the catch. The plate does not lift the eye of the adventurer, and it does not stop the adventurer. |
+| D60 | The view shows a locked plate 0.08 m down in its hole, with four iron bolts at its corners. The closed eye on the plate stays closed. |
+| D61 | The slab in the chamber stops the adventurer until it is fully up, 3.5 seconds after the clunk. It stays open until the run ends. The Listener cannot go into the east passage or the Draught Room. |
+| D62 | The east passage starts at the east wall of the chamber, which is 0.3 m thick, and then goes 1.5 m. The Draught Room has the same north and south limits as the Listening Chamber. The positions of the pits use this rule: east is +x, and south is +z. |
+| D63 | The change text gives the pits a depth of 2 m and an eye that is 1.2 m lower. Thus each pit has a wooden floor 1.2 m below the floor of the room. The view shows this wooden floor and three wooden steps at the west edge. In a pit, each other edge is a wall. |
+| D64 | The numbers of the change text put the south pedestal in the east part of the south pit. The pedestal stands there as a pillar from the wooden floor, with its top 1 m above the floor of the room. The adventurer can press it from the floor east of the pit, or from the pit. |
+| D65 | Only the centre of the adventurer counts for a pit. The adventurer falls in when the centre is over it. |
+| D66 | The latch works also in the light: the dark shows it, but the dark is not a condition for it. After the door starts, the south pedestal has no text and no use. The door stops the adventurer until it is fully open. |
+| D67 | "The dark" is only in the Draught Room. In the dark, the view has almost no light other than the lantern on the shelf and the veins. The pits are then hard to see. The dark does not hide the eye of the Listener (D39). |
+| D68 | The chalk marks are short lines, 0.4 m apart. One line of marks goes from the doorway east between the pits, north around the middle pedestal, and south to the east side of the south pedestal. A second line goes to the door. |
+| D69 | The door slides north, into the wall. The way behind it is 1.2 m long and ends in the open dark. The undefined area starts at the east face of the wall. |
+| D70 | The change text says "or F if use is bound to F". In this world, F is the key for "use" (world 11), so each new text starts with "F:". |
+| D71 | The sounds of world 12 are made sounds: the scrape, the clunk with two bolt sounds, the far grind, the latch click, the hollow clack, the landing in a pit, and a metal sound when the lantern goes on the shelf. |
 
-## Known properties (world 11)
+## Known properties (world 12)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 46 leave through the entrance. The gate does not test the lock of the plate or the Draught Room: the tests do.
+- A test in `test/world.test.js` plays the full new part with inputs only: it opens the north wall, takes the lantern, leads the Listener over the plate, goes through the east slab, sets the lantern on the shelf, falls into the north pit and climbs out, presses the three pedestals, and ends the run in the undefined area with "unknown".
+- A second test checks the south pit at the latch, the take of the lantern from the shelf, the audit and the start of a new run.
+- The world now has two exits: the entrance (ending "exit") and the way behind the door of the Draught Room (ending "unknown").
+- The plate is a second answer to the Listener. Before, only the look and the entrance passage were safe.
+- The view has new parts that no check can see: floors with holes, the insides of the pits and of the plate hole, the moving slab and door, the chalk marks, the veins and the dim light in the dark.
 
 - World 11 comes from a request of the owner in a terminal session, not from a change in the queue. F is "use", and E is only the quarter turn to the right.
 - In 200 random walks, 46 leave through the entrance, as in world 9. In world 10, the number was 24, because "use" turned the walker at most places.
@@ -169,6 +204,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 9 | 15 | earchibald | When the adventurer takes the lantern, the Listener is not in the field of view, and the run ends with no warning. The player needs a way to notice the Listener more clearly, or a hint in the message, which can be cryptic, about the safe direction of the look for the take. | 8 |
 | 10 | 16 | earchibald | the listener should not begin to hunt until 250ms after its eye has been lit. The listener can advance even if technically in your FOV if not in actual line of sight. | 9 |
 | 11 | 17 | earchibald | add Q and E controls to turn 90 degrees CCW and CW respectively. | 10 |
+| 12 | 18 | earchibald | Add a stone pressure plate in the first room and the Draught Room east of the Listening Chamber. The plate is 1.2 m square, in the south-west part of the first room. The adventurer is too light to lock it. The Listener locks it, and then the Listener stands still for the rest of the run, with an amber eye. A slab in the east wall of the chamber rises, and an east passage of 1.5 m goes to the Draught Room (6 m by 5 m). The room has a stone door with iron bands and an undefined exit behind it, chalk words above the door, three pedestals, two pits with wooden steps, chalk marks on the floor that the lantern shows, and a shelf for the lantern. In the dark, veins of coal show on the south pedestal, which is the latch of the door. Antigravity suggested the text, and the player selected it. This row is a short form of the text. | 12 |
 
 ## Technical changes
 
@@ -209,3 +245,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.9.2 | 9 | 1.4.0 | 2026-12-19 | T9: input telemetry for each run, and the replay tool. |
 | 0.10.0 | 10 | 1.4.0 | 2026-12-19 | Change 11: Q turns 90 degrees to the left. E turns 90 degrees to the right when no text for E shows. |
 | 0.11.0 | 11 | 1.4.0 | 2026-12-19 | Owner request: F is the new key for "use". E always turns 90 degrees to the right. |
+| 0.12.0 | 12 | 1.4.0 | 2026-12-19 | Change 12: the pressure plate that locks the Listener, the east slab and passage, and the Draught Room with its pits, shelf, pedestals, latch and door to the dark. |
