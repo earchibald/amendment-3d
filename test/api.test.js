@@ -109,6 +109,11 @@ test('the world files reach a signed-in browser, and only the public ones', asyn
   assert.equal((await get('/worlds/1/..%2f..%2fpackage.json')).status, 404);
   // A world number that is not installed. World 9 exists since change 10.
   assert.equal((await get('/worlds/9999/view.js')).status, 404);
+  // The rules for the keys of the shell are a module of their own. The page loads it before the sign-in, as shell.js.
+  const keys = await fetch(base + '/keys.js');
+  assert.equal(keys.status, 200);
+  assert.match(keys.headers.get('content-type'), /javascript/);
+  assert.match(await keys.text(), /export function shortcut/);
   const w = await req('GET', '/api/v1/world');
   assert.equal(w.active.world, newest);
   assert.ok(w.notes.features.length && w.evolution.includes('evolution record'));

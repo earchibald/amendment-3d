@@ -31,6 +31,7 @@ sources:
 - F is "use" when a text for F shows: read, take, leave. At each other place, F does nothing. Before world 11, E was "use".
 - Q is a quarter turn to the left, and E is a quarter turn to the right, at each place. A quarter turn is 90 degrees in 0.2 seconds.
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
+- The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
 # Building blocks that exist (world 15)
 

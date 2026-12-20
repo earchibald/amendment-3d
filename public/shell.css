@@ -219,6 +219,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .panel .btn:hover { background: rgba(0,0,0,.07); }
 .panel .btn.primary { border-color: var(--brass); }
 .panel .btn.primary:hover { background: #f7bd68; }
+/* The focus ring on the light panel is dark: the brass ring of the page does not show on ivory and on the brass button. */
+.panel :focus-visible { outline-color: var(--ink); }
+/* The tab that has the keyboard focus gets a ring inside its area, so that the edge of the top bar does not cut it. */
+.tabs [role=tab]:focus-visible { outline-offset: -3px; color: var(--text); }
 .panel .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .panel .row.end { border-top: 1px solid rgba(0,0,0,.2); padding-top: 14px; }
 .panel kbd, .sheet kbd { display: inline-block; min-width: 1.7em; text-align: center; font: 600 13px var(--font-body); border: 1px solid #8b9396; border-bottom-width: 2.5px; border-radius: 5px; padding: 1px 5px; margin: 0 2px; background: #fff; }

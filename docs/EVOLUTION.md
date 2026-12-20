@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.15.0**
+- Current version: **0.15.1**
 - Current world: **15**
 
 ## Version scheme
@@ -251,6 +251,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | T10 | Job events: the event stream (`GET /api/v1/events`) gives the event `job` for each state of a job of each session (queued, running, done, failed, stopped), and the event `job.tool` for each tool call. The first event, `hello`, has the state of the jobs. The stream works with an API key. `node tools/session.js watch [name] [--once] [--tools]` prints the events, and `--once` ends with the next job. | 0.12.1 |
 | T11 | A restart from the top bar: when the files of the server become newer than its process, the notice "Restart needed" shows in the top bar with no reload of the page. For an administrator, the notice is a button. One click gives a question, and the confirmation restarts the server. The event stream gives an administrator `stale` in `hello` and the event `system`. | 0.12.2 |
 | T12 | A new world from a chat job: when a job of the Chat tab or of an orchestrator session can change files and adds a world directory, the server runs the gate and activates the newest new world after the job, as it does for a change from the queue. A system message in the conversation gives the result. If the gate fails, the active world stays. | 0.14.1 |
+| T13 | Keys of the shell. Enter enters the world from the start panel, as the button "Enter the world" does. From the result panel, Enter starts a new run only when no change can get lost. The digits 1, 2, 3 and 4 select the tabs Play, World, Settings and Chat. A key of the shell does nothing in a text field, in a dialog and during a run, and Enter does nothing on another button or link. Each tab shows its key in its tip and has `aria-keyshortcuts`. The start button gets the focus when the start panel shows, and the focus ring on the light panel is dark. The rules are in `public/keys.js`, with tests in `test/shell.test.js`. A standing rule of the owner is in `CLAUDE.md`: each part of the shell that a change touches must be operable with the keyboard. | 0.15.1 |
 
 ## Version history
 
@@ -284,3 +285,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.14.0 | 14 | 1.5.1 | 2026-12-19 | Owner request: the chalk drawing above the shelf has no arrow. It is a small lantern, 0.3 m wide, directly above the shelf. |
 | 0.14.1 | 14 | 1.5.2 | 2026-12-19 | T12: the server runs the gate and activates a new world after a chat job, as after a job of the queue. |
 | 0.15.0 | 15 | 1.5.2 | 2026-12-19 | Change 15: a stone door frame with a plane of daylight closes the entrance passage. The exit goes to the frame. Wind in leaves sounds one time near the light. |
+| 0.15.1 | 15 | 1.5.2 | 2026-12-19 | T13: Enter enters the world, and the digits 1 to 4 select the tabs. The rule for keyboard operation of the shell. |

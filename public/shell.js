@@ -1,6 +1,7 @@
 // The shell of Amendment 3D. It is stable: sign-in, tabs, the start panel and the result panel, the change procedure, the World tab, settings and chat.
 // The 3D view is not here. The shell loads it from the active world: /worlds/<n>/view.js.
 import { Recorder } from '/telemetry.js';
+import { TAB_KEYS, TYPING, CONTROL, shortcut } from '/keys.js';
 
 const API = '/api/v1';
 const $ = id => document.getElementById(id);
@@ -136,6 +137,32 @@ document.querySelector('.tabs').addEventListener('keydown', e => {
   else return;
   e.preventDefault();
 });
+// The hotkeys of the tabs. Each tab shows its key in its tip, and a screen reader gets it from aria-keyshortcuts.
+for (const t of TABS) {
+  const b = $('t-' + t);
+  b.setAttribute('aria-keyshortcuts', TAB_KEYS[t]);
+  b.dataset.tip = `${b.dataset.tip}\nKey: ${TAB_KEYS[t]}`;
+}
+// The keys of the shell: a digit selects a tab, and Enter starts a run from the start panel. The rules are in keys.js.
+// The listener is on the document, after the listeners of the controls. A key that a control used does not come here as a default action.
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || $('shell').hidden) return;
+  const el = document.activeElement instanceof HTMLElement ? document.activeElement : document.body;
+  const act = shortcut(e, {
+    typing: el.matches(TYPING), control: el.matches(CONTROL),
+    dialog: !!(document.querySelector('dialog[open], [role=alertdialog]') || el.closest('dialog, [role=dialog], [role=alertdialog]')),
+    phase, tab, tabs: TABS.filter(t => !$('t-' + t).hidden),
+    ready: !!view && !$('overlay').hidden && !!($('btn-enter') || $('btn-again')),
+    draft: !!(change && change.state === 'draft'),
+  });
+  if (!act) return;
+  e.preventDefault();
+  if (act.action === 'enter') return begin();
+  selectTab(act.name, true);
+  // In the Play tab, the focus goes to the button that starts the run, so that Enter then starts it.
+  // In the result panel, the focus goes to its title: a new run can lose a change, so Enter must not start one by accident.
+  if (act.name === 'play' && phase !== 'running') ($('btn-enter') || $('result-title') || $('t-play')).focus();
+});
 // The Play tab takes the height of the window under the top bar.
 function fitTop() { document.documentElement.style.setProperty('--top-h', document.querySelector('.top').offsetHeight + 'px'); }
 addEventListener('resize', fitTop);
@@ -250,10 +277,12 @@ function showStart() {
     h('h2', { id: 'start-title', tabindex: '-1' }, notes ? notes.title : w.title),
     h('p', {}, notes ? notes.summary : ''),
     h('p', { class: 'note' }, 'Go out through the entrance to end the run. Then you can propose one change to the world.'),
-    h('p', { class: 'keys', html: '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · mouse looks · <kbd>Shift</kbd> runs · <kbd>Esc</kbd> frees the mouse' }),
+    h('p', { class: 'keys', html: '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · mouse looks · <kbd>Shift</kbd> runs · <kbd>Esc</kbd> frees the mouse · <kbd>Enter</kbd> enters the world' }),
     h('div', { class: 'row' },
-      h('button', { class: 'btn primary', type: 'button', id: 'btn-enter', onclick: begin }, runsDone ? 'Enter the world again' : 'Enter the world'),
+      h('button', { class: 'btn primary', type: 'button', id: 'btn-enter', 'aria-keyshortcuts': 'Enter', 'data-tip': 'Start a run.\nKey: Enter', onclick: begin }, runsDone ? 'Enter the world again' : 'Enter the world'),
       h('button', { class: 'btn', type: 'button', onclick: () => selectTab('world') }, 'Read about the world')));
+  // The start button gets the focus when the user is in the Play tab and no other element has it. Thus the keyboard starts at the main action.
+  if (tab === 'play' && (document.activeElement === document.body || !document.activeElement)) $('btn-enter').focus({ preventScroll: true });
 }
 let starting = false;
 async function begin() {
@@ -292,7 +321,7 @@ function showResult(ending) {
     h('p', {}, e.text, s.seconds ? ` The run took ${Math.round(s.seconds)} seconds. You walked ${Math.round(s.metres)} metres.` : ''),
     changeBox,
     h('div', { class: 'row end' },
-      h('button', { class: 'btn', type: 'button', id: 'btn-again', 'data-tip': 'Start a new run.\nA change that is not in the queue then is lost: one run gives one change.', onclick: begin }, 'Enter the world again')));
+      h('button', { class: 'btn', type: 'button', id: 'btn-again', 'data-tip': 'Start a new run.\nA change that is not in the queue then is lost: one run gives one change.\nKey: Enter, after your change is in the queue or you gave none.', onclick: begin }, 'Enter the world again')));
   $('overlay').classList.add('wide');
   drawChange();
   $('result-title').focus();
@@ -325,7 +354,12 @@ function strip() {
   el.hidden = !show;
 }
 const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
-function drawChange() { drawChangeInto(changeBox, change); }
+function drawChange() {
+  drawChangeInto(changeBox, change);
+  // Enter starts a new run from the result panel only when no change can get lost. The button says so to a screen reader.
+  const again = $('btn-again');
+  if (again) { if (change && change.state === 'draft') again.removeAttribute('aria-keyshortcuts'); else again.setAttribute('aria-keyshortcuts', 'Enter'); }
+}
 function drawChangeInto(box, a) {
   if (!box || !box.isConnected) return;
   const keep = box.querySelector('textarea');

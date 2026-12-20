@@ -1,6 +1,6 @@
 {
   "world": 15,
-  "version": "0.15.0",
+  "version": "0.15.1",
   "title": "The daylight door",
   "summary": "You are the apprentice of the mapmaker Orla Venn. She went into this stone room one month ago to map it, and she did not come out. Her field journal lies open on a lectern, and a torn page tells how to open the north wall. Behind the wall, a dark passage goes to the Listening Chamber. The lantern of Orla Venn stands there, and a stone figure with one closed eye stands in the corner. After it wakes, it stands still only while you see its eye: the eye is on your screen, and no wall hides it. A stone plate in the first room can lock it for the rest of the run. Then a slab opens in the east wall of the chamber, and a passage goes to the Draught Room, with two pits, three pedestals, a shelf for the lantern and a door to the dark. The entrance that you came through is to the south. At the end of its passage, the text \"F: Leave the dungeon\" shows, and F ends the run. No exit ends the run before you press F. A compass at the top of the view shows the direction of your look.",
   "features": [

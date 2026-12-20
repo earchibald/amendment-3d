@@ -1,6 +1,7 @@
 # Wiki update log
 
 ## 2026-12-19
+* **Update**: [What a change can do](/implementation/what-a-change-can-do.md) has the keys of the shell (version 0.15.1): the digits 1 to 4 for the tabs, and Enter for the start of a run.
 * **Update**: World 15, from change 15. [The stone room](/lore/the-stone-room.md) has the door frame with the daylight at the end of the entrance passage, and the wind in leaves. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 14, from a request of the owner. The drawing above the shelf in [the Draught Room](/lore/the-draught-room.md) is only a small lantern, with no arrow. The [advisor brief](/advisor-brief.md) has the preference of the owner for visual hints. The implementation pages follow.
 * **Update**: World 13, from change 14. [The Draught Room](/lore/the-draught-room.md) has coal on the rims of the pits, a stronger glow on the latch, and a chalk drawing above the shelf. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.

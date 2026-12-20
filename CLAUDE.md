@@ -24,7 +24,8 @@ Write all prose in the style of ASD-STE100 Simplified Technical English: one ide
 | `tools/session.js` | An orchestrator session talks to an implementor session by its name. It uses an API key. | Rare |
 | `tools/replay.js` | It plays the input record of a run again in Node and prints an analysis of the run. It uses an API key. | Rare |
 | `public/telemetry.js` | The format of the input record of a run, and the recorder. The shell, the server and `tools/replay.js` import it. | Seldom |
-| `test/` | Tests for the world, auth and API | With each change |
+| `public/keys.js` | The rules for the keys of the shell: one digit for each tab, and Enter for the start of a run. The shell and `test/shell.test.js` import it. | Seldom |
+| `test/` | Tests for the world, the shell, auth and API | With each change |
 | `docs/EVOLUTION.md` | The versioned record of the world. The World tab shows it. | Each change |
 | `wiki/` | A knowledge bundle (Open Knowledge Format): the lore, implementation notes, and the design lessons from the owner's other games. `wiki/README.md` gives its rules. | Lore: each change to the world |
 | `data/` | Database, backups, local config. Not in git. Do not read or change it. | Never by you |
@@ -52,7 +53,7 @@ A change can replace each part of the world, but not these points. If a change t
 - Prefer data to code. Put rooms, walls, doors, objects and lights in `MAP`. The view draws each entry, and `step()` reads each entry. Add code only for behaviour.
 - `MAP.zones` holds one zone or more with `ends: 'exit'`.
 - A zone with `ends` is an exit, and each exit asks for a confirmation (world 6 and later). Entry into the zone does not end the run. While the adventurer is in it, `S.leaving` holds its id, and the view shows its `prompt` (for example "F: Leave the dungeon"). The key for "use" (`input.use === true`) ends the run with the value of `ends`. A step out of the zone sets `S.leaving` to `null`. An object in range wins over the exit: "use" then uses the object.
-- The keys (world 11 and later): F is "use" and gives `input.use`. Q and E are the quarter turns to the left and to the right, and give `input.quarter` (1 and -1). Each key has one function. Each prompt starts with the name of its key, for example "F: Read". A new key must not be W, A, S, D, Q, E, F or Shift.
+- The keys (world 11 and later): F is "use" and gives `input.use`. Q and E are the quarter turns to the left and to the right, and give `input.quarter` (1 and -1). Each key has one function. Each prompt starts with the name of its key, for example "F: Read". A new key must not be W, A, S, D, Q, E, F or Shift. The shell has the digits 1 to 4 for its tabs and Enter for the start of a run (`public/keys.js`). These keys do nothing during a run, but do not give them to a world: a player learns them as keys of the shell.
 - An undefined area is an exit zone. An undefined area is a way into a place that no change has built, for example an open end of a passage. Mark it in `MAP.zones` with `undefined: true`. It ends the run with `unknown` (a text in `ENDINGS`) unless it has its own `ends`, and it shows "F: Go into the dark" unless it has its own `prompt`. Thus a new undefined area needs data only, no code. A change that builds the place behind it removes the zone.
 - `create(seed)` returns the state of one run. The state holds what the adventurer did. It holds no part of the map. It must be plain data that `JSON.stringify` can write.
 - `step(S, input, dt)` is the only function that changes the state. It must accept each input, also a wrong one (`NaN`, a large number, a missing field), and it must never throw. It returns a list of events.
@@ -95,11 +96,13 @@ You cannot see the 3D view. Thus keep the geometry simple, calculate positions f
 ## A change to the shell or the server
 
 1. Change `server/` and `public/`. Add a new numbered file in `server/migrations/` when the stored data changes shape. Never edit an applied migration.
-2. Add or change a test in `test/api.test.js`.
+2. Add or change a test in `test/api.test.js`. For a rule of the shell that has no DOM, as the keys in `public/keys.js`, add or change a test in `test/shell.test.js`.
 3. Raise the patch version in the three files of the active world. Raise `SERVER_VERSION` in `server/config.js` when the API or the stored data changes.
 4. Add a row to the table "Technical changes" and to the version history in `docs/EVOLUTION.md`.
 5. Run `npm test` and `node tools/check.js`.
 6. Commit with a message of the form `<version>: <short title>`. Say in your answer that the server needs a restart for a change in `server/`. The administrator restarts it in the browser: the notice "Restart needed" in the top bar is a button that asks one question, and Settings, section "System", has the button "Restart the server". Never restart the server yourself.
+
+A standing rule of the owner: each part of the shell that a change touches must be operable with the keyboard, if that is possible, with a focus that the user can see. The mouse look in the 3D view is the exception. A hotkey must not operate in a text field or a dialog, must show at its control, and must have `aria-keyshortcuts`.
 
 ## Text from an advisor during a job
 
