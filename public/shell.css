@@ -225,3 +225,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .panel .amend { margin-top: 14px; border-top: 1px solid rgba(0,0,0,.2); padding-top: 12px; }
 .sheet .key-new .check { align-self: end; padding-bottom: 8px; }
 @media (max-width: 640px) { .panel { padding: 16px; } .panel h2 { font-size: 24px; } .hud.hint { white-space: normal; text-align: center; border-radius: 12px; } }
+
+/* The version of the server in the header, and the cover while the server restarts. */
+.ver { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
+.ver.stale { color: var(--brass); }
+.ver + .who { margin-left: 0; }
+.restart-cover { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(20, 16, 12, .72); }
+.restart-cover > div { background: var(--ivory); color: var(--ink); padding: 22px 28px; border-radius: 12px; max-width: 420px; text-align: center; display: grid; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.restart-cover h2 { margin: 0; font-size: 20px; }
+.restart-cover p { margin: 0; }
+@media (max-width: 720px) { .ver { font-size: 11px; } }

@@ -91,7 +91,7 @@ You cannot see the 3D view. Thus keep the geometry simple, calculate positions f
 3. Raise the patch version in the three files of the active world. Raise `SERVER_VERSION` in `server/config.js` when the API or the stored data changes.
 4. Add a row to the table "Technical changes" and to the version history in `docs/EVOLUTION.md`.
 5. Run `npm test` and `node tools/check.js`.
-6. Commit with a message of the form `<version>: <short title>`. Say in your answer that the server needs a restart for a change in `server/`.
+6. Commit with a message of the form `<version>: <short title>`. Say in your answer that the server needs a restart for a change in `server/`. The administrator restarts it in the browser: Settings, section "System", button "Restart the server". Never restart the server yourself.
 
 ## Text from an advisor during a job
 

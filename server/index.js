@@ -68,7 +68,7 @@ export async function createApp(overrides = {}) {
   const started = Date.now();
   // The process loads the files in server/ one time. A newer file there means that this process runs old code.
   const stale = () => { try { return fs.readdirSync(path.join(ROOT, 'server'), { recursive: true }).some(f => /\.(js|sql)$/.test(f) && fs.statSync(path.join(ROOT, 'server', f)).mtimeMs > started); } catch { return false; } };
-  const systemInfo = () => ({ server: SERVER_VERSION, build: build(), api: API_VERSION, node: process.version, schema: schemaVersion(db), host: cfg.host, port: cfg.port, dataDir: cfg.dataDir, startedAt: started, stale: stale() });
+  const systemInfo = () => ({ server: SERVER_VERSION, build: build(), api: API_VERSION, node: process.version, schema: schemaVersion(db), host: cfg.host, port: cfg.port, dataDir: cfg.dataDir, startedAt: started, stale: stale(), canRestart: !!cfg.restart });
 
   const ASKS_PER_JOB = 12;
   const routes = [];
@@ -77,7 +77,7 @@ export async function createApp(overrides = {}) {
   const isAdmin = c => c.s.user.roles.includes('admin');
 
   /* ---------- Account ---------- */
-  on('GET', '/api/v1/meta', { open: true }, () => ({ name: 'amendment-3d', api: API_VERSION, server: SERVER_VERSION }));
+  on('GET', '/api/v1/meta', { open: true }, () => ({ name: 'amendment-3d', api: API_VERSION, server: SERVER_VERSION, build: build(), startedAt: started }));
   on('POST', '/api/v1/login', { open: true }, async (c) => {
     const r = await auth.login(c.body.username, c.body.password, c.ip, c.req.headers['user-agent']);
     if (r.error === 'locked') return { code: 429, error: `Too many attempts. Wait ${r.wait} seconds.` };
@@ -104,8 +104,9 @@ export async function createApp(overrides = {}) {
   });
 
   /* ---------- Start data and events ---------- */
-  const system = () => ({ server: SERVER_VERSION, api: API_VERSION, build: build() });
-  on('GET', '/api/v1/bootstrap', {}, c => ({ ...me(c.s), active: worlds.active(), options: options(db), agents: agents.list(), chat: chat.status(c.s.user.id), system: { ...system(), stale: isAdmin(c) && stale() } }));
+  // "startedAt" tells the browser that the server process is a new one.
+  const system = () => ({ server: SERVER_VERSION, api: API_VERSION, build: build(), startedAt: started });
+  on('GET', '/api/v1/bootstrap', {}, c => ({ ...me(c.s), active: worlds.active(), options: options(db), agents: agents.list(), chat: chat.status(c.s.user.id), system: { ...system(), stale: isAdmin(c) && stale(), canRestart: isAdmin(c) && !!cfg.restart } }));
   on('GET', '/api/v1/events', { raw: true }, c => {
     c.res.writeHead(200, { ...HEADERS, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
     c.res.write(`retry: 2000\nevent: hello\ndata: ${JSON.stringify({ ...system(), active: worlds.active() })}\n\n`);
@@ -190,6 +191,17 @@ export async function createApp(overrides = {}) {
     const r = await worlds.activate(+c.params.n, c.s.user.id, c.ip);
     if (r.ok) hub.all('world', { active: +c.params.n, reload: false });
     return r.ok ? r : { code: 409, error: r.error, gate: r.gate };
+  });
+  // An administrator restarts the server from the browser. The supervisor (server/start.js) starts the new process.
+  // The sessions are in the database, so each browser stays signed in.
+  on('POST', '/api/v1/admin/restart', { admin: true, session: true }, c => {
+    if (!cfg.restart) return { code: 409, error: 'This server cannot restart itself. Stop it, and start it with "npm start".' };
+    if (chat.current || chat.queue.length) return { code: 409, error: 'Claude Code works on a job. Wait for the end of the job, or stop it in the Chat tab.' };
+    if (agents.busy) return { code: 409, error: 'An advisor works on an answer. Wait for the answer.' };
+    audit(db, c.s.user.id, 'server.restart', `from server ${SERVER_VERSION}, build ${build() || 'unknown'}`, c.ip);
+    hub.all('notice', { text: 'The server restarts now.' });
+    setTimeout(cfg.restart, 300);
+    return { ok: true, system: system() };
   });
   on('POST', '/api/v1/admin/backup', admin, c => { const f = backup(db, cfg.dataDir, 'manual'); audit(db, c.s.user.id, 'backup', path.basename(f), c.ip); return { ok: true, file: path.basename(f) }; });
   // A new account has its user name as the first password. The first sign-in forces a change.
@@ -297,6 +309,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     console.log(`Amendment 3D ${SERVER_VERSION} listens on http://${cfg.host === '0.0.0.0' || cfg.host === '127.0.0.1' ? 'localhost' : cfg.host}:${cfg.port}  (world ${w.world}, version ${w.version}, data in ${cfg.dataDir})`);
     if (cfg.host !== '127.0.0.1' && cfg.host !== 'localhost') console.log('WARNING: the service is open to the network and uses plain HTTP. Use a private network or an HTTPS proxy, and set A3D_SECURE_COOKIE=1 behind HTTPS.');
   });
-  const stop = () => { app.server.close(); app.server.closeAllConnections(); try { app.db.close(); } catch { /* closed */ } process.exit(0); };
-  process.on('SIGINT', stop); process.on('SIGTERM', stop);
+  const stop = (code = 0) => { app.server.close(); app.server.closeAllConnections(); try { app.db.close(); } catch { /* closed */ } process.exit(code); };
+  // The supervisor (server/start.js) starts the server again when it ends with the code 75.
+  if (process.env.A3D_SUPERVISED) cfg.restart = () => stop(75);
+  process.on('SIGINT', () => stop(0)); process.on('SIGTERM', () => stop(0));
 }

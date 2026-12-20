@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.4.1**
+- Current version: **0.4.2**
 - Current world: **4**
 
 ## Version scheme
@@ -97,6 +97,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | T1 | A job of the implementor can ask an advisor for text through the server: the route `POST /api/v1/job/ask`, the tool `tools/ask.js`, and a token for each job. The implementor had no permission to run `agy` (change 1, default D9). | 0.3.1 |
 | T2 | The wiki in `wiki/`: lore, implementation notes, and the design lessons from the owner's other games. Each advisor gets `wiki/advisor-brief.md` in its prompt. The implementor keeps the lore pages current. | 0.3.2 |
 | T3 | The text of a change can have 6000 characters (before: 1500) and keeps its paragraphs. A suggestion is no longer cut in the middle of a word, and the advisors know the limit of 3000 characters. Each advisor prompt asks for text only, with one more attempt when an advisor tried to use a tool. | 0.4.1 |
+| T4 | An administrator restarts the server in the browser: Settings, section System, or the strip when the files of the server changed. `npm start` runs a supervisor (`server/start.js`) that starts the server again. The page continues by itself and says which version runs. The header shows the server version and the build. | 0.4.2 |
 
 ## Version history
 
@@ -109,3 +110,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.3.2 | 3 | 1.1.0 | 2026-12-19 | T2: the wiki, and the advisor brief in each suggestion prompt. |
 | 0.4.0 | 4 | 1.1.0 | 2026-12-19 | Change 4: the three sightings, the first puzzle. The torn page, the three eyes, the slab and the dark passage. |
 | 0.4.1 | 4 | 1.1.1 | 2026-12-19 | T3: longer change texts, and advisor prompts that ask for text only. |
+| 0.4.2 | 4 | 1.2.0 | 2026-12-19 | T4: the restart in the browser, and the version in the header. |

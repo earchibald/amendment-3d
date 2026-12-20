@@ -6,7 +6,7 @@
   "type": "module",
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "start": "node --disable-warning=ExperimentalWarning server/start.js",
     "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
     "check": "node tools/check.js"
   }

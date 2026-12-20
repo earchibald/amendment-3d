@@ -145,6 +145,8 @@ async function start() {
   if (!boot.ok) return showGate('login');
   $('gate').hidden = true; $('shell').hidden = false;
   $('who').textContent = me.user.username;
+  showVersion();
+  backNote();
   $('t-chat').hidden = !isAdmin();
   fitTop();
   const want = location.hash.slice(1);
@@ -253,7 +255,10 @@ const ownText = a => (a.user === me.user.username ? 'your change' : `the change 
 // The strip above the view shows what happens with the queue now.
 function strip() {
   const el = $('strip'), parts = [];
-  if (boot && boot.system.stale) parts.push(h('span', {}, 'The files of the server changed after its start. Restart the server to use them.'));
+  if (boot && boot.system.stale) {
+    parts.push(h('span', {}, 'The files of the server changed after its start. Restart the server to use them.'));
+    if (boot.system.canRestart) parts.push(h('button', { class: 'btn', type: 'button', onclick: restartServer }, 'Restart the server'));
+  }
   const now = changes.find(a => a.state === 'implementing'), wait = changes.filter(a => a.state === 'queued'), bad = changes.filter(a => a.state === 'failed');
   if (now) {
     parts.push(h('span', {}, h('i', { class: 'spin' }), `Claude Code builds ${ownText(now)} now: "${short(now.text, 90)}"`));
@@ -364,6 +369,45 @@ function askBlock(a, ta, send, say, guideText, oldChecks) {
     list.length ? h('div', { class: 'ask-list', role: 'status' }, round && !busy && round.guide ? h('p', { class: 'note' }, `Your guiding text: ${round.guide}`) : null, list) : null);
 }
 
+/* ---------- The server version, and a restart of the server from the browser ---------- */
+const verText = S => `server ${S.server}${S.build ? ` · build ${S.build}` : ''}`;
+function showVersion() {
+  const el = $('ver'), S = boot.system;
+  el.textContent = verText(S) + (S.stale ? ' · restart needed' : '');
+  el.classList.toggle('stale', !!S.stale);
+}
+// After a restart, the page loads again. This note then tells the user which version runs.
+const BACK = 'a3d-restart';
+function backNote() {
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem(BACK) || 'null'); sessionStorage.removeItem(BACK); } catch { /* no storage */ }
+  if (!d) return;
+  const now = verText(boot.system), same = now === d.before;
+  toast(same ? `The server restarted. It runs the same version as before: ${now}.` : `The server restarted. It runs the new version now: ${now}. Before: ${d.before}.`);
+}
+let restarting = false;
+async function restartServer() {
+  if (restarting) return;
+  const before = boot.system;
+  const r = await post('/admin/restart');
+  if (!r.ok) return toast(r.error || 'The server did not accept the restart.');
+  restarting = true;
+  const text = h('p', {}, 'The page continues by itself when the server is back.');
+  const cover = h('div', { class: 'restart-cover', role: 'alertdialog', 'aria-label': 'The server restarts' }, h('div', {}, h('h2', {}, h('i', { class: 'spin' }), ' The server restarts…'), text));
+  document.body.append(cover);
+  const t0 = Date.now();
+  for (;;) {
+    await new Promise(ok => setTimeout(ok, 500));
+    let m = null;
+    try { const res = await fetch(API + '/meta', { cache: 'no-store' }); if (res.ok) m = await res.json(); } catch { /* the server is down for a moment */ }
+    if (m && m.startedAt && m.startedAt !== before.startedAt) {
+      try { sessionStorage.setItem(BACK, JSON.stringify({ before: verText(before) })); } catch { /* no storage */ }
+      return location.reload(); // the new server can have a new shell
+    }
+    if (Date.now() - t0 > 30000) text.textContent = 'The server is not back after 30 seconds. Look at the terminal of the server. This page continues to try.';
+  }
+}
+
 /* ---------- Events from the server ---------- */
 let es = null;
 function connect() {
@@ -371,6 +415,7 @@ function connect() {
   es = new EventSource(API + '/events');
   const on = (type, fn) => es.addEventListener(type, e => fn(JSON.parse(e.data)));
   on('hello', d => {
+    if (restarting) return;
     if (d.api !== boot.system.api || d.server !== boot.system.server || (d.build || '') !== (boot.system.build || '')) return toast('The server changed. Load the page again.', { label: 'Reload', run: () => location.reload() });
     loadChanges();
   });
@@ -606,6 +651,8 @@ async function loadSettings() {
     const S = A.system;
     sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'System'), h('p', { class: 'sub' }, `Server ${S.server}${S.build ? `, build ${S.build}` : ''}, API version ${S.api}, database schema ${S.schema}, Node ${S.node}.`),
       S.stale ? h('p', { class: 'form-msg' }, 'The files of the server changed after its start. Restart the server to use them.') : null,
+      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', disabled: S.canRestart ? null : '', 'data-tip': 'The server stops and starts again with the files that are on the disk now. Each browser stays signed in.', onclick: restartServer }, 'Restart the server'),
+        S.canRestart ? null : h('span', { class: 'muted' }, 'This server cannot restart itself. Stop it in its terminal, and start it with "npm start".')),
       h('p', {}, `The service listens on ${S.host}:${S.port}. Data folder: `, h('code', {}, S.dataDir), '.'),
       h('p', { class: 'muted' }, 'The server copies the database before each schema migration. It keeps the 20 newest copies in the folder "backups".'),
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: async () => { const r = await post('/admin/backup'); toast(r.ok ? `Backup made: ${r.file}` : r.error); } }, 'Make a backup now')),

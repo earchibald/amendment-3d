@@ -299,6 +299,21 @@ test('an API key lists the changes and cannot manage keys', async () => {
   assert.equal((await fetch(base + '/api/v1/changes', { headers: { Authorization: 'Bearer a3k_wrong' } })).status, 401);
 });
 
+test('an administrator restarts the server in the browser, when a supervisor runs it', async () => {
+  const meta = await (await fetch(base + '/api/v1/meta')).json();
+  assert.ok(meta.startedAt > 0 && meta.server);
+  // With no supervisor, the server cannot start again by itself.
+  assert.equal((await req('POST', '/api/v1/admin/restart')).status, 409);
+  let calls = 0;
+  app.cfg.restart = () => { calls++; };
+  assert.equal((await req('GET', '/api/v1/bootstrap')).system.canRestart, true);
+  const r = await req('POST', '/api/v1/admin/restart');
+  assert.equal(r.status, 200);
+  assert.equal(r.system.startedAt, meta.startedAt);
+  await until(() => calls === 1);
+  delete app.cfg.restart;
+});
+
 test('the gate refuses a world that is not installed', async () => {
   const r = await req('POST', '/api/v1/admin/worlds/99/activate');
   assert.equal(r.status, 409);
