@@ -48,6 +48,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Take the chalk | The lump of chalk on the stool in the service passage (world 26) |
 | F: Send the chalk down | The tube, after the note, with the chalk in the hand (world 26) |
 | F: Lower the lantern | The ring, after the sheet, with the lit lantern in the hand (world 27) |
+| F: Unroll the sheet | The rolled sheet on the curb, before its first read (world 29). After it, the text is "F: Read" |
 | F: Go into the dark | An undefined area. World 24 has none, so this text is not in the world now |
 
 # The parchment panel

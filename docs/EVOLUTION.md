@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.28.0**
-- Current world: **28**
+- Current version: **0.29.0**
+- Current world: **29**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 28)
+## The world in force (world 29)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -142,10 +142,16 @@ A change can replace each part of the world, but not these three points. They ar
 | W113 | From the open service door and from the north doorway, the first room shows in the light of its two torches: the plate is up, and the pale blue eye has its bloom. When the adventurer comes within 3 m of one of these two doorways from outside the room, the low tone of the waking plays one time in the run. | Improvement 7 |
 | W114 | The way out: from the service door, the Listener is 6 m to the west, and the entrance is 4 m to the south-west. The player keeps its eye on the screen, walks sideways along the south wall, and goes backward into the entrance passage, with no lantern in the hand. | Improvement 7 |
 | W115 | If the Listener reaches the adventurer after the read of the note, one sentence follows the title "The Listener reached you.": "The word of Orla Venn stays below." The run has no winner and no loser. With F at the entrance, the lines of the end screen are as before. A run with no lowering is the same as in world 27. | Improvement 7 |
+| W116 | 10 seconds after the lowered lantern goes out of view, the rope jerks down 0.15 m one time and stays tight, with the creak and the clink of the ring. No brass knock plays. From then, the text at the ring is "F: Haul the rope". A group of pulls that is open at that moment ends with no answer. The state stays if the adventurer walks away. The far bolts sound as before, 8 seconds earlier. | Improvement 8 |
+| W117 | Each F is one haul, with the creak only. At the fourth haul, a rolled sheet comes over the curb with the paper sound. The ring then has "F: Pull the rope" again. | Improvement 8 |
+| W118 | The roll is a dark grey cylinder, 0.25 m long and 0.04 m thick, with a loop of the pale rope around its middle. It lies on top of the south curb, along the curb, with its east end 0.2 m west of the middle of the ring. It shows with no lantern. It is not solid. It stays until the run ends. | Improvement 8 |
+| W119 | Within 1.5 m of the roll, "F: Unroll the sheet" shows, and it wins over the ring and the tube until the first read. F plays the paper sound and opens the panel "A sheet by lamp-light". After the first read, the text is "F: Read", and the nearest thing counts. | Improvement 8 |
+| W120 | The sheet is a drawing in white chalk on a dark sheet, with no words, north up. It shows the round room as a large circle, with a gap at the south: the way from the shaft. Twelve small squares stand in a ring inside the circle, as the hours of a clock: plinths. On eleven of them stands a small figure, seen from the front: a short body and a round ball as its head, with one closed eye in the ball. They are eleven Listeners, asleep. The north plinth is empty. Above it is the open eye of the first sheet, and beside it are the four exactly straight strokes, dark with a light edge. In the middle are her bedroll and a small lantern with eight short rays around it. At the lower right are the letters "O.V." | Improvement 8 |
+| W121 | If the adventurer read this sheet and then leaves with F at the entrance, the line of the end screen is "You carry word and two maps from Orla Venn. She has her light again." The ending of the Listener is as before. The world still does not show the place below, and it does not say who cut the strokes. | Improvement 8 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 28)
+## Defaults (world 29)
 
 | No. | Default |
 |-----|---------|
@@ -179,7 +185,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 28 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 29 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -346,8 +352,25 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D195 | The sentence "The word of Orla Venn stays below." is the first sentence of the text of the end screen, directly after the title. After the plate let the Listener go, that text does not say "Its stone hand closed on the lantern.", because the adventurer has no lantern then. The other words of that text are as before. |
 | D196 | The world does not say why the bolts let go. One reading is in the canon: the Listener does not move while the lantern is in its place, and now the lantern left the rooms above. The far sound of the bolts is a made sound, quiet, behind a low filter. |
 | D197 | The slab to the east and each other door stay open after the plate lets the Listener go. The Listener does not go back to the Listening Chamber. On the plate, it is a solid of 0.4 m, and the adventurer can step on the plate beside it. |
+| D198 | The source of world 29 is Improvement 8 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The text "F: Unroll the sheet", the title "A sheet by lamp-light" and the line of the end screen are from that text. |
+| D199 | The rope goes tight 10 seconds after the lantern is out of view at each place of the adventurer, also far from the shaft. Thus a run that does not wait at the shaft is the same for the player as in world 28, and the rolled sheet waits on the rope if the adventurer comes back. |
+| D200 | While the rope is tight for the roll, each F at the ring is a haul and not a pull. Two jerks of an answer that are in progress go on. The rope stays 0.15 m lower until the roll is up. |
+| D201 | The middle of the roll is 0.325 m west of the middle of the ring, and the tube is to the east of the ring. The distance of 1.5 m is from the adventurer to the middle of the roll. |
+| D202 | On the sheet, each figure stands upright on its plinth, also at the south of the ring. The closed eye of a figure is an arc with three lashes: the head is too small for five. The four straight strokes are to the right of the open eye, inside the circle. The lantern is to the right of the bedroll. |
+| D203 | The sheet says with no words that the twelve eyes of the first sheet are twelve plinths, and that eleven Listeners sleep there. It does not say that the Listener of the rooms above is the twelfth. The empty plinth is at the north, where the open eye is. |
+| D204 | The line with two maps needs the first read of the last sheet. The sentence "She has her light again." follows it, as it follows the line with one map. |
 
-## Known properties (world 28)
+## Known properties (world 29)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 28. The gate does not get to the shaft: the tests do.
+- A test plays a walk of 900 steps with no lowering, and a run from the lowering to the release of the Listener, in world 28 and in world 29. The states are the same, apart from the new values of the rope.
+- After the release, the rope goes tight 8 seconds later: 10 seconds after the lantern is out of view. A pull that is open at that moment gets no answer. No second sound of bolts comes.
+- Two hauls, a walk away and two more hauls bring the roll up. Each haul is soft. The roll wins over the ring and also over the tube until the first read. The panel is one drawing with no text. After the first read, the nearest of the three things counts.
+- Two more pulls get two jerks, and no more thing comes. The end text ends with "You carry word and two maps from Orla Venn. She has her light again." The ending of the Listener is that of world 28.
+- The rope goes tight also when the adventurer is in the camp at that time.
+- No check looked at the picture, and no test looked at the drawing of the round room: a test in Node has no canvas. The figures on the sheet are small.
+
+The properties below are from world 28.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 27. The gate does not get to the shaft: the tests do.
 - A test plays two runs with the same inputs in world 27 and in world 28, with no lowering: a walk of 900 steps, and a hunt of the Listener before the lock. The states are the same, with no new value in them.
@@ -534,6 +557,7 @@ The properties below are from world 17.
 | Improvement 5 | - | (no player) | The source is Improvement 5 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the player send the chalk of Orla Venn down the shaft in the brass tube. "F: Take the chalk" at the stool in the service passage. A small coal drawing of a stool is below the note. After the note, with the chalk, "F: Send the chalk down" at the tube. 8 seconds later the rope jerks and goes tight, and four hauls bring the tube up again with "A sheet in chalk": a plan with no words of a round room below, with twelve eyes in a ring (one open), her bedroll in the middle, and four straight strokes that are not from her hand. With the sheet, the line of the end screen is "You carry word and a map from Orla Venn." No other rule changes. This row is a short form of the text. | 26 |
 | Improvement 6 | - | (no player) | The source is Improvement 6 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player lower the lit lantern of Orla Venn down the shaft on her rope. A tally in the style of the builders is cut into the north face of the shaft: rows of 7 groups of five straight strokes, from 1.2 m down to 6 m, and a top row that ends in four strokes. After the sheet, with the lit lantern, "F: Lower the lantern" at the ring. The lantern goes down at 0.5 m/s, stops at 5.5 m for 4 seconds, the rope jerks two times, and the lantern goes out of view. A weak light stays below. The lantern is gone for the run, and the Draught Room is the dark. At the exit, "She has her light again." follows the line with the map. No other rule changes. This row is a short form of the text. | 27 |
 | Improvement 7 | - | (no player) | The source is Improvement 7 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the Listener wake again when the lantern goes down the shaft. Two seconds after the lantern is out of view, two far bolts draw back. The plate comes up and does not lock again. The eye of the Listener is pale blue, and it hunts again, with two limits: only while the adventurer is on the floor of the first room, and it stays in that room, 0.4 m from each doorway. Within 3 m of the service door or the north doorway, the low tone plays one time. The player keeps its eye on the screen and goes backward into the entrance. If it reaches the adventurer after the note, the end screen says "The word of Orla Venn stays below." No other rule changes. This row is a short form of the text. | 28 |
+| Improvement 8 | - | (no player) | The source is Improvement 8 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let Orla Venn send up one last sheet after her lantern is below. 10 seconds after the lantern is out of view, the rope goes tight, with the creak and the clink. Four hauls bring up a rolled sheet, a dark grey cylinder on the curb to the west of the ring. "F: Unroll the sheet" opens "A sheet by lamp-light": the round room, twelve plinths in a ring, eleven small figures with one closed eye, the north plinth empty below the open eye and the four straight strokes, and her bedroll and a lit lantern in the middle. At the exit, the line is "You carry word and two maps from Orla Venn. She has her light again." No other rule changes. This row is a short form of the text. | 29 |
 
 ## Technical changes
 
@@ -605,3 +629,4 @@ The properties below are from world 17.
 | 0.26.0 | 26 | 1.7.0 | 2026-12-20 | Improvement 5 of the autonomous improvement (an idea of Claude): the adventurer takes the chalk from the stool and sends it down in the tube, and Orla Venn sends back a sheet in chalk that shows a round room with twelve eyes below. |
 | 0.27.0 | 27 | 1.7.0 | 2026-12-20 | Improvement 6 of the autonomous improvement (an idea of Claude): the adventurer lowers the lit lantern down the shaft on the rope, its light shows a tally that is cut into the north face, and the lantern does not come back. |
 | 0.28.0 | 28 | 1.7.0 | 2026-12-20 | Improvement 7 of the autonomous improvement (an idea of Claude): when the lowered lantern is out of view, the plate lets the Listener go, and it hunts again in the first room only. A catch after the note has one more sentence on the end screen. |
+| 0.29.0 | 29 | 1.7.0 | 2026-12-20 | Improvement 8 of the autonomous improvement (an idea of Claude): after the lantern is below, the rope brings up a rolled sheet, and Orla Venn shows by lamp-light that eleven Listeners sleep in the round room and that the north plinth is empty. |

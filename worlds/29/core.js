@@ -1,0 +1,1427 @@
+// World 29: ten seconds after the lowered lantern is out of view, the rope goes tight, and four hauls bring up a rolled sheet: Orla Venn drew the round room by lamp-light.
+// The text below is from the earlier worlds.
+// World 28: when the lowered lantern is out of view, the bolts of the plate let go, and the Listener hunts again, in the first room only. The way out has a danger.
+// The text below is from the earlier worlds.
+// World 27: the adventurer can lower the lit lantern down the shaft on the rope. Its light shows a tally that is cut into the north face of the shaft. The lantern does not come back.
+// The text below is from the earlier worlds.
+// World 26: the adventurer takes the chalk from the stool and sends it down the shaft in the brass tube. Orla Venn sends back a sheet in chalk that shows what is below.
+// The text below is from the earlier worlds.
+// World 25: the rope of the Shaft Head brings up a brass map tube with a note from Orla Venn. The exit has one more line for an adventurer who read the note.
+// The text below is from the earlier worlds.
+// World 24: the way behind the east archway of the camp, and the Shaft Head at its end, with the rope of Orla Venn that answers two pulls. The world has no undefined area.
+// The text below is from the earlier worlds.
+// World 23: the flint and steel of Orla Venn, on the flap of her satchel in the camp. It lights the lantern below the draught, and the lamp-light shows two chalk drawings in the camp.
+// The text below is from the earlier worlds.
+// World 22: the stair behind the east archway of the Survey Gallery, and the camp of Orla Venn at its foot. A floor can have a "level" below the ground.
+// The text below is from the earlier worlds.
+// World 21: the chalk map of Orla Venn, on the north wall of the service passage. Only the light of the lit lantern shows it. A stool with a lump of chalk stands below it.
+// The text below is from the earlier worlds.
+// World 20: the south service door. A dark passage of 16 m goes from the Survey Gallery to a barred wooden door in the east wall of the first room.
+// World 19: the map and the rules of world 18, with a bloom in the view, softer shadows of the lantern and glows that a wall does not cut.
+// The text below is from the earlier worlds.
+// World 18: the lantern of Orla Venn is a real lamp in the view, with a flame, shadows and a place in the hand. The map has the numbers of its form.
+// The rules are those of world 16. World 17 gave the view its light: shadows, a fill light in the dark places and an exposure that adapts.
+// The text below is from world 16.
+// World 16: the Survey Gallery, behind the east door of the Draught Room. A draught there blows the lantern out. This file is the world definition and the pure simulation.
+// It has no DOM and no renderer. The browser view and the gate (tools/check.js, in Node) import it.
+// Units: metres and seconds. x goes east, z goes south, y goes up. A yaw of 0 looks north (to -z). A larger yaw turns left.
+export const WORLD = 29;
+export const VERSION = '0.29.0';
+
+// "quarter" is the time in seconds that a quarter turn (90 degrees) needs.
+export const PLAYER = { radius: 0.3, height: 1.8, eye: 1.6, speed: 3.2, run: 5.2, turn: 2.4, quarter: 0.2 };
+
+// The map is data. The view draws each entry, and the simulation collides with each solid.
+// A solid is a box. It blocks the adventurer when its bottom (y0) is below the height of the adventurer.
+// A solid with "door: true" is a slab that sinks into the floor. It blocks the adventurer until it is fully down.
+// An object is a thing that the adventurer can use. "range" is the distance in metres, from the centre of the adventurer
+// to the centre of the object, at which the prompt shows and the key "use" operates. The use "read" opens a panel with "title" and "text".
+// An eye is a carving on a wall. "heading" is the compass direction of the look that opens it. "on" names a solid: the eye moves with it.
+// The use "take" puts the object in S.carried. A taken object is not in the world: it has no prompt and no range.
+// An actor is a thing that moves. Before it wakes, the solid with the same id and "actor: true" is its body. After it wakes,
+// its place is in the state (S.listener), and its body is a circle with the radius "radius".
+// A gate is a solid that opens one time in a run: a slab that rises, a door that slides, or a door that swings about one edge. A solid with "gate: '<id>'" belongs to the gate of MAP.gates
+// with that id. A gate waits "delay" seconds after its start, and then it moves for "time" seconds. It blocks the adventurer until the end of that time.
+// A plate is a square stone in the floor. The adventurer presses it a little. An actor that comes within "radius" of its centre locks it down:
+// the actor then stands still for the rest of the run, and the gate "opens" starts.
+// A pit is a hole in the floor. The adventurer falls in when the centre of the adventurer is in its rectangle, and the eye is then "drop" lower.
+// In a pit, the adventurer can go out only over the edge that "exit" names, where wooden steps are.
+// The use "set" puts the carried object "holds" on the object (a shelf). The use "press" starts the gate "opens", or does nothing with no "opens".
+// MAP.dark names a floor, an object and a distance. The adventurer is in the dark when the object stands on its shelf, the adventurer is on that floor,
+// and the object is more than the distance away. The view then shows the "veins" of an object.
+// A trail is a line of chalk marks on the floor. The view shows a mark only in the light of the lantern.
+// A text is a writing on a wall. The view draws its "lines", or its "signs" (drawings with no words).
+// A zone with "ends" is an exit. It does not end the run when the adventurer enters it. While the adventurer is in it,
+// S.leaving holds its id and the view shows its "prompt". The key "use" then ends the run with the value of "ends".
+// A step out of the zone removes the prompt. The zone with "ends: 'exit'" must stay: it is the entrance of the world.
+// An undefined area is a way into a place that no change has built, for example an open end of a passage.
+// Mark it as a zone with "undefined: true". It is an exit: it ends the run with "unknown", unless it has its own "ends".
+// Without its own "prompt", it shows UNDEFINED_PROMPT. Each value of "ends" needs a text in ENDINGS.
+
+// The last page of the field journal. The panel shows the title and this text. The two together have 90 words at most.
+const JOURNAL = [
+  'I am Orla Venn, mapmaker. This is my last page.',
+  'I came into this room to map it. I counted 8 paces from east to west and 6 from south to north.',
+  'The room was not empty when I arrived. I did not see it at first. I saw it when I measured the north wall.',
+  'The north wall was not a wall. It was a door.',
+  'My apprentice will come to look for me. Tell my apprentice that the door opens only when',
+];
+
+// The torn page. The change text of the player gives these words.
+const TORN_PAGE = [
+  'Stand at the book.',
+  'Look east, then west, then north.',
+  'Hold each look for a breath.',
+  'The wall will hear you.',
+];
+
+// The survey sheet on the table in the Survey Gallery. The change text of the player gives these words. Antigravity (Gemini) suggested that text.
+const SURVEY_SHEET = [
+  'The draught blows from a deep shaft to the north.',
+  'My lamp dies at the threshold, so I work by phosphor coal.',
+  'Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again.',
+  'O.V.',
+];
+
+// The note in the brass tube that the rope brings up. The text of Improvement 4 gives these words. They are final.
+const TUBE_NOTE = [
+  'Two pulls. Then you read my chalk, and you are no stone.',
+  'I am alive. The rope took me down and will not take me up: it is frayed below the curb. Do not climb.',
+  'I made twenty-six sleeps above before I went down. I have stopped the count here. Something below counts for me.',
+  'Tell them I am mapping.',
+  'O.V.',
+];
+
+export const MAP = {
+  height: 3,
+  // The view shows this line at the start of each run.
+  intro: 'Find out what happened to Orla Venn.',
+  // The field of view of the adventurer. "fov" is the full angle from the top of the view to its bottom, in degrees.
+  // "aspect" is the width of the view divided by its height. The view in the browser sends its own value with each step (input.aspect).
+  // The value here is for a step with no such input, for example a step of the gate bot.
+  view: { fov: 72, aspect: 16 / 9 },
+  // The instruments of the head-up display. The view draws each entry that it knows.
+  // A compass shows "span" degrees of the horizon, with a mark each "step" degrees.
+  hud: [
+    { id: 'compass', kind: 'compass', span: 120, step: 15 },
+  ],
+  spawn: { x: 0, z: 2.1, yaw: 0 },
+  // The north edge is 6 m more to the north than in world 23. This is 30 cells of the grid of the Listener, so that grid does not move.
+  bounds: { x0: -4.3, z0: -20.1, x1: 29.6, z1: 6.5 },
+  floors: [
+    { id: 'room', x0: -4, z0: -3, x1: 4, z1: 3, kind: 'flagstone' },
+    // The entrance passage. The doorway of the first room is the south face of the south wall, at z 3.3. The passage is 3 m long from there,
+    // 1.2 m wide and 3 m high. Its floor goes with no step from the doorway to the plane of daylight at z 6.3.
+    { id: 'passage', x0: -0.6, z0: 3, x1: 0.6, z1: 6.3, kind: 'flagstone' },
+    // The dark passage behind the slab: 0.3 m below the wall, then 4 m to the north.
+    { id: 'passage-north', x0: -0.6, z0: -7.3, x1: 0.6, z1: -3, kind: 'flagstone-dark', roof: 'ceiling-dark' },
+    // The Listening Chamber: 6 m wide, 5 m long. The passage meets the middle of its south wall.
+    { id: 'chamber', x0: -3, z0: -12.3, x1: 3, z1: -7.3, kind: 'flagstone-dark', roof: 'ceiling-dark' },
+    // The east passage: 0.3 m below the east wall of the chamber, then 1.5 m to the east. It is 1.2 m wide.
+    { id: 'passage-east', x0: 3, z0: -10.4, x1: 4.8, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark' },
+    // The Draught Room: 6 m from west to east, 5 m from north to south. The passage meets the middle of its west wall.
+    { id: 'draught', x0: 4.8, z0: -12.3, x1: 10.8, z1: -7.3, kind: 'flagstone-dark', roof: 'ceiling-dark' },
+    // The passage behind the door of the Draught Room: 0.3 m below the east wall, then 1.5 m to the east. It is 1.2 m wide.
+    { id: 'passage-gallery', x0: 10.8, z0: -10.4, x1: 12.6, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark' },
+    // The Survey Gallery: 5 m from west to east, 8 m from north to south. The passage meets the middle of its west wall.
+    // "coal: true": a thin seam of coal is along each edge of the floor. It glows in the dark, and the gallery is always dark.
+    { id: 'gallery', x0: 12.6, z0: -13.8, x1: 17.6, z1: -5.8, kind: 'flagstone-dark', roof: 'ceiling-dark', coal: true },
+    // The way behind the archway in the east wall of the gallery: 0.3 m below the wall, then 1.2 m. It goes to the stair.
+    { id: 'dark-gallery', x0: 17.6, z0: -10.4, x1: 19.1, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark' },
+    // The stair: five stone steps that go down to the east. Each step is 0.3 m long and 0.2 m lower than the one before.
+    // A floor with "level" is that many metres above the ground of the map: a negative number is below it. The eye of the adventurer goes with the floor.
+    // The adventurer walks from a floor to the next one with no key. "height" is the place of the roof above the ground of the map:
+    // the roof of the stair is flat, 2.2 m above the floor of the gallery.
+    { id: 'stair-1', x0: 19.1, z0: -10.4, x1: 19.4, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -0.2, height: 2.2 },
+    { id: 'stair-2', x0: 19.4, z0: -10.4, x1: 19.7, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -0.4, height: 2.2 },
+    { id: 'stair-3', x0: 19.7, z0: -10.4, x1: 20, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -0.6, height: 2.2 },
+    { id: 'stair-4', x0: 20, z0: -10.4, x1: 20.3, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -0.8, height: 2.2 },
+    { id: 'stair-5', x0: 20.3, z0: -10.4, x1: 20.6, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 2.2 },
+    // The camp of Orla Venn: 4 m from west to east, 3 m from north to south and 2.5 m high. Its floor is 1 m below the floor of the gallery.
+    // The stair meets the middle of its west wall: 0.3 m below the wall, at the level of the camp.
+    { id: 'camp-door', x0: 20.6, z0: -10.4, x1: 20.9, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 1.5 },
+    { id: 'camp', x0: 20.9, z0: -11.3, x1: 24.9, z1: -8.3, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 1.5 },
+    // The way behind the archway in the east wall of the camp, as the chalk plan of the camp shows it: 1.2 m wide and 2.5 m high, at the level of the camp.
+    // It goes 3 m east from the east wall of the camp. The first 1.5 m are the floor "dark-camp" of world 22, and its name stays for the chalk plan.
+    { id: 'dark-camp', x0: 24.9, z0: -10.4, x1: 26.4, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 1.5 },
+    { id: 'way-east', x0: 26.4, z0: -10.4, x1: 27.9, z1: -9.2, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 1.5 },
+    // Then it turns north and goes 5 m, from the north side of the east part. It meets the middle of the south wall of the Shaft Head, 0.3 m below that wall.
+    { id: 'way-north', x0: 26.7, z0: -15.4, x1: 27.9, z1: -10.4, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 1.5 },
+    { id: 'shaft-door', x0: 26.7, z0: -15.7, x1: 27.9, z1: -15.4, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 1.5 },
+    // The Shaft Head: 4 m by 4 m and 2.5 m high, of dark stone. The shaft is in its middle: see MAP.shafts.
+    // "flicker": the flame of a carried lantern flickers this much on this floor, and not as its model says. The wind of the shaft moves it, and does not blow it out.
+    { id: 'shaft-head', x0: 25.3, z0: -19.7, x1: 29.3, z1: -15.7, kind: 'flagstone-dark', roof: 'ceiling-dark', level: -1, height: 1.5, flicker: 0.2 },
+    // The service passage: 1.2 m wide, with a roof at 2.5 m. It has no lamp. A floor with "height" has its roof at that height.
+    // Its south part starts at the doorway in the south wall of the gallery, 0.6 m from the west wall, and goes 7.3 m south to the middle line of the west part.
+    // Its west part goes 9.2 m west from the west side of the south part, to the east wall of the first room. Its middle line is 1.5 m north of the south wall of that room.
+    { id: 'service-south', x0: 13.2, z0: -5.8, x1: 14.4, z1: 2.1, kind: 'flagstone-dark', roof: 'ceiling-dark', height: 2.5 },
+    { id: 'service-west', x0: 4, z0: 0.9, x1: 13.2, z1: 2.1, kind: 'flagstone-dark', roof: 'ceiling-dark', height: 2.5 },
+  ],
+  solids: [
+    // The north wall has two parts, a lintel and a slab. The slab is 1.2 m wide and 2.2 m high, in the middle of the wall.
+    { id: 'wall-north-west', x0: -4.3, z0: -3.3, x1: -0.6, z1: -3, y0: 0, y1: 3, kind: 'stone' },
+    { id: 'wall-north-east', x0: 0.6, z0: -3.3, x1: 4.3, z1: -3, y0: 0, y1: 3, kind: 'stone' },
+    { id: 'lintel-north', x0: -0.6, z0: -3.3, x1: 0.6, z1: -3, y0: 2.2, y1: 3, kind: 'stone' },
+    { id: 'door-north', x0: -0.6, z0: -3.3, x1: 0.6, z1: -3, y0: 0, y1: 2.2, kind: 'stone', door: true },
+    { id: 'wall-west', x0: -4.3, z0: -3, x1: -4, z1: 3, y0: 0, y1: 3, kind: 'stone' },
+    // The east wall of the first room has two parts, a lintel and the wooden service door. The door is 1.2 m wide and 2.1 m high.
+    // Its middle is 1.5 m north of the south wall. Its west face is flush with the wall of the room. It swings into the passage, about its north edge.
+    { id: 'wall-east-north', x0: 4, z0: -3, x1: 4.3, z1: 0.9, y0: 0, y1: 3, kind: 'stone' },
+    { id: 'wall-east-south', x0: 4, z0: 2.1, x1: 4.3, z1: 3, y0: 0, y1: 3, kind: 'stone' },
+    { id: 'lintel-service', x0: 4, z0: 0.9, x1: 4.3, z1: 2.1, y0: 2.1, y1: 3, kind: 'stone' },
+    { id: 'service-door', x0: 4, z0: 0.9, x1: 4.1, z1: 2.1, y0: 0, y1: 2.1, kind: 'wood-door', gate: 'service-door' },
+    // The walls of the service passage, 0.3 m thick.
+    { id: 'service-south-west', x0: 12.9, z0: -5.5, x1: 13.2, z1: 0.6, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'service-south-east', x0: 14.4, z0: -5.5, x1: 14.7, z1: 2.1, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'service-west-north', x0: 4.3, z0: 0.6, x1: 13.2, z1: 0.9, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'service-west-south', x0: 4.3, z0: 2.1, x1: 14.7, z1: 2.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The wooden stool of Orla Venn: 0.3 m square and 0.4 m high, 0.05 m from the north wall of the passage, below the middle of the chalk map.
+    // It is solid. A way of 0.85 m stays free to the south of it.
+    { id: 'stool', x0: 6.85, z0: 0.95, x1: 7.15, z1: 1.25, y0: 0, y1: 0.4, kind: 'stool' },
+    { id: 'wall-south-west', x0: -4.3, z0: 3, x1: -0.6, z1: 3.3, y0: 0, y1: 3, kind: 'stone' },
+    { id: 'wall-south-east', x0: 0.6, z0: 3, x1: 4.3, z1: 3.3, y0: 0, y1: 3, kind: 'stone' },
+    { id: 'lintel', x0: -0.6, z0: 3, x1: 0.6, z1: 3.3, y0: 2.1, y1: 3, kind: 'stone' },
+    { id: 'passage-west', x0: -0.9, z0: 3.3, x1: -0.6, z1: 6.5, y0: 0, y1: 3, kind: 'stone' },
+    { id: 'passage-east', x0: 0.6, z0: 3.3, x1: 0.9, z1: 6.5, y0: 0, y1: 3, kind: 'stone' },
+    // The stone door frame at the south end of the entrance passage. Its back is 3 m from the doorway, at z 6.3.
+    // Each jamb is 0.2 m wide and 0.2 m deep. The lintel is 0.2 m high. The opening is 0.8 m wide and 2.2 m high.
+    // Above the lintel, stone closes the passage up to its roof.
+    { id: 'frame-west', x0: -0.6, z0: 6.1, x1: -0.4, z1: 6.3, y0: 0, y1: 2.2, kind: 'stone' },
+    { id: 'frame-east', x0: 0.4, z0: 6.1, x1: 0.6, z1: 6.3, y0: 0, y1: 2.2, kind: 'stone' },
+    { id: 'frame-lintel', x0: -0.6, z0: 6.1, x1: 0.6, z1: 6.3, y0: 2.2, y1: 2.4, kind: 'stone' },
+    { id: 'frame-top', x0: -0.6, z0: 6.1, x1: 0.6, z1: 6.3, y0: 2.4, y1: 3, kind: 'stone' },
+    // The daylight: a solid plane that fills the back of the frame. The view draws its north face as warm light.
+    // It stops the adventurer in the middle of the frame. No step goes past z 6.3: the centre of the adventurer stops at z 6.0.
+    { id: 'daylight', x0: -0.6, z0: 6.3, x1: 0.6, z1: 6.5, y0: 0, y1: 3, kind: 'daylight', face: 'north', opening: { x0: -0.4, x1: 0.4, y0: 0, y1: 2.2 } },
+    // The walls of the dark passage. It opens into the Listening Chamber.
+    { id: 'passage-north-west', x0: -0.9, z0: -7.3, x1: -0.6, z1: -3.3, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'passage-north-east', x0: 0.6, z0: -7.3, x1: 0.9, z1: -3.3, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The walls of the Listening Chamber. The south wall has two parts, one on each side of the passage.
+    { id: 'chamber-south-west', x0: -3.3, z0: -7.3, x1: -0.9, z1: -7, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'chamber-south-east', x0: 0.9, z0: -7.3, x1: 3.3, z1: -7, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'chamber-west', x0: -3.3, z0: -12.3, x1: -3, z1: -7.3, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The east wall of the chamber has two parts, a lintel and a slab. The slab is 1.2 m wide and 2.2 m high, in the middle of the wall. It rises into the roof.
+    { id: 'chamber-east-north', x0: 3, z0: -12.3, x1: 3.3, z1: -10.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'chamber-east-south', x0: 3, z0: -9.2, x1: 3.3, z1: -7.3, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'lintel-east', x0: 3, z0: -10.4, x1: 3.3, z1: -9.2, y0: 2.2, y1: 3, kind: 'stone-dark' },
+    { id: 'slab-east', x0: 3, z0: -10.4, x1: 3.3, z1: -9.2, y0: 0, y1: 2.2, kind: 'stone-dark', gate: 'slab-east' },
+    // The walls of the east passage, 0.3 m thick.
+    { id: 'passage-east-north', x0: 3.3, z0: -10.7, x1: 4.8, z1: -10.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'passage-east-south', x0: 3.3, z0: -9.2, x1: 4.8, z1: -8.9, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The walls of the Draught Room. The west wall has two parts, one on each side of the passage. The east wall has two parts, a lintel and a door.
+    { id: 'draught-west-north', x0: 4.5, z0: -12.6, x1: 4.8, z1: -10.7, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'draught-west-south', x0: 4.5, z0: -8.9, x1: 4.8, z1: -7, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'draught-north', x0: 4.8, z0: -12.6, x1: 11.1, z1: -12.3, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'draught-south', x0: 4.8, z0: -7.3, x1: 11.1, z1: -7, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'draught-east-north', x0: 10.8, z0: -12.3, x1: 11.1, z1: -10.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'draught-east-south', x0: 10.8, z0: -9.2, x1: 11.1, z1: -7.3, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'lintel-draught', x0: 10.8, z0: -10.4, x1: 11.1, z1: -9.2, y0: 2.2, y1: 3, kind: 'stone-dark' },
+    // The stone door with iron bands, 1.2 m wide and 2.2 m high, in the middle of the east wall. It slides to the north, into the wall.
+    { id: 'door-draught', x0: 10.8, z0: -10.4, x1: 11.1, z1: -9.2, y0: 0, y1: 2.2, kind: 'iron-door', gate: 'door-draught' },
+    // The walls of the way behind the door.
+    { id: 'passage-gallery-north', x0: 11.1, z0: -10.7, x1: 12.3, z1: -10.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'passage-gallery-south', x0: 11.1, z0: -9.2, x1: 12.3, z1: -8.9, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The walls of the Survey Gallery, 0.3 m thick. The west wall has two parts, one on each side of the passage.
+    { id: 'gallery-west-north', x0: 12.3, z0: -14.1, x1: 12.6, z1: -10.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'gallery-west-south', x0: 12.3, z0: -9.2, x1: 12.6, z1: -5.5, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The south wall of the gallery has two parts and a lintel. The doorway to the service passage is open: 1.2 m wide and 2.1 m high, 0.6 m from the west wall.
+    { id: 'gallery-south-west', x0: 12.6, z0: -5.8, x1: 13.2, z1: -5.5, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'gallery-south-east', x0: 14.4, z0: -5.8, x1: 17.9, z1: -5.5, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'gallery-south-lintel', x0: 13.2, z0: -5.8, x1: 14.4, z1: -5.5, y0: 2.1, y1: 3, kind: 'stone-dark' },
+    // The north wall has two parts, a lintel and a stone plug. The plug closes an arch of 1.4 m by 2.4 m in the middle of the wall.
+    // Three wavy lines are carved on it, from its top to its foot. It does not open, and it has no prompt.
+    { id: 'gallery-north-west', x0: 12.6, z0: -14.1, x1: 14.4, z1: -13.8, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'gallery-north-east', x0: 15.8, z0: -14.1, x1: 17.9, z1: -13.8, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'gallery-north-lintel', x0: 14.4, z0: -14.1, x1: 15.8, z1: -13.8, y0: 2.4, y1: 3, kind: 'stone-dark' },
+    { id: 'shaft-plug', x0: 14.4, z0: -14.1, x1: 15.8, z1: -13.8, y0: 0, y1: 2.4, kind: 'plug', face: 'south' },
+    // The east wall has two parts and a lintel. The archway in its middle is open: 1.2 m wide and 2.2 m high.
+    { id: 'gallery-east-north', x0: 17.6, z0: -13.8, x1: 17.9, z1: -10.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'gallery-east-south', x0: 17.6, z0: -9.2, x1: 17.9, z1: -5.8, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'gallery-east-lintel', x0: 17.6, z0: -10.4, x1: 17.9, z1: -9.2, y0: 2.2, y1: 3, kind: 'stone-dark' },
+    { id: 'dark-gallery-north', x0: 17.9, z0: -10.7, x1: 19.1, z1: -10.4, y0: 0, y1: 3, kind: 'stone-dark' },
+    { id: 'dark-gallery-south', x0: 17.9, z0: -9.2, x1: 19.1, z1: -8.9, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The walls of the stair. They go from the level of the camp to the roof of the stair. Above the first step, stone closes the way from 2.2 m to the roof of the way.
+    // A solid stops the adventurer when its bottom is less than the height of the adventurer above the floor at that place.
+    { id: 'stair-north', x0: 19.1, z0: -10.7, x1: 20.6, z1: -10.4, y0: -1, y1: 3, kind: 'stone-dark' },
+    { id: 'stair-south', x0: 19.1, z0: -9.2, x1: 20.6, z1: -8.9, y0: -1, y1: 3, kind: 'stone-dark' },
+    { id: 'stair-lintel', x0: 19.1, z0: -10.4, x1: 19.4, z1: -9.2, y0: 2.2, y1: 3, kind: 'stone-dark' },
+    // The walls of the camp, 0.3 m thick. The floor is at -1 m, and the roof is at 1.5 m. The west wall has two parts and a lintel, around the foot of the stair.
+    // The east wall has two parts and a lintel. The archway in its middle is open: 1.2 m wide and 2.2 m high.
+    { id: 'camp-north', x0: 20.6, z0: -11.6, x1: 25.2, z1: -11.3, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'camp-south', x0: 20.6, z0: -8.3, x1: 25.2, z1: -8, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'camp-west-north', x0: 20.6, z0: -11.3, x1: 20.9, z1: -10.4, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'camp-west-south', x0: 20.6, z0: -9.2, x1: 20.9, z1: -8.3, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'camp-west-lintel', x0: 20.6, z0: -10.4, x1: 20.9, z1: -9.2, y0: 1.5, y1: 2.2, kind: 'stone-dark' },
+    { id: 'camp-east-north', x0: 24.9, z0: -11.3, x1: 25.2, z1: -10.4, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'camp-east-south', x0: 24.9, z0: -9.2, x1: 25.2, z1: -8.3, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'camp-east-lintel', x0: 24.9, z0: -10.4, x1: 25.2, z1: -9.2, y0: 1.2, y1: 1.5, kind: 'stone-dark' },
+    // The walls of the way to the Shaft Head, 0.3 m thick. The east part has a north and a south wall. The north part has a west and an east wall.
+    { id: 'dark-camp-north', x0: 25.2, z0: -10.7, x1: 26.7, z1: -10.4, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'dark-camp-south', x0: 25.2, z0: -9.2, x1: 28.2, z1: -8.9, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'way-north-west', x0: 26.4, z0: -15.4, x1: 26.7, z1: -10.7, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'way-north-east', x0: 27.9, z0: -15.4, x1: 28.2, z1: -9.2, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    // The walls of the Shaft Head. The south wall has two parts, one on each side of the way. The opening has the full height of the room.
+    { id: 'shaft-south-west', x0: 25, z0: -15.7, x1: 26.7, z1: -15.4, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'shaft-south-east', x0: 27.9, z0: -15.7, x1: 29.6, z1: -15.4, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'shaft-west', x0: 25, z0: -19.7, x1: 25.3, z1: -15.7, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'shaft-east', x0: 29.3, z0: -19.7, x1: 29.6, z1: -15.7, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    { id: 'shaft-north', x0: 25, z0: -20, x1: 29.6, z1: -19.7, y0: -1, y1: 1.5, kind: 'stone-dark' },
+    // The stone curb around the shaft: 0.3 m thick and 0.5 m high. It is solid, so the adventurer cannot fall in. The hole itself is a solid with no picture.
+    { id: 'curb-south', x0: 26.2, z0: -16.9, x1: 28.4, z1: -16.6, y0: -1, y1: -0.5, kind: 'stone-dark' },
+    { id: 'curb-north', x0: 26.2, z0: -18.8, x1: 28.4, z1: -18.5, y0: -1, y1: -0.5, kind: 'stone-dark' },
+    { id: 'curb-west', x0: 26.2, z0: -18.5, x1: 26.5, z1: -16.9, y0: -1, y1: -0.5, kind: 'stone-dark' },
+    { id: 'curb-east', x0: 28.1, z0: -18.5, x1: 28.4, z1: -16.9, y0: -1, y1: -0.5, kind: 'stone-dark' },
+    { id: 'shaft-hole', x0: 26.5, z0: -18.5, x1: 28.1, z1: -16.9, y0: -1, y1: -0.5, kind: 'none' },
+    // The things in the camp. Each is solid, and none has a text.
+    // The brass dish with a lump of coal stands on the floor in the middle of the room. The view draws it from MAP.props, so the solid has no picture.
+    { id: 'camp-dish', x0: 22.75, z0: -9.95, x1: 23.05, z1: -9.65, y0: -1, y1: -0.9, kind: 'none' },
+    // The bedroll at the north wall: 1.8 m from west to east, 0.6 m wide and 0.08 m high. "roll": a rolled end of that diameter is at its west end.
+    { id: 'bedroll', x0: 22, z0: -11.3, x1: 23.8, z1: -10.7, y0: -1, y1: -0.92, kind: 'bedroll', roll: 0.15, end: 'west' },
+    // The leather satchel on the floor at the east end of the bedroll: 0.35 m by 0.15 m, and 0.25 m high. Its flap is open.
+    // "flap": the open flap lies flat on the floor at that side of the satchel, and it is that many metres long. The flint and steel lie on it.
+    { id: 'satchel', x0: 23.9, z0: -11.15, x1: 24.25, z1: -11, y0: -1, y1: -0.75, kind: 'satchel', flap: 0.18, side: 'south' },
+    // The wooden survey table in the middle of the gallery: 1.4 m from west to east, 0.9 m from north to south, and 0.9 m high.
+    { id: 'survey-table', x0: 14.4, z0: -10.25, x1: 15.8, z1: -9.35, y0: 0, y1: 0.9, kind: 'table' },
+    // Three pedestals, 0.4 m square and 1 m high, in a line from north to south, 2 m from the east wall. Their centres are 1.5 m apart.
+    // The south pedestal stands at the east edge of the south pit. It goes down to the wooden floor of the pit.
+    { id: 'pedestal-north', x0: 8.6, z0: -11.5, x1: 9, z1: -11.1, y0: 0, y1: 1, kind: 'pedestal' },
+    { id: 'pedestal-middle', x0: 8.6, z0: -10, x1: 9, z1: -9.6, y0: 0, y1: 1, kind: 'pedestal' },
+    { id: 'pedestal-south', x0: 8.6, z0: -8.5, x1: 9, z1: -8.1, y0: -1.2, y1: 1, kind: 'pedestal' },
+    // The stone shelf: 0.5 m wide, 0.4 m deep and 1 m high, against the west wall. Its centre is 1 m south of the passage.
+    { id: 'shelf', x0: 4.8, z0: -8.45, x1: 5.2, z1: -7.95, y0: 0, y1: 1, kind: 'shelf' },
+    { id: 'chamber-north', x0: -3.3, z0: -12.6, x1: 3.3, z1: -12.3, y0: 0, y1: 3, kind: 'stone-dark' },
+    // The body of the Listener before it wakes: 0.6 m wide, 0.4 m deep and 1.7 m high. The view draws it from MAP.actors.
+    { id: 'listener', x0: -2.5, z0: -11.7, x1: -1.9, z1: -11.3, y0: 0, y1: 1.7, kind: 'listener', actor: true },
+    // The lectern is in the middle of the room. Its top is 1.1 m above the floor.
+    { id: 'lectern', x0: -0.3, z0: -0.25, x1: 0.3, z1: 0.25, y0: 0, y1: 1.1, kind: 'lectern' },
+  ],
+  objects: [
+    { id: 'journal', kind: 'book', x: 0, y: 1.1, z: 0, range: 2, use: 'read', prompt: 'F: Read', sound: 'paper',
+      title: 'The field journal of Orla Venn', text: JOURNAL },
+    // The torn page lies on the floor in the north-east corner.
+    { id: 'torn-page', kind: 'page', x: 3.4, y: 0, z: -2.4, range: 1.5, use: 'read', prompt: 'F: Read',
+      title: 'A torn page of the journal', text: TORN_PAGE },
+    // The survey sheet of Orla Venn lies on the survey table in the gallery.
+    { id: 'survey-sheet', kind: 'sheet', x: 15.1, y: 0.9, z: -9.8, range: 1.8, use: 'read', prompt: 'F: Read',
+      title: 'Orla’s survey sheet', text: SURVEY_SHEET },
+    // The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall.
+    // "size" is each side of the box. "reach" is the distance of its light on the floor, and "carry" is the distance when the adventurer carries it.
+    // "model" gives the form of the lantern to the view, in metres. It has no effect on the rules.
+    //   base: its side and its height.   post: the side and the height of each of the four corner posts.   roof: the height of the pyramid.
+    //   ring: the diameter and the height of the wire ring, which lies flat on the roof.   The sum of the heights is 0.24 m.
+    //   pane: the opacity of the four glass panes. One pane has soot, and a finger rubbed an open eye of "eye" metres into it.
+    //   soot: the wall of the room that the soot pane looks away from when the lantern stands at its first place: it looks to the "soot" side.
+    //   flame: the width and the height of the flame, in the middle of the cage. The light of the lantern is at the flame.
+    //   halo: the diameter of the glow around the flame.   color: the colour of the light.   flicker: the part of the light that changes.
+    // "hand" is the place of the carried lantern: to the right of the eye, below it and in front of it. It bobs "bob" metres with each step
+    // and swings "swing" degrees at most. It follows a turn "lag" seconds late, and it comes to rest in "rest" seconds.
+    // "out" is the end of the flame: the wick is a red point of "ember" metres that fades in "fade" seconds, "smoke" grey points rise "rise" metres
+    // and fade in "clear" seconds. A new flame grows to its full size in "grow" seconds.
+    { id: 'lantern', kind: 'lantern', x: 0, y: 0, z: -11.8, range: 1.5, use: 'take', prompt: 'F: Take the lantern', size: 0.2, reach: 3, carry: 5,
+      model: { base: [0.2, 0.03], post: [0.02, 0.15], roof: 0.04, ring: [0.06, 0.02], pane: 0.25, eye: 0.06, soot: 'south',
+        flame: [0.03, 0.06], halo: 0.4, color: '#ffb060', flicker: 0.07 },
+      hand: { right: 0.35, down: 0.35, front: 0.5, bob: 0.015, swing: 5, lag: 0.1, rest: 1 },
+      out: { ember: 0.01, fade: 3, smoke: 10, rise: 0.3, clear: 2, grow: 0.4 } },
+    // The shelf holds the lantern. The prompt shows only while the adventurer carries the lantern. (x, y, z) is the place of the lantern on the shelf.
+    // "soot": on the shelf, the soot pane of the lantern looks to this side, into the room.
+    { id: 'shelf', kind: 'shelf', x: 5, y: 1, z: -8.2, range: 1.5, use: 'set', holds: 'lantern', prompt: 'F: Set down lantern', soot: 'east' },
+    // The pedestals. The south one is the latch of the door. Its veins show only in the dark. After the door starts, it has no use.
+    { id: 'pedestal-north', kind: 'pedestal', x: 8.8, y: 1, z: -11.3, range: 1.5, use: 'press', prompt: 'F: Press' },
+    { id: 'pedestal-middle', kind: 'pedestal', x: 8.8, y: 1, z: -9.8, range: 1.5, use: 'press', prompt: 'F: Press' },
+    { id: 'pedestal-south', kind: 'pedestal', x: 8.8, y: 1, z: -8.3, range: 1.5, use: 'press', prompt: 'F: Press', opens: 'door-draught', veins: true },
+    // The wooden bar across the service door, on the side of the passage, 1.1 m above the floor. "within": the bar is in range only while the adventurer
+    // is on that floor. Thus the first room shows no prompt for it. The bar starts the gate of the door, and then it has no use.
+    { id: 'service-bar', kind: 'bar', x: 4.16, y: 1.1, z: 1.5, range: 1.5, use: 'press', prompt: 'F: Lift bar', opens: 'service-door', within: 'service-west', length: 1.4 },
+    // The flint and steel of Orla Venn, on the open flap of the satchel in the camp: a dark steel striker of "striker" metres and a pale flint of "stone" metres.
+    // The use "strike": with the unlit object "lights" in the hand, the text is "light", and F lights that object after "time" seconds of sparks.
+    // With no such object in the hand, the text is "prompt", and F makes "sparks" sparks and a flash: a warm light with the reach "reach" for "flash" seconds.
+    // With the lit object in the hand, the flint is not in range: no text shows. The adventurer can strike again and again.
+    { id: 'flint', kind: 'flint', x: 24.075, y: -0.988, z: -10.91, range: 1.5, use: 'strike', lights: 'lantern', prompt: 'F: Strike the flint', light: 'F: Light the lantern',
+      striker: 0.08, stone: 0.04, sparks: 6, time: 0.3, reach: 3, flash: 0.3 },
+    // The rope of Orla Venn in the Shaft Head. An iron ring of "ring" metres is in the top of the south curb, in its middle. (x, y, z) is the place of the ring.
+    // A pale rope, "thick" metres thick, goes from the ring over the curb and straight down into the shaft, "down" metres.
+    // The use "pull": each F is one pull. The rope goes up "up" metres and back in "time" seconds. Pulls that are less than "group" seconds apart are one group.
+    // A group ends "group" seconds after its last pull. If the group has exactly "pulls" pulls, the answer comes "wait" seconds after the group ends:
+    // the rope jerks down "jerk" metres "jerks" times by itself, "apart" seconds apart. Each other number of pulls gets no answer. A pull before the answer starts a new group,
+    // and the answer that was due does not come. The answer changes no other rule.
+    { id: 'rope', kind: 'rope', x: 27.3, y: -0.5, z: -16.75, range: 1.5, use: 'pull', prompt: 'F: Pull the rope', ring: 0.12, thick: 0.03, down: 6, shaft: 'shaft',
+      up: 0.1, time: 0.4, group: 2, pulls: 2, wait: 3, jerks: 2, jerk: 0.15, apart: 0.5,
+      // "brings": the first time in a run that the answer comes, the rope brings up that object. "catch" seconds after the last jerk of the answer,
+      // the rope jerks down one more time and stays tight. From then, the text is "haul", and each F is one haul: the rope goes up and back as for a pull.
+      // A haul is not a pull, and no answer comes in this state. The state stays when the adventurer walks away.
+      // At haul number "hauls", the object is up. Then the rope has its first text again, and no second object comes in the run.
+      brings: 'tube', catch: 1, haul: 'F: Haul the rope', hauls: 4,
+      // "lowers": after the first read of the page with the flag "after", while the adventurer carries that object and it is lit, the text is "lower".
+      // F then puts the object on the rope: the adventurer does not carry it from then. It hangs "off" metres north of the south face of the shaft.
+      // It goes down with "speed" metres each second. At "stop" metres below the floor it stops for "hold" seconds. Then the rope jerks as for an answer.
+      // Then the object goes down and out of view in "sink" seconds, and it is gone for the rest of the run. While it moves, the rope has no text.
+      // "glow": a weak warm light stays in the shaft from then: "depth" metres below the floor, with that reach and that part of the strength of the lantern.
+      lowers: 'lantern', after: 'map', lower: 'F: Lower the lantern', off: 0.15, speed: 0.5, stop: 5.5, hold: 4, sink: 2, out: 7.5,
+      glow: { depth: 6, reach: 6, part: 0.25 },
+      // "frees": "after" seconds after the lowered object is out of view, the plate lets the actor go: the event "release". The plate comes up, and its bolts are gone.
+      // It does not lock again in the run. The actor is not locked from then: see "again" at the actor.
+      frees: { actor: 'listener', after: 2 },
+      // "sends": "after" seconds after the lowered object is out of view, the rope jerks down one time and stays tight: the event "roll-catch", with no brass knock.
+      // From then the text is "haul", and each F is one haul, with the creak only. A group of pulls that is open at that moment ends with no answer.
+      // The state stays when the adventurer walks away. At haul number "hauls", the object "object" is up, and the rope has its first text again.
+      sends: { object: 'roll', after: 10, hauls: 4 } },
+    // The last sheet of Orla Venn: a rolled sheet, a dark grey cylinder of 0.25 m by 0.04 m, with a loop of the pale rope around its middle.
+    // It is not in the world until the rope brings it up ("rolled"). Then it lies on top of the south curb, along the curb.
+    // Its east end is 0.2 m west of the middle of the iron ring. It is not solid, and it stays until the run ends.
+    // Until the first read, it wins over the ring and the tube. "sheet": the panel shows one drawing with no words: the round room, by lamp-light. See the view.
+    //   "plinths" squares stand in a ring. The plinth at "empty" has no figure. On each other plinth stands a small figure with one closed eye: a Listener, asleep.
+    //   Above the empty plinth is the open eye of the first sheet, with "tally" straight strokes beside it. In the middle are her bedroll and a lantern with "rays" rays.
+    { id: 'roll', kind: 'roll', x: 26.975, y: -0.5, z: -16.75, range: 1.5, use: 'read', prompt: 'F: Unroll the sheet', again: 'F: Read', rolled: true, rustle: true, fresh: true, flag: 'maps',
+      long: 0.25, thick: 0.04, title: 'A sheet by lamp-light', sheet: 'room', plinths: 12, empty: 'north', tally: 4, rays: 8 },
+    // The brass map tube of Orla Venn: 0.3 m long and 0.05 m thick, with a cap at each end. It is not in the world until the rope brings it up ("from").
+    // Then it lies on top of the south curb, along the curb. Its west end is 0.2 m east of the middle of the iron ring. A loop of the pale rope is around its middle.
+    // It is not solid. "rustle": the paper sound plays when the panel opens. "fresh": until the first read, the tube wins over each other object in range.
+    // "flag": the first read sets this flag of the run. After it, the text is "again". The exit has one more line with this flag: see endingOf().
+    { id: 'tube', kind: 'tube', x: 27.65, y: -0.5, z: -16.75, range: 1.5, use: 'read', prompt: 'F: Open the tube', again: 'F: Read', from: 'rope', rustle: true, fresh: true, flag: 'word',
+      long: 0.3, thick: 0.05, title: 'A note in coal', text: TUBE_NOTE,
+      // "sketch": below the text of the note, the panel has one small coal drawing with no words and no arrow: a stool with three legs and a lump on it.
+      // "takes": after the adventurer read the note, while the adventurer carries that object, the text is "send", and the tube wins over each other object.
+      // F then sends the tube down with the object in it: the tube is "down" for "below" seconds, and the rope has no text. The object is gone for the rest of the run.
+      // Then the rope jerks as for an answer, goes tight, and the hauls bring the tube up a second time, to the same place.
+      // "second": what the tube holds the second time. "sheet" is a drawing with no words that fills the panel: see the view. Its first read sets its own flag.
+      sketch: 'stool', takes: 'chalk', send: 'F: Send the chalk down', below: 8, run: 3, over: 0.5,
+      second: { title: 'A sheet in chalk', sheet: 'below', flag: 'map', eyes: 12, open: 'north', tally: 4 } },
+    // The white lump of chalk on the stool in the service passage, 0.05 m wide. The adventurer can take it, and carries it until it goes down in the tube.
+    // It shows no model in the hand. It is the second thing that the adventurer can carry. "tick": the take has a short sound of chalk on wood.
+    { id: 'chalk', kind: 'chalk-lump', x: 7, y: 0.4, z: 1.1, range: 1.5, use: 'take', prompt: 'F: Take the chalk', size: 0.05, tick: true },
+  ],
+  // The pressure plate in the south-west part of the first room: 1.2 m square, 0.04 m above the floor.
+  // Its centre is 2 m from the west wall and 1.8 m from the south wall. The adventurer presses it 0.01 m down.
+  // The Listener locks it 0.08 m below the floor when the centre of the Listener is within 0.5 m of the centre of the plate.
+  plates: [
+    { id: 'plate', x: -2, z: 1.2, size: 1.2, rise: 0.04, press: 0.01, drop: 0.08, radius: 0.5, locks: 'listener', opens: 'slab-east' },
+  ],
+  gates: [
+    // The slab in the east wall of the chamber. One second after the plate locks, it rises into the roof in 2.5 seconds.
+    { id: 'slab-east', delay: 1, time: 2.5, move: 'up' },
+    // The door of the Draught Room. It slides open in 2 seconds.
+    { id: 'door-draught', delay: 0, time: 2, move: 'north' },
+    // The service door. The bar slides aside in the delay, and then the door swings open in 1 second: about its north edge, to the east, into the passage.
+    { id: 'service-door', delay: 0.4, time: 1, move: 'swing', hinge: 'north', turn: 'east' },
+  ],
+  // Two pits in the floor of the Draught Room, each 1.6 m square and 2 m deep. Their centres are 1.8 m east and 1.2 m north of the west doorway,
+  // and 3.4 m east and 1.2 m south of it. A wooden floor is 1.2 m below the floor of the room, and wooden steps are at the west edge.
+  pits: [
+    // "coal: true": a thin seam of coal is on the rim of the pit. As the veins of the latch, it glows only in the dark (MAP.dark).
+    // Thus the adventurer sees the outline of each pit when the lantern is far away.
+    { id: 'pit-north', x0: 5.8, z0: -11.8, x1: 7.4, z1: -10.2, depth: 2, drop: 1.2, exit: 'west', coal: true },
+    { id: 'pit-south', x0: 7.4, z0: -9.4, x1: 9, z1: -7.8, depth: 2, drop: 1.2, exit: 'west', coal: true },
+  ],
+  // The adventurer is in the dark in the Draught Room when the lantern stands on the shelf and is more than 3 m away.
+  // The adventurer is also in the dark there with a lantern that is not lit, and at each place of a floor in "always".
+  dark: { floor: 'draught', object: 'lantern', distance: 3, always: ['gallery'] },
+  // The draught of the Survey Gallery. It blows the carried object "object" out when the adventurer is on the floor "floor".
+  // The object lights again when the adventurer carries it within "near" metres of a light of the kind "relight".
+  // An object on a shelf does not go into the gallery, so it stays lit.
+  // "leak" is the doorway where a part of the dust goes out of the room: the doorway to the service passage, in the south wall.
+  // That part of the dust turns at the west side of the room, goes south through the doorway and goes "reach" metres into the passage.
+  // "east": the hum of the wind also plays this many metres to the east of the room: in the way behind the archway and on the stair.
+  // "hums": the hum also plays on these floors, with this level. The level 1 is the level of the gallery. It is louder in the Shaft Head.
+  draught: { floor: 'gallery', object: 'lantern', relight: 'torch', near: 1.5, east: 3,
+    hums: { 'dark-camp': 1, 'way-east': 1, 'way-north': 1, 'shaft-door': 1, 'shaft-head': 1.6 }, leak: { x0: 13.2, x1: 14.4, z: -5.8, top: 2.1, reach: 2.5, part: 0.25 } },
+  // Three iron vents in the east wall of the gallery, 2 m apart. Each is 0.4 m wide and 0.2 m high. Pale dust comes out of them and goes west.
+  // The north and the south vent are 1.8 m high. The middle vent is above the archway, so it is 2.5 m high.
+  vents: [
+    { id: 'vent-north', x: 17.6, y: 1.8, z: -11.8, face: 'west', w: 0.4, h: 0.2 },
+    { id: 'vent-middle', x: 17.6, y: 2.5, z: -9.8, face: 'west', w: 0.4, h: 0.2 },
+    { id: 'vent-south', x: 17.6, y: 1.8, z: -7.8, face: 'west', w: 0.4, h: 0.2 },
+  ],
+  // The things on the survey table. The view draws them. A theodolite is an instrument of a mapmaker: a tube on a tripod. It points north.
+  props: [
+    { id: 'coal-dish', kind: 'coal-dish', x: 14.7, y: 0.9, z: -9.65, size: 0.15 },
+    { id: 'theodolite', kind: 'theodolite', x: 15.5, y: 0.9, z: -9.85, tripod: 0.3, tube: 0.3, face: 'north' },
+    // A pale smear of chalk dust, 0.5 m wide, is on the floor around the stool at the chalk map. The view shows it with no lantern.
+    // The lump of chalk on the stool is an object since world 26: the adventurer can take it. See MAP.objects.
+    { id: 'chalk-dust', kind: 'chalk-dust', x: 7, y: 0, z: 1.1, size: 0.5 },
+    // The things of the camp. The dish with coal is the same as on the survey table. It stands on the floor in the middle of the room.
+    { id: 'camp-dish', kind: 'coal-dish', x: 22.9, y: -1, z: -9.8, size: 0.15 },
+    // A small lump of coal, 0.05 m wide, on the floor at the south wall, below the last stroke of the tally. It glows. It is not solid.
+    { id: 'coal-bit', kind: 'coal-bit', x: 22.425, y: -1, z: -8.37, size: 0.05 },
+  ],
+  // Chalk marks on the floor of the Draught Room. They go from the doorway between the pits to the east side of the south pedestal, and to the door.
+  // Each point is [x, z].
+  trails: [
+    { id: 'trail-latch', points: [[5.1, -9.8], [8, -9.8], [8, -10.6], [9.6, -10.6], [9.6, -8.3]] },
+    { id: 'trail-door', points: [[9.6, -9.8], [10.5, -9.8]] },
+  ],
+  // The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It looks south. "head" is the diameter of its stone ball.
+  // It wakes "wake" seconds after the adventurer takes the object "wakes". The adventurer sees it when the centre of its eye
+  // is in the field of view (MAP.view) and no solid of the map is on the straight line from the eye of the adventurer to it.
+  // The eye is on the front of the head, at the height of the centre of the head.
+  // After it wakes, it does not hunt for "grace" seconds: it does not walk and it does not catch, also when the adventurer does not see it.
+  // While the adventurer does not see it, it walks to the adventurer with "speed" metres each second, and each "stride" metres give one step sound.
+  // It catches the adventurer at "reach" metres, between the two centres. It does not go south of "zmax": the entrance passage is safe.
+  actors: [
+    { id: 'listener', kind: 'listener', x: -2.2, z: -11.5, yaw: Math.PI, body: { w: 0.6, d: 0.4, h: 1.7 }, head: 0.4,
+      wakes: 'lantern', wake: 2, grace: 0.25, speed: 6, stride: 0.5, reach: 0.8, radius: 0.3, zmax: 2.6,
+      // "again": the rules after the plate let the Listener go (see "frees" at the rope). It hunts only while the centre of the adventurer is on the floor "floor".
+      // At each other place, it stands still and cannot end the run. It stays on that floor, "margin" metres from each wall: it does not go through a doorway.
+      // It turns its eye to the adventurer at each time, also while it stands.
+      // "warn": the first time in a run that the adventurer is within "within" metres of one of the points "at", and not on that floor, the event "warn" comes:
+      // the low tone of the waking. The points are the service door and the north doorway.
+      again: { floor: 'room', margin: 0.4, warn: { within: 3, at: [[4, 1.5], [0, -3]] } } },
+  ],
+  // The chalk words of Orla Venn, on the north wall of the chamber above the lantern.
+  texts: [
+    { id: 'chalk', kind: 'chalk', x: 0, y: 1.4, z: -12.3, face: 'south', width: 2, lines: ['It walks when you do not look.', 'Do not turn your back.', 'O.V.'] },
+    // A chalk sign to the west of the words, at the same height: an open eye, and an arrow that points west, to the corner of the Listener.
+    // It tells where to look before the take of the lantern. "signs" is the list of the drawings, from west to east. The sign is 1.2 m wide and 0.3 m high.
+    // The point of the arrow is at x -2.3. The Listener stands at x -2.2, 0.8 m in front of this wall.
+    { id: 'chalk-sign', kind: 'chalk', x: -1.75, y: 1.4, z: -12.3, face: 'south', width: 1.2, signs: ['arrow-west', 'eye'] },
+    // Chalk words above the door of the Draught Room, on the lintel. The change text of the player gives these words.
+    { id: 'chalk-coal', kind: 'chalk', x: 10.8, y: 2.55, z: -9.8, face: 'west', width: 2, lines: ['Lamp-light shows the chalk;', 'only the dark shows the coal.', 'O.V.'] },
+    // A small chalk drawing on the west wall, directly above the shelf: a lantern, 0.3 m wide. It has no arrow and no words.
+    // The foot of the drawn lantern is 0.3 m above the top of the shelf. A writing with "height" has that height, and not a quarter of its width.
+    // The area of the drawing is 0.35 m wide and 0.58 m high. The lantern fills 86 % of its width, and its foot is 0.19 m below the middle.
+    { id: 'chalk-shelf', kind: 'chalk', x: 4.8, y: 1.49, z: -8.2, face: 'east', width: 0.35, height: 0.58, signs: ['lamp'] },
+    // The chalk map of Orla Venn, on the north wall of the west part of the service passage. Its centre is 3 m east of the west face of the service door
+    // and 1.4 m above the floor. It is 2.6 m wide and 2 m high. It has no words and no letters.
+    // "plan": the drawing is a plan of this map, with north up. "scale" is the length on the wall, in metres, for each metre of the map.
+    //   (x0, z0) is the place of the map that is at the top left corner of the drawing. Thus the drawing shows 26 m from west to east and 20 m from north to south.
+    //   The outline of each floor is a chalk line, with a gap where two floors meet: a doorway. A floor in "open" has no line at that side:
+    //   the daylight is to the south of the entrance, and the way behind the archway is not closed.
+    //   The signs come from the map: a square for each plate, an open eye at the first place of each actor, a square for each pit,
+    //   three wavy lines at the solid "plug", and a short line across the gate of the object "bar".
+    //   "route" is the line of chalk dashes, as points [x, z]: the way that Orla Venn went. "stair" is what she drew behind the archway:
+    //   "steps" lines across the way, from "x" to the east. Each space between two lines is smaller than the last one: the stair goes down. The dashes end on it.
+    // "lamp", "floor", "within": the view shows the drawing only while the adventurer carries the lit object "lamp", is on the floor "floor",
+    // and is within "within" metres of the centre of the drawing. See chalkShown(). "fade" is the time in seconds of the change, to each side.
+    // "sound": the first time in a run that the drawing shows, the event "chalk" comes one time: a quiet sound of chalk on stone, for that time in seconds.
+    { id: 'chalk-map', kind: 'chalk', x: 7, y: 1.4, z: 0.9, face: 'south', width: 2.6, height: 2,
+      // "floors": the plan shows these floors only. They are the floors of world 21: the map is as she drew it, and the stair on it is her own sign.
+      plan: { scale: 0.1, x0: -5.3, z0: -14, floors: ['room', 'passage', 'passage-north', 'chamber', 'passage-east', 'draught', 'passage-gallery', 'gallery', 'dark-gallery', 'service-south', 'service-west'], open: { passage: 'south', 'dark-gallery': 'east' }, plug: 'shaft-plug', bar: 'service-bar',
+        route: [[0, 5.7], [0, 0.9], [0.6, 0], [0, -0.9], [0, -9.8], [13.9, -9.8], [14.4, -8.9], [15.8, -8.9], [16.6, -9.8], [18.75, -9.8]],
+        stair: { x: 18.1, steps: 5, first: 0.4, less: 0.06 } },
+      lamp: 'lantern', floor: 'service-west', within: 5, fade: 0.5, sound: 0.6 },
+    // The tally of Orla Venn, on the south wall of the camp: marks of coal that glow blue-green. It has no words. Its centre is in the middle of the wall,
+    // 1.3 m above the floor of the camp. "tally": "strokes" strokes of an unsteady hand, each "high" metres high and "gap" metres apart, in groups of "group":
+    // the last stroke of a full group goes across the others. The groups are "space" metres apart. See tallyOf().
+    // 26 strokes are five full groups and one more stroke. The adventurer looks south at the wall, so the last stroke is at the west end.
+    { id: 'tally', kind: 'coal', x: 22.9, y: 0.3, z: -8.3, face: 'north', width: 1.2, height: 0.24,
+      tally: { strokes: 26, group: 5, high: 0.12, gap: 0.03, space: 0.1 } },
+    // Two chalk drawings by Orla Venn in the camp, with no words. The rule is that of the chalk map: the view shows them only while the adventurer
+    // carries the lit lantern on the floor of the camp. "group": the writings of one group give the event "chalk" one time together.
+    // "flash": a strike of that object with no lantern shows the drawing at half strength for the time of the flash, and then it fades in "fade" seconds.
+    // A closed eye on the south wall: an arc with five lashes, 0.12 m wide. Its west edge is 0.1 m east of the first stroke of the tally, at the height of the strokes.
+    // The first stroke is at the east end: the adventurer looks south and reads from the left. The eye says with no words that each stroke is one sleep.
+    { id: 'chalk-sleep', kind: 'chalk', x: 23.535, y: 0.3, z: -8.3, face: 'north', width: 0.16, height: 0.12, signs: ['sleep'],
+      lamp: 'lantern', floor: 'camp', within: 6, fade: 0.5, sound: 0.6, group: 'camp-chalk', flash: 'flint' },
+    // A plan of the camp on the north wall, above the bedroll: 1.6 m wide and 1 m high, with its centre 1.5 m above the floor of the camp. North is up.
+    // It shows the floors of "floors": the camp as a rectangle with gaps for the two archways, the stair in the west gap as five lines, and the dish as a small circle.
+    // "extra" are lines that are not an edge of a floor: behind the east gap, the two side lines go on to 3 m from the wall, and then they turn north for 5 m.
+    // On the drawing, that is 0.3 m east and 0.5 m north. No line closes the way. "waves": three wavy lines at the end of the way, the sign of the shaft.
+    // The dashes come down the stair, go around the dish, go out through the east gap, turn north and end at the wavy lines.
+    { id: 'chalk-camp', kind: 'chalk', x: 22.9, y: 0.5, z: -11.3, face: 'south', width: 1.6, height: 1,
+      plan: { scale: 0.1, x0: 15.5, z0: -17.4, floors: ['stair-1', 'stair-2', 'stair-3', 'stair-4', 'stair-5', 'camp-door', 'camp', 'dark-camp'],
+        open: { 'stair-1': 'west', 'dark-camp': 'east' }, stair: { x: 19.4, steps: 5, first: 0.3, less: 0 }, circles: ['camp-dish'],
+        extra: [[26.4, -10.4, 26.7, -10.4], [26.7, -10.4, 26.7, -15.4], [26.4, -9.2, 27.9, -9.2], [27.9, -9.2, 27.9, -15.4]],
+        waves: { x0: 26.7, x1: 27.9, z: -15.6, to: 'north' },
+        route: [[19.2, -9.8], [21.9, -9.8], [22.4, -9.1], [23.4, -9.1], [23.9, -9.8], [27.3, -9.8], [27.3, -15.3]] },
+      lamp: 'lantern', floor: 'camp', within: 6, fade: 0.5, sound: 0.6, group: 'camp-chalk', flash: 'flint' },
+    // A chalk drawing by Orla Venn on the north wall of the Shaft Head, opposite the way: 0.5 m wide and 0.9 m high, with its centre 1.4 m above the floor.
+    // It has no words and no arrow. "draw: 'rope'": a small circle at the top (the ring), a line straight down from it (the rope),
+    // two short strokes beside the circle, and an open eye at the foot of the line. The view shows it only while the adventurer carries the lit lantern in the room.
+    { id: 'chalk-rope', kind: 'chalk', x: 27.3, y: 0.4, z: -19.7, face: 'south', width: 0.5, height: 0.9, draw: 'rope', strokes: 2,
+      lamp: 'lantern', floor: 'shaft-head', within: 6, fade: 0.5, sound: 0.6 },
+  ],
+  // A shaft is a square hole in the floor and in the roof of the floor "floor". Its stone sides go "down" metres down and "up" metres up, and it is black inside.
+  // "dust" pale points rise in it. The curb around it and the hole itself are solids of the map, so the adventurer cannot fall in.
+  shafts: [
+    // "cuts": a tally that is cut into one face of the shaft, below the floor. It is in the style of the builders: dark cuts with a light edge, each exactly straight.
+    // Each stroke is "high" metres high. A group is "group" strokes: the last one goes across the others, which are "gap" metres apart.
+    // A row has "groups" groups, with "pitch" metres from the start of a group to the start of the next one, in the middle of the face.
+    // The rows are "rows" metres apart. The top row is "top" metres below the floor, and the rows go down to "to" metres.
+    // The top row is not full: it has "first.groups" full groups, and then "first.strokes" strokes with no stroke across them. See cutRows().
+    // The face takes light from lamps only. The other three faces are plain.
+    { id: 'shaft', floor: 'shaft-head', x0: 26.5, z0: -18.5, x1: 28.1, z1: -16.9, down: 6, up: 6, dust: 40,
+      cuts: { face: 'north', high: 0.08, gap: 0.03, group: 5, groups: 7, pitch: 0.2, rows: 0.15, top: 1.2, to: 6, first: { groups: 3, strokes: 4 } } },
+  ],
+  // Each eye is in the middle of its wall, at the height of the eye of the adventurer. The north eye is on the slab and sinks with it.
+  eyes: [
+    { id: 'eye-east', dir: 'east', heading: 90, x: 4, y: 1.6, z: 0, face: 'west', on: 'wall-east-north' },
+    { id: 'eye-west', dir: 'west', heading: 270, x: -4, y: 1.6, z: 0, face: 'east', on: 'wall-west' },
+    { id: 'eye-north', dir: 'north', heading: 0, x: 0, y: 1.6, z: -3, face: 'south', on: 'door-north' },
+  ],
+  // The puzzle of the three sightings. The adventurer must be within "range" of (x, z), which is the centre of the lectern.
+  // A look within "tolerance" degrees of the heading of an eye, for "hold" seconds, is a sighting.
+  // The sightings must come in "order". The last one opens the solid "opens", which sinks in "grind" seconds.
+  puzzle: { id: 'sightings', x: 0, z: 0, range: 2, tolerance: 10, hold: 1.5, order: ['east', 'west', 'north'], opens: 'door-north', grind: 3 },
+  zones: [
+    // The exit starts 2.3 m from the doorway and is 0.7 m long: it goes to the plane of daylight. The prompt shows in the whole exit.
+    { id: 'exit', x0: -0.6, z0: 5.6, x1: 0.6, z1: 6.3, ends: 'exit', prompt: 'F: Leave the dungeon' },
+    // The world has no undefined area: the way behind the east archway of the camp goes to the Shaft Head. The text "F: Go into the dark" is not in the world.
+    // The rules for an undefined area stay in this file, for a later change.
+  ],
+  lights: [
+    // Each torch is in the middle of its wall, above the eye.
+    { id: 'torch-west', kind: 'torch', x: -3.9, y: 2.3, z: 0, face: 'east' },
+    { id: 'torch-east', kind: 'torch', x: 3.9, y: 2.3, z: 0, face: 'west' },
+    // The light of the daylight: soft and warm white, 2.6 m from the doorway, in the middle of the passage, 2 m high. It reaches 2.5 m.
+    // "plane" names the solid of the daylight. The first time in a run that the adventurer is within "near" metres of that plane,
+    // the event "wind" comes one time: a quiet sound of wind in leaves, for "wind" seconds.
+    { id: 'daylight', kind: 'daylight', x: 0, y: 2, z: 5.9, reach: 2.5, plane: 'daylight', near: 0.5, wind: 2 },
+    { id: 'book-glow', kind: 'glow', x: 0, y: 1.5, z: 0 },
+    { id: 'page-glow', kind: 'glow', x: 3.4, y: 0.4, z: -2.4 },
+    // The lump of coal in the brass dish on the survey table. It glows blue-green at all times, with a dim light that reaches 2.5 m.
+    { id: 'coal-lump', kind: 'coal', x: 14.7, y: 1, z: -9.65, reach: 2.5 },
+    // The lump of coal in the dish on the floor of the camp. It is the only lamp of the camp.
+    { id: 'coal-camp', kind: 'coal', x: 22.9, y: -0.9, z: -9.8, reach: 2.5 },
+  ],
+};
+
+// Texts for each way that a run can end. The key is the value of "over".
+export const ENDINGS = {
+  // "word": one more line for an adventurer who read the note of Orla Venn in this run. See endingOf().
+  exit: { title: 'You left the room.', text: 'You went out through the entrance. The run is complete. No player wins, and no player loses.', word: 'You carry word from Orla Venn.',
+    // "map": the line for an adventurer who read the sheet in chalk in this run. It replaces the line "word".
+    map: 'You carry word and a map from Orla Venn.',
+    // "light": one more sentence after the line "map", for an adventurer who lowered the lantern in this run.
+    light: 'She has her light again.',
+    // "maps": the line for an adventurer who read the last sheet in this run. It replaces the line "map", and the sentence "light" follows it.
+    maps: 'You carry word and two maps from Orla Venn.' },
+  unknown: { title: 'You went into the dark.', text: 'You left through a way that no change has built yet. The run is complete. No player wins, and no player loses.' },
+  // "lead": one sentence at the start of the text, directly after the title, for an adventurer who read the note of Orla Venn in this run.
+  // "bare": the text for a catch after the plate let the Listener go. The adventurer has no lantern then.
+  caught: { title: 'The Listener reached you.', text: 'You did not look at it, and it walked. Its stone hand closed on the lantern. The run is complete. No player wins, and no player loses.',
+    bare: 'You did not look at it, and it walked. The run is complete. No player wins, and no player loses.', lead: 'The word of Orla Venn stays below.' },
+};
+
+const num = v => (Number.isFinite(v) ? v : 0);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, num(v)));
+
+// All random numbers in the simulation come from rnd(S). The same seed and the same inputs give the same run.
+export function rnd(S) {
+  S.rng = (S.rng + 0x6D2B79F5) | 0;
+  let t = Math.imul(S.rng ^ (S.rng >>> 15), 1 | S.rng);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+// The state of the puzzle at the start of a run: each eye is closed, and the slab is up.
+//   n: the number of open eyes. The open eyes are the first n entries of MAP.puzzle.order.
+//   dir: the direction of an eye that the adventurer looks at now, or null.   held: the seconds of this look.
+//   fired: true when this look had its effect. A look has one effect, then the adventurer must look away.
+//   door: the seconds since the slab started to sink, from 0 to MAP.puzzle.grind.
+const newPuzzle = () => ({ n: 0, dir: null, held: 0, fired: false, door: 0 });
+
+// The state of the Listener at the start of a run: it stands at its place in the map, and it sleeps.
+//   since: the seconds since the adventurer took the lantern, or null before that.   awake: true after MAP.actors[0].wake seconds.
+//   lit: the seconds since it woke, from 0 to MAP.actors[0].grace. It hunts when "lit" is at the end.
+//   seen: true while the adventurer sees its eye: in the field of view, with a free line of sight.   walk: the metres since its last step sound.
+//   locked: true after the plate locked it. Then it stands still for the rest of the run.
+const ACTOR = MAP.actors[0];
+const newListener = () => ({ x: ACTOR.x, z: ACTOR.z, yaw: ACTOR.yaw, since: null, awake: false, lit: 0, seen: false, walk: 0, locked: false });
+
+// The state of the things of world 12 at the start of a run.
+//   plate: "pressed" is true while the adventurer stands on the plate. "locked" is true after the Listener locked it.
+//   gates: for each gate, null while it is closed, or the seconds since its start, from 0 to delay + time.
+//   placed: for each object that stands on a shelf, the id of the shelf. A lantern that is not there is at its first place or in the hand.
+//   pit: the id of the pit in which the adventurer stands, or null.   dark: true while the adventurer is in the dark (MAP.dark).
+//   lamp: "lit" is true while the lantern burns. The draught of the gallery blows it out, and a torch lights it again (MAP.draught).
+const newGates = () => Object.fromEntries(MAP.gates.map(g => [g.id, null]));
+const gateOf = id => MAP.gates.find(g => g.id === id) || null;
+// True when the gate is fully open in the state S. With no state, each gate is closed, as at the start of a run.
+const gateOpen = (S, id) => { const g = gateOf(id), v = S && S.gates ? S.gates[id] : null; return !!g && Number.isFinite(v) && v >= g.delay + g.time - 1e-9; };
+// The part of the way that a gate moved, from 0 (closed) to 1 (open). The view uses it.
+export function gateMoved(S, id) {
+  const g = gateOf(id), v = S && S.gates ? S.gates[id] : null;
+  return g && Number.isFinite(v) ? clamp((v - g.delay) / g.time, 0, 1) : 0;
+}
+// The place of an object now: on a shelf, or at its place in the map.
+export function placeOf(S, o) {
+  const on = S && S.placed && typeof S.placed === 'object' ? S.placed[o.id] : null;
+  const shelf = on ? MAP.objects.find(q => q.id === on) : null;
+  return shelf ? { x: shelf.x, y: shelf.y, z: shelf.z } : { x: o.x, y: o.y, z: o.z };
+}
+// True when the light of the lantern shows the writing w: it has "lamp", the adventurer carries that object, the object is lit,
+// the adventurer is on the floor "floor", and the centre of the writing is within "within" metres. A writing with no "lamp" shows at all times.
+export function chalkShown(S, w) {
+  if (!w || !w.lamp) return true;
+  if (!S || !Array.isArray(S.carried) || !S.carried.includes(w.lamp) || !S.lamp || S.lamp.lit !== true) return false;
+  const f = w.floor ? MAP.floors.find(q => q.id === w.floor) : null;
+  if (w.floor && !(f && S.x >= f.x0 && S.x <= f.x1 && S.z >= f.z0 && S.z <= f.z1)) return false;
+  return Math.hypot(S.x - w.x, S.z - w.z) <= w.within;
+}
+// The lines of a plan (see the writing "chalk-map"). Each line is [ax, az, bx, bz], in metres of the map. A line is a part of the edge of a floor.
+// Where two floors meet, the edge has a gap. A side in "open" has no line. The stair makes the two side lines of its way longer.
+export function planOf(w) {
+  const P = w.plan, out = [], eps = 1e-6, floors = P.floors ? MAP.floors.filter(f => P.floors.includes(f.id)) : MAP.floors;
+  const end = P.stair ? P.stair.x + Array.from({ length: P.stair.steps - 1 }, (_, n) => P.stair.first - n * P.stair.less).reduce((a, b) => a + b, 0) + 0.1 : 0;
+  for (const f of floors) {
+    // Each edge: its side, the fixed coordinate, and the range along the edge. "ns" is true for an edge that goes from north to south.
+    for (const [side, ns, c, lo, hi] of [['north', false, f.z0, f.x0, f.x1], ['south', false, f.z1, f.x0, f.x1], ['west', true, f.x0, f.z0, f.z1], ['east', true, f.x1, f.z0, f.z1]]) {
+      const open = (P.open || {})[f.id] === side;
+      if (open) continue;
+      let parts = [[lo, P.stair && (P.open || {})[f.id] === 'east' && !ns ? Math.max(hi, end) : hi]];
+      for (const g of floors) {
+        if (g === f) continue;
+        const touch = ns ? (Math.abs(g.x0 - c) < eps || Math.abs(g.x1 - c) < eps) : (Math.abs(g.z0 - c) < eps || Math.abs(g.z1 - c) < eps);
+        if (!touch) continue;
+        const a = ns ? g.z0 : g.x0, b = ns ? g.z1 : g.x1;
+        parts = parts.flatMap(([p, q]) => b <= p + eps || a >= q - eps ? [[p, q]] : [[p, Math.min(q, a)], [Math.max(p, b), q]].filter(([s, t]) => t - s > eps));
+      }
+      for (const [p, q] of parts) out.push(ns ? [c, p, c, q] : [p, c, q, c]);
+    }
+  }
+  for (const line of P.extra || []) out.push([...line]);
+  return out;
+}
+// The state of the rope. "n" is the number of pulls in the group in progress. "quiet" is the time since the last pull of that group, in seconds.
+// "due" is the time until the answer starts, or null with no answer due. "jerks" is the number of jerks of the answer that are still to come,
+// and "next" is the time until the next one.
+// "tube" is the state of the thing that the rope brings up: "none" before the first answer, "coming" between the answer and the last jerk,
+// "tight" while the adventurer must haul, and "up" when the thing lies on the curb. "catch" is the time until the last jerk, and "hauls" is the number of hauls.
+// Since world 26 the tube can go down again: "down" while it is below with a thing in it, and "rising" while the rope jerks before it goes tight again.
+// "load" is the number of times that the tube came up. "cargo" is the object that went down in the tube, or null. "below" is the time until the rope jerks.
+// Since world 29 the rope brings up one more thing, after the lantern went down: "roll" is "none", then "tight" while the adventurer must haul, then "up".
+// "pulls" is the number of hauls for it.
+const newRope = () => ({ n: 0, quiet: 0, due: null, jerks: 0, next: 0, tube: 'none', catch: 0, hauls: 0, load: 0, cargo: null, below: 0, roll: 'none', pulls: 0 });
+// The page that the object o shows in the panel, in the state S: the title, the text, and a drawing. A tube that came up a second time shows its second page.
+// "key" changes when the page changes, so the view makes the panel again.
+export function pageOf(S, o) {
+  if (!o) return null;
+  if (o.second && S && S.rope && S.rope.load >= 2) return { key: o.id + '-2', title: o.second.title, text: [], sheet: o.second.sheet, flag: o.second.flag };
+  if (o.sheet) return { key: o.id, title: o.title || '', text: [], sheet: o.sheet, flag: o.flag || null };
+  return { key: o.id, title: o.title || '', text: o.text || [], sketch: o.sketch || null, flag: o.flag || null };
+}
+// True when F at the rope o lowers the lantern: the adventurer read the page with the flag "after", carries the lit object, the tube is up, and no lantern is on the rope.
+const lowers = (S, o) => !!(o && o.lowers && S && S.flags && S.flags[o.after] === true && S.lamp && S.lamp.lit === true && !S.lamp.down
+  && S.rope && S.rope.tube === 'up' && Array.isArray(S.carried) && S.carried.includes(o.lowers));
+// The rows of a tally that is cut into a face of a shaft (see "cuts" in MAP.shafts). Each row is { depth, full, loose }: "depth" is the top of the row in metres below the floor,
+// "full" is its number of full groups, and "loose" is the number of strokes after them with no stroke across. The first row is the top row.
+export function cutRows(p) {
+  const K = p.cuts, out = [];
+  for (let n = 0; K.top + n * K.rows + K.high <= K.to + 1e-9; n++) out.push({ depth: +(K.top + n * K.rows).toFixed(4), full: n === 0 ? K.first.groups : K.groups, loose: n === 0 ? K.first.strokes : 0 });
+  return out;
+}
+// True when F at the object o sends a carried thing down: the adventurer read the first page, carries the thing, and the tube came up one time.
+const sends = (S, o) => !!(o && o.takes && S && S.rope && S.rope.tube === 'up' && S.rope.load === 1 && S.flags && S.flags[o.flag] === true && Array.isArray(S.carried) && S.carried.includes(o.takes));
+// The title and the text of the end screen for the ending "reason", in the state S. The exit has one more line when the adventurer read the note in this run.
+export function endingOf(S, reason) {
+  const e = ENDINGS[reason];
+  if (!e) return null;
+  const flags = (S && S.flags) || {}, line = e.maps && flags.maps === true ? e.maps : e.map && flags.map === true ? e.map : e.word && flags.word === true ? e.word : '';
+  const more = line && e.light && flags.lowered === true ? `${line} ${e.light}` : line;
+  const base = e.bare && S && S.listener && S.listener.again === true ? e.bare : e.text, lead = e.lead && flags.word === true ? `${e.lead} ` : '';
+  return { title: e.title, text: more ? `${lead}${base} ${more}` : `${lead}${base}` };
+}
+// The text for the object o in range, in the state S. A thing to strike has the text "light" while the adventurer carries the object that it lights.
+// A rope that is tight has the text "haul". A thing that the adventurer read has the text "again".
+export function promptOf(S, o) {
+  if (!o) return '';
+  if (o.use === 'pull' && o.haul && S && S.rope && (S.rope.tube === 'tight' || S.rope.roll === 'tight')) return o.haul;
+  if (o.use === 'pull' && lowers(S, o)) return o.lower;
+  if (sends(S, o)) return o.send;
+  const page = o.use === 'read' ? pageOf(S, o) : null;
+  if (page && o.again && page.flag && S && S.flags && S.flags[page.flag] === true) return o.again;
+  if (o.use === 'strike' && o.light && S && Array.isArray(S.carried) && S.carried.includes(o.lights)) return o.light;
+  return o.prompt || 'F: Use';
+}
+// The level of the floor at (x, z), in metres above the ground of the map. A stair and a low room have a negative level. A place with no floor has the level 0.
+// On the line between two floors, the lower floor counts. Only the centre of the adventurer counts.
+export function levelAt(x, z) {
+  let level = null;
+  for (const f of MAP.floors) if (x >= f.x0 && x <= f.x1 && z >= f.z0 && z <= f.z1) level = level === null ? (f.level || 0) : Math.min(level, f.level || 0);
+  return level === null ? 0 : level;
+}
+// The strokes of a tally (see the writing "tally"). Each stroke is { x, cross }: "x" is its place in metres from the middle of the tally,
+// to the right as the adventurer sees it. A stroke with "cross" goes across its group, from "x0" to "x1".
+export function tallyOf(w) {
+  const T = w.tally, out = [], wide = (T.group - 2) * T.gap;
+  let at = 0;
+  for (let n = 0; n < T.strokes; n++) {
+    const k = n % T.group;
+    if (k === T.group - 1) { out.push({ x: at - T.space - wide / 2, cross: true, x0: at - T.space - wide - T.gap * 0.6, x1: at - T.space + T.gap * 0.6 }); continue; }
+    out.push({ x: at, cross: false });
+    at += k === T.group - 2 ? T.space : T.gap;
+  }
+  const ups = out.filter(s => !s.cross), mid = (ups[0].x + ups[ups.length - 1].x) / 2;
+  return out.map(s => s.cross ? { ...s, x: s.x - mid, x0: s.x0 - mid, x1: s.x1 - mid } : { ...s, x: s.x - mid });
+}
+
+// The state of one run. It holds what the adventurer did. It holds no part of the map.
+export function create(seed = 1) {
+  const s = MAP.spawn;
+  return { world: WORLD, seed: seed | 0, rng: seed | 0, t: 0, x: s.x, z: s.z, yaw: s.yaw, pitch: 0, spin: 0, dist: 0, over: null, near: null, reading: null, leaving: null, puzzle: newPuzzle(), carried: [], listener: newListener(),
+    plate: { pressed: false, locked: false }, gates: newGates(), placed: {}, pit: null, dark: false, lamp: { lit: true, strike: 0, down: null }, rope: newRope(), flags: {} };
+}
+
+// True when the slab is fully down in the state S. With no state, the slab is up, as at the start of a run.
+const doorDown = S => !!(S && S.puzzle && S.puzzle.door >= MAP.puzzle.grind);
+
+// True when a circle with the radius r at (x, z) touches a solid or is outside the map.
+// S is the state of the run. With no S, the function answers for the start of a run: the slab is up.
+export function blocked(x, z, r = PLAYER.radius, S = null) {
+  const b = MAP.bounds;
+  if (!(x - r >= b.x0 && x + r <= b.x1 && z - r >= b.z0 && z + r <= b.z1)) return true;
+  const down = doorDown(S);
+  // An actor that is awake is a circle at its place in the state. Its diameter is the depth of the body, so the circle is fully in the solid
+  // that the actor had in the map. Thus the adventurer is never in the body at the moment when the actor wakes.
+  const L = S && S.listener && S.listener.awake ? S.listener : null;
+  if (L && Math.hypot(x - L.x, z - L.z) < r + ACTOR.body.d / 2) return true;
+  // A solid above the head does not stop the adventurer. The head is at the height of the adventurer above the floor at that place.
+  const head = levelAt(x, z) + PLAYER.height;
+  for (const s of MAP.solids) {
+    if (s.y0 >= head) continue;
+    if (s.door && down) continue;
+    if (s.gate && gateOpen(S, s.gate)) continue;
+    if (s.actor && L) continue;
+    const dx = x - Math.max(s.x0, Math.min(x, s.x1)), dz = z - Math.max(s.z0, Math.min(z, s.z1));
+    if (dx * dx + dz * dz < r * r) return true;
+  }
+  return false;
+}
+
+// The pit at (x, z), or null. Only the centre of the adventurer counts.
+export function pitAt(x, z) {
+  for (const p of MAP.pits) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1) return p;
+  return null;
+}
+// True when the adventurer can go to (x, z) with regard to the pits. In a pit, the adventurer stays in it,
+// or goes out over the edge with the steps. Each other edge is a wall of 1.2 m.
+function pitAllows(S, x, z) {
+  const p = S.pit ? MAP.pits.find(q => q.id === S.pit) : null;
+  if (!p || pitAt(x, z) === p) return true;
+  if (p.exit === 'west') return x <= p.x0 && z > p.z0 && z < p.z1;
+  return false;
+}
+
+// The compass heading of a yaw, in degrees from 0 to 360 (not 360). North is 0, east is 90, south is 180 and west is 270.
+// A larger yaw turns left, so the heading decreases when the yaw increases.
+export function heading(yaw) {
+  const h = (-num(yaw) * 180 / Math.PI) % 360;
+  return h < 0 ? h + 360 : h + 0;
+}
+
+const inside = (q, x, z) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1;
+
+// The prompt of an undefined area that has no prompt of its own, and of an exit with no prompt.
+export const UNDEFINED_PROMPT = 'F: Go into the dark';
+const EXIT_PROMPT = 'F: Leave';
+// The ending of an exit zone, or null for a zone that is not an exit. An undefined area ends with "unknown" by default.
+export const endsOf = q => (q && (q.ends || (q.undefined === true ? 'unknown' : null))) || null;
+// The prompt of an exit zone.
+export const zonePrompt = q => (q && q.prompt) || (q && q.undefined === true ? UNDEFINED_PROMPT : EXIT_PROMPT);
+// The exit zone at (x, z), or null. If two exit zones overlap, the first one in the list counts.
+export function zoneAt(x, z, zones = MAP.zones) {
+  for (const q of zones || []) if (endsOf(q) && inside(q, x, z)) return q;
+  return null;
+}
+
+// The puzzle of the three sightings, for one step. It changes S.puzzle and adds events to ev.
+function sightings(S, dt, ev) {
+  const Q = MAP.puzzle;
+  if (!S.puzzle || typeof S.puzzle !== 'object') S.puzzle = newPuzzle();
+  const P = S.puzzle;
+  // After the last sighting, the slab sinks. The puzzle does nothing more in this run.
+  if (P.n >= Q.order.length) { P.door = clamp(P.door + dt, 0, Q.grind); return; }
+  // The puzzle works only near the lectern. Away from it, each open eye closes.
+  if (Math.hypot(S.x - Q.x, S.z - Q.z) > Q.range) {
+    if (P.n > 0) { P.n = 0; ev.push({ t: 'reset', why: 'far' }); }
+    P.dir = null; P.held = 0; P.fired = false;
+    return;
+  }
+  const h = heading(S.yaw);
+  let cur = null;
+  for (const e of MAP.eyes) if (Math.abs(((e.heading - h + 540) % 360) - 180) <= Q.tolerance) cur = e.dir;
+  if (cur !== P.dir) { P.dir = cur; P.held = 0; P.fired = false; return; }
+  if (!cur || P.fired) return;
+  P.held += dt;
+  if (P.held < Q.hold - 1e-9) return;
+  P.fired = true;
+  const k = Q.order.indexOf(cur);
+  if (k === P.n) {
+    // The correct eye opens. The last eye also starts the slab.
+    P.n++;
+    ev.push({ t: 'eye', dir: cur, n: P.n });
+    if (P.n === Q.order.length) ev.push({ t: 'door', id: Q.opens });
+  } else if (k > P.n && P.n > 0) {
+    // A wrong direction of the three closes the open eyes. A direction whose eye is open does nothing.
+    P.n = 0;
+    ev.push({ t: 'reset', why: 'wrong' });
+  }
+}
+
+// The grid for the walk of the Listener. A cell is free when the Listener can stand at its centre with the slab down.
+// The grid is a function of the map only, so it is not a part of the state.
+const GRID = 0.2;
+const GW = Math.ceil((MAP.bounds.x1 - MAP.bounds.x0) / GRID), GH = Math.ceil((MAP.bounds.z1 - MAP.bounds.z0) / GRID);
+const cellX = i => MAP.bounds.x0 + (i + 0.5) * GRID, cellZ = j => MAP.bounds.z0 + (j + 0.5) * GRID;
+const cellOf = (x, z) => [Math.max(0, Math.min(GW - 1, Math.floor((x - MAP.bounds.x0) / GRID))), Math.max(0, Math.min(GH - 1, Math.floor((z - MAP.bounds.z0) / GRID)))];
+function standable(x, z) {
+  const b = MAP.bounds, r = ACTOR.radius + 0.02;
+  if (!(x - r >= b.x0 && x + r <= b.x1 && z - r >= b.z0 && z <= ACTOR.zmax)) return false;
+  for (const s of MAP.solids) {
+    if (s.door || s.actor || s.y0 >= ACTOR.body.h) continue;
+    const dx = x - Math.max(s.x0, Math.min(x, s.x1)), dz = z - Math.max(s.z0, Math.min(z, s.z1));
+    if (dx * dx + dz * dz < r * r) return false;
+  }
+  return true;
+}
+let FREE = null;
+const FIELD = { src: -1, key: -1, dist: null };
+// The number of cells from each free cell to the cell (ci, cj), on the shortest way. The last result stays, because the adventurer is in one cell for many steps.
+function field(ci, cj) {
+  if (!FREE) { FREE = new Uint8Array(GW * GH); for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) FREE[j * GW + i] = standable(cellX(i), cellZ(j)) ? 1 : 0; }
+  const src = cj * GW + ci;
+  if (FIELD.src === src) return FIELD.dist;
+  FIELD.src = src;
+  // If the adventurer is in a cell that is not free, the nearest free cell is the target.
+  if (!FREE[src]) {
+    let best = -1, bd = Infinity;
+    for (let k = 0; k < FREE.length; k++) if (FREE[k]) { const d = (k % GW - ci) ** 2 + (Math.floor(k / GW) - cj) ** 2; if (d < bd) { bd = d; best = k; } }
+    if (best < 0) { FIELD.src = -1; return null; }
+    ci = best % GW; cj = Math.floor(best / GW);
+  }
+  const key = cj * GW + ci;
+  if (FIELD.key === key) return FIELD.dist;
+  const dist = new Int32Array(GW * GH).fill(-1), queue = new Int32Array(GW * GH);
+  let head = 0, tail = 0;
+  dist[key] = 0; queue[tail++] = key;
+  while (head < tail) {
+    const k = queue[head++], i = k % GW, j = Math.floor(k / GW);
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const ni = i + di, nj = j + dj, nk = nj * GW + ni;
+      if (ni < 0 || nj < 0 || ni >= GW || nj >= GH || !FREE[nk] || dist[nk] >= 0) continue;
+      dist[nk] = dist[k] + 1; queue[tail++] = nk;
+    }
+  }
+  FIELD.key = key; FIELD.dist = dist;
+  return dist;
+}
+
+// The aspect of the view for one step: the value of the input, or the value of the map when the input has none.
+const MIN_ASPECT = 0.4, MAX_ASPECT = 4;
+const aspectOf = a => (Number.isFinite(a) && a > 0 ? Math.min(MAX_ASPECT, Math.max(MIN_ASPECT, a)) : MAP.view.aspect);
+
+// The centre of the eye of the Listener, for its state L: on the front of the head, at the height of the centre of the head.
+// The front of the Listener is to -z at a yaw of 0, as for the adventurer.
+export function eyeOf(L) {
+  const r = ACTOR.head / 2, yaw = num(L && L.yaw);
+  return { x: num(L && L.x) - Math.sin(yaw) * r, y: ACTOR.body.h + r, z: num(L && L.z) - Math.cos(yaw) * r };
+}
+
+// True when the point p is in the field of view of the adventurer: in the picture that the view draws, between its four edges.
+// The camera is at the eye height of the adventurer. The yaw turns it, and the pitch tilts it. This function does not know walls: see lineOfSight().
+export function inView(S, p, aspect) {
+  const yaw = num(S.yaw), pitch = num(S.pitch), sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+  const vx = num(p.x) - S.x, vy = num(p.y) - PLAYER.eye - levelAt(S.x, S.z), vz = num(p.z) - S.z;
+  // The parts of the vector to the point: to the front, to the right and up, as the camera sees it.
+  const front = -sy * cp * vx + sp * vy - cy * cp * vz;
+  const right = cy * vx - sy * vz;
+  const up = sy * sp * vx + cp * vy + cy * sp * vz;
+  if (!(front > 0.05)) return false;
+  const tan = Math.tan(MAP.view.fov * Math.PI / 360);
+  return Math.abs(up) <= front * tan && Math.abs(right) <= front * tan * aspectOf(aspect);
+}
+
+// True when no solid of the map is on the straight line from the eye of the adventurer to the point p.
+// Each solid counts with its full height: a wall hides the point, and the lectern (1.1 m) does not hide a point above it.
+// A slab counts with the height that it has now, while it sinks. The body of an actor does not count. The dark does not count.
+export function lineOfSight(S, p) {
+  const ax = S.x, ay = PLAYER.eye + levelAt(S.x, S.z), az = S.z, dx = num(p.x) - ax, dy = num(p.y) - ay, dz = num(p.z) - az;
+  const sunk = S.puzzle ? clamp(S.puzzle.door / MAP.puzzle.grind, 0, 1) : 0;
+  for (const s of MAP.solids) {
+    if (s.actor) continue;
+    // A gate hides a point until it is fully open.
+    if (s.gate && gateOpen(S, s.gate)) continue;
+    const y1 = s.door ? s.y0 + (s.y1 - s.y0) * (1 - sunk) : s.y1;
+    if (y1 <= s.y0) continue;
+    // The part of the line that is in the box, as two numbers from 0 (the adventurer) to 1 (the point).
+    let t0 = 0, t1 = 1, hit = true;
+    for (const [a, d, lo, hi] of [[ax, dx, s.x0, s.x1], [ay, dy, s.y0, y1], [az, dz, s.z0, s.z1]]) {
+      if (Math.abs(d) < 1e-12) { if (a <= lo || a >= hi) { hit = false; break; } continue; }
+      const u = (lo - a) / d, v = (hi - a) / d;
+      t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v));
+      if (t0 >= t1) { hit = false; break; }
+    }
+    if (hit) return false;
+  }
+  return true;
+}
+
+// True when the adventurer sees the point p: it is in the field of view, and the line of sight to it is free.
+export const sees = (S, p, aspect) => inView(S, p, aspect) && lineOfSight(S, p);
+
+// The Listener, for one step. It changes S.listener, it can end the run, and it adds events to ev.
+function listener(S, dt, ev, aspect) {
+  if (!S.listener || typeof S.listener !== 'object') S.listener = newListener();
+  const L = S.listener, A = ACTOR;
+  if (L.since === null) return;
+  if (!L.awake) {
+    L.since = clamp(L.since + dt, 0, A.wake);
+    if (L.since >= A.wake - 1e-9) { L.awake = true; ev.push({ t: 'wake', id: A.id }); }
+    return;
+  }
+  // The adventurer sees the Listener when the centre of its eye is in the field of view and no solid hides it.
+  L.seen = sees(S, eyeOf(L), aspect);
+  // A locked Listener stands still for the rest of the run. It does not walk, and it does not end the run. It stays solid.
+  if (L.locked === true) return;
+  // The Listener does not hunt in the first moment after its eye opens. This time runs also while the adventurer sees it.
+  if (!Number.isFinite(L.lit)) L.lit = 0;
+  if (L.lit < A.grace - 1e-9) { L.lit = clamp(L.lit + dt, 0, A.grace); return; }
+  // After the plate let it go, the Listener turns its eye to the adventurer at each time. It hunts only while the adventurer is on its floor.
+  // The first time that the adventurer comes near a doorway of that floor from outside, the low tone sounds.
+  const again = L.again === true ? A.again : null, home = again ? MAP.floors.find(f => f.id === again.floor) : null;
+  if (again) {
+    L.yaw = Math.atan2(L.x - S.x, L.z - S.z);
+    if (!(home && inside(home, S.x, S.z))) {
+      if (!S.flags.warned && again.warn.at.some(([x, z]) => Math.hypot(S.x - x, S.z - z) <= again.warn.within)) { S.flags.warned = true; ev.push({ t: 'warn', id: A.id }); }
+      return;
+    }
+  }
+  // The plate locks the Listener when its centre is within the radius of the plate. The lock comes before the catch. A plate that let it go does not lock again.
+  const lock = () => {
+    for (const p of MAP.plates) {
+      if (p.locks !== A.id || S.plate.locked || S.plate.spent || Math.hypot(L.x - p.x, L.z - p.z) > p.radius) continue;
+      S.plate.locked = true; S.plate.pressed = false; L.locked = true;
+      ev.push({ t: 'lock', id: p.id, actor: A.id });
+      if (p.opens && S.gates[p.opens] === null) { S.gates[p.opens] = 0; ev.push({ t: 'gate', id: p.opens }); }
+      return true;
+    }
+    return false;
+  };
+  if (lock()) return;
+  if (L.seen) return;
+  const caught = () => {
+    if (Math.hypot(L.x - S.x, L.z - S.z) > A.reach) return false;
+    S.over = 'caught'; ev.push({ t: 'over', reason: 'caught' });
+    return true;
+  };
+  if (caught()) return;
+  // The Listener walks in small parts along the shortest way to the adventurer. It turns its face to the adventurer.
+  const [ci, cj] = cellOf(S.x, S.z);
+  const dist = field(ci, cj);
+  let left = A.speed * dt, guard = 0;
+  while (dist && left > 1e-6 && guard++ < 40) {
+    const [li, lj] = cellOf(L.x, L.z);
+    let ti = li, tj = lj, best = dist[lj * GW + li];
+    if (best < 0) best = Infinity;
+    for (const [di, dj] of [[0, 1], [0, -1], [1, 0], [-1, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const ni = li + di, nj = lj + dj;
+      if (ni < 0 || nj < 0 || ni >= GW || nj >= GH) continue;
+      const d = dist[nj * GW + ni];
+      if (d < 0 || d >= best) continue;
+      // A diagonal part must not cut a corner.
+      if (di && dj && (dist[lj * GW + ni] < 0 || dist[nj * GW + li] < 0)) continue;
+      best = d; ti = ni; tj = nj;
+    }
+    // In the target cell, the Listener goes to its centre and stops there.
+    const gx = cellX(ti) - L.x, gz = cellZ(tj) - L.z, gd = Math.hypot(gx, gz);
+    if (gd < 1e-6) break;
+    const m = Math.min(0.1, left, gd);
+    L.x += gx / gd * m; L.z += gz / gd * m;
+    // After the plate let it go, the Listener stays on its floor, away from the walls: it does not go through a doorway.
+    if (again && home) { L.x = clamp(L.x, home.x0 + again.margin, home.x1 - again.margin); L.z = clamp(L.z, home.z0 + again.margin, home.z1 - again.margin); }
+    left -= m; L.walk += m;
+    if (lock() || caught()) break;
+  }
+  L.yaw = Math.atan2(L.x - S.x, L.z - S.z);
+  if (L.walk >= A.stride) { L.walk %= A.stride; ev.push({ t: 'step', id: A.id, d: +Math.hypot(L.x - S.x, L.z - S.z).toFixed(2) }); }
+}
+
+// One step of the simulation. "input" holds:
+//   f, s: forward and strafe, each from -1 to 1.   turn: keyboard turn, from -1 (right) to 1 (left).
+//   dyaw, dpitch: a look change in radians, from the mouse.   run: true to run.   use: true in the step when the player presses "use" (the key F).
+//   quarter: 1 in the step when the player asks for a quarter turn to the left (the key Q), and -1 for a quarter turn to the right (the key E).
+//     "use" never turns: with no object in range and no exit zone, it does nothing.
+//     A quarter turn is 90 degrees from the direction of the look, and it needs PLAYER.quarter seconds. S.spin is the part that is still to turn, in radians.
+//   aspect: the width of the view divided by its height. It gives the left and right edges of the field of view. With no value, MAP.view.aspect counts.
+// The function changes S and returns a list of events:
+//   { t: 'near', id } and { t: 'far', id }: the adventurer came into the range of an object, or went out of it.
+//   { t: 'open', id } and { t: 'close', id }: a panel opened or closed.   { t: 'over', reason }: the run ended.
+//   { t: 'eye', dir, n }: the eye of the direction "dir" opened. It is the eye number n of the order.
+//   { t: 'reset', why }: the open eyes closed. "why" is 'wrong' (a wrong direction) or 'far' (too far from the lectern).
+//   { t: 'door', id }: the slab started to sink.
+//   { t: 'take', id }: the adventurer took an object.   { t: 'wake', id }: the Listener woke.
+//   { t: 'step', id, d }: the Listener made one step. "d" is its distance from the adventurer in metres.
+//   { t: 'exit-near', id } and { t: 'exit-far', id }: the adventurer went into an exit zone, or out of it.
+// S.leaving is the id of the exit zone where the adventurer stands, or null. "Use" there ends the run, if no object is in range.
+// S.carried is the list of the ids of the objects that the adventurer carries. S.listener is the state of the Listener.
+// S.near is the id of the object in range, or null. S.reading is the id of the object whose panel is open, or null.
+export function step(S, input, dt) {
+  const ev = [];
+  if (S.over) return ev;
+  const i = input || {};
+  dt = clamp(dt, 0, 0.1);
+  // The quarter turn that is in progress. A positive spin turns left, as a positive yaw does.
+  S.spin = clamp(S.spin, -Math.PI, Math.PI);
+  const spun = Math.sign(S.spin) * Math.min(Math.abs(S.spin), Math.PI / 2 / PLAYER.quarter * dt);
+  S.spin -= spun;
+  if (Math.abs(S.spin) < 1e-9) S.spin = 0;
+  S.yaw = num(S.yaw + spun + clamp(i.turn, -1, 1) * PLAYER.turn * dt + clamp(i.dyaw, -1, 1));
+  if (S.yaw > Math.PI) S.yaw -= 2 * Math.PI; else if (S.yaw < -Math.PI) S.yaw += 2 * Math.PI;
+  S.pitch = clamp(S.pitch + clamp(i.dpitch, -1, 1), -1.45, 1.45);
+  let f = clamp(i.f, -1, 1), s = clamp(i.s, -1, 1);
+  const len = Math.hypot(f, s);
+  if (len > 1) { f /= len; s /= len; }
+  const v = (i.run ? PLAYER.run : PLAYER.speed) * dt;
+  const sin = Math.sin(S.yaw), cos = Math.cos(S.yaw);
+  let dx = (-sin * f + cos * s) * v, dz = (-cos * f - sin * s) * v;
+  // Small parts, so that a fast step cannot go through a thin wall. Each axis moves alone, so the adventurer slides along a wall.
+  const parts = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.1));
+  dx /= parts; dz /= parts;
+  // The parts of the state that world 12 added. A state with a fault gets the values of the start.
+  if (!S.plate || typeof S.plate !== 'object') S.plate = { pressed: false, locked: false };
+  if (!S.gates || typeof S.gates !== 'object') S.gates = newGates();
+  if (!S.placed || typeof S.placed !== 'object') S.placed = {};
+  if (typeof S.pit !== 'string' || !MAP.pits.some(p => p.id === S.pit)) S.pit = null;
+  if (!Array.isArray(S.carried)) S.carried = [];
+  for (let n = 0; n < parts; n++) {
+    const x0 = S.x, z0 = S.z;
+    if (!blocked(S.x + dx, S.z, PLAYER.radius, S) && pitAllows(S, S.x + dx, S.z)) S.x += dx;
+    if (!blocked(S.x, S.z + dz, PLAYER.radius, S) && pitAllows(S, S.x, S.z + dz)) S.z += dz;
+    S.dist += Math.hypot(S.x - x0, S.z - z0);
+    // The adventurer falls into a pit, or climbs out of it over the steps.
+    const p = pitAt(S.x, S.z), pid = p ? p.id : null;
+    if (pid !== S.pit) {
+      if (S.pit) ev.push({ t: 'climb', id: S.pit });
+      if (pid) ev.push({ t: 'fall', id: pid });
+      S.pit = pid;
+    }
+  }
+  S.t += dt;
+  // The plate. The adventurer presses it while the centre of the adventurer is on it. A locked plate does not move.
+  for (const p of MAP.plates) {
+    const on = !S.plate.locked && Math.abs(S.x - p.x) <= p.size / 2 && Math.abs(S.z - p.z) <= p.size / 2;
+    if (on !== S.plate.pressed) { S.plate.pressed = on; ev.push({ t: on ? 'plate-down' : 'plate-up', id: p.id }); }
+  }
+  // The object in range. If two objects are in range, the nearest one counts.
+  // A carried object is not in range. A shelf is in range only while the adventurer carries the object that it holds.
+  // A pedestal that started its gate has no more use.
+  let near = null, best = Infinity;
+  for (const o of MAP.objects) {
+    if (S.carried.includes(o.id)) continue;
+    if (o.use === 'set' && !S.carried.includes(o.holds)) continue;
+    if (o.use === 'press' && o.opens && S.gates[o.opens] !== null) continue;
+    // A thing to strike has no use while its sparks fly, and no use for an adventurer who carries the lit object.
+    if (o.use === 'strike' && S.lamp && (S.lamp.strike > 0 || (S.lamp.lit === true && S.carried.includes(o.lights)))) continue;
+    // An object with "within" is in range only from its floor: a wall or a door is between it and each other place.
+    if (o.within && !inside(MAP.floors.find(q => q.id === o.within), S.x, S.z)) continue;
+    // A thing that the rope brings up is not in the world before it is up.
+    if (o.from && !(S.rope && S.rope.tube === 'up')) continue;
+    if (o.rolled && !(S.rope && S.rope.roll === 'up')) continue;
+    // A thing that went down in the tube is gone. While the tube is below, the rope has no text.
+    if (S.rope && S.rope.cargo === o.id) continue;
+    if (o.use === 'pull' && S.rope && (S.rope.tube === 'down' || S.rope.tube === 'rising')) continue;
+    // A lantern that went down on the rope is not at its first place. While it moves on the rope, the rope has no text.
+    const low = S.lamp && S.lamp.down ? S.lamp.down : null;
+    if (low && (o.id === MAP.draught.object || (o.use === 'pull' && low.phase !== 'gone'))) continue;
+    const at = placeOf(S, o), d = Math.hypot(S.x - at.x, S.z - at.z);
+    // A "fresh" object wins over each other object in range until the adventurer read its page, and also while F sends a thing down in it.
+    const page = o.fresh ? pageOf(S, o) : null;
+    const rank = o.fresh && (!(S.flags && S.flags[page.flag]) || sends(S, o)) ? d - 100 : d;
+    if (d <= o.range && rank < best) { near = o.id; best = rank; }
+  }
+  if (near !== S.near) {
+    if (S.near) ev.push({ t: 'far', id: S.near });
+    if (near) ev.push({ t: 'near', id: near });
+    S.near = near;
+  }
+  // The exit zone. "Use" confirms the exit only when the prompt showed before this step: the adventurer was in the same zone.
+  const was = typeof S.leaving === 'string' ? S.leaving : null, zone = zoneAt(S.x, S.z);
+  S.leaving = zone ? zone.id : null;
+  if (was !== S.leaving) {
+    if (was) ev.push({ t: 'exit-far', id: was });
+    if (zone) ev.push({ t: 'exit-near', id: zone.id });
+  }
+  // "Use" opens the panel. "Use" again closes it, and a movement closes it. A look change does not close it.
+  // "Use" takes an object with the use "take". The adventurer can take it during a movement.
+  const moving = f !== 0 || s !== 0, use = i.use === true;
+  const target = S.near ? MAP.objects.find(o => o.id === S.near) : null;
+  if (use && !S.reading && target && target.use === 'take') {
+    S.carried.push(target.id); S.near = null; S.flags.took = true;
+    delete S.placed[target.id];
+    ev.push({ t: 'take', id: target.id });
+    if (!S.listener || typeof S.listener !== 'object') S.listener = newListener();
+    if (ACTOR.wakes === target.id && S.listener.since === null) S.listener.since = 0;
+  }
+  // "Use" at a shelf puts the carried object on it. The object is then in the world again, at the place of the shelf.
+  else if (use && !S.reading && target && target.use === 'set') {
+    S.carried = S.carried.filter(id => id !== target.holds);
+    S.placed[target.holds] = target.id; S.near = null;
+    ev.push({ t: 'set', id: target.holds, on: target.id });
+  }
+  // "Use" at a pedestal. The pedestal with a latch starts its gate. Each other pedestal gives a hollow sound and does nothing.
+  else if (use && !S.reading && target && target.use === 'press') {
+    if (target.opens && S.gates[target.opens] === null) {
+      S.gates[target.opens] = 0; S.near = null;
+      ev.push({ t: 'latch', id: target.id }); ev.push({ t: 'gate', id: target.opens });
+    } else ev.push({ t: 'clack', id: target.id });
+  }
+  // "Use" at the flint. With the unlit lantern in the hand, two scrapes make sparks, and the lantern lights when the time of the sparks ends.
+  // With no lantern, one scrape makes sparks and a flash. The flash is in the view only: it changes no rule.
+  else if (use && !S.reading && target && target.use === 'strike' && S.lamp) {
+    if (S.carried.includes(target.lights)) {
+      S.lamp.strike = target.time; S.near = null;
+      ev.push({ t: 'strike', id: target.id, scrapes: 2, sparks: target.sparks, lights: target.lights });
+    } else ev.push({ t: 'strike', id: target.id, scrapes: 1, sparks: target.sparks, flash: target.flash });
+  }
+  // "Use" at the rope is one pull. It adds to the group in progress, and an answer that was due does not come.
+  else if (use && !S.reading && target && target.use === 'pull') {
+    if (!S.rope || typeof S.rope !== 'object') S.rope = newRope();
+    if (lowers(S, target)) {
+      // The lantern goes on the rope. The adventurer does not carry it from then, and it does not come back.
+      S.carried = S.carried.filter(id => id !== target.lowers);
+      S.lamp.down = { depth: 0, phase: 'going', t: 0 };
+      Object.assign(S.rope, { n: 0, quiet: 0, due: null });
+      S.near = null; S.flags.lowered = true;
+      ev.push({ t: 'lower', id: target.id, object: target.lowers });
+    } else if (S.rope.roll === 'tight' && target.sends) {
+      // A haul for the rolled sheet, with the creak only. The last haul brings the roll over the curb.
+      S.rope.pulls = (S.rope.pulls || 0) + 1;
+      ev.push({ t: 'haul', id: target.id, n: S.rope.pulls, soft: true });
+      if (S.rope.pulls >= target.sends.hauls) { S.rope.roll = 'up'; ev.push({ t: 'roll-up', id: target.sends.object }); }
+    } else if (S.rope.tube === 'tight') {
+      // A haul. It is not a pull. The last haul brings the thing over the curb.
+      S.rope.hauls += 1;
+      ev.push({ t: 'haul', id: target.id, n: S.rope.hauls });
+      if (S.rope.hauls >= target.hauls) { S.rope.tube = 'up'; S.rope.load = (S.rope.load || 0) + 1; ev.push({ t: 'tube-up', id: target.brings, load: S.rope.load }); }
+    } else {
+      S.rope.n += 1; S.rope.quiet = 0; S.rope.due = null;
+      S.flags.pulled = true;
+      ev.push({ t: 'pull', id: target.id, n: S.rope.n });
+    }
+  }
+  // "Use" at the tube with the chalk in the hand, after the note: the tube goes down with the chalk in it. The adventurer does not carry the chalk from then.
+  else if (use && !S.reading && sends(S, target)) {
+    S.carried = S.carried.filter(id => id !== target.takes);
+    Object.assign(S.rope, { tube: 'down', cargo: target.takes, below: target.below, hauls: 0, n: 0, quiet: 0, due: null });
+    S.near = null; S.flags.sent = true;
+    ev.push({ t: 'send', id: target.id, cargo: target.takes });
+  }
+  else if (S.reading && (use || moving || S.reading !== S.near)) { ev.push({ t: 'close', id: S.reading }); S.reading = null; }
+  else if (!S.reading && use && !moving && target && target.use === 'read') { const page = pageOf(S, target); S.reading = S.near; S.flags.read = true; if (page.flag) S.flags[page.flag] = true; ev.push({ t: 'open', id: S.near }); }
+  // An object in range wins over the exit: "use" ends the run only when no object is in range.
+  else if (use && zone && was === zone.id && !S.near && !S.reading) { S.over = endsOf(zone); ev.push({ t: 'over', reason: S.over }); return ev; }
+  // A quarter turn comes only from the input "quarter". "Use" with no object in range and no exit zone does nothing.
+  const quarter = Math.sign(clamp(i.quarter, -1, 1));
+  if (quarter) {
+    // A new quarter turn adds to the turn in progress. The limit is a half turn to each side.
+    S.spin = clamp(S.spin + quarter * Math.PI / 2, -Math.PI, Math.PI);
+    ev.push({ t: 'quarter', dir: quarter });
+  }
+  // The daylight. The first time that the adventurer is near its plane, the wind sounds. The plane is at the north face of its solid.
+  for (const l of MAP.lights) {
+    const p = l.plane ? MAP.solids.find(q => q.id === l.plane) : null;
+    if (!p || !S.flags || S.flags.wind) continue;
+    if (S.x >= p.x0 && S.x <= p.x1 && S.z <= p.z0 && p.z0 - S.z <= l.near) { S.flags.wind = true; ev.push({ t: 'wind', id: l.id, seconds: l.wind }); }
+  }
+  sightings(S, dt, ev);
+  listener(S, dt, ev, i.aspect);
+  // The gates. A gate that started waits for its delay, and then it moves for its time.
+  for (const g of MAP.gates) {
+    const v = S.gates[g.id];
+    if (!Number.isFinite(v)) { S.gates[g.id] = null; continue; }
+    const end = g.delay + g.time, next = clamp(v + dt, 0, end);
+    if (v <= g.delay && next > g.delay) ev.push({ t: 'gate-move', id: g.id });
+    if (v < end && next >= end) ev.push({ t: 'gate-open', id: g.id });
+    S.gates[g.id] = next;
+  }
+  // The draught of the gallery blows the carried lantern out at the threshold. A torch lights the carried lantern again.
+  if (!S.lamp || typeof S.lamp !== 'object') S.lamp = { lit: true };
+  const W = MAP.draught, floorOf = id => MAP.floors.find(q => q.id === id);
+  if (S.carried.includes(W.object)) {
+    if (S.lamp.lit && inside(floorOf(W.floor), S.x, S.z)) { S.lamp.lit = false; ev.push({ t: 'blow-out', id: W.object }); }
+    else if (!S.lamp.lit && MAP.lights.some(l => l.kind === W.relight && Math.hypot(S.x - l.x, S.z - l.z) <= W.near)) { S.lamp.lit = true; ev.push({ t: 'relight', id: W.object }); }
+  }
+  // The sparks of the flint. When their time ends, the carried lantern lights, unless the adventurer is in the draught.
+  if (!(S.lamp.strike > 0) || S.lamp.lit) S.lamp.strike = 0;
+  else {
+    S.lamp.strike = Math.max(0, S.lamp.strike - dt);
+    if (S.lamp.strike === 0 && S.carried.includes(W.object) && !S.lamp.lit && !inside(floorOf(W.floor), S.x, S.z)) { S.lamp.lit = true; ev.push({ t: 'relight', id: W.object }); }
+  }
+  // The rope. A group of pulls ends after its quiet time. A group with the right number of pulls gets an answer after the wait: the rope jerks by itself.
+  if (!S.rope || typeof S.rope !== 'object') S.rope = newRope();
+  for (const o of MAP.objects) {
+    if (o.use !== 'pull') continue;
+    const Q = S.rope;
+    if (typeof Q.tube !== 'string') Object.assign(Q, { tube: 'none', catch: 0, hauls: 0 });
+    if (!Number.isInteger(Q.load)) Object.assign(Q, { load: Q.tube === 'up' ? 1 : 0, cargo: null, below: 0 });
+    // The lantern on the rope. It goes down, stops, gets the two jerks of an answer, and then it goes down and out of view. From then it is gone, and it is not lit.
+    const low = S.lamp && S.lamp.down ? S.lamp.down : null;
+    if (low && o.lowers) {
+      if (low.phase === 'going') {
+        low.depth = Math.min(o.stop, low.depth + o.speed * dt);
+        if (low.depth >= o.stop - 1e-9) { low.phase = 'hold'; low.t = o.hold; ev.push({ t: 'lamp-stop', id: o.id, depth: o.stop }); }
+      } else if (low.phase === 'hold') {
+        low.t -= dt;
+        if (low.t <= 1e-9) { low.phase = 'answer'; low.t = 0; Q.jerks = o.jerks; Q.next = 0; }
+      } else if (low.phase === 'answer') {
+        if (Q.jerks === 0) { low.phase = 'sink'; low.t = o.sink; }
+      } else if (low.phase === 'sink') {
+        low.t -= dt; low.depth = Math.min(o.out, low.depth + (o.out - o.stop) / o.sink * dt);
+        if (low.t <= 1e-9) { low.phase = 'gone'; low.t = o.frees ? o.frees.after : 0; low.wait = o.sends ? o.sends.after : 0; low.depth = o.out; S.lamp.lit = false; ev.push({ t: 'lamp-gone', id: o.id }); }
+      } else if (low.phase === 'gone' && low.wait > 0 && o.sends && low.t === 0) {
+        // She has her light. After its time, the rope goes tight with one more thing on it: the rolled sheet. A group of pulls that is open ends with no answer.
+        low.wait = Math.max(0, low.wait - dt);
+        if (low.wait === 0 && (Q.roll === 'none' || Q.roll === undefined)) {
+          Object.assign(Q, { roll: 'tight', pulls: 0, n: 0, quiet: 0, due: null });
+          ev.push({ t: 'roll-catch', id: o.id, brings: o.sends.object });
+        }
+      } else if (low.phase === 'gone' && low.t > 0 && o.frees) {
+        if (low.wait > 0) low.wait = Math.max(0, low.wait - dt);
+        // The lantern left the rooms above. After a short time, the bolts of the plate draw back, and the plate lets the Listener go. It does not lock again.
+        low.t = Math.max(0, low.t - dt);
+        const held = S.listener;
+        if (low.t === 0 && held && held.locked === true && S.plate.locked === true) {
+          held.locked = false; held.again = true; held.walk = 0;
+          S.plate.locked = false; S.plate.spent = true; S.plate.pressed = false;
+          ev.push({ t: 'release', id: (MAP.plates.find(p => p.locks === o.frees.actor) || {}).id, actor: o.frees.actor });
+        }
+      }
+    }
+    // The tube is below with a thing in it. After its time, the rope jerks as for an answer, and then it goes tight as the first time.
+    if (Q.tube === 'down') {
+      Q.below -= dt;
+      if (Q.below <= 1e-9) { Object.assign(Q, { tube: 'rising', below: 0, jerks: o.jerks, next: 0 }); }
+    }
+    // The thing that the rope brings up. After the first answer, the rope jerks one more time and stays tight. A group of pulls that started in that time ends there.
+    if (Q.tube === 'coming') {
+      Q.catch -= dt;
+      if (Q.catch <= 1e-9) { Object.assign(Q, { tube: 'tight', catch: 0, n: 0, quiet: 0, due: null }); ev.push({ t: 'catch', id: o.id, brings: o.brings }); }
+    }
+    if (Q.n > 0) {
+      Q.quiet += dt;
+      if (Q.quiet >= o.group - 1e-9) {
+        ev.push({ t: 'pull-end', id: o.id, n: Q.n });
+        if (Q.n === o.pulls) Q.due = o.wait;
+        Q.n = 0; Q.quiet = 0;
+      }
+    } else if (Q.due !== null) {
+      Q.due -= dt;
+      if (Q.due <= 1e-9) { Q.due = null; Q.jerks = o.jerks; Q.next = 0; }
+    }
+    if (Q.jerks > 0) {
+      Q.next -= dt;
+      if (Q.next <= 1e-9) {
+        ev.push({ t: 'answer', id: o.id, n: o.jerks - Q.jerks + 1 });
+        Q.jerks -= 1; Q.next = Q.jerks > 0 ? o.apart : 0;
+        S.flags.answered = true;
+        if (Q.jerks === 0 && o.brings && (Q.tube === 'none' || Q.tube === 'rising')) { Q.tube = 'coming'; Q.catch = o.catch; }
+      }
+    }
+  }
+  // A writing that only the lantern shows. The first time in a run that it shows, the event "chalk" comes one time.
+  for (const w of MAP.texts) {
+    const key = 'saw-' + (w.group || w.id);
+    if (!w.lamp || !w.sound || S.flags[key] || !chalkShown(S, w)) continue;
+    S.flags[key] = true; ev.push({ t: 'chalk', id: w.group || w.id, seconds: w.sound });
+  }
+  // The dark. In the room of MAP.dark, the adventurer is in the dark when the lantern stands on the shelf and is far, or when the lantern is not lit.
+  // On a floor of "always", the adventurer is in the dark at each place: no lit lantern can be there.
+  const D = MAP.dark, lamp = MAP.objects.find(o => o.id === D.object), ground = floorOf(D.floor);
+  const at = placeOf(S, lamp), lit = S.lamp.lit === true, shelf = !!S.placed[D.object], hand = S.carried.includes(D.object);
+  const dark = (D.always || []).some(id => inside(floorOf(id), S.x, S.z))
+    || (inside(ground, S.x, S.z) && ((shelf && (!lit || Math.hypot(S.x - at.x, S.z - at.z) > D.distance)) || (hand && !lit) || !!S.lamp.down));
+  if (dark !== S.dark) { S.dark = dark; ev.push({ t: dark ? 'dark' : 'light' }); }
+  return ev;
+}
+
+// Finds a fault in the state. Returns a text, or an empty text when the state is sound.
+export function audit(S) {
+  for (const k of ['t', 'x', 'z', 'yaw', 'pitch', 'spin', 'dist']) if (!Number.isFinite(S[k])) return `The value "${k}" is not a number.`;
+  if (Math.abs(S.spin) > Math.PI + 1e-9) return 'The quarter turn in progress is more than a half turn.';
+  if (blocked(S.x, S.z, PLAYER.radius, S)) return `The adventurer is in a solid or outside the map, at x ${S.x.toFixed(2)}, z ${S.z.toFixed(2)}.`;
+  const ids = MAP.objects.map(o => o.id);
+  for (const k of ['near', 'reading']) if (S[k] !== null && !ids.includes(S[k])) return `The value "${k}" is not an object of the map.`;
+  if (S.reading && S.reading !== S.near) return 'A panel is open, but its object is not in range.';
+  const P = S.puzzle, Q = MAP.puzzle;
+  if (!P || typeof P !== 'object') return 'The state has no puzzle.';
+  if (!Number.isInteger(P.n) || P.n < 0 || P.n > Q.order.length) return 'The number of open eyes is not valid.';
+  if (P.dir !== null && !Q.order.includes(P.dir)) return 'The direction of the look is not a direction of an eye.';
+  if (!Number.isFinite(P.held) || P.held < 0) return 'The time of the look is not valid.';
+  if (!Number.isFinite(P.door) || P.door < 0 || P.door > Q.grind) return 'The time of the slab is not valid.';
+  if (P.door > 0 && P.n < Q.order.length) return 'The slab moves, but an eye is closed.';
+  if (!Array.isArray(S.carried) || S.carried.some(id => !ids.includes(id))) return 'The list of the carried objects is not valid.';
+  if (S.near && S.carried.includes(S.near)) return 'A carried object is in range.';
+  const L = S.listener;
+  if (!L || typeof L !== 'object') return 'The state has no Listener.';
+  for (const k of ['x', 'z', 'yaw', 'walk']) if (!Number.isFinite(L[k])) return `The value "${k}" of the Listener is not a number.`;
+  if (L.since !== null && !(L.since >= 0 && L.since <= ACTOR.wake)) return 'The time of the Listener is not valid.';
+  if (L.awake && L.since === null) return 'The Listener is awake, but the lantern is in its place.';
+  if (!S.placed || typeof S.placed !== 'object') return 'The state has no list of the objects on shelves.';
+  for (const [id, on] of Object.entries(S.placed)) {
+    const shelf = MAP.objects.find(o => o.id === on);
+    if (!ids.includes(id) || !shelf || shelf.use !== 'set' || shelf.holds !== id) return 'An object stands on a thing that is not its shelf.';
+    if (S.carried.includes(id)) return 'An object is in the hand and on a shelf.';
+  }
+  if ((L.since !== null) !== (S.carried.includes(ACTOR.wakes) || !!S.placed[ACTOR.wakes] || !!(S.lamp && S.lamp.down))) return 'The time of the Listener does not agree with the lantern.';
+  if (L.locked === true && !L.awake) return 'The Listener is locked, but it sleeps.';
+  if (!S.plate || typeof S.plate !== 'object') return 'The state has no plate.';
+  if ((L.locked === true) !== (S.plate.locked === true)) return 'The lock of the plate does not agree with the Listener.';
+  if (S.plate.locked && S.plate.pressed) return 'The plate is locked, but the adventurer presses it.';
+  if (L.locked === true && !MAP.plates.some(p => Math.hypot(L.x - p.x, L.z - p.z) <= p.radius + 1e-6)) return 'The Listener is locked, but it is not on the plate.';
+  if (S.over === 'caught' && L.locked === true) return 'The run ended with "caught", but the Listener is locked.';
+  if (!S.gates || typeof S.gates !== 'object') return 'The state has no gates.';
+  for (const g of MAP.gates) {
+    const v = S.gates[g.id];
+    if (v !== null && !(v >= 0 && v <= g.delay + g.time + 1e-9)) return `The time of the gate "${g.id}" is not valid.`;
+  }
+  for (const p of MAP.plates) if (p.opens && (S.gates[p.opens] !== null) !== (S.plate.locked === true || S.plate.spent === true)) return 'The gate of the plate does not agree with the plate.';
+  const line = S.rope || {};
+  if (line.roll !== undefined) {
+    if (!['none', 'tight', 'up'].includes(line.roll) || !Number.isInteger(line.pulls) || line.pulls < 0) return 'The state of the rolled sheet is not valid.';
+    if (line.roll !== 'none' && !(S.lamp && S.lamp.down && S.lamp.down.phase === 'gone')) return 'The rolled sheet is on the rope, but the lantern did not go down.';
+    if (line.roll === 'tight' && (line.n !== 0 || line.due !== null)) return 'The rope is tight with the rolled sheet, but a group of pulls is in progress.';
+    if (line.roll === 'none' && line.pulls !== 0) return 'The rope has hauls for the rolled sheet, but it is not tight.';
+  }
+  for (const o of MAP.objects) if (o.rolled && (S.near === o.id || S.flags[o.flag] === true) && line.roll !== 'up') return 'The rolled sheet is in range or read, but it is not up.';
+  if ((L.again === true) !== (S.plate.spent === true)) return 'The plate let the Listener go, but the Listener does not agree.';
+  if (L.again === true) {
+    const K = ACTOR.again, home = MAP.floors.find(f => f.id === K.floor);
+    if (!L.awake || L.locked === true || S.plate.locked === true) return 'The Listener is free again, but it sleeps or it is locked.';
+    if (!S.lamp || !S.lamp.down || S.lamp.down.phase !== 'gone') return 'The Listener is free again, but the lantern did not go down.';
+    if (L.x < home.x0 + K.margin - 1e-6 || L.x > home.x1 - K.margin + 1e-6 || L.z < home.z0 + K.margin - 1e-6 || L.z > home.z1 - K.margin + 1e-6) return 'The Listener is free again, but it is not in its room.';
+    if (S.over === 'caught' && !inside(home, S.x, S.z)) return 'The Listener reached the adventurer outside its room.';
+  }
+  if (S.pit !== null && (pitAt(S.x, S.z) || {}).id !== S.pit) return 'The value "pit" does not agree with the place of the adventurer.';
+  if (S.pit === null && pitAt(S.x, S.z)) return 'The adventurer is in a pit, but the state does not say so.';
+  if (typeof S.dark !== 'boolean') return 'The value "dark" is not valid.';
+  if (!S.lamp || typeof S.lamp.lit !== 'boolean') return 'The state of the lantern is not valid.';
+  if (S.lamp.strike !== undefined && !(S.lamp.strike >= 0 && S.lamp.strike <= 1)) return 'The time of the sparks is not valid.';
+  if (S.lamp.strike > 0 && S.lamp.lit) return 'The sparks fly, but the lantern is lit.';
+  const rope = S.rope;
+  if (!rope || typeof rope !== 'object') return 'The state has no rope.';
+  if (!Number.isInteger(rope.n) || rope.n < 0 || !(rope.quiet >= 0) || !Number.isInteger(rope.jerks) || rope.jerks < 0 || !Number.isFinite(rope.next)) return 'The state of the rope is not valid.';
+  if (rope.due !== null && !(rope.due >= 0 && rope.n === 0)) return 'An answer of the rope is due, but a group of pulls is in progress.';
+  if (rope.n === 0 && rope.quiet !== 0) return 'The rope has a quiet time, but no pull.';
+  if (!['none', 'coming', 'tight', 'up', 'down', 'rising'].includes(rope.tube) || !Number.isInteger(rope.hauls) || rope.hauls < 0 || !(rope.catch >= 0)) return 'The state of the thing on the rope is not valid.';
+  if (rope.tube === 'tight' && (rope.n !== 0 || rope.due !== null)) return 'The rope is tight, but a group of pulls is in progress.';
+  if (['none', 'coming', 'down', 'rising'].includes(rope.tube) && rope.hauls !== 0) return 'The rope has hauls, but it is not tight.';
+  if (![0, 1, 2].includes(rope.load) || !(rope.below >= 0) || (rope.cargo !== null && !ids.includes(rope.cargo))) return 'The load of the rope is not valid.';
+  if ((rope.tube === 'up' && rope.load < 1) || (rope.tube === 'none' && rope.load !== 0)) return 'The number of loads does not agree with the tube.';
+  if ((rope.tube === 'down' || rope.tube === 'rising') && (rope.n !== 0 || rope.due !== null || rope.cargo === null)) return 'The tube is below, but the rope has pulls or no thing went down.';
+  if (rope.cargo !== null && (S.carried.includes(rope.cargo) || rope.load < 1)) return 'A thing went down in the tube, but the adventurer carries it.';
+  for (const o of MAP.objects) if (o.from && S.near === o.id && rope.tube !== 'up') return 'A thing of the rope is in range, but it is not up.';
+  if (S.flags.map === true && rope.load < 2) return 'The adventurer read the sheet, but the tube did not come up a second time.';
+  if (S.flags.word === true && rope.load < 1) return 'The adventurer read the note, but the tube did not come up.';
+  const low = S.lamp.down;
+  if (low !== null && low !== undefined) {
+    if (typeof low !== 'object' || !['going', 'hold', 'answer', 'sink', 'gone'].includes(low.phase) || !(low.depth >= 0) || !Number.isFinite(low.t)) return 'The state of the lantern on the rope is not valid.';
+    if (S.carried.includes(MAP.draught.object) || S.placed[MAP.draught.object]) return 'The lantern is on the rope, but it is also in the hand or on the shelf.';
+    if ((low.phase === 'gone') === S.lamp.lit) return 'The light of the lantern on the rope does not agree with its place.';
+    if (S.flags.lowered !== true) return 'The lantern is on the rope, but the run has no record of it.';
+  }
+  if (!S.lamp.lit && !low && !S.carried.includes(MAP.draught.object) && !S.placed[MAP.draught.object]) return 'The lantern is not lit, but the adventurer did not take it.';
+  if (S.lamp.lit && S.carried.includes(MAP.draught.object) && inside(MAP.floors.find(q => q.id === MAP.draught.floor), S.x, S.z)) return 'A lit lantern is in the draught of the gallery.';
+  const inAlways = (MAP.dark.always || []).some(id => inside(MAP.floors.find(q => q.id === id), S.x, S.z));
+  if (S.dark && !inAlways && !S.placed[MAP.dark.object] && S.lamp.lit && !low) return 'The adventurer is in the dark, but the lit lantern is not on the shelf.';
+  if (!(L.lit >= 0 && L.lit <= ACTOR.grace)) return 'The time since the Listener woke is not valid.';
+  if (L.lit > 0 && !L.awake) return 'The time since the Listener woke runs, but the Listener sleeps.';
+  if ((!L.awake || L.lit < ACTOR.grace - 1e-9) && (L.x !== ACTOR.x || L.z !== ACTOR.z)) return 'The Listener moved before it started to hunt.';
+  if (L.z > ACTOR.zmax + 1e-6) return 'The Listener is in the entrance passage.';
+  if (S.over === 'caught' && !L.awake) return 'The run ended with "caught", but the Listener sleeps.';
+  if (S.leaving !== null) {
+    const q = (MAP.zones || []).find(z => z.id === S.leaving);
+    if (!q || !endsOf(q)) return 'The value "leaving" is not an exit zone of the map.';
+    if (!inside(q, S.x, S.z)) return 'The value "leaving" names an exit zone, but the adventurer is not in it.';
+  }
+  if (S.over && !ENDINGS[S.over]) return `The ending "${S.over}" has no text in ENDINGS.`;
+  return '';
+}

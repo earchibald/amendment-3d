@@ -93,6 +93,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The Listener wakes again after the lowering, in the first room only. | The lowering gets a second cost, and the walk out gets a danger that the player knows already. A sound, a tone and a lit doorway tell it before it hits. | 28 |
 | Each passage is safe, and the hunt needs the adventurer on the floor of the room. | The player can stop in a doorway, look, and plan. The entrance is always in reach. | 28 |
 | A sound from far away for a thing that the player cannot see. | The player hears the bolts at the shaft and sees the plate 30 m later. No text shows. | 28 |
+| A last sheet for the player who waits: the round room by lamp-light, with eleven sleeping figures and one empty plinth. | The lowering gets an answer from her, and the eyes of the first sheet get their meaning with no word. The player then meets the one that is awake, above. | 29 |
+| The figure of the Listener as a small sign: a box, a ball and one eye. | The player knows the form from the rooms above, so the sheet needs no word. | 29 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -136,6 +138,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A lantern that comes back up after the answer. | The text gives the lowering a cost. The lantern is gone for the run. | Not built (27) |
 | The new sentence of the catch as the last sentence of the end text. | The text asks that it follows the title. It is the first sentence. | Not built (28) |
 | A Listener that follows into the passages after the release. | The text gives it two limits. Without them, the long way back in the dim is not fair. | Not built (28) |
+| A rope that goes tight only while the adventurer waits at the shaft. | The text says that the state stays. The rope goes tight after 10 seconds at each place, and the roll waits. | Not built (29) |
+| Five lashes on the closed eye of each small figure. | The head is 20 points wide. Three lashes read better. | Not built (29) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -150,7 +154,7 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
 | The round room below, with its twelve eyes, and the one who cuts the straight strokes. | The sheet in chalk (world 26) |
 | A second thing to send down to her, or a way to answer her sheet. | The tube and the rope (world 26) |
-| What she sends up after she has her light. | The lantern on the rope (world 27) |
+| The round room itself, with its plinths, and what comes when a second figure wakes. | The last sheet (world 29) |
 | The one who cuts the tally, and the next stroke of the top row. | The tally in the shaft (world 27) |
 | The place above the hole in the roof of the Shaft Head. | The Shaft Head (world 24) |
 | The final text of the journal, from Antigravity. | Default D9 |

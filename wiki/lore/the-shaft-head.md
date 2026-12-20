@@ -11,6 +11,7 @@ sources:
   - { id: notes25, resource: amendment-3d/worlds/25/notes.json }
   - { id: notes26, resource: amendment-3d/worlds/26/notes.json }
   - { id: notes27, resource: amendment-3d/worlds/27/notes.json }
+  - { id: notes29, resource: amendment-3d/worlds/29/notes.json }
 canon_since: world 24
 ---
 
@@ -75,6 +76,17 @@ canon_since: world 24
 - The world does not show the foot of the shaft, and it does not say who cut the tally.
 - Since world 28, the lowering has a second cost. Two seconds after the lantern is out of view, the plate in the stone room lets the Listener go, with a far sound of bolts. It hunts again in the stone room, on the way to the entrance: see [the Listening Chamber](/lore/the-listening-chamber.md). If it reaches the adventurer, the word of Orla Venn stays below.
 
+## The last sheet, by lamp-light
+
+- Since world 29, the rope goes tight 10 seconds after the lowered lantern is out of view, with the creak and the clink of the ring. The text at the ring is "F: Haul the rope".[^notes29]
+- Four hauls bring up a rolled sheet: a dark grey cylinder with a loop of the rope. It lies on the south curb, to the west of the ring. "F: Unroll the sheet" opens the panel "A sheet by lamp-light".[^notes29]
+- The sheet has no words. It shows the round room as a large circle, with a gap at the south for the way from the shaft.
+- Twelve plinths stand in a ring in the room, as the hours of a clock. On eleven of them stands a small figure: a short body, a round ball as its head, and one closed eye. They are eleven Listeners, asleep.[^notes29]
+- The north plinth is empty. Above it is the open eye of her first sheet, and beside the eye are the four straight strokes that are not from her hand.
+- In the middle of the room are her bedroll and a small lantern with eight rays: her lamp, lit. At the lower right are the letters "O.V."
+- An adventurer who read this sheet and leaves through the entrance gets the line "You carry word and two maps from Orla Venn. She has her light again."
+- The world does not show the place below, and it does not say who cut the strokes.
+
 ## What the note answers
 
 - Orla Venn is alive. She is below, at the foot of the shaft. She answers the rope.
@@ -100,6 +112,8 @@ canon_since: world 24
 | The dark sheet, the upright eyes, the place of the four strokes | Claude Code (defaults D171 to D179) |
 | The tally in the shaft, the lowering of the lantern, the weak light, the cost, the sentence of the end screen | Improvement 6 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. |
 | The 0.2 m as the pitch of the groups, the side where the top row starts, the 2 seconds through the black end | Claude Code (defaults D180 to D189) |
+| The tight rope after the lantern, the roll, the last sheet and each thing on it, the line with two maps | Improvement 8 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote it. |
+| The rope that goes tight at each place of the adventurer, the three lashes of a small eye, the places on the sheet | Claude Code (defaults D198 to D204) |
 
 # Readings of the session that wrote this page (not canon)
 
@@ -108,6 +122,9 @@ canon_since: world 24
 - "Something below counts for me" has a picture since world 26: four straight strokes beside the one open eye. Possibly the open eye cuts one stroke for each of her sleeps below. Then she slept four times below, and 26 times above: 30 sleeps, and the journal says "one month ago".
 - The tally in the shaft has 1104 strokes: 31 full rows of 35, and a top row of 19. If a stroke is a sleep or a day, the count is about three years, and it is much older than her month. Possibly the count is of the builders or of the thing below, and it goes on now: the top row is not full. The world does not say what a stroke counts.
 - A reviewer of Improvement 6 saw a tension: on her sheet the four strokes are beside the open eye of the round room, and in the world they are on the wall of the shaft. One reading: she saw the top of this tally from below, and she drew it where the sheet had room. A second reading: the same hand cuts in the two places. This page does not decide.
+- The last sheet puts an empty plinth at the north, below the open eye. The Listener of the rooms above has one eye, and it is awake. Possibly it is the twelfth, and its place below waits for it. The improvement text says so in its last part ("the twelfth stands there, awake"), but the sheet itself does not: this page keeps it as a reading.
+- On the first sheet, the twelve things in the ring were eyes: eleven closed and one open. On the last sheet they are figures with one eye each. She had no lamp for the first sheet. Possibly she saw only the eyes then.
+- The open eye stays above the empty plinth on the two sheets. Possibly an eye can be open with no figure: a carved eye, as on the walls of the first room.
 - "She has her light again" is the voice of the game, not hers. The lantern is hers, and chalk needs lamp-light. Possibly she can now draw by her own lamp below.
 - The closed eyes of the first room open when a person looks in the right direction. Twelve eyes in a ring, as a clock, with one open: possibly the eyes open one after the other, and the room counts time. This page does not say what comes when each eye is open.
 - She asked for chalk with a drawing, and not with words. Possibly she does not want that the thing below reads her words. This is a guess.
@@ -121,7 +138,8 @@ canon_since: world 24
 
 - Who or what answers the rope? Answered in world 25: Orla Venn.
 - What is the "something below" that counts for her? The sheet shows four cut strokes beside an open eye (world 26). Who cut them, and what do they count?
-- What are the twelve eyes of the round room, and what comes when more of them open?
+- What are the twelve eyes of the round room? Answered in world 29: twelve plinths, and eleven Listeners asleep on them. What comes when more of them wake?
+- Is the Listener of the rooms above the twelfth? Why is it above, and who put it there?
 - What does she map below? Answered in part in world 26: a round room north of the foot of the shaft. Who are "them"?
 - By what light does she draw below? Since world 27 the adventurer can give her the lantern.
 - Who cut the tally in the shaft, what does a stroke count, and does the count go on?
@@ -142,6 +160,8 @@ canon_since: world 24
 - The sheet is final: a round room to the north of the foot of the shaft, twelve eyes in a ring with the north eye open, her bedroll in the middle, and four straight strokes that are not from her hand. A change that builds the place below must agree with the sheet, or must say why the sheet is wrong.
 - The chalk goes down one time in a run, and one sheet comes up. The sheet has no words apart from "O.V."
 - The tally in the shaft is a work of the builders or of the thing below, not of Orla Venn: its strokes are straight. Its top row ends in four strokes. A change that adds a stroke must give a reason in the story.
+- The last sheet is final: twelve plinths, eleven sleeping figures with one closed eye each, the north plinth empty, the open eye and the four strokes above it, her bedroll and her lit lantern in the middle. A change that builds the round room must agree with it.
+- The world does not say that the Listener above is the twelfth. A change that says it, or that wakes one of the eleven, is a large step of the story: it must say so.
 - A lowered lantern does not come back in that run. The lowering is a choice with a cost: a change must not take the cost away with no reason.
 - No world shows the place below. A change that shows it is a large step of the story: it must say so.
 
@@ -149,4 +169,5 @@ canon_since: world 24
 [^notes25]: `worlds/25/notes.json`, features W90 to W95 and defaults D163 to D170.
 [^notes26]: `worlds/26/notes.json`, features W96 to W103 and defaults D171 to D179.
 [^notes27]: `worlds/27/notes.json`, features W104 to W109 and defaults D180 to D189.
+[^notes29]: `worlds/29/notes.json`, features W116 to W121 and defaults D198 to D204.
 [^core24]: `worlds/24/core.js`, `MAP.objects` (the entry `rope`), `MAP.shafts`, `MAP.texts` (the entry `chalk-rope`) and the part of `step` for the rope.

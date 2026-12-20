@@ -60,6 +60,7 @@ sources:
 | Lowering | The lantern goes on the rope and down the shaft | The metal sound of the lantern and the creak, and then the creak each 0.4 s for 11 s. The two jerks have the sounds of an answer | world 27 |
 | Far bolts | The plate lets the Listener go, 2 s after the lantern is out of view | Two short iron sounds below 900 Hz, 0.26 s apart, and a stone scrape of 0.3 s: quiet and far (levels 0.07 to 0.09) | world 28 |
 | Low tone, again | The adventurer comes within 3 m of the service door or the north doorway, after the release | The low tone of the waking, one time in the run: the sign before the danger | world 28 |
+| Rope tight, soft | The rope goes tight with the rolled sheet, 10 s after the lantern is gone | The creak and the clink of the ring, with no brass knock. Each haul has the creak only, and the roll comes over the curb with the paper sound | world 29 |
 | Paper, at the tube | The panel of the note opens | The paper sound of the journal | world 25 |
 | Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
 

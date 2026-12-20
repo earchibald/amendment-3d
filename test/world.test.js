@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2365,4 +2365,84 @@ test('world 28: with the look to the Listener, the adventurer walks from the ser
   run(U, {}, 90);
   assert.equal(U.over, 'caught');
   assert.ok(U.listener.z >= -2.6 - 1e-9);
+});
+
+test('world 29: ten seconds after the lantern is out of view the rope goes tight, four hauls bring up the roll, and the last sheet gives the exit the line with two maps', async () => {
+  const W = await import('../worlds/29/core.js'), O = await import('../worlds/28/core.js');
+  const helpers = w5(W), { run, go, take } = helpers;
+  const rope = W.MAP.objects.find(o => o.id === 'rope'), roll = W.MAP.objects.find(o => o.id === 'roll'), tube = W.MAP.objects.find(o => o.id === 'tube'), south = W.MAP.solids.find(s => s.id === 'curb-south');
+  const secs = s => Math.round(s / DT), KINDS = ['roll-catch', 'haul', 'roll-up', 'pull', 'pull-end', 'answer', 'catch', 'tube-up', 'release'];
+  const watch = (S, n) => { const out = []; for (let i = 1; i <= n; i++) { run(S, {}); for (const e of take(...KINDS)) out.push([i, e.t]); } return out; };
+  // The numbers: 10 seconds, four hauls, and a roll of 0.25 m by 0.04 m on the south curb, with its east end 0.2 m west of the middle of the ring. It is not solid.
+  assert.deepEqual(rope.sends, { object: 'roll', after: 10, hauls: 4 });
+  assert.deepEqual([roll.long, roll.thick, roll.y, roll.z, +(rope.x - roll.x - roll.long / 2).toFixed(3), roll.range], [0.25, 0.04, south.y1, rope.z, 0.2, 1.5]);
+  assert.ok(roll.x - roll.long / 2 > south.x0 && roll.x + roll.long / 2 < tube.x - tube.long / 2);
+  assert.equal(W.MAP.solids.some(s => s.id === 'roll'), false);
+  assert.deepEqual([roll.prompt, roll.again, roll.title, roll.plinths, roll.empty, roll.tally, roll.rays], ['F: Unroll the sheet', 'F: Read', 'A sheet by lamp-light', 12, 'north', 4, 8]);
+  // The map is that of world 28, with the roll as one more object.
+  for (const k of ['floors', 'solids', 'texts', 'plates', 'zones', 'shafts', 'actors']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== 'roll' && o.id !== 'rope'), O.MAP.objects.filter(o => o.id !== 'rope'));
+  // A run with no lowering, and a run up to the release of the Listener, are the same as in world 28, apart from the new values of the rope.
+  const same = S => { const { roll: a, pulls: b, ...line } = S.rope, lamp = { ...S.lamp, down: S.lamp.down ? { ...S.lamp.down, wait: 0 } : null }; return JSON.stringify({ ...S, world: 0, rope: line, lamp }); };
+  const walk = C => {
+    const S = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(S, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return same(S);
+  };
+  assert.equal(walk(W), walk(O));
+  const S = afterLowering(W, helpers);
+  assert.equal(same(S), same(afterLowering(O, w5(O))));
+  assert.deepEqual([S.rope.roll, S.near, W.promptOf(S, rope)], ['none', 'rope', 'F: Pull the rope']);
+  // The release came 2 seconds after the lantern was gone. One pull is open when the rope goes tight, 8 seconds later: it gets no answer.
+  take();
+  run(S, {}, secs(6.5));
+  run(S, { use: true });
+  assert.equal(S.rope.n, 1);
+  take();
+  let seen = watch(S, secs(4));
+  assert.deepEqual(seen.map(e => e[1]), ['roll-catch']);
+  assert.ok(Math.abs(seen[0][0] + secs(6.5) + 1 - secs(8)) <= 2, `the rope goes tight ${seen[0][0] + secs(6.5) + 1} steps after the release`);
+  assert.deepEqual([S.rope.roll, S.rope.n, S.rope.due, S.rope.tube, W.promptOf(S, rope)], ['tight', 0, null, 'up', 'F: Haul the rope']);
+  assert.deepEqual(watch(S, secs(8)), [], 'no answer comes, and the bolts do not sound a second time');
+  // Two hauls, a walk away, and two more hauls: the state stays. Each haul is soft: it has the creak only.
+  for (let n = 1; n <= 2; n++) { run(S, { use: true }); assert.deepEqual(take(...KINDS), [{ t: 'haul', id: 'rope', n, soft: true }]); run(S, {}, secs(0.3)); }
+  go(S, 27.3, -12); go(S, 26.2, -16.1);
+  assert.deepEqual([S.rope.roll, S.rope.pulls, S.near], ['tight', 2, 'rope']);
+  take();
+  run(S, { use: true }); run(S, {}, secs(0.3)); run(S, { use: true });
+  assert.deepEqual(take(...KINDS), [{ t: 'haul', id: 'rope', n: 3, soft: true }, { t: 'haul', id: 'rope', n: 4, soft: true }, { t: 'roll-up', id: 'roll' }]);
+  // The roll wins over the ring and the tube until the first read. F opens the panel, which is one drawing with no text.
+  run(S, {});
+  assert.deepEqual([S.rope.roll, S.near, W.promptOf(S, roll)], ['up', 'roll', 'F: Unroll the sheet']);
+  Object.assign(S, { x: 27.65, z: -16.1 });
+  run(S, {});
+  assert.equal(S.near, 'roll', 'the roll wins also at the tube');
+  assert.deepEqual(W.pageOf(S, roll), { key: 'roll', title: 'A sheet by lamp-light', text: [], sheet: 'room', flag: 'maps' });
+  assert.ok(W.endingOf(S, 'exit').text.endsWith('You carry word and a map from Orla Venn. She has her light again.'));
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take('open'), [{ t: 'open', id: 'roll' }]);
+  assert.deepEqual([S.reading, S.flags.maps], ['roll', true]);
+  run(S, { use: true }); run(S, {});
+  // After the first read, the nearest thing counts: the tube here, the roll to the west of the ring, and the ring at the ring.
+  assert.deepEqual([S.reading, S.near], [null, 'tube']);
+  Object.assign(S, { x: 26.9, z: -16.1 }); run(S, {});
+  assert.deepEqual([S.near, W.promptOf(S, roll)], ['roll', 'F: Read']);
+  Object.assign(S, { x: 27.3, z: -16.1 }); run(S, {});
+  assert.deepEqual([S.near, W.promptOf(S, rope)], ['rope', 'F: Pull the rope']);
+  // Two pulls get two jerks, as before. No more thing comes on the rope.
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true }); take();
+  assert.deepEqual(watch(S, secs(14)).map(e => e[1]), ['pull-end', 'answer', 'answer']);
+  assert.deepEqual([S.rope.roll, S.rope.pulls, S.rope.tube, S.rope.load], ['up', 4, 'up', 2]);
+  // The end screen: the line with two maps, and the sentence about her light. The ending of the Listener is as in world 28.
+  assert.ok(W.endingOf(S, 'exit').text.endsWith('No player wins, and no player loses. You carry word and two maps from Orla Venn. She has her light again.'));
+  assert.deepEqual(W.endingOf(S, 'caught'), O.endingOf(S, 'caught'));
+  // The Listener is free in the first room, as in world 28: the last sheet does not change that.
+  assert.deepEqual([S.listener.again, S.plate.spent, S.listener.x, S.listener.z], [true, true, -2, 0.8]);
+  // The rope goes tight also when the adventurer does not wait at the shaft, and the roll waits there.
+  const B = afterLowering(W, w5(W));
+  Object.assign(B, { x: 21.5, z: -9.1 });
+  for (let i = 0; i < secs(9); i++) W.step(B, {}, DT);
+  assert.equal(W.audit(B), '');
+  assert.deepEqual([B.rope.roll, B.near], ['tight', null]);
 });

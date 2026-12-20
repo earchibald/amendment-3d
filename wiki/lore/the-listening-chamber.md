@@ -92,6 +92,7 @@ A later change can replace the second part.
 - What does the amber eye mean? Is the Listener asleep, held, or at rest?
 - Why do the bolts let go when the lantern is at the foot of the shaft? Who draws them back?
 - Why does the Listener stay in the stone room after that?
+- The last sheet of Orla Venn (world 29) shows eleven figures as the Listener, asleep on plinths in a round room below, and one empty plinth at the north. Is the Listener of these rooms the twelfth? See [the Shaft Head](/lore/the-shaft-head.md).
 
 # Answered questions
 
