@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.15.1**
-- Current world: **15**
+- Current version: **0.16.0**
+- Current world: **16**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 15)
+## The world in force (world 16)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -56,7 +56,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 15 has one undefined area: the way behind the door of the Draught Room. | Issue 1, change 12 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 16 has one undefined area: the way behind the archway in the east wall of the Survey Gallery. | Issue 1, change 12 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
@@ -71,11 +71,19 @@ A change can replace each part of the world, but not these three points. They ar
 | W42 | A stone shelf, 0.5 m wide, 0.4 m deep and 1 m high, stands at the west wall, 1 m south of the passage. Within 1.5 m, while the adventurer carries the lantern, the text "F: Set down lantern" shows. F puts the lantern on the shelf, where its light reaches 3 m. Then the text "F: Take the lantern" shows, and F takes it again. A small chalk drawing of a lantern, 0.3 m wide, is on the wall directly above the shelf. It has no arrow and no words. | Change 12, change 14, owner request |
 | W43 | When the lantern stands on the shelf and the adventurer is more than 3 m from it in the Draught Room, the adventurer is in the dark. Then coal glows blue-green in two places. Thick veins glow on one pedestal only, the south one, with a soft halo that shows from each place in the room. They mark the latch. A thin seam of coal glows on the rim of each pit, so the outline of the two pits shows in the dark. | Change 12, change 14 |
 | W44 | Within 1.5 m of a pedestal, the text "F: Press" shows. At the south pedestal, F clicks a latch, and the door slides open in 2 seconds. At the north or the middle pedestal, F gives a hollow clack and does nothing. | Change 12 |
-| W45 | Behind the open door is an undefined area. The text "F: Go into the dark" shows there, and F ends the run with "You went into the dark." This ending has no winner and no loser. The entrance in the first room works as before. | Change 12 |
+| W45 | Behind the open door, a dark passage of 1.5 m goes east into the Survey Gallery, the fourth room. The entrance in the first room works as before. | Change 12, change 16 |
+| W46 | The Survey Gallery is 5 m from west to east, 8 m from north to south and 3 m high. It is dark. The passage meets the middle of its west wall. A low wind hum plays in it without end. | Change 16 |
+| W47 | Three iron vents are in the east wall, 2 m apart. Pale grey dust comes out of them and goes west across the room. Thin seams of coal glow blue-green along the edges of the floor, so the adventurer sees where the walls are. | Change 16 |
+| W48 | If the adventurer goes into the gallery with the lit lantern in the hand, the draught blows it out at once, with a sharp hiss. Its light goes out, and the lantern at the lower right of the view is dark. | Change 16 |
+| W49 | When the adventurer carries the unlit lantern within 1.5 m of one of the two wall torches in the first room, it lights again with a soft whoosh. A lantern on the shelf of the Draught Room stays lit, because it does not go into the gallery. | Change 16 |
+| W50 | A wooden survey table stands in the middle of the gallery: 1.4 m by 0.9 m, and 0.9 m high. A lump of coal in a brass dish glows blue-green on it, with a dim light of 2.5 m. A brass theodolite on a small tripod points at the north wall. | Change 16 |
+| W51 | Within 1.8 m of the table, the text "F: Read" shows. F opens the parchment panel "Orla’s survey sheet": "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V." | Change 16 |
+| W52 | In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it, from top to foot. It has no text for F, and it does not open. | Change 16 |
+| W53 | In the middle of the east wall, below the middle vent, an open dark archway of 1.2 m by 2.2 m goes 1.2 m to an undefined area. The text "F: Go into the dark" shows there, and F ends the run with "You went into the dark." This ending has no winner and no loser. | Change 16 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 15)
+## Defaults (world 16)
 
 | No. | Default |
 |-----|---------|
@@ -109,7 +117,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 15 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 16 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -147,7 +155,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D66 | The latch works also in the light: the dark shows it, but the dark is not a condition for it. After the door starts, the south pedestal has no text and no use. The door stops the adventurer until it is fully open. |
 | D67 | "The dark" is only in the Draught Room. In the dark, the view has little light other than the lantern on the shelf and the coal. The seams of coal show where the pits are. The dark does not hide the eye of the Listener (D39). |
 | D68 | The chalk marks are short lines, 0.4 m apart. One line of marks goes from the doorway east between the pits, north around the middle pedestal, and south to the east side of the south pedestal. A second line goes to the door. |
-| D69 | The door slides north, into the wall. The way behind it is 1.2 m long and ends in the open dark. The undefined area starts at the east face of the wall. |
+| D69 | The door slides north, into the wall. Since world 16, the passage to the Survey Gallery is behind it. |
 | D70 | The change text says "or F if use is bound to F". In this world, F is the key for "use" (world 11), so each new text starts with "F:". |
 | D71 | The sounds of world 12 are made sounds: the scrape, the clunk with two bolt sounds, the far grind, the latch click, the hollow clack, the landing in a pit, and a metal sound when the lantern goes on the shelf. |
 | D72 | The player asked for a way to see the pits, and for more guidance to the latch. The text gave no method. Claude Code selected three things that agree with the chalk words "only the dark shows the coal": coal on the rims of the pits, a stronger glow on the latch, and a drawing above the shelf. |
@@ -164,8 +172,23 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D83 | The light of the daylight replaces the light of world 14, which was at the same end of the passage and reached 12 m. The new light reaches 2.5 m, as the text says. Thus the south part of the first room gets no light from the entrance now. From the room, the bright plane shows through the doorway. |
 | D84 | "Within 0.5 m of the daylight plane" is the distance from the centre of the adventurer to the plane. The wind sounds one time in a run. It is a made sound of 2 seconds, and it is quiet. |
 | D85 | No step ends the run. Only F in an exit, and the Listener, end it. A test walks into the plane of daylight and into the end of the undefined area: the run goes on, and the texts stay. |
+| D86 | Antigravity (Gemini) suggested the change text of world 16, and the player selected it. The words of the survey sheet come from that text. The text named a north door of the Draught Room. The door is in the east wall, and the owner decided that it stays there. Thus the gallery is to the east, as the text describes it. |
+| D87 | The change text also asked for a passage from the gallery to a barred wooden door in the first room. With the numbers of the text, that passage does not get to the first room: the way is about 16 m. The owner decided that world 16 has no such passage. A later change can add it. The survey sheet names the door, so the story has it before the world does. |
+| D88 | The draught blows the lantern out when the centre of the adventurer is on the floor of the gallery, 1.5 m behind the door. The lantern does not light again by itself, and no thing in the gallery or the Draught Room lights it. An unlit lantern can stand on the shelf: it stays unlit there. |
+| D89 | With an unlit lantern, the adventurer has no light and sees no chalk marks. In the Draught Room, the adventurer is then in the dark at each place, so the coal shows there. In the gallery, the adventurer is in the dark at each place. |
+| D90 | The long side of the survey table is from west to east. The table is in the line from the passage to the archway, so the adventurer walks around it. The coal dish is at its west end, and the theodolite is at its east end. |
+| D91 | The north and the south vent are 1.8 m high. The middle vent is 2.5 m high, because the archway of 2.2 m is below it. The dust is 180 pale points. It does not push the adventurer, and it has no effect on the rules. |
+| D92 | The arch in the north wall has straight sides in the wall. Its round top is only in the carving on the plug. The plug is a wall for the adventurer. |
+| D93 | The wind hum plays while the adventurer is in the gallery or in the way behind the archway. The hiss, the whoosh and the hum are made sounds. The Listener cannot come into the gallery. |
 
-## Known properties (world 15)
+## Known properties (world 16)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the gallery: the tests do.
+- A test checks the gallery of world 16: the sizes of the passage, the room, the table, the plug and the vents; a walk to the table and the survey sheet; the plug as a wall; and the archway with the undefined area, where only F ends the run with "unknown".
+- A second test checks the lantern: it burns in the passage, the draught blows it out at the first step on the floor of the gallery, it stays unlit on the shelf, and each of the two torches in the first room lights it again within 1.5 m.
+- These two tests start in the Draught Room with a state that the test makes. The way from the start to the Draught Room has its own tests (worlds 12 to 15), and the test of the plate and the pits also runs for world 16.
+- The world has four rooms and one undefined area. No passage goes from the gallery to the first room yet (D87).
+- No check can see the new parts of the view: the dust, the vents, the table with its things, the carving on the plug, the seams along the floor and the dark lantern.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. In world 14, the number was 46: the exit is shorter now, so fewer random walks press F in it.
 - A test checks the entrance of world 15: the numbers of the frame, the light and the exit; a walk of 10 seconds into the daylight with no ending and no step past the plane; the text "F: Leave the dungeon" from the start of the exit to the frame; the wind one time; and F for the ending "exit".
@@ -234,6 +257,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 12 | 18 | earchibald | Add a stone pressure plate in the first room and the Draught Room east of the Listening Chamber. The plate is 1.2 m square, in the south-west part of the first room. The adventurer is too light to lock it. The Listener locks it, and then the Listener stands still for the rest of the run, with an amber eye. A slab in the east wall of the chamber rises, and an east passage of 1.5 m goes to the Draught Room (6 m by 5 m). The room has a stone door with iron bands and an undefined exit behind it, chalk words above the door, three pedestals, two pits with wooden steps, chalk marks on the floor that the lantern shows, and a shelf for the lantern. In the dark, veins of coal show on the south pedestal, which is the latch of the door. Antigravity suggested the text, and the player selected it. This row is a short form of the text. | 12 |
 | 14 | 20 | earchibald | Clean up the experience of the Draught Room. It is still a bit too much bouncing around in the dark to be entertaining. There needs to be some way beyond muscle memory and luck to get a glimpse of the pits. The player pressed the pillar by luck, after the option to press showed: there was not enough guidance. | 13 |
 | 15 | 22 | earchibald | Close the entrance with a daylight door, so that the end of a run is a place and not the end of the world. A stone door frame closes the south end of the entrance passage, 3 m from the doorway, with jambs of 0.2 m, a lintel of 0.2 m and an opening of 0.8 m by 2.2 m. A solid plane of warm white-gold light fills it and stops the adventurer. A soft light at 2.6 m, 2 m high, reaches 2.5 m. The exit starts at 2.3 m and is 0.7 m long, and "F: Leave the dungeon" shows in all of it. No step ends the run. The first time within 0.5 m of the plane, wind in leaves sounds for 2 seconds. This row is a short form of the text. | 15 |
+| 16 | 24 | earchibald | Add the fourth room behind the door of the Draught Room: the Survey Gallery (5 m by 8 m, dark), at the end of a passage of 1.5 m. A wind hum plays, and three iron vents in the east wall blow pale dust west. The wind blows a carried lantern out at once, and a wall torch in the first room lights it again within 1.5 m. A wooden survey table has a coal lump in a brass dish, a brass theodolite, and the survey sheet of Orla Venn ("F: Read"). A stone plug with three wavy lines seals an arch in the north wall. An open archway in the east wall goes to an undefined exit. The text asked for an adaptation to a north door and for a passage with a barred door to the first room. The owner decided in the chat: the door stays in the east wall, and the passage is not in this change. This row is a short form of the text. | 16 |
 
 ## Technical changes
 
@@ -286,3 +310,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.14.1 | 14 | 1.5.2 | 2026-12-19 | T12: the server runs the gate and activates a new world after a chat job, as after a job of the queue. |
 | 0.15.0 | 15 | 1.5.2 | 2026-12-19 | Change 15: a stone door frame with a plane of daylight closes the entrance passage. The exit goes to the frame. Wind in leaves sounds one time near the light. |
 | 0.15.1 | 15 | 1.5.2 | 2026-12-19 | T13: Enter enters the world, and the digits 1 to 4 select the tabs. The rule for keyboard operation of the shell. |
+| 0.16.0 | 16 | 1.5.2 | 2026-12-19 | Change 16: the Survey Gallery behind the east door of the Draught Room, with the draught that blows the lantern out, the survey table and sheet of Orla Venn, the sealed shaft and a new way into the dark. |

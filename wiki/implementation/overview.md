@@ -55,6 +55,7 @@ sources:
 | 13 | 0.13.0 | Coal on the pits | More guidance in the Draught Room: coal on the rims of the pits and a stronger glow on the latch in the dark, and a chalk drawing above the shelf. The rules are the same. |
 | 14 | 0.14.0 | A quieter hint | The chalk drawing above the shelf is only a small lantern, with no arrow. A writing on a wall can have its own height. |
 | 15 | 0.15.0 | The daylight door | A door frame with a solid plane of daylight closes the entrance passage. The exit goes to the frame. A sound plays one time near the light. |
+| 16 | 0.16.0 | The Survey Gallery | The fourth room, with a draught that blows the lantern out, a torch that lights it again, a table with things on it, vents with dust, and a new undefined area. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

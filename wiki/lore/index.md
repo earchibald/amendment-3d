@@ -6,4 +6,5 @@ The canon of the world of Amendment 3D.
 * [The Draught Room](the-draught-room.md) - The third room, east of the Listening Chamber, with two pits, three pedestals, a shelf for the lantern, the coal that shows in the dark, and a door to a place that no change has built.
 * [The Listening Chamber](the-listening-chamber.md) - The second room, at the end of the dark passage, with the lantern of Orla Venn, her chalk words, and the Listener, the first adversary.
 * [The stone room](the-stone-room.md) - The first room of the world, with its entrance, torches, lectern, three stone eyes and the slab in the north wall.
+* [The Survey Gallery](the-survey-gallery.md) - The fourth room, east of the Draught Room, with the draught that blows the lantern out, the survey table and sheet of Orla Venn, the sealed shaft to the north and a way into the dark.
 * [The three sightings](the-three-sightings.md) - The first puzzle: three stone eyes that open to a look from the lectern, and the slab that sinks when the third eye opens.

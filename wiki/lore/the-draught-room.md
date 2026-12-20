@@ -43,7 +43,8 @@ canon_since: world 12
 
 ## The door
 
-- Behind the door is an undefined area: no change has built the place behind it. The adventurer can go into the dark there, and the run ends with "You went into the dark." This ending has no winner and no loser.[^notes12]
+- In the worlds 12 to 15, an undefined area was behind the door: the adventurer went into the dark there, and the run ended with "You went into the dark."[^notes12]
+- Since world 16, a passage of 1.5 m goes from the door east into [the Survey Gallery](/lore/the-survey-gallery.md). The door is in the east wall.
 
 # Where the text comes from
 
@@ -61,7 +62,7 @@ canon_since: world 12
 
 # Open questions
 
-- What is behind the door? The way is 1.2 m long and ends in the dark.
+- What is behind the door? Answered in world 16: the Survey Gallery.
 - Who dug the pits, and who put wooden steps in them?
 - Why does coal glow in this room, and why on one pedestal only?
 - How did Orla Venn come here? The slab opens only when the plate locks the Listener. Did she lock it, and who let it go again?
@@ -74,7 +75,8 @@ canon_since: world 12
 - Coal glows only in the dark. Among the pedestals, only the latch has coal. The pits have coal on their rims.
 - The chalk marks show only in the light of the lantern.
 - A fall into a pit does not end the run, and the adventurer can climb out.
-- A change that builds the place behind the door removes the undefined area there.
+- The door is in the east wall, and it slides north into the wall. The Survey Gallery is behind it.
+- An unlit lantern gives no light: with it, the adventurer is in the dark in this room, and the coal shows (world 16).
 
 [^notes12]: `worlds/12/notes.json`, features W36 to W45 and defaults D57 to D71.
 [^notes14]: `worlds/14/notes.json`, feature W42 and defaults D75, D77 and D78.

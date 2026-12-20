@@ -1,0 +1,72 @@
+---
+type: Lore
+title: The Survey Gallery
+description: The fourth room, east of the Draught Room, with the draught that blows the lantern out, the survey table and sheet of Orla Venn, the sealed shaft to the north and a way into the dark.
+tags: [lore, place, lantern, mapmaker]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T16:00:00Z }
+sources:
+  - { id: notes16, resource: amendment-3d/worlds/16/notes.json }
+  - { id: core16, resource: amendment-3d/worlds/16/core.js }
+canon_since: world 16
+---
+
+# Canon
+
+## The room
+
+- Behind the east door of [the Draught Room](/lore/the-draught-room.md), a dark passage of 1.5 m goes east into the Survey Gallery.[^notes16]
+- The gallery is 5 m from west to east, 8 m from north to south and 3 m high. It has no torch.[^notes16]
+- A low wind hum plays in it without end. Three iron vents in the east wall blow pale grey dust west across the room.[^notes16]
+- Thin seams of coal glow blue-green along the edges of the floor.[^notes16]
+
+## The draught and the lantern
+
+- The draught blows a carried lantern out at the threshold of the gallery, with a sharp hiss.[^core16]
+- The lantern lights again at a wall torch of [the stone room](/lore/the-stone-room.md), within 1.5 m.[^core16]
+- A lantern that stands on the shelf of the Draught Room stays lit.[^notes16]
+- Thus no lit lantern is in the gallery at any time. The light there is coal.
+
+## The survey table
+
+- A wooden survey table stands in the middle. On it are a lump of coal in a brass dish, which glows blue-green at all times, and a brass theodolite that points at the north wall.[^notes16]
+- The survey sheet of [Orla Venn](/lore/orla-venn.md) lies on the table. Its full text is: "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V."[^core16]
+
+## The shaft and the archway
+
+- In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it. It does not open in world 16.[^notes16]
+- In the middle of the east wall, an open archway goes 1.2 m to an undefined area: no change has built the place behind it. The run ends there with "You went into the dark."[^notes16]
+
+# Where the text comes from
+
+| Part | Source |
+|---|---|
+| The room, the draught, the vents, the table and its things, the words of the sheet, the plug, the archway | The change text of the player for world 16. Antigravity (Gemini) suggested it, and the player selected it. |
+| The gallery to the east, and no passage to the first room | Decisions of the owner in the chat (defaults D86 and D87) |
+| The height of the middle vent, the direction of the table, the rule for an unlit lantern in the Draught Room | Claude Code (defaults D88 to D93) |
+
+# Readings of the session that wrote this page (not canon)
+
+- The sheet says "tomorrow". Orla Venn planned to break the seal, and the seal is whole. Possibly that tomorrow did not come for her here.
+- "That stone thing" is the Listener. She wanted a way that does not go past it.
+- She left her lantern in the Listening Chamber, because it is of no use in the gallery. This can be the answer to "Why did she leave her lantern?"
+- The theodolite points at the plug. She measured the shaft before she opened it.
+
+# Open questions
+
+- What is in the deep shaft to the north, and what makes the draught?
+- Did Orla Venn break the seal? The plug is closed.
+- Where is "the south service door back to the entry hall"? The sheet names it, and no world has it yet.
+- What is behind the archway in the east wall?
+- Why does coal glow in these rooms?
+
+# A change must not contradict
+
+- The words of the survey sheet are final.
+- No lit lantern can be in the gallery. A change that puts a light there must say why the draught does not blow it out.
+- The door of the Draught Room is in its east wall, and the gallery is to the east of it.
+- The sheet names a south service door to the entry hall. A change that builds it must agree with the sheet: it is barred, and it goes back to the first room.
+- A change that builds the place behind the archway removes the undefined area there.
+
+[^notes16]: `worlds/16/notes.json`, features W45 to W53 and defaults D86 to D93.
+[^core16]: `worlds/16/core.js`, `MAP.draught`, `MAP.vents`, `MAP.props`, the constant `SURVEY_SHEET` and `step()`.

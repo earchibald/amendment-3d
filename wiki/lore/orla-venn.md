@@ -9,6 +9,7 @@ sources:
   - { id: notes5, resource: amendment-3d/worlds/5/notes.json }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
   - { id: core12, resource: amendment-3d/worlds/12/core.js }
+  - { id: core16, resource: amendment-3d/worlds/16/core.js }
 canon_since: world 2
 ---
 
@@ -61,12 +62,21 @@ The full text is: "Lamp-light shows the chalk; only the dark shows the coal. O.V
 - They are above the door of [the Draught Room](/lore/the-draught-room.md). They tell the method of that room: the lantern shows her chalk marks on the floor, and the dark shows the coal on the latch.
 - Thus she was in the Draught Room, and she marked a safe way for the next person.
 
+## The survey sheet (the Survey Gallery)
+
+The full text is: "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V."[^core16]
+
+- The words are final. They come from the change text of the player for world 16, which Antigravity (Gemini) suggested.
+- The sheet lies on her survey table in [the Survey Gallery](/lore/the-survey-gallery.md), beside her theodolite and a lump of coal that glows.
+- Thus she worked in the gallery, she knew the Listener ("that stone thing"), and she had two plans: the shaft to the north, and a door back to the first room.
+
 # Open questions
 
 - What was in the room when she arrived?
 - Where is Orla Venn now? Is she alive? She was in the Listening Chamber and in the Draught Room, and she is not there now.
 - Did she go through the door of the Draught Room, into the dark?
-- Why did she leave her lantern?
+- Why did she leave her lantern? Her survey sheet says that her lamp dies at the threshold of the Survey Gallery, so it was of no use to her there (world 16). This is a reading, not a full answer.
+- Did she break the seal on the shaft, as her survey sheet says that she will? The plug is closed in world 16.
 - Who tore the page out, and why does it lie in the corner?
 - Why does she say that the wall "hears", when the eyes react to a look?
 - Who sent her, and who knows that the apprentice is here?
@@ -82,9 +92,10 @@ The full text is: "Lamp-light shows the chalk; only the dark shows the coal. O.V
 # A change must not contradict
 
 - She is a mapmaker, so her things are instruments, measures and maps. The compass agrees with this, and the puzzle uses compass directions.
-- The words of the torn page and the chalk words are final.
+- The words of the torn page, the chalk words and the survey sheet are final.
 - The run has no winner and no loser. To find her is not a win condition.
 
 [^notes5]: `worlds/5/notes.json`, summary, features W7 to W13, W20, W21 and default D9.
 [^core5]: `worlds/5/core.js`, the constants `JOURNAL`, `TORN_PAGE`, `MAP.intro` and `MAP.texts`.
+[^core16]: `worlds/16/core.js`, the constant `SURVEY_SHEET` and `MAP.props`.
 [^core12]: `worlds/12/core.js`, `MAP.texts` (the entry `chalk-coal`) and `MAP.trails`.

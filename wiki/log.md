@@ -1,6 +1,8 @@
 # Wiki update log
 
 ## 2026-12-19
+* **Creation**: [The Survey Gallery](/lore/the-survey-gallery.md), for world 16: the fourth room, the draught and the lantern, the survey table and sheet, the sealed shaft and the east archway.
+* **Update**: World 16, from change 16. [The Draught Room](/lore/the-draught-room.md) has the gallery behind its east door. [Orla Venn](/lore/orla-venn.md) has her survey sheet. The [advisor brief](/advisor-brief.md) has the gallery and the places of the rooms. The implementation pages follow.
 * **Update**: [What a change can do](/implementation/what-a-change-can-do.md) has the keys of the shell (version 0.15.1): the digits 1 to 4 for the tabs, and Enter for the start of a run.
 * **Update**: World 15, from change 15. [The stone room](/lore/the-stone-room.md) has the door frame with the daylight at the end of the entrance passage, and the wind in leaves. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 14, from a request of the owner. The drawing above the shelf in [the Draught Room](/lore/the-draught-room.md) is only a small lantern, with no arrow. The [advisor brief](/advisor-brief.md) has the preference of the owner for visual hints. The implementation pages follow.

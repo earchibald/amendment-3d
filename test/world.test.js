@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -1064,4 +1064,129 @@ test('world 15: a door frame with daylight closes the entrance passage, and only
   run(D, { use: true });
   assert.equal(D.over, 'unknown');
   assert.equal(W.ENDINGS.unknown.title, 'You went into the dark.');
+});
+
+// World 16: a state in the Draught Room at the open east door, with the Listener locked. The way there has its own tests (worlds 12 to 15).
+function atGalleryDoor(W, lantern) {
+  const S = W.create(5);
+  Object.assign(S, { x: 10.2, z: -9.8 });
+  S.flags.took = true;
+  if (lantern === 'hand') S.carried = ['lantern']; else S.placed = { lantern: 'shelf' };
+  Object.assign(S.listener, { since: 2, awake: true, lit: 0.25, locked: true, x: -2, z: 0.8 });
+  S.plate.locked = true; S.gates['slab-east'] = 3.5; S.gates['door-draught'] = 2;
+  // The three eyes are open and the north slab is down, so the way back to the first room is free.
+  S.puzzle = { n: 3, dir: null, held: 0, fired: true, door: W.MAP.puzzle.grind };
+  assert.equal(W.audit(S), '');
+  return S;
+}
+
+test('world 16: the Survey Gallery is behind the east door, with the survey sheet, the plug and the way into the dark', async () => {
+  const W = await import('../worlds/16/core.js');
+  const { run, face, go, take } = w5(W);
+  const R = W.PLAYER.radius, floor = id => W.MAP.floors.find(f => f.id === id), solid = id => W.MAP.solids.find(s => s.id === id);
+  // The passage is 1.2 m wide and 1.5 m long behind the wall. The gallery is 5 m by 8 m, and the passage meets the middle of its west wall.
+  const door = solid('door-draught'), pass = floor('passage-gallery'), hall = floor('gallery');
+  assert.deepEqual([+(pass.z1 - pass.z0).toFixed(2), +(pass.x1 - door.x1).toFixed(2)], [1.2, 1.5]);
+  assert.deepEqual([+(hall.x1 - hall.x0).toFixed(2), +(hall.z1 - hall.z0).toFixed(2), hall.x0], [5, 8, pass.x1]);
+  assert.equal(+((hall.z0 + hall.z1) / 2).toFixed(2), +((pass.z0 + pass.z1) / 2).toFixed(2));
+  // The door of the Draught Room is in the east wall, as before. The old undefined area behind it is gone.
+  assert.ok(door.x0 === 10.8 && door.x1 - door.x0 < door.z1 - door.z0);
+  assert.deepEqual(W.MAP.zones.map(q => q.id), ['exit', 'dark-gallery']);
+  // The table, the vents and the plug have the sizes of the change text.
+  const table = solid('survey-table'), plug = solid('shaft-plug');
+  assert.deepEqual([+(table.x1 - table.x0).toFixed(2), +(table.z1 - table.z0).toFixed(2), table.y1], [1.4, 0.9, 0.9]);
+  assert.deepEqual([+((table.x0 + table.x1) / 2).toFixed(2), +((table.z0 + table.z1) / 2).toFixed(2)], [+((hall.x0 + hall.x1) / 2).toFixed(2), +((hall.z0 + hall.z1) / 2).toFixed(2)]);
+  assert.deepEqual([+(plug.x1 - plug.x0).toFixed(2), plug.y1, plug.z1, +((plug.x0 + plug.x1) / 2).toFixed(2)], [1.4, 2.4, hall.z0, 15.1]);
+  assert.deepEqual(W.MAP.vents.map(v => [v.x, v.z, v.w, v.h]), [[17.6, -11.8, 0.4, 0.2], [17.6, -9.8, 0.4, 0.2], [17.6, -7.8, 0.4, 0.2]]);
+  assert.ok(W.MAP.vents[1].y > 2.2, 'the middle vent is above the archway');
+  const coal = W.MAP.lights.find(l => l.id === 'coal-lump');
+  assert.equal(coal.reach, 2.5);
+  // The adventurer walks from the door into the gallery with no lantern in the hand, and around the table.
+  const S = atGalleryDoor(W, 'shelf');
+  go(S, 13.2, -9.8);
+  assert.equal(S.dark, true, 'the gallery is always dark');
+  assert.equal(S.lamp.lit, true, 'the lantern on the shelf stays lit');
+  // The table stops the adventurer. Within 1.8 m, F opens the survey sheet.
+  face(S, 90); run(S, { f: 1 }, 60);
+  assert.ok(S.x < table.x0 - R + 0.06 && S.x > table.x0 - R - 0.1, `the table stops the adventurer at x ${S.x}`);
+  assert.equal(S.near, 'survey-sheet');
+  run(S, { use: true });
+  assert.equal(S.reading, 'survey-sheet');
+  const sheet = W.MAP.objects.find(o => o.id === 'survey-sheet');
+  assert.deepEqual([sheet.title, sheet.range, sheet.prompt], ['Orla’s survey sheet', 1.8, 'F: Read']);
+  assert.equal(sheet.text.join(' '), 'The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V.');
+  run(S, { use: true });
+  assert.equal(S.reading, null);
+  // The plug in the north wall is a wall, with no prompt.
+  go(S, 13.6, -11.5); go(S, 15.1, -11.5); face(S, 0); run(S, { f: 1 }, 90);
+  assert.ok(Math.abs(S.z - R - plug.z1) < 0.06, `the plug stops the adventurer at z ${S.z}`);
+  assert.equal(S.near, null);
+  run(S, { use: true }); run(S, {}, 5);
+  assert.equal(S.over, null);
+  // The archway in the east wall is open. Behind it is the undefined area: the text shows, a walk into its end does not end the run, and F does.
+  go(S, 16.8, -11.5); go(S, 16.8, -9.8); face(S, 90);
+  const dark = W.MAP.zones.find(q => q.id === 'dark-gallery');
+  for (let i = 0; i < 120; i++) { run(S, { f: 1 }); assert.equal(S.over, null); if (S.x >= dark.x0) assert.equal(S.leaving, 'dark-gallery'); }
+  assert.ok(S.x > 18.7 && S.x + R <= W.MAP.bounds.x1 + 1e-9);
+  assert.equal(+(W.MAP.bounds.x1 - solid('gallery-east-lintel').x1).toFixed(2), 1.2);
+  assert.equal(W.zonePrompt(dark), 'F: Go into the dark');
+  take('over');
+  run(S, { use: true });
+  assert.equal(S.over, 'unknown');
+  // No passage goes from the gallery to the first room in this world: the south and the west wall are closed, apart from the passage to the Draught Room.
+  for (const z of [-13, -12, -11.5, -8, -7, -6.5]) assert.equal(W.blocked(hall.x0 - 0.1, z, R, S), true);
+  for (const x of [13, 14, 15, 16, 17]) assert.equal(W.blocked(x, hall.z1 + 0.1, R, S), true);
+});
+
+test('world 16: the draught blows the carried lantern out at the threshold, and a torch in the first room lights it again', async () => {
+  const W = await import('../worlds/16/core.js');
+  const { run, go, take } = w5(W);
+  const hall = W.MAP.floors.find(f => f.id === 'gallery');
+  const S = atGalleryDoor(W, 'hand');
+  // In the passage, the lantern burns. At the first step on the floor of the gallery, the draught blows it out, one time.
+  go(S, 12.4, -9.8);
+  assert.equal(S.lamp.lit, true);
+  assert.deepEqual(take('blow-out', 'relight'), []);
+  go(S, 13.2, -9.8);
+  assert.equal(S.lamp.lit, false);
+  assert.deepEqual(take('blow-out', 'relight'), [{ t: 'blow-out', id: 'lantern' }]);
+  assert.equal(S.dark, true);
+  // The lantern stays in the hand, and it does not light again in the gallery or in the Draught Room.
+  assert.deepEqual(S.carried, ['lantern']);
+  go(S, 10.2, -9.8);
+  assert.ok(S.x < hall.x0);
+  assert.equal(S.lamp.lit, false);
+  assert.equal(S.dark, true, 'in the Draught Room with an unlit lantern, the adventurer is in the dark');
+  // The unlit lantern can stand on the shelf. It stays unlit, and the adventurer stays in the dark also next to it.
+  for (const [x, z] of [[9.6, -9.8], [9.6, -10.6], [8, -10.6], [8, -9.8], [5.6, -9.8], [5.6, -8.6]]) go(S, x, z);
+  assert.equal(S.near, 'shelf');
+  run(S, { use: true }); run(S, {});
+  assert.deepEqual([S.placed, S.lamp.lit, S.dark], [{ lantern: 'shelf' }, false, true]);
+  run(S, { use: true }); run(S, {});
+  assert.deepEqual(S.carried, ['lantern']);
+  // The adventurer carries it back to the first room. More than 1.5 m from a torch, it stays unlit. Within 1.5 m, it lights again, one time.
+  for (const [x, z] of [[5.6, -9.8], [0, -9.8], [0, -2.6], [1.5, -2], [1.5, 0.9]]) go(S, x, z);
+  assert.equal(S.dark, false);
+  assert.equal(S.lamp.lit, false);
+  go(S, 2.2, 0.9);
+  assert.ok(Math.hypot(S.x - 3.9, S.z) > 1.5);
+  assert.equal(S.lamp.lit, false);
+  go(S, 2.8, 0.5);
+  assert.ok(Math.hypot(S.x - 3.9, S.z) <= 1.5);
+  assert.equal(S.lamp.lit, true);
+  assert.deepEqual(take('blow-out', 'relight'), [{ t: 'relight', id: 'lantern' }]);
+  assert.equal(W.audit(S), '');
+  // The west torch lights it too.
+  const T = atGalleryDoor(W, 'hand');
+  go(T, 13.2, -9.8);
+  assert.equal(T.lamp.lit, false);
+  Object.assign(T, { x: -2.8, z: -0.5 });
+  run(T, {});
+  assert.equal(T.lamp.lit, true);
+  // A new run starts with a lit lantern at its first place. A wrong part of the state does not break a step.
+  const N = W.create(9);
+  assert.deepEqual(N.lamp, { lit: true });
+  N.lamp = null;
+  assert.doesNotThrow(() => W.step(N, { f: 1 }, DT));
+  assert.equal(W.audit(N), '');
 });
