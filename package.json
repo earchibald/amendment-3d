@@ -1,0 +1,13 @@
+{
+  "name": "amendment-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Amendment 3D: a first-person world that changes after each run. Local web service with agent advisors.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "check": "node tools/check.js"
+  }
+}

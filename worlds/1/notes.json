@@ -1,0 +1,27 @@
+{
+  "world": 1,
+  "version": "0.1.0",
+  "title": "The first room",
+  "summary": "You are an adventurer. You stand in a stone room. The entrance that you came through is behind you. The room is empty.",
+  "features": [
+    { "id": "W1", "html": "The world is one stone room. It is 8 m wide, 6 m long and 3 m high." },
+    { "id": "W2", "html": "The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight." },
+    { "id": "W3", "html": "A run starts just inside the doorway. You look into the room, and the entrance is behind you." },
+    { "id": "W4", "html": "When you go out through the entrance, the run ends. No player wins, and no player loses." },
+    { "id": "W5", "html": "Two torches on the east wall and the west wall light the room." },
+    { "id": "W6", "html": "After each run, you can propose one addition or one change to the world." }
+  ],
+  "defaults": [
+    { "id": "D1", "html": "The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m." },
+    { "id": "D2", "html": "The adventurer cannot go through a wall. The adventurer slides along it." },
+    { "id": "D3", "html": "The run ends 2.3 m after the doorway, in the passage." }
+  ],
+  "note": "The defaults fill gaps in the description of the world. A change can replace them.",
+  "controls": [
+    { "term": "<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>", "html": "Go forward, left, back and right." },
+    { "term": "Mouse", "html": "Click the view, then move the mouse to look around. <kbd>Esc</kbd> gives the mouse pointer back." },
+    { "term": "<kbd>←</kbd> <kbd>→</kbd>", "html": "Turn left and right with the keyboard. <kbd>↑</kbd> and <kbd>↓</kbd> go forward and back." },
+    { "term": "<kbd>Shift</kbd>", "html": "Hold to run." },
+    { "term": "<kbd>E</kbd>", "html": "Use. No object in this world has a use yet." }
+  ]
+}

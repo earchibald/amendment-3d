@@ -1,0 +1,260 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import http from 'node:http';
+import path from 'node:path';
+import { createApp } from '../server/index.js';
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'amendment-3d-test-'));
+// A stand-in advisor: it reads the prompt and prints the text that the test sets.
+const fake = path.join(dir, 'fake-agent.js');
+fs.writeFileSync(fake, `let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const fs=require('fs');fs.writeFileSync(process.env.FAKE_PROMPT_FILE,s);const f=process.env.FAKE_REPLY_FILE;console.log(fs.existsSync(f)?fs.readFileSync(f,'utf8'):'no reply')})`);
+// A stand-in implementor: it has the output form of "claude -p --output-format stream-json". It changes no file.
+const imp = path.join(dir, 'fake-claude.js');
+fs.writeFileSync(imp, `#!/usr/bin/env node\nif(process.argv.includes('--help')){console.log('--strict-mcp-config');process.exit(0)}\nlet s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const fs=require('fs');fs.appendFileSync(process.env.FAKE_JOBS_FILE,JSON.stringify({args:process.argv.slice(2),prompt:s})+'\\n');const bad=fs.existsSync(process.env.FAKE_FAIL_FILE);console.log(JSON.stringify({type:'system',subtype:'init',session_id:'s1'}));console.log(JSON.stringify({type:'result',is_error:bad,result:bad?'I could not do it.':'Done. No file changed.',session_id:'s1',total_cost_usd:0}))})`, { mode: 0o755 });
+const replyFile = path.join(dir, 'reply.json'), promptFile = path.join(dir, 'prompt.txt'), jobsFile = path.join(dir, 'jobs.txt'), failFile = path.join(dir, 'fail');
+Object.assign(process.env, { FAKE_REPLY_FILE: replyFile, FAKE_PROMPT_FILE: promptFile, FAKE_JOBS_FILE: jobsFile, FAKE_FAIL_FILE: failFile });
+const agent = (label, cmdArgs) => ({ label, name: label, cmd: process.execPath, args: cmdArgs, prompt: 'stdin', output: 'text', roles: ['advisor'] });
+const app = await createApp({
+  dataDir: path.join(dir, 'data'), port: 0, firstUser: 'tester', lockFile: path.join(dir, 'job.lock'), // the tests must not touch the lock of the repository
+  agents: { fake: agent('Fake', [fake]), silent: agent('Silent', ['-e', '']) },
+  implementor: { cmd: imp, readTools: 'Read', writeTools: 'Read,Edit', allowed: ['Read', 'Edit'], timeoutMin: 1 },
+});
+await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${app.server.address().port}`;
+test.after(() => { app.server.close(); app.server.closeAllConnections(); app.db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+
+let cookie = '', csrf = '';
+async function req(method, p, body, opts = {}) {
+  const headers = { ...(cookie && !opts.noCookie ? { Cookie: cookie } : {}), ...(method !== 'GET' ? { 'Content-Type': 'application/json', 'X-CSRF-Token': opts.csrf ?? csrf } : {}), ...(opts.headers || {}) };
+  const res = await fetch(base + p, { method, headers, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
+  const set = res.headers.get('set-cookie');
+  if (set && !opts.keep) cookie = set.split(';')[0];
+  let data = {};
+  try { data = await res.json(); } catch { /* not JSON */ }
+  return { status: res.status, headers: res.headers, ...data };
+}
+const PW = 'Correct-horse-42!';
+// A new database makes the newest installed world active.
+const newest = Math.max(...fs.readdirSync(new URL('../worlds/', import.meta.url)).filter(n => /^\d+$/.test(n)).map(Number));
+const until = async (fn, ms = 8000) => { const t = Date.now(); for (;;) { const v = await fn(); if (v) return v; if (Date.now() - t > ms) throw new Error('The wait ended with no result.'); await new Promise(r => setTimeout(r, 40)); } };
+const change = async id => (await req('GET', '/api/v1/changes')).changes.find(a => a.id === id);
+// One full run: start, then leave through the entrance. Returns the draft.
+async function run() {
+  const s = await req('POST', '/api/v1/runs');
+  assert.equal(s.status, 200);
+  const e = await req('POST', `/api/v1/runs/${s.run.id}/end`, { reason: 'exit', seconds: 5.5, metres: 3.6 });
+  assert.equal(e.status, 200);
+  return e;
+}
+
+test('the API refuses a request with no session, and an unknown host name', async () => {
+  assert.equal((await req('GET', '/api/v1/run')).status, 401);
+  assert.equal((await req('GET', '/worlds/1/view.js')).status, 401);
+  // fetch() does not let a test set the Host header, so this request uses node:http.
+  const status = await new Promise(done => http.get(base + '/api/v1/meta', { headers: { Host: 'evil.example' } }, res => { res.resume(); done(res.statusCode); }));
+  assert.equal(status, 421);
+  assert.equal((await fetch(base + '/vendor/three.module.min.js')).status, 200);
+  assert.equal((await fetch(base + '/..%2fpackage.json')).status, 404);
+});
+
+test('the first sign-in forces a new password', async () => {
+  assert.equal((await req('POST', '/api/v1/login', { username: 'tester', password: 'nope' })).status, 401);
+  const r = await req('POST', '/api/v1/login', { username: 'tester', password: 'tester' });
+  assert.equal(r.status, 200);
+  assert.equal(r.user.mustChange, true);
+  assert.match(r.headers.get('set-cookie'), /^a3d_sid=.*HttpOnly; SameSite=Strict/);
+  csrf = r.csrf;
+  const blocked = await req('GET', '/api/v1/run');
+  assert.equal(blocked.status, 403);
+  assert.equal(blocked.code, 'password_change_required');
+  assert.equal((await req('POST', '/api/v1/password', { current: 'tester', next: 'tester99', again: 'tester99' })).status, 400);
+  assert.equal((await req('POST', '/api/v1/password', { current: 'wrong', next: PW, again: PW })).status, 400);
+  const ok = await req('POST', '/api/v1/password', { current: 'tester', next: PW, again: PW });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.user.mustChange, false);
+  csrf = ok.csrf;
+  assert.equal((await req('GET', '/api/v1/run')).status, 200);
+});
+
+test('a request that changes data needs the CSRF token and the same origin', async () => {
+  assert.equal((await req('POST', '/api/v1/runs', {}, { csrf: 'wrong' })).status, 403);
+  assert.equal((await req('POST', '/api/v1/runs', {}, { headers: { Origin: 'http://evil.example' } })).status, 403);
+});
+
+test('the world files reach a signed-in browser, and only the public ones', async () => {
+  const get = p => fetch(base + p, { headers: { Cookie: cookie } });
+  assert.equal((await get('/worlds/1/view.js')).status, 200);
+  assert.equal((await get('/worlds/1/core.js')).status, 200);
+  assert.equal((await get('/worlds/1/notes.json')).status, 200);
+  assert.equal((await get('/worlds/1/..%2f..%2fpackage.json')).status, 404);
+  assert.equal((await get('/worlds/9/view.js')).status, 404);
+  const w = await req('GET', '/api/v1/world');
+  assert.equal(w.active.world, newest);
+  assert.ok(w.notes.features.length && w.evolution.includes('evolution record'));
+});
+
+test('a run starts in the active world and ends one time; the end opens one draft', async () => {
+  await req('PUT', '/api/v1/admin/options', { autoImplement: false });
+  const first = await req('GET', '/api/v1/run');
+  assert.equal(first.run, null);
+  const s = await req('POST', '/api/v1/runs');
+  assert.equal(s.run.world, newest);
+  assert.equal(s.run.number, 1);
+  assert.equal(s.run.status, 'active');
+  assert.equal((await req('POST', '/api/v1/runs/999/end', { reason: 'exit' })).status, 404);
+  const e = await req('POST', `/api/v1/runs/${s.run.id}/end`, { reason: 'exit', seconds: 4.25, metres: NaN });
+  assert.equal(e.run.status, 'over');
+  assert.deepEqual(e.run.summary, { seconds: 4.25, metres: 0 });
+  assert.equal(e.change.state, 'draft');
+  assert.deepEqual(e.change.askable.map(a => a.id), ['fake', 'silent']);
+  assert.equal((await req('POST', `/api/v1/runs/${s.run.id}/end`, { reason: 'exit' })).status, 409);
+  const again = await req('GET', '/api/v1/run');
+  assert.equal(again.change.id, e.change.id);
+  assert.equal(again.runs, 1);
+});
+
+test('a new run closes a draft that is not in the queue, and abandons a run that did not end', async () => {
+  const before = (await req('GET', '/api/v1/run')).change;
+  const s = await req('POST', '/api/v1/runs');
+  assert.equal((await change(before.id)).state, 'waived');
+  await req('POST', '/api/v1/runs');
+  assert.equal(app.runs.get(s.run.id).status, 'abandoned');
+});
+
+test('a proposal goes into the queue; a short text does not', async () => {
+  const e = await run();
+  const id = e.change.id;
+  assert.equal((await req('POST', `/api/v1/changes/${id}/propose`, { text: 'short' })).status, 409);
+  assert.equal((await req('POST', `/api/v1/changes/${id}/propose`, { text: 'x'.repeat(1600) })).status, 409);
+  const r = await req('POST', `/api/v1/changes/${id}/propose`, { text: '  Put a wooden chest\n in the north-east corner.  ' });
+  assert.equal(r.status, 200);
+  assert.equal(r.change.state, 'queued');
+  assert.equal(r.change.text, 'Put a wooden chest in the north-east corner.');
+  // The option is off, so no job started.
+  assert.equal(r.change.lined, false);
+  assert.equal(fs.existsSync(jobsFile), false);
+  assert.equal((await req('POST', `/api/v1/changes/${id}/propose`, { text: 'A second text for the same run.' })).status, 409);
+  assert.equal((await req('POST', `/api/v1/changes/${id}/waive`)).status, 200);
+  assert.equal((await change(id)).state, 'waived');
+});
+
+test('the advisors give suggestions; an answer with no proposal is a failure, not a suggestion', async () => {
+  const e = await run();
+  const id = e.change.id;
+  assert.equal((await req('POST', `/api/v1/changes/${id}/suggest`, { agents: [] })).status, 409);
+  assert.equal((await req('POST', `/api/v1/changes/${id}/suggest`, { agents: ['nobody'] })).status, 409);
+  fs.writeFileSync(replyFile, 'Here is my idea:\n```json\n{"proposal": "Hang a brass bell from the ceiling. The key E rings it.", "kind": "addition", "reason": "The room gets a first object."}\n```');
+  assert.equal((await req('POST', `/api/v1/changes/${id}/suggest`, { agents: ['fake', 'silent'], guide: 'Something that makes a sound.' })).status, 200);
+  assert.equal((await req('POST', `/api/v1/changes/${id}/suggest`, { agents: ['fake'] })).status, 409); // a round runs
+  const a = await until(async () => { const x = await change(id); return !x.asking && x.suggestions && x.suggestions.items.length === 2 ? x : null; });
+  const good = a.suggestions.items.find(i => i.agent === 'fake'), bad = a.suggestions.items.find(i => i.agent === 'silent');
+  assert.equal(good.text, 'Hang a brass bell from the ceiling. The key E rings it.');
+  assert.equal(good.kind, 'addition');
+  assert.equal(bad.text, '');
+  assert.ok(bad.error);
+  // The advisor read the world, the guiding text and the fixed point about the entrance.
+  const prompt = fs.readFileSync(promptFile, 'utf8');
+  assert.match(prompt, /THE WORLD NOW \(world \d+/);
+  assert.match(prompt, /W1: /);
+  assert.match(prompt, /Something that makes a sound\./);
+  assert.match(prompt, /The entrance must stay/);
+  // The user cannot use a failed suggestion. The text of a used suggestion comes from the server.
+  assert.equal((await req('POST', `/api/v1/changes/${id}/use`, { index: a.suggestions.items.indexOf(bad) })).status, 409);
+  const u = await req('POST', `/api/v1/changes/${id}/use`, { index: a.suggestions.items.indexOf(good) });
+  assert.equal(u.change.state, 'queued');
+  assert.equal(u.change.text, good.text);
+  assert.equal(u.change.from.name, 'Fake');
+  assert.equal(u.change.suggestions, null);
+});
+
+test('an advisor that is off cannot be asked', async () => {
+  const off = await req('PUT', '/api/v1/admin/options', { advisors: { silent: false } });
+  assert.deepEqual(off.options.advisorsOff, ['silent']);
+  assert.equal((await req('PUT', '/api/v1/admin/options', { advisors: { nobody: false } })).status, 400);
+  const e = await run();
+  assert.deepEqual(e.change.askable.map(a => a.id), ['fake']);
+  assert.equal((await req('POST', `/api/v1/changes/${e.change.id}/suggest`, { agents: ['silent'] })).status, 409);
+  await req('POST', `/api/v1/changes/${e.change.id}/waive`);
+});
+
+test('the implementor builds a queued change; with no new world, the active world must still pass the gate', async () => {
+  const queued = (await req('GET', '/api/v1/changes')).changes.find(a => a.state === 'queued');
+  assert.equal((await req('POST', `/api/v1/changes/${queued.id}/implement`)).status, 200);
+  assert.equal((await req('POST', `/api/v1/changes/${queued.id}/implement`)).status, 409); // it is in the line
+  assert.equal((await req('POST', `/api/v1/changes/${queued.id}/waive`)).status, 409);
+  const done = await until(async () => { const x = await change(queued.id); return x.state === 'done' && !x.lined ? x : null; }, 30000);
+  assert.equal(done.result.world, newest);
+  const job = JSON.parse(fs.readFileSync(jobsFile, 'utf8').trim().split('\n').pop());
+  assert.match(job.prompt, /IMPLEMENT CHANGE/);
+  assert.match(job.prompt, /Hang a brass bell from the ceiling/);
+  assert.match(job.prompt, /Fake suggested this text/);
+  assert.ok(job.args.includes('acceptEdits') && !job.args.some(a => /dangerously|bypass/i.test(a)));
+  const chat = await req('GET', '/api/v1/chat');
+  assert.ok(chat.messages.some(m => m.role === 'agent' && m.text === 'Done. No file changed.'));
+  assert.equal(fs.existsSync(path.join(dir, 'job.lock')), false);
+});
+
+test('a failed build keeps the change; an administrator can try again or mark it as done', async () => {
+  const e = await run();
+  const id = e.change.id;
+  await req('PUT', '/api/v1/admin/options', { autoImplement: true });
+  fs.writeFileSync(failFile, '1');
+  // With the option on, the proposal of an administrator starts the build.
+  const r = await req('POST', `/api/v1/changes/${id}/propose`, { text: 'Paint the north wall with a large red sun.' });
+  assert.equal(r.change.lined, true);
+  const failed = await until(async () => { const x = await change(id); return x.state === 'failed' && !x.lined ? x : null; }, 30000);
+  assert.match(failed.notes[failed.notes.length - 1], /did not finish/);
+  await req('PUT', '/api/v1/admin/options', { autoImplement: false });
+  fs.rmSync(failFile);
+  assert.equal((await req('POST', `/api/v1/changes/${id}/resolve`, { note: 'Made by hand.' })).status, 200);
+  const done = await change(id);
+  assert.equal(done.state, 'done');
+  assert.equal(done.result.summary, 'Made by hand.');
+});
+
+test('a user who is not an administrator can queue a change but cannot build it or see the chat', async () => {
+  assert.equal((await req('POST', '/api/v1/admin/users', { username: 'x' })).status, 400);
+  assert.equal((await req('POST', '/api/v1/admin/users', { username: 'guest' })).status, 200);
+  assert.equal((await req('POST', '/api/v1/admin/users', { username: 'guest' })).status, 400);
+  const adminCookie = cookie, adminCsrf = csrf;
+  const l = await req('POST', '/api/v1/login', { username: 'guest', password: 'guest' });
+  csrf = l.csrf;
+  assert.equal(l.user.mustChange, true);
+  csrf = (await req('POST', '/api/v1/password', { current: 'guest', next: PW, again: PW })).csrf;
+  assert.equal((await req('GET', '/api/v1/chat')).status, 403);
+  assert.equal((await req('GET', '/api/v1/admin')).status, 403);
+  await req('PUT', '/api/v1/prefs', { invertY: true, sound: 'no' });
+  assert.deepEqual((await req('GET', '/api/v1/me')).user.prefs, { sound: true, invertY: true });
+  const e = await run();
+  assert.equal(e.run.number, 1);
+  const q = await req('POST', `/api/v1/changes/${e.change.id}/propose`, { text: 'Add a window to the east wall.' });
+  assert.equal(q.change.state, 'queued');
+  assert.equal(q.change.user, 'guest');
+  assert.equal((await req('POST', `/api/v1/changes/${e.change.id}/implement`)).status, 403);
+  // A user cannot act on the change of another user.
+  const other = (await req('GET', '/api/v1/changes')).changes.find(a => a.user === 'tester');
+  assert.equal((await req('POST', `/api/v1/changes/${other.id}/waive`)).status, 404);
+  cookie = adminCookie; csrf = adminCsrf;
+  assert.equal((await req('POST', `/api/v1/changes/${e.change.id}/waive`)).status, 200); // an administrator can remove it
+});
+
+test('an API key lists the changes and cannot manage keys', async () => {
+  const k = await req('POST', '/api/v1/admin/keys', { name: 'test tool' });
+  assert.match(k.key, /^a3k_/);
+  const auth = { Authorization: `Bearer ${k.key}` };
+  const r = await fetch(base + '/api/v1/changes', { headers: auth });
+  assert.equal(r.status, 200);
+  assert.ok((await r.json()).changes.length);
+  assert.equal((await fetch(base + '/api/v1/admin/keys', { headers: auth })).status, 403);
+  assert.equal((await fetch(base + '/api/v1/changes', { headers: { Authorization: 'Bearer a3k_wrong' } })).status, 401);
+});
+
+test('the gate refuses a world that is not installed', async () => {
+  const r = await req('POST', '/api/v1/admin/worlds/99/activate');
+  assert.equal(r.status, 409);
+  const ok = await req('POST', '/api/v1/admin/worlds/1/activate');
+  assert.equal(ok.status, 200);
+  assert.equal(ok.gate.report.walk.solver, 'path search');
+});

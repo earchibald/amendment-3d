@@ -1,0 +1,743 @@
+// The shell of Amendment 3D. It is stable: sign-in, tabs, the start panel and the result panel, the change procedure, the World tab, settings and chat.
+// The 3D view is not here. The shell loads it from the active world: /worlds/<n>/view.js.
+const API = '/api/v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v === null || v === undefined) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, '');
+    else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid);
+  return el;
+}
+
+
+let csrf = '', me = null, boot = null;
+let view = null, mounted = 0, notes = null, run = null, change = null, changeBox = null, phase = 'idle', runsDone = 0;
+
+async function call(method, path, body) {
+  const res = await fetch(API + path, { method, credentials: 'same-origin', headers: body !== undefined || method !== 'GET' ? { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf } : {}, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
+  let data = {};
+  try { data = await res.json(); } catch { /* no body */ }
+  if (res.status === 401 && me) { me = null; showGate('login'); }
+  return { ok: res.ok, status: res.status, ...data };
+}
+const get = p => call('GET', p), post = (p, b) => call('POST', p, b), put = (p, b) => call('PUT', p, b);
+
+function toast(text, action, from) {
+  const t = h('div', { class: 'toast' }, h('span', {}, text));
+  if (action) t.append(h('button', { class: 'btn', type: 'button', onclick: () => { action.run(); t.remove(); } }, action.label));
+  // A modal dialog covers the page. A toast about a control in a dialog ("from") shows inside that dialog.
+  const dlg = from && from.closest('dialog[open]');
+  (dlg ? dlg.querySelector('.toasts') || dlg.appendChild(h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' })) : $('toasts')).append(t);
+  setTimeout(() => t.remove(), action ? 15000 : 7000);
+}
+
+/* ---------- A small, safe Markdown reader for agent text and the evolution record ---------- */
+function inline(s) {
+  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+}
+function markdown(src) {
+  const lines = String(src).replace(/\r/g, '').split('\n');
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const ln = lines[i];
+    if (/^```/.test(ln)) { const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre>${esc(buf.join('\n'))}</pre>`); continue; }
+    const hd = /^(#{1,4})\s+(.*)$/.exec(ln);
+    if (hd) { out.push(`<h${hd[1].length + 1}>${inline(hd[2])}</h${hd[1].length + 1}>`); i++; continue; }
+    if (/^\s*\|.*\|\s*$/.test(ln)) {
+      const rows = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(lines[i++].trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+      const body = rows.filter(r => !r.every(c => /^:?-+:?$/.test(c)));
+      out.push('<div class="scroll"><table>' + body.map((r, k) => '<tr>' + r.map(c => (k === 0 ? `<th>${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('') + '</tr>').join('') + '</table></div>');
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(ln)) {
+      const ord = /^\s*\d+\./.test(ln), items = [];
+      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) { let t = lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''); while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*([-*]|\d+\.)\s+/.test(lines[i])) t += ' ' + lines[i++].trim(); items.push(`<li>${inline(t)}</li>`); }
+      out.push(ord ? `<ol>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`);
+      continue;
+    }
+    if (!ln.trim()) { i++; continue; }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|\s*\||\s*([-*]|\d+\.)\s+)/.test(lines[i])) para.push(lines[i++]);
+    out.push(`<p>${inline(para.join(' '))}</p>`);
+  }
+  return out.join('');
+}
+
+/* ---------- Sign-in and the first password ---------- */
+function showGate(which) {
+  $('shell').hidden = true; $('gate').hidden = false;
+  $('login-form').hidden = which !== 'login'; $('first-form').hidden = which !== 'first';
+  if (which === 'login') $('login-user').focus(); else { $('first-user').value = me.user.username; $('first-current').focus(); }
+}
+$('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('login-msg').textContent = '';
+  const r = await post('/login', { username: $('login-user').value, password: $('login-pass').value });
+  $('login-pass').value = '';
+  if (!r.ok) { $('login-msg').textContent = r.error || 'The sign-in failed.'; return; }
+  enter(r);
+});
+$('first-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('first-msg');
+  if ($('first-next').value !== $('first-again').value) { msg.textContent = 'The two entries of the new password are not the same.'; return; }
+  const r = await post('/password', { current: $('first-current').value, next: $('first-next').value, again: $('first-again').value });
+  if (!r.ok) { msg.textContent = r.error; return; }
+  for (const id of ['first-current', 'first-next', 'first-again']) $(id).value = '';
+  enter(r);
+});
+function enter(r) {
+  me = r; csrf = r.csrf;
+  $('first-rules').replaceChildren(...r.passwordRules.map(t => h('li', {}, t)));
+  if (r.user.mustChange) return showGate('first');
+  start();
+}
+
+/* ---------- Tabs ---------- */
+const TABS = ['play', 'world', 'settings', 'chat'];
+let tab = 'play';
+// A new API key shows one time, in a panel in Settings. This function removes the panel and the key. It is null when no key shows.
+let dropKey = null;
+function selectTab(name, focus) {
+  tab = name;
+  if (dropKey) dropKey();
+  for (const t of TABS) {
+    const on = t === name;
+    $('t-' + t).setAttribute('aria-selected', String(on));
+    $('t-' + t).tabIndex = on ? 0 : -1;
+    $('p-' + t).hidden = !on;
+  }
+  if (focus) $('t-' + name).focus();
+  if (name === 'world') loadWorld();
+  if (name === 'settings') loadSettings();
+  if (name === 'chat') { $('chat-badge').hidden = true; loadChat(); }
+  if (name === 'play') fitTop();
+  history.replaceState(null, '', '#' + name);
+}
+for (const t of TABS) $('t-' + t).addEventListener('click', () => selectTab(t));
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  const i = TABS.indexOf(tab);
+  if (e.key === 'ArrowRight') selectTab(TABS[(i + 1) % TABS.length], true);
+  else if (e.key === 'ArrowLeft') selectTab(TABS[(i + TABS.length - 1) % TABS.length], true);
+  else if (e.key === 'Home') selectTab(TABS[0], true);
+  else if (e.key === 'End') selectTab(TABS[TABS.length - 1], true);
+  else return;
+  e.preventDefault();
+});
+// The Play tab takes the height of the window under the top bar.
+function fitTop() { document.documentElement.style.setProperty('--top-h', document.querySelector('.top').offsetHeight + 'px'); }
+addEventListener('resize', fitTop);
+
+/* ---------- Start ---------- */
+const isAdmin = () => me.user.roles.includes('admin');
+async function start() {
+  boot = await get('/bootstrap');
+  if (!boot.ok) return showGate('login');
+  $('gate').hidden = true; $('shell').hidden = false;
+  $('who').textContent = me.user.username;
+  $('t-chat').hidden = !isAdmin();
+  fitTop();
+  const want = location.hash.slice(1);
+  selectTab(TABS.includes(want) && (want !== 'chat' || isAdmin()) ? want : 'play');
+  await loadChanges();
+  await loadPlay();
+  connect();
+}
+
+/* ---------- Play: the view of the world, the start panel and the result panel ---------- */
+// The shell does not draw the world. It loads the view from the active world: /worlds/<n>/view.js.
+// phase: "idle" (the start panel shows), "running" (the user walks), "over" (the result panel shows).
+const api = {
+  get build() { return (boot && boot.system && boot.system.build) || ''; },
+  get prefs() { return me.user.prefs; },
+  setPref(k, v) { me.user.prefs[k] = v; put('/prefs', { [k]: v }); },
+  end(summary) { endRun(summary); },
+};
+async function mountView(world) {
+  if (mounted === world) return true;
+  if (mounted) { location.reload(); return new Promise(() => {}); } // another world: load its view on a clean page
+  try {
+    const mod = await import(`/worlds/${world}/view.js`);
+    notes = await (await fetch(`/worlds/${world}/notes.json`, { credentials: 'same-origin' })).json();
+    view = await mod.mount($('play-root'), api);
+    mounted = world;
+    return true;
+  } catch (err) {
+    console.error(err);
+    $('play-root').replaceChildren(h('p', { class: 'loading' }, `The view of world ${world} did not load: ${err.message}`));
+    return false;
+  }
+}
+async function loadPlay() {
+  const r = await get('/run');
+  if (!r.ok) return;
+  if (!(await mountView(r.active.world))) return;
+  run = r.run; change = r.change; runsDone = r.runs;
+  // A run that was active when the page loaded is lost: the position was in the page only.
+  if (run && run.status === 'over' && change && change.state === 'draft') showResult(null); else showStart();
+  strip();
+}
+function panel(...kids) {
+  const o = $('overlay');
+  o.className = 'overlay';
+  o.replaceChildren(h('div', { class: 'panel', role: 'group' }, kids));
+  o.hidden = false;
+}
+function showStart() {
+  phase = 'idle';
+  const w = boot.active;
+  panel(
+    h('p', { class: 'eyebrow' }, `World ${w.world} · version ${w.version}`),
+    h('h2', { id: 'start-title', tabindex: '-1' }, notes ? notes.title : w.title),
+    h('p', {}, notes ? notes.summary : ''),
+    h('p', { class: 'note' }, 'Go out through the entrance to end the run. Then you can propose one change to the world.'),
+    h('p', { class: 'keys', html: '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · mouse looks · <kbd>Shift</kbd> runs · <kbd>Esc</kbd> frees the mouse' }),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn primary', type: 'button', id: 'btn-enter', onclick: begin }, runsDone ? 'Enter the world again' : 'Enter the world'),
+      h('button', { class: 'btn', type: 'button', onclick: () => selectTab('world') }, 'Read about the world')));
+}
+let starting = false;
+async function begin() {
+  if (starting) return;
+  starting = true;
+  const r = await post('/runs');
+  starting = false;
+  if (!r.ok) return toast(r.error || 'The run did not start.');
+  if (r.run.world !== mounted) return location.reload(); // a new world became active
+  run = r.run; change = null; phase = 'running';
+  $('overlay').hidden = true;
+  view.start(run);
+  strip();
+}
+async function endRun(summary) {
+  phase = 'over';
+  const o = $('overlay');
+  o.className = 'overlay out'; o.replaceChildren(); o.hidden = false; // the light of the outside
+  const r = await post(`/runs/${run.id}/end`, summary);
+  if (r.ok) { run = r.run; change = r.change; runsDone++; } else toast(r.error || 'The server did not store the run.');
+  setTimeout(() => showResult(summary.ending), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
+}
+function showResult(ending) {
+  phase = 'over';
+  const e = ending || { title: 'You left the room.', text: 'The run is complete. No player wins, and no player loses.' };
+  changeBox = h('div', { class: 'amend' });
+  const s = run.summary || {};
+  panel(
+    h('p', { class: 'eyebrow' }, `Run ${run.number} · world ${run.world}`),
+    h('h2', { id: 'result-title', tabindex: '-1' }, e.title),
+    h('p', {}, e.text, s.seconds ? ` The run took ${Math.round(s.seconds)} seconds. You walked ${Math.round(s.metres)} metres.` : ''),
+    changeBox,
+    h('div', { class: 'row end' },
+      h('button', { class: 'btn', type: 'button', id: 'btn-again', 'data-tip': 'Start a new run.\nA change that is not in the queue then is lost: one run gives one change.', onclick: begin }, 'Enter the world again')));
+  $('overlay').classList.add('wide');
+  drawChange();
+  $('result-title').focus();
+  strip();
+}
+
+/* ---------- The change procedure: one run gives one change ---------- */
+let changes = [];
+async function loadChanges() { const r = await get('/changes'); if (r.ok) changes = r.changes; strip(); }
+const inQueue = a => ['queued', 'implementing', 'failed'].includes(a.state);
+const ownText = a => (a.user === me.user.username ? 'your change' : `the change of ${a.user}`);
+// The strip above the view shows what happens with the queue now.
+function strip() {
+  const el = $('strip'), parts = [];
+  if (boot && boot.system.stale) parts.push(h('span', {}, 'The files of the server changed after its start. Restart the server to use them.'));
+  const now = changes.find(a => a.state === 'implementing'), wait = changes.filter(a => a.state === 'queued'), bad = changes.filter(a => a.state === 'failed');
+  if (now) {
+    parts.push(h('span', {}, h('i', { class: 'spin' }), `Claude Code builds ${ownText(now)} now: "${short(now.text, 90)}"`));
+    if (isAdmin()) parts.push(h('button', { class: 'btn', type: 'button', onclick: () => selectTab('chat') }, 'Watch in the chat'));
+  }
+  if (wait.length) parts.push(h('span', {}, `${wait.length} ${wait.length === 1 ? 'change waits' : 'changes wait'} in the queue.`));
+  if (bad.length) parts.push(h('span', {}, `${bad.length} ${bad.length === 1 ? 'change' : 'changes'} failed.`));
+  if (wait.length || bad.length) parts.push(h('button', { class: 'btn', type: 'button', onclick: () => selectTab('world') }, 'Open the queue'));
+  // During a run, the strip stays away: it would change the size of the view.
+  const show = parts.length && phase !== 'running';
+  el.replaceChildren(...(show ? parts : []));
+  el.hidden = !show;
+}
+const short = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+function drawChange() { drawChangeInto(changeBox, change); }
+function drawChangeInto(box, a) {
+  if (!box || !box.isConnected) return;
+  const keep = box.querySelector('textarea');
+  const draft = keep ? keep.value : '';
+  const hadFocus = keep && document.activeElement === keep;
+  // The block "Ask the advisors" keeps its fields through a redraw, as the text area does.
+  const same = !!a && box.dataset.change === String(a.id);
+  const oldGuide = box.querySelector('.ask-guide');
+  const guideText = same && oldGuide ? oldGuide.value : '';
+  const oldChecks = same ? Object.fromEntries([...box.querySelectorAll('.ask-agent')].map(c => [c.value, c.checked])) : {};
+  const focusKey = box.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  box.dataset.change = a ? String(a.id) : '';
+  const say = (text, action) => toast(text, action);
+  const send = async (path, body) => { const r = await post(`/changes/${a.id}/${path}`, body); if (!r.ok) say(r.error || 'The request failed.'); return r; };
+  const kids = [];
+  if (!a) kids.push(h('p', { class: 'note' }, 'This run has no change.'));
+  else if (a.state === 'draft') {
+    kids.push(h('h3', {}, 'Change the world'), h('p', {}, 'Propose one addition or one change. Claude Code builds it, and a later run has it.'));
+    const ta = h('textarea', { id: 'change-text', maxlength: '1500', 'aria-label': 'Your change to the world', placeholder: 'For example: Put a wooden chest in the north-east corner. The key E opens it.' });
+    ta.value = draft;
+    kids.push(ta, h('div', { class: 'row' },
+      h('button', { class: 'btn primary', type: 'button', 'data-k': 'queue', onclick: () => { if (ta.value.trim().length < 8) { say('Write your change first.'); ta.focus(); return; } send('propose', { text: ta.value }); } }, 'Put this change in the queue'),
+      h('button', { class: 'btn', type: 'button', 'data-k': 'waive', 'data-tip': 'This run gives no change.', onclick: () => send('waive') }, 'No change this time')));
+    if (hadFocus) setTimeout(() => ta.focus());
+    kids.push(askBlock(a, ta, send, say, guideText, oldChecks));
+  } else {
+    const quote = h('blockquote', {}, a.text, a.from ? h('small', {}, `Suggested by ${a.from.name}`) : null);
+    if (a.state === 'queued') {
+      kids.push(h('h3', {}, 'Your change is in the queue'), quote);
+      if (a.lined) kids.push(h('p', { class: 'note' }, h('i', { class: 'spin' }), 'It waits for Claude Code. Claude Code builds one change at a time.'));
+      else kids.push(h('p', { class: 'note' }, isAdmin() ? 'It waits for you. Claude Code starts when you tell it to.' : 'It waits for an administrator, who starts Claude Code.'));
+      kids.push(h('div', { class: 'row' },
+        isAdmin() && !a.lined ? h('button', { class: 'btn primary', type: 'button', onclick: () => send('implement') }, 'Build it now with Claude Code') : null,
+        !a.lined ? h('button', { class: 'btn', type: 'button', onclick: () => send('waive') }, 'Remove it from the queue') : null));
+    } else if (a.state === 'implementing') {
+      kids.push(h('h3', {}, 'Claude Code builds your change'), quote, h('p', { class: 'note' }, h('i', { class: 'spin' }), 'This can take some minutes. You can enter the world again while you wait. The new world becomes active when its check passes.'));
+      if (isAdmin()) kids.push(h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => selectTab('chat') }, 'Watch in the chat')));
+    } else if (a.state === 'done') {
+      kids.push(h('h3', {}, 'Your change is in the world'), quote, h('p', {}, h('b', {}, a.result && a.result.gate ? `World ${a.result.world} is active. The next run uses it.` : 'Done.'), a.result && a.result.summary ? ` ${a.result.summary}` : ''));
+      if (a.result && a.result.world !== mounted) kids.push(h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => location.reload() }, 'Load the new world')));
+    } else if (a.state === 'failed') {
+      kids.push(h('h3', {}, 'The build failed'), quote, h('p', { class: 'note' }, a.notes[a.notes.length - 1] || 'Claude Code did not finish.'));
+      kids.push(h('div', { class: 'row' },
+        isAdmin() && !a.lined ? h('button', { class: 'btn primary', type: 'button', onclick: () => send('implement') }, 'Try again') : null,
+        isAdmin() && !a.lined ? h('button', { class: 'btn', type: 'button', 'data-tip': 'Use this when the change was made by another way, for example in a Claude Code session.', onclick: () => send('resolve') }, 'Mark as done') : null,
+        !a.lined ? h('button', { class: 'btn', type: 'button', onclick: () => send('waive') }, 'Remove it') : null));
+    } else kids.push(h('p', { class: 'note' }, 'This run gave no change. The world stays as it is.'));
+  }
+  box.replaceChildren(...kids);
+  if (focusKey) { const el = box.querySelector(`[data-k="${focusKey}"]`); if (el) el.focus(); }
+}
+// The block "Ask the advisors": the user asks agents for suggestions and can use one as the change.
+// A suggestion is an idea only. The selected text goes to the server as the proposal of the user.
+function askBlock(a, ta, send, say, guideText, oldChecks) {
+  const title = h('h3', { id: `ask-title-${a.id}` }, 'Ask the advisors');
+  if (!a.askable.length) return h('div', { class: 'ask', role: 'group' }, title, h('p', { class: 'note' }, 'No advisor is on. Set this in Settings, section Advisors.'));
+  const busy = !!a.asking, round = a.suggestions;
+  const checks = a.askable.map(o => {
+    const c = h('input', { type: 'checkbox', class: 'ask-agent', value: o.id, 'data-k': `ask-${o.id}` });
+    c.checked = o.id in oldChecks ? oldChecks[o.id] : true;
+    return h('label', { class: 'check' }, c, o.name);
+  });
+  const guide = h('input', { type: 'text', class: 'ask-guide', maxlength: '600', placeholder: 'What do you want from the next change? (optional)', 'aria-label': 'What do you want from the next change? (optional)', 'data-tip': 'The advisors read this text with your question.\nYou can leave it empty.', 'data-k': 'ask-guide' });
+  guide.value = guideText;
+  const ask = () => {
+    if (busy) return say('The advisors work on their suggestions. Wait for them.');
+    const ids = checks.map(l => l.firstChild).filter(c => c.checked).map(c => c.value);
+    if (!ids.length) { say('Select one advisor or more.'); checks[0].firstChild.focus(); return; }
+    send('suggest', { agents: ids, guide: guide.value });
+  };
+  guide.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
+  const go = h('button', { class: 'btn', type: 'button', 'data-k': 'ask-go', 'aria-disabled': busy ? 'true' : null, 'data-tip': 'Each checked advisor gives one suggestion.\nYou decide if you use one. A new round replaces the old suggestions.', onclick: ask }, round && !busy ? 'Ask again' : 'Ask for suggestions');
+  const edit = it => {
+    const old = ta.value;
+    ta.value = it.text; ta.focus();
+    if (old.trim() && old !== it.text) say('The suggestion replaced your text.', { label: 'Undo', run: () => { ta.value = old; ta.focus(); } });
+  };
+  // Each suggestion shows when it arrives. A line with a spinner shows for each advisor that still writes.
+  const list = [...(round ? round.items.map((it, i) => (it.error
+      ? h('p', { class: 'note' }, h('b', {}, it.name), ` gave no suggestion: ${it.error}`)
+      : h('div', { class: 'sug' },
+        h('div', { class: 'sug-head' }, h('b', {}, it.name), it.kind ? h('span', { class: 'sug-kind' }, it.kind) : null),
+        h('p', {}, it.text),
+        it.reason ? h('small', {}, `Reason: ${it.reason}`) : null,
+        h('div', { class: 'row' },
+          h('button', { class: 'btn primary', type: 'button', 'data-k': `sug-use-${i}`, 'aria-label': `Use the suggestion of ${it.name}`, 'data-tip': 'This text goes into the queue as your change.', onclick: () => send('use', { index: i }) }, 'Use this suggestion'),
+          h('button', { class: 'btn', type: 'button', 'data-k': `sug-edit-${i}`, 'aria-label': `Edit the suggestion of ${it.name} first`, 'data-tip': 'Copies this text into the text field above.\nYou can change it, and then you put it in the queue.', onclick: () => edit(it) }, 'Edit first'))))) : []),
+    ...(busy ? a.asking.agents.map(w => h('p', { class: 'note' }, h('i', { class: 'spin' }), `${w.name} writes a suggestion…`)) : [])];
+  return h('div', { class: 'ask', role: 'group', 'aria-labelledby': title.id },
+    title,
+    h('div', { class: 'row ask-who' }, checks),
+    h('div', { class: 'row ask-go' }, guide, go),
+    list.length ? h('div', { class: 'ask-list', role: 'status' }, round && !busy && round.guide ? h('p', { class: 'note' }, `Your guiding text: ${round.guide}`) : null, list) : null);
+}
+
+/* ---------- Events from the server ---------- */
+let es = null;
+function connect() {
+  if (es) es.close();
+  es = new EventSource(API + '/events');
+  const on = (type, fn) => es.addEventListener(type, e => fn(JSON.parse(e.data)));
+  on('hello', d => {
+    if (d.api !== boot.system.api || d.server !== boot.system.server || (d.build || '') !== (boot.system.build || '')) return toast('The server changed. Load the page again.', { label: 'Reload', run: () => location.reload() });
+    loadChanges();
+  });
+  on('change', a => {
+    const i = changes.findIndex(x => x.id === a.id);
+    const before = i >= 0 ? changes[i].state : null;
+    if (i >= 0) changes[i] = a; else changes.unshift(a);
+    if (change && a.id === change.id) { change = a; drawChange(); }
+    strip();
+    if (before && before !== a.state && a.state !== 'draft') {
+      const words = { queued: 'is in the queue.', implementing: 'is with Claude Code now.', done: a.result && a.result.gate ? `is done. World ${a.result.world} is active.` : 'is done.', failed: 'failed.', waived: 'left the queue.' }[a.state];
+      const who = a.user === me.user.username ? 'Your change' : `The change of ${a.user}`;
+      if (words && (a.user === me.user.username || a.state === 'done' || isAdmin()) && !(a.state === 'waived' && before === 'draft')) toast(`${who} ${words}`, { label: 'Details', run: () => selectTab('world') });
+    }
+    if (tab === 'world') loadWorld();
+  });
+  on('notice', d => toast(d.text));
+  on('prefs', p => { me.user.prefs = p; if (view) view.prefs(p); });
+  on('world', d => {
+    const newer = d.active !== mounted || d.reload;
+    boot.active = { ...boot.active, world: d.active };
+    if (!newer) return;
+    // The start panel shows nothing that the user can lose, so the page loads the new world at once.
+    if (phase === 'idle' && tab === 'play') return location.reload();
+    toast(d.reload ? 'The files of the game changed. Load the page again to use them.' : `World ${d.active} is active. Load the page again to enter it.`, { label: 'Reload', run: () => location.reload() });
+  });
+  on('chat.message', m => { chatAdd(m); if (tab !== 'chat' && m.role === 'agent') { $('chat-badge').hidden = false; toast('Claude Code answered in the chat.', { label: 'Open', run: () => selectTab('chat') }); } });
+  on('chat.delta', d => chatLive(d.text));
+  on('chat.tool', d => chatTool(d.note));
+  on('chat.status', chatStatus);
+  es.onerror = async () => { if (es.readyState === EventSource.CLOSED) { const r = await get('/me'); if (r.ok) setTimeout(connect, 2000); } };
+}
+
+/* ---------- World tab: the design record ---------- */
+let worldBusy = false;
+const stateTag = s => h('span', { class: 'tag ' + (s === 'done' ? 'ok' : s === 'failed' || s === 'waived' ? 'bad' : 'wait') }, s);
+async function loadWorld() {
+  if (worldBusy) return; worldBusy = true;
+  const r = await get('/world');
+  worldBusy = false;
+  if (!r.ok) return;
+  changes = r.changes;
+  const N = r.notes, host = $('p-world');
+  const list = items => h('ol', { class: 'rules' }, (items || []).map(x => h('li', {}, h('b', {}, x.id), h('span', { html: x.html }))));
+  const act = async (a, path, btn) => { btn.disabled = true; const x = await post(`/changes/${a.id}/${path}`); if (!x.ok) { toast(x.error || 'The request failed.'); btn.disabled = false; } };
+  const queue = r.changes.filter(inQueue).reverse(), past = r.changes.filter(a => a.state === 'done' || (a.state === 'waived' && a.text));
+  const mineOrAdmin = a => a.user === me.user.username || isAdmin();
+  const actions = a => h('td', { class: 'key-act' },
+    a.lined && a.state !== 'implementing' ? h('span', { class: 'muted' }, 'in the line') : null,
+    isAdmin() && !a.lined && a.state !== 'implementing' ? h('button', { class: 'btn', type: 'button', 'data-tip': 'Claude Code builds this change now.\nIt makes a new world, and the check must pass.', onclick: e => act(a, 'implement', e.target) }, a.state === 'failed' ? 'Try again' : 'Build') : null, ' ',
+    isAdmin() && !a.lined && a.state !== 'implementing' ? h('button', { class: 'btn', type: 'button', 'data-tip': 'Use this when the change was made by another way, for example in a Claude Code session.', onclick: e => act(a, 'resolve', e.target) }, 'Mark as done') : null, ' ',
+    mineOrAdmin(a) && !a.lined && a.state !== 'implementing' ? h('button', { class: 'btn', type: 'button', 'data-tip': 'Take this change out of the queue. The world does not get it.', onclick: e => act(a, 'waive', e.target) }, 'Remove') : null,
+    a.state === 'implementing' && isAdmin() ? h('button', { class: 'btn', type: 'button', onclick: () => selectTab('chat') }, 'Watch in the chat') : null);
+  host.replaceChildren(h('div', { class: 'doc' },
+    h('article', { class: 'sheet' },
+      h('h2', {}, 'The world now'),
+      h('p', { class: 'sub' }, `World ${N.world}, version ${N.version}: ${N.title}. Each run can change this page.${mounted && mounted !== N.world ? ` This page still shows world ${mounted}. Load the page again.` : ''}`),
+      h('p', {}, N.summary),
+      list(N.features)),
+    h('article', { class: 'sheet' },
+      h('h2', {}, 'Defaults and controls'),
+      h('p', { class: 'sub' }, N.note || 'The defaults fill gaps in the description of the world. A change can replace them.'),
+      list(N.defaults),
+      h('h3', {}, 'Controls'),
+      h('dl', { class: 'controls' }, (N.controls || []).flatMap(c => [h('dt', { html: c.term }), h('dd', { html: c.html })]))),
+    h('article', { class: 'sheet wide' },
+      h('h2', {}, 'Change queue'),
+      h('p', { class: 'sub' }, `Claude Code builds one change at a time. ${r.options.autoImplement ? 'It starts when an administrator puts a change in the queue.' : 'An administrator starts each build.'} A new world becomes active only when its check passes.`),
+      queue.length ? h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['No.', 'Player', 'State', 'Change', ''].map(x => h('th', {}, x))),
+        queue.map(a => h('tr', {}, h('td', {}, String(a.id)), h('td', {}, a.user), h('td', {}, stateTag(a.state)),
+          h('td', {}, a.text, a.from ? h('div', { class: 'muted' }, `Suggested by ${a.from.name}`) : null, a.state === 'failed' && a.notes.length ? h('div', { class: 'muted' }, a.notes[a.notes.length - 1]) : null), actions(a)))))
+        : h('p', { class: 'muted' }, 'The queue is empty. End a run to propose a change.')),
+    h('article', { class: 'sheet wide' },
+      h('h2', {}, 'Changes on this server'),
+      h('p', { class: 'sub' }, 'Each change that went through the queue, newest first.'),
+      past.length ? h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['No.', 'Player', 'Run', 'State', 'Change', 'World'].map(x => h('th', {}, x))),
+        past.map(a => h('tr', {}, h('td', {}, String(a.id)), h('td', {}, a.user), h('td', {}, String(a.number)), h('td', {}, stateTag(a.state === 'waived' ? 'removed' : a.state)),
+          h('td', {}, a.text, a.from ? h('div', { class: 'muted' }, `Suggested by ${a.from.name}`) : null, a.result && a.result.summary ? h('div', { class: 'muted' }, a.result.summary) : null),
+          h('td', {}, a.result ? String(a.result.world) : '')))))
+        : h('p', { class: 'muted' }, 'No change is in the world yet.'),
+      h('h3', {}, 'Installed worlds'),
+      h('p', {}, r.worlds.map(x => `${x.world} (version ${x.version}, "${x.title}")${x.world === r.active.world ? ', active' : ''}`).join('; ') + '.')),
+    h('article', { class: 'sheet wide' }, h('h2', {}, 'Evolution record'), h('div', { html: markdown(r.evolution.replace(/^# .*\n/, '')) }))));
+  strip();
+}
+
+/* ---------- Settings tab ---------- */
+async function loadSettings() {
+  const host = $('p-settings');
+  if (dropKey) dropKey();
+  const A = isAdmin() ? await get('/admin') : null;
+  const msg = () => h('p', { class: 'form-msg', role: 'status' });
+  const field = (label, input) => h('label', { class: 'field' }, label, input);
+  const sheets = [];
+
+  // Account
+  const cur = h('input', { type: 'password', autocomplete: 'current-password', required: true });
+  const nxt = h('input', { type: 'password', autocomplete: 'new-password', required: true, minlength: '12' });
+  const agn = h('input', { type: 'password', autocomplete: 'new-password', required: true, minlength: '12' });
+  const pm = msg();
+  sheets.push(h('article', { class: 'sheet' },
+    h('h2', {}, 'Account'), h('p', { class: 'sub' }, `Signed in as ${me.user.username} (${me.user.roles.join(', ')}).`),
+    h('form', { onsubmit: async e => {
+      e.preventDefault(); pm.className = 'form-msg';
+      if (nxt.value !== agn.value) { pm.textContent = 'The two entries of the new password are not the same.'; return; }
+      const r = await post('/password', { current: cur.value, next: nxt.value, again: agn.value });
+      if (!r.ok) { pm.textContent = r.error; return; }
+      me = r; csrf = r.csrf; cur.value = nxt.value = agn.value = '';
+      pm.className = 'form-msg ok'; pm.textContent = 'The password is changed. All other sessions are signed out.';
+      connect();
+    } },
+      h('h3', {}, 'Change the password'),
+      h('input', { type: 'text', autocomplete: 'username', value: me.user.username, hidden: true }),
+      h('div', { class: 'grid2' }, field('Current password', cur), field('New password', nxt), field('New password, again', agn)),
+      h('ul', { class: 'pw-rules' }, me.passwordRules.map(t => h('li', {}, t))), pm,
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'submit' }, 'Change the password'))),
+    h('h3', {}, 'Sessions'),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', type: 'button', onclick: async () => { const r = await post('/sessions/revoke-others'); toast(r.ok ? `Signed out ${r.ended} other ${r.ended === 1 ? 'session' : 'sessions'}.` : r.error); } }, 'Sign out all other devices'),
+      h('button', { class: 'btn', type: 'button', onclick: async () => { await post('/logout'); location.reload(); } }, 'Sign out'))));
+
+  // Preferences
+  const pref = (key, label, tip) => { const b = h('button', { class: 'btn', type: 'button', 'data-tip': tip, 'aria-pressed': String(me.user.prefs[key] === true), onclick: () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); api.setPref(key, on); if (view) view.prefs(me.user.prefs); } }, label); return b; };
+  sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Preferences'), h('p', { class: 'sub' }, 'The server stores these for your account. They apply on each device.'),
+    h('div', { class: 'row' }, pref('sound', 'Sound', 'Footsteps and other sounds of the world.'), pref('invertY', 'Invert the mouse up and down', 'On: move the mouse up to look down.')),
+    h('p', { class: 'muted' }, 'A browser keeps sound off until you click or press a key in the page.')));
+
+  if (A && A.ok) {
+    // Advisors and the implementor
+    const off = A.options.advisorsOff || [];
+    const am = msg();
+    const auto = h('input', { type: 'checkbox' }); auto.checked = A.options.autoImplement;
+    auto.onchange = async () => { const r = await put('/admin/options', { autoImplement: auto.checked }); am.className = 'form-msg' + (r.ok ? ' ok' : ''); am.textContent = r.ok ? 'Saved.' : r.error; if (r.ok) boot.options = r.options; };
+    const row = o => {
+      const result = h('span', { class: 'muted' }), on = !off.includes(o.id);
+      return h('tr', {}, h('td', {}, h('b', {}, o.name), o.label !== o.name ? h('div', { class: 'muted' }, o.label) : null),
+        h('td', {}, h('button', { class: 'btn', type: 'button', 'aria-pressed': String(on), 'data-tip': `Allow or refuse ${o.name} as an advisor.\nAn advisor that is on shows in "Ask the advisors" after a run.`,
+          onclick: async e => { const r = await put('/admin/options', { advisors: { [o.id]: e.target.getAttribute('aria-pressed') !== 'true' } }); am.className = 'form-msg' + (r.ok ? ' ok' : ''); am.textContent = r.ok ? 'Saved.' : r.error; if (r.ok) loadSettings(); } }, on ? 'On' : 'Off')),
+        h('td', {}, h('button', { class: 'btn', type: 'button', 'data-tip': `Send one short prompt to ${o.label} and show the answer and the time.`, onclick: async e => {
+          e.target.disabled = true; result.replaceChildren(h('i', { class: 'spin' }), ' the test runs…');
+          const r = await post(`/admin/agents/${o.id}/test`); e.target.disabled = false;
+          result.replaceChildren(h('span', { class: 'tag ' + (r.ok ? 'ok' : 'bad') }, r.ok ? 'ok' : 'failed'), r.ok ? ` "${r.text}" in ${(r.ms / 1000).toFixed(1)} s` : ` ${r.error}`);
+        } }, 'Test'), ' ', result));
+    };
+    sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Advisors'), h('p', { class: 'sub' }, 'Each advisor is a command line on this computer. An advisor gives a suggestion for a change. Claude Code is the only agent that changes code.'),
+      h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['Advisor', 'Allowed', 'Connection'].map(x => h('th', {}, x))), A.agents.filter(a => a.roles.includes('advisor')).map(row))),
+      h('label', { class: 'check', style: 'margin-top:10px', 'data-tip': 'On: Claude Code starts when an administrator puts a change in the queue.\nOff: an administrator starts each build in the World tab.' }, auto, 'Start Claude Code when a change enters the queue'),
+      am));
+
+    // Users
+    const um = msg(), uname = h('input', { type: 'text', maxlength: '64', autocapitalize: 'none', spellcheck: 'false', autocomplete: 'off' }), uadmin = h('input', { type: 'checkbox' });
+    sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Users'), h('p', { class: 'sub' }, 'A new account has its user name as its first password. The first sign-in forces a new password.'),
+      h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, ['User', 'Roles', 'State', ''].map(x => h('th', {}, x))),
+        A.users.map(u => h('tr', {}, h('td', {}, h('b', {}, u.username)), h('td', {}, u.roles.join(', ')), h('td', {}, u.mustChange ? h('span', { class: 'tag wait' }, 'first password') : h('span', { class: 'tag ok' }, 'active')),
+          h('td', {}, u.username === me.user.username ? null : h('button', { class: 'btn', type: 'button', 'data-tip': 'The password becomes the user name again, and all sessions of this account end.\nThe next sign-in forces a new password.', onclick: async e => { e.target.disabled = true; const r = await post(`/admin/users/${u.id}/reset`); um.className = 'form-msg' + (r.ok ? ' ok' : ''); um.textContent = r.ok ? `The password of ${u.username} is its user name again.` : r.error; if (r.ok) loadSettings(); } }, 'Reset the password')))))),
+      h('form', { class: 'key-new', onsubmit: async e => {
+        e.preventDefault();
+        const r = await post('/admin/users', { username: uname.value, admin: uadmin.checked });
+        um.className = 'form-msg' + (r.ok ? ' ok' : ''); um.textContent = r.ok ? `The account "${uname.value.trim().toLowerCase()}" is made. Its first password is its user name.` : r.error;
+        if (r.ok) setTimeout(loadSettings, 1500);
+      } }, field('Name of the new user', uname), h('label', { class: 'check' }, uadmin, 'Administrator'), h('button', { class: 'btn primary', type: 'submit' }, 'Create user')),
+      um));
+
+    // API keys. The full key is in the one-time panel only: not in a variable of the page, not in storage, not in the address.
+    const km = msg(), once = h('div', {}), ktable = h('div', { class: 'scroll' });
+    const kname = h('input', { type: 'text', maxlength: '60', placeholder: 'For example: Claude Code', 'data-tip': 'The name tells you which tool uses the key. It shows in the table and in the activity log.' });
+    const when = t => (t ? new Date(t).toLocaleString() : 'never');
+    const showKey = (name, key) => {
+      const box = h('input', { type: 'text', readonly: true, spellcheck: 'false', autocomplete: 'off', 'aria-label': 'The new API key', 'data-tip': 'The full key. It shows this one time only.' });
+      box.value = key;
+      const cm = msg();
+      dropKey = () => { box.value = ''; once.replaceChildren(); dropKey = null; };
+      once.replaceChildren(h('div', { class: 'key-once' },
+        h('h3', {}, `New key: ${name}`),
+        h('p', {}, h('b', {}, 'Copy the key now. It does not show again.'), ' The server keeps no copy. If you lose the key, use "Regenerate".'),
+        box, cm,
+        h('div', { class: 'row' },
+          h('button', { class: 'btn primary', type: 'button', 'data-tip': 'Put the key in the clipboard.', onclick: async () => {
+            try { await navigator.clipboard.writeText(box.value); cm.className = 'form-msg ok'; cm.textContent = 'The key is in the clipboard.'; }
+            catch { box.focus(); box.select(); cm.className = 'form-msg'; cm.textContent = 'The copy did not work. The key is selected: press Cmd+C or Ctrl+C.'; }
+          } }, 'Copy'),
+          h('button', { class: 'btn', type: 'button', 'data-tip': 'Remove the key from this page. It does not show again.', onclick: () => dropKey() }, 'Close'))));
+      box.focus(); box.select();
+    };
+    const drawKeys = async () => {
+      const r = await get('/admin/keys');
+      if (!r.ok) { ktable.replaceChildren(h('p', { class: 'form-msg' }, r.error || 'The key list did not load.')); return; }
+      if (!r.keys.length) { ktable.replaceChildren(h('p', { class: 'muted' }, 'No keys yet.')); return; }
+      ktable.replaceChildren(h('table', {}, h('tr', {}, ['Name', 'Key', 'Created', 'Last used', 'State', ''].map(x => h('th', {}, x))), r.keys.map(k => {
+        const cell = h('td', { class: 'key-act' });
+        const run = async what => {
+          const a = await post(`/admin/keys/${k.id}/${what}`);
+          km.className = 'form-msg' + (a.ok ? ' ok' : '');
+          km.textContent = !a.ok ? a.error : what === 'revoke' ? `The key "${k.name}" is revoked.` : `The key "${k.name}" has a new value. The old value is revoked.`;
+          if (a.ok && a.key) showKey(a.item.name, a.key);
+          drawKeys();
+        };
+        const ask = what => cell.replaceChildren(
+          h('span', {}, what === 'revoke' ? 'Revoke this key? Each tool that uses it stops.' : 'Make a new key? The old key stops at once.'), ' ',
+          h('button', { class: 'btn primary', type: 'button', 'data-tip': 'This cannot be undone.', onclick: e => { e.target.disabled = true; run(what); } }, what === 'revoke' ? 'Yes, revoke' : 'Yes, regenerate'), ' ',
+          h('button', { class: 'btn', type: 'button', 'data-tip': 'Keep the key as it is.', onclick: () => idle() }, 'Cancel'));
+        const idle = () => cell.replaceChildren(
+          h('button', { class: 'btn', type: 'button', 'data-tip': 'Use this when the key is lost. It revokes this key and makes a new key with the same name.', onclick: () => ask('regenerate') }, 'Regenerate'), ' ',
+          h('button', { class: 'btn', type: 'button', 'data-tip': 'Stop this key. A tool that uses it gets an error.', onclick: () => ask('revoke') }, 'Revoke'));
+        if (!k.revokedAt) idle();
+        return h('tr', {}, h('td', {}, h('b', {}, k.name)),
+          h('td', {}, h('code', { class: 'key-mask', 'data-tip': 'The start of the key. The server does not have the other characters, so no one can show them.' }, `${k.prefix}…••••••••`)),
+          h('td', {}, when(k.createdAt)), h('td', {}, when(k.lastUsedAt)),
+          h('td', {}, k.revokedAt ? h('span', { class: 'tag bad', 'data-tip': `Revoked: ${when(k.revokedAt)}` }, 'revoked') : h('span', { class: 'tag ok', 'data-tip': 'A tool can use this key.' }, 'active')), cell);
+      })));
+    };
+    sheets.push(h('article', { class: 'sheet wide' }, h('h2', {}, 'API keys'), h('p', { class: 'sub' }, 'A key lets a command line tool act for your account with no password. Claude Code uses a key for "node tools/admin.js".'),
+      h('form', { class: 'key-new', onsubmit: async e => {
+        e.preventDefault();
+        const r = await post('/admin/keys', { name: kname.value });
+        km.className = 'form-msg' + (r.ok ? ' ok' : ''); km.textContent = r.ok ? `The key "${r.item.name}" is made.` : r.error;
+        if (!r.ok) return;
+        kname.value = ''; showKey(r.item.name, r.key); drawKeys();
+      } }, field('Name of the new key', kname), h('button', { class: 'btn primary', type: 'submit', 'data-tip': 'Make a key. The full key shows one time only.' }, 'Create key')),
+      km, once, ktable,
+      h('p', { class: 'muted' }, 'Put the key in the environment variable A3D_API_KEY of the shell that runs the tool. Do not put it in a file of the repository or in a chat.')));
+    await drawKeys();
+
+    // Worlds
+    const rm = msg();
+    sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Worlds'), h('p', { class: 'sub' }, 'A world becomes active only after its check passes: a bot must leave through the entrance, and 200 random walks must cause no fault.'),
+      h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, h('th', {}, 'World'), h('th', {}, 'Version'), h('th', {}, 'Title'), h('th', {}, '')),
+        A.worlds.slice().reverse().map(x => h('tr', {}, h('td', {}, String(x.world)), h('td', {}, x.version), h('td', {}, x.title),
+          h('td', {}, x.world === A.active ? h('span', { class: 'tag ok' }, 'active') : h('button', { class: 'btn', type: 'button', onclick: async e => { e.target.disabled = true; rm.className = 'form-msg'; rm.textContent = 'The check runs…'; const r = await post(`/admin/worlds/${x.world}/activate`); rm.className = 'form-msg' + (r.ok ? ' ok' : ''); rm.textContent = r.ok ? `World ${x.world} is active.` : `${r.error} ${r.gate && r.gate.error ? r.gate.error : ''}`; if (r.ok) loadSettings(); else e.target.disabled = false; } }, x.world === A.previous ? 'Go back to this one' : 'Activate')))))),
+      rm));
+
+    // System
+    const S = A.system;
+    sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'System'), h('p', { class: 'sub' }, `Server ${S.server}${S.build ? `, build ${S.build}` : ''}, API version ${S.api}, database schema ${S.schema}, Node ${S.node}.`),
+      S.stale ? h('p', { class: 'form-msg' }, 'The files of the server changed after its start. Restart the server to use them.') : null,
+      h('p', {}, `The service listens on ${S.host}:${S.port}. Data folder: `, h('code', {}, S.dataDir), '.'),
+      h('p', { class: 'muted' }, 'The server copies the database before each schema migration. It keeps the 20 newest copies in the folder "backups".'),
+      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: async () => { const r = await post('/admin/backup'); toast(r.ok ? `Backup made: ${r.file}` : r.error); } }, 'Make a backup now')),
+      h('h3', {}, 'Jobs of Claude Code'),
+      A.jobs.length ? h('div', { class: 'scroll' }, h('table', {}, A.jobs.map(j => h('tr', {}, h('td', {}, `#${j.id}`), h('td', {}, j.kind + (j.change_id ? ` (change ${j.change_id})` : '')), h('td', {}, h('span', { class: 'tag ' + (j.state === 'done' ? 'ok' : j.state === 'running' || j.state === 'queued' ? 'wait' : 'bad') }, j.state)), h('td', {}, new Date(j.created_at).toLocaleString()), h('td', {}, j.error || ''))))) : h('p', { class: 'muted' }, 'No jobs yet.')));
+
+    sheets.push(h('article', { class: 'sheet wide' }, h('h2', {}, 'Activity log'), h('p', { class: 'sub' }, 'The 60 newest security and administration events.'),
+      h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, h('th', {}, 'Time'), h('th', {}, 'User'), h('th', {}, 'Event'), h('th', {}, 'Detail')),
+        A.audit.map(x => h('tr', {}, h('td', {}, new Date(x.at).toLocaleString()), h('td', {}, x.username || ''), h('td', {}, x.action), h('td', {}, x.detail)))))));
+  }
+  host.replaceChildren(h('div', { class: 'doc' }, sheets));
+}
+
+/* ---------- Chat tab ---------- */
+let chatLoaded = false, liveEl = null, liveText = '', liveTools = [];
+const bottom = () => { const l = $('chat-list'); l.scrollTop = l.scrollHeight; };
+function chatItem(m) {
+  const li = h('li', { class: m.role });
+  li.append(h('span', { class: 'by' }, m.role === 'user' ? 'You' : m.role === 'agent' ? 'Claude Code' : 'System'));
+  li.append(h('div', { html: m.role === 'agent' ? markdown(m.text) : `<p>${esc(m.text).replace(/\n/g, '<br>')}</p>` }));
+  if (m.meta && m.meta.tools && m.meta.tools.length) li.append(h('ul', { class: 'tools' }, m.meta.tools.slice(-12).map(t => h('li', {}, t))));
+  return li;
+}
+function chatAdd(m) {
+  if (!chatLoaded) return;
+  if (m.role === 'agent' && liveEl) { liveEl.remove(); liveEl = null; liveText = ''; liveTools = []; }
+  $('chat-list').append(chatItem(m)); bottom();
+}
+function liveDraw() {
+  if (!chatLoaded) return;
+  if (!liveEl) { liveEl = h('li', { class: 'agent' }); $('chat-list').append(liveEl); }
+  liveEl.replaceChildren(h('span', { class: 'by' }, 'Claude Code, in progress'), h('div', { html: markdown(liveText) }), liveTools.length ? h('ul', { class: 'tools' }, liveTools.slice(-6).map(t => h('li', {}, t))) : '');
+  bottom();
+}
+function chatLive(text) { liveText += text; liveDraw(); }
+function chatTool(note) { liveTools.push(note); liveDraw(); }
+function chatStatus(s) {
+  $('chat-stop').hidden = !(s.busy && s.job && s.job.mine);
+  $('chat-state').replaceChildren(...(s.busy ? [h('i', { class: 'spin' }), `Claude Code works${s.job.kind === 'implement' ? ' on a change' : ''}${s.job.write ? ' and can change files' : ' (read only)'}.${s.queued ? ` ${s.queued} more in the queue.` : ''}`] : []));
+  if (!s.busy && liveEl) { liveEl.remove(); liveEl = null; liveText = ''; liveTools = []; }
+}
+async function loadChat() {
+  const r = await get('/chat');
+  if (!r.ok) return;
+  chatLoaded = true;
+  liveEl = null;
+  $('chat-list').replaceChildren(...r.messages.map(chatItem));
+  if (!r.messages.length) $('chat-list').append(h('li', { class: 'system' }, 'No messages yet. Ask a question about the world or the code, or request a change.'));
+  chatStatus(r.status);
+  if (r.status.busy && (liveText || liveTools.length)) liveDraw();
+  bottom();
+}
+$('chat-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('chat-text').value.trim();
+  if (!text) return;
+  $('chat-text').value = '';
+  const r = await post('/chat', { text, write: $('chat-write').checked });
+  if (!r.ok) { toast(r.error); $('chat-text').value = text; } else $('chat-write').checked = false; // the permission is for one message
+});
+$('chat-text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('chat-form').requestSubmit(); } });
+$('chat-stop').addEventListener('click', () => post('/chat/stop'));
+$('chat-new').addEventListener('click', () => post('/chat/new'));
+
+/* ---------- Boot ---------- */
+(async () => {
+  const r = await get('/me');
+  if (r.ok) enter(r); else showGate('login');
+})();
+
+// Tooltips. An element shows one when it has data-tip, a title, or (for a control) an aria-label.
+// Mouse: hover. Keyboard: focus. Touch: press and hold. The first line is the heading.
+(() => {
+  const box = document.createElement('div');
+  box.id = 'tip'; box.setAttribute('role', 'tooltip'); box.hidden = true;
+  document.body.appendChild(box);
+  let cur = null, timer = 0, touchAt = 0;
+  const textOf = el => {
+    if (el.dataset.tip) return el.dataset.tip;
+    const t = el.getAttribute('title');
+    if (t) { el.dataset.tip = t; el.removeAttribute('title'); return t; } // no second, native tooltip
+    if (el.matches('button, a, [role=img], [role=tab], input, select') ) {
+      const a = el.getAttribute('aria-label');
+      if (a && a.trim() !== el.textContent.trim()) return a;
+    }
+    return '';
+  };
+  const find = node => {
+    for (let el = node instanceof Element ? node : null; el && el !== document.body; el = el.parentElement) {
+      if (el.id === 'tip') return null;
+      if (textOf(el)) return el;
+    }
+    return null;
+  };
+  function place() {
+    if (!cur || !cur.isConnected) return hide();
+    const r = cur.getBoundingClientRect(), b = box.getBoundingClientRect(), gap = 8;
+    let top = r.top - b.height - gap;
+    if (top < 6) top = r.bottom + gap;
+    if (top + b.height > innerHeight - 6) top = Math.max(6, innerHeight - b.height - 6);
+    const left = Math.min(Math.max(6, r.left + r.width / 2 - b.width / 2), innerWidth - b.width - 6);
+    box.style.left = Math.round(left) + 'px'; box.style.top = Math.round(top) + 'px';
+  }
+  function show(el) {
+    const [head, ...rest] = textOf(el).split('\n');
+    box.textContent = '';
+    const h = document.createElement('b'); h.textContent = head; box.appendChild(h);
+    for (const line of rest) { const p = document.createElement('p'); p.textContent = line; box.appendChild(p); }
+    // A modal dialog covers the page, so the tooltip of an element in a dialog goes into that dialog.
+    const host = el.closest('dialog[open]') || document.body;
+    if (box.parentElement !== host) host.appendChild(box);
+    box.hidden = false; cur = el; place();
+  }
+  function hide() { clearTimeout(timer); timer = 0; cur = null; box.hidden = true; }
+  function plan(el, ms) {
+    if (el === cur) return;
+    hide();
+    if (el) timer = setTimeout(() => { if (el.isConnected) show(el); }, ms);
+  }
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && Date.now() - touchAt > 800) plan(find(e.target), 450); });
+  document.addEventListener('pointerout', e => { if (e.pointerType !== 'touch' && !find(e.relatedTarget)) hide(); });
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches(':focus-visible')) plan(find(e.target), 600); });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('pointerdown', e => {
+    hide();
+    if (e.pointerType === 'touch') { touchAt = Date.now(); plan(find(e.target), 550); }
+  }, true);
+  let quiet = 0; // after a press-and-hold that showed a tooltip, the release is not a click
+  for (const type of ['pointerup', 'pointercancel']) document.addEventListener(type, e => { if (e.pointerType === 'touch') { if (cur) { quiet = Date.now() + 500; setTimeout(hide, 3500); } else hide(); } }, true);
+  document.addEventListener('click', e => { if (Date.now() < quiet) { e.preventDefault(); e.stopPropagation(); quiet = 0; } }, true);
+  document.addEventListener('contextmenu', e => { if (cur && Date.now() - touchAt < 5000) e.preventDefault(); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' || !e.key.startsWith('Arrow') && e.key !== 'Tab' && e.key !== 'Shift') hide(); }, true);
+  addEventListener('scroll', hide, true);
+  addEventListener('resize', hide);
+})();
