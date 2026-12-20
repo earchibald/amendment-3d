@@ -11,6 +11,7 @@ import { Hub } from './sse.js';
 import { Worlds } from './worlds.js';
 import { Agents } from './agents.js';
 import { Runs } from './runs.js';
+import { Telemetry } from './telemetry.js';
 import { Chat } from './chat.js';
 import { Changes, options } from './changes.js';
 
@@ -25,6 +26,7 @@ export async function createApp(overrides = {}) {
   const worlds = new Worlds(db);
   const agents = new Agents(cfg);
   const runs = new Runs({ db, worlds });
+  const telemetry = new Telemetry({ db, worlds });
   const chat = new Chat({ db, cfg, hub });
   const changes = new Changes({ db, worlds, agents, hub, chat, runs });
   worlds.active();
@@ -118,6 +120,11 @@ export async function createApp(overrides = {}) {
   on('GET', '/api/v1/run', {}, c => { const run = runs.latest(c.s.user.id); return { run, change: run ? changes.forRun(run.id) : null, active: worlds.active(), runs: runs.count(c.s.user.id) }; });
   on('POST', '/api/v1/runs', {}, c => { changes.closeDrafts(c.s.user.id); return { ok: true, run: runs.start(c.s.user.id) }; });
   on('POST', '/api/v1/runs/:id/end', {}, c => runs.end(c.s.user.id, +c.params.id, c.body));
+  // The input record of a run, in parts (public/telemetry.js). Only the owner of the run adds a part, during the run or just after its end.
+  on('POST', '/api/v1/runs/:id/telemetry', {}, c => telemetry.add(c.s.user.id, +c.params.id, c.body));
+  // The records, for an administrator, also with an API key (tools/replay.js). A user who is not an administrator reads no record, also not an own one.
+  on('GET', '/api/v1/admin/runs', admin, c => ({ runs: telemetry.list({ limit: c.url.searchParams.get('limit'), user: c.url.searchParams.get('user') || '' }) }));
+  on('GET', '/api/v1/admin/runs/:id', admin, c => telemetry.get(+c.params.id) || { code: 404, error: 'There is no run with this number.' });
 
   /* ---------- Changes ---------- */
   const none = { code: 404, error: 'Not found.' };
@@ -328,7 +335,7 @@ export async function createApp(overrides = {}) {
   });
   server.headersTimeout = 15e3;
   chat.url = () => { const at = server.address(); return `http://127.0.0.1:${at && at.port ? at.port : cfg.port}`; };
-  return { server, cfg, db, auth, runs, worlds, agents, chat, changes, hub };
+  return { server, cfg, db, auth, runs, telemetry, worlds, agents, chat, changes, hub };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

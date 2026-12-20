@@ -1,5 +1,7 @@
 // The shell of Amendment 3D. It is stable: sign-in, tabs, the start panel and the result panel, the change procedure, the World tab, settings and chat.
 // The 3D view is not here. The shell loads it from the active world: /worlds/<n>/view.js.
+import { Recorder } from '/telemetry.js';
+
 const API = '/api/v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -21,8 +23,8 @@ function h(tag, attrs, ...kids) {
 let csrf = '', me = null, boot = null;
 let view = null, mounted = 0, notes = null, run = null, change = null, changeBox = null, phase = 'idle', runsDone = 0;
 
-async function call(method, path, body) {
-  const res = await fetch(API + path, { method, credentials: 'same-origin', headers: body !== undefined || method !== 'GET' ? { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf } : {}, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
+async function call(method, path, body, opts = {}) {
+  const res = await fetch(API + path, { method, credentials: 'same-origin', keepalive: !!opts.keepalive, headers: body !== undefined || method !== 'GET' ? { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf } : {}, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
   let data = {};
   try { data = await res.json(); } catch { /* no body */ }
   if (res.status === 401 && me) { me = null; showGate('login'); }
@@ -165,7 +167,39 @@ const api = {
   get prefs() { return me.user.prefs; },
   setPref(k, v) { me.user.prefs[k] = v; put('/prefs', { [k]: v }); },
   end(summary) { endRun(summary); },
+  // The view calls telemetry.step() one time for each call of step() in core.js, with the same input and dt, and with the events.
+  telemetry: { step(input, dt, events) { if (tele && phase === 'running') tele.step(input, dt, events); } },
 };
+
+/* ---------- The input record of a run (telemetry). The format is in /telemetry.js. ---------- */
+// The shell sends the record in parts: each 5 seconds, when the page goes to the background, and at the end of the run.
+// The parts go one at a time, in order. A failed request stays in the line for the next try. A refusal by the server stops the record.
+let tele = null;
+function telemetryFor(runId) {
+  const rec = new Recorder(), line = [];
+  let busy = false, dead = false;
+  const pump = async () => {
+    if (busy || dead) return;
+    busy = true;
+    while (line.length && !dead) {
+      let r;
+      // "keepalive" lets a request end after the tab closes.
+      try { r = await call('POST', `/runs/${runId}/telemetry`, line[0], { keepalive: true }); } catch { r = { ok: false, status: 0 }; }
+      if (r.ok) { line.shift(); continue; }
+      if (r.status === 0 || r.status === 429 || r.status >= 500) break;
+      dead = true;
+      console.warn(`The record of run ${runId} stopped: ${r.error || r.status}`);
+    }
+    busy = false;
+  };
+  const flush = final => { if (!dead) { line.push(...rec.cut(final)); pump(); } };
+  const timer = setInterval(() => flush(false), 5000);
+  return { step: (input, dt, events) => rec.step(input, dt, events), flush, end() { clearInterval(timer); flush(true); } };
+}
+const sendRecord = () => { if (tele) tele.flush(false); };
+addEventListener('pagehide', sendRecord);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendRecord(); });
+
 // The crosshair shows the exact middle of the view: the point that the adventurer looks at. The shell owns it, so each world has it.
 // It goes directly after the canvas of the view. Thus a panel of the world, which comes later in the page, covers it.
 const reticle = h('div', { class: 'reticle', 'aria-hidden': 'true', hidden: true }, h('i'));
@@ -230,6 +264,8 @@ async function begin() {
   if (!r.ok) return toast(r.error || 'The run did not start.');
   if (r.run.world !== mounted) return location.reload(); // a new world became active
   run = r.run; change = null; phase = 'running';
+  if (tele) tele.end();
+  tele = telemetryFor(run.id);
   $('overlay').hidden = true;
   view.start(run);
   showReticle();
@@ -238,6 +274,7 @@ async function begin() {
 async function endRun(summary) {
   reticle.hidden = true;
   phase = 'over';
+  if (tele) { tele.end(); tele = null; }
   const o = $('overlay');
   o.className = 'overlay out'; o.replaceChildren(); o.hidden = false; // the light of the outside
   const r = await post(`/runs/${run.id}/end`, summary);
@@ -719,7 +756,8 @@ async function loadSettings() {
   sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Preferences'), h('p', { class: 'sub' }, 'The server stores these for your account. They apply on each device.'),
     h('div', { class: 'row' }, pref('sound', 'Sound', 'Footsteps and other sounds of the world.'), pref('invertY', 'Invert the mouse up and down', 'On: move the mouse up to look down.'),
       pref('crosshair', 'Crosshair', 'A small mark in the middle of the view. It shows the exact point that you look at.')),
-    h('p', { class: 'muted' }, 'A browser keeps sound off until you click or press a key in the page.')));
+    h('p', { class: 'muted' }, 'A browser keeps sound off until you click or press a key in the page.'),
+    h('p', { class: 'muted' }, 'The game records the play of each run: the keys, the mouse movements and the time of each step. An administrator can play a run again from this record. It holds nothing about your device, and it stays on this server.')));
 
   if (A && A.ok) {
     // Advisors and the implementor

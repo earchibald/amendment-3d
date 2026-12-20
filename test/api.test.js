@@ -307,6 +307,100 @@ test('an API key lists the changes and cannot manage keys', async () => {
   assert.equal((await fetch(base + '/api/v1/changes', { headers: { Authorization: 'Bearer a3k_wrong' } })).status, 401);
 });
 
+test('the input record of a run arrives in parts, and an administrator reads it with an API key', async () => {
+  const { Recorder, joinParts } = await import('../public/telemetry.js');
+  const rec = new Recorder(1500);
+  for (let i = 0; i < 300; i++) rec.step({ f: i < 100 ? 1 : 0, dyaw: i % 3 ? 0.0023 * i : 0, use: i === 150, aspect: 1.5 }, 1 / 60 + i * 1e-9, i === 150 ? [{ t: 'open', id: 'journal' }] : []);
+  const parts = rec.cut(false);
+  assert.ok(parts.length >= 3);
+  rec.step({ f: 1, use: true }, 0.02, [{ t: 'over', reason: 'exit' }]);
+  const last = rec.cut(true)[0];
+  const s = await req('POST', '/api/v1/runs');
+  const id = s.run.id, send = (p, opts) => req('POST', `/api/v1/runs/${id}/telemetry`, p, opts);
+  // The parts join in the order of their sequence numbers. A repeated part with the same data is not an error.
+  assert.equal((await send(parts[0])).status, 200);
+  const again = await send(parts[0]);
+  assert.equal(again.status, 200);
+  assert.equal(again.duplicate, true);
+  assert.equal((await send({ ...parts[0], part: { ...parts[0].part, steps: 1, dt: [0.1], in: {}, ev: [] } })).status, 409);
+  // A lost part: the server expects the part 1.
+  const gap = await send(parts[2]);
+  assert.equal(gap.status, 409);
+  assert.equal(gap.expected, 1);
+  assert.match(gap.error, /expects the part 1/);
+  // A part that is not valid, and a sequence number that is not valid.
+  assert.equal((await send({ seq: 1, part: { v: 1, first: 0, steps: 2, dt: [1], in: {}, ev: [] } })).status, 400);
+  assert.equal((await send({ seq: -1, part: parts[1].part })).status, 400);
+  for (const p of parts.slice(1)) assert.equal((await send(p)).status, 200);
+  // The run ends. The last part can arrive after the end.
+  assert.equal((await req('POST', `/api/v1/runs/${id}/end`, { reason: 'exit', seconds: 5.02, metres: 1.6 })).status, 200);
+  const fin = await send(last);
+  assert.equal(fin.status, 200);
+  assert.equal(fin.state, 'complete');
+  assert.equal(fin.steps, 301);
+  assert.equal((await send({ seq: parts.length + 1, final: true, part: { v: 1, first: 301, steps: 0, dt: [], in: {}, ev: [] } })).status, 409);
+
+  // An administrator reads the list and the record with an API key. The record joins to the same steps.
+  const k = await req('POST', '/api/v1/admin/keys', { name: 'replay' });
+  const key = { Authorization: `Bearer ${k.key}` };
+  const list = await (await fetch(base + '/api/v1/admin/runs?limit=5', { headers: key })).json();
+  const row = list.runs.find(r => r.id === id);
+  assert.equal(row.user, 'tester');
+  assert.deepEqual([row.record.state, row.record.steps, row.record.parts, row.record.format], ['complete', 301, parts.length + 1, 1]);
+  assert.equal(row.record.version, app.worlds.list().find(w => w.world === row.world).version);
+  assert.ok(list.runs.some(r => r.record === null), 'a run with no record has the flag null');
+  const one = await (await fetch(base + `/api/v1/admin/runs/${id}`, { headers: key })).json();
+  assert.equal(one.seed, s.run.seed);
+  assert.deepEqual(one.summary, { seconds: 5.02, metres: 1.6 });
+  const joined = joinParts(one.record.data);
+  assert.equal(joined.steps, 301);
+  assert.deepEqual(joined.inputs[150], { f: 0, dyaw: 0, use: true, aspect: 1.5 });
+  assert.equal(joined.inputs[151].dyaw, 0.0023 * 151);
+  assert.equal(joined.dt[299], 1 / 60 + 299 * 1e-9);
+  assert.deepEqual(joined.events, [[150, { t: 'open', id: 'journal' }], [300, { t: 'over', reason: 'exit' }]]);
+  assert.equal((await fetch(base + '/api/v1/admin/runs/999999', { headers: key })).status, 404);
+  assert.equal((await fetch(base + '/api/v1/admin/runs')).status, 401);
+
+  // After the grace time, the record of an ended run is closed. An abandoned run takes no part.
+  const late = (await req('POST', '/api/v1/runs')).run;
+  const p0 = { seq: 0, part: { v: 1, first: 0, steps: 1, dt: [0.02], in: { f: [1] }, ev: [] } };
+  assert.equal((await req('POST', `/api/v1/runs/${late.id}/end`, { reason: 'exit', seconds: 1, metres: 0 })).status, 200);
+  app.db.prepare('UPDATE runs SET ended_at = ? WHERE id = ?').run(Date.now() - 10 * 60e3, late.id);
+  assert.match((await req('POST', `/api/v1/runs/${late.id}/telemetry`, p0)).error, /Its record is closed/);
+  const left = (await req('POST', '/api/v1/runs')).run;
+  await req('POST', '/api/v1/runs');
+  assert.equal((await req('POST', `/api/v1/runs/${left.id}/telemetry`, p0)).status, 409);
+
+  // The size limit: a part over the limit gets a clear answer, and the record takes no more parts.
+  const big = (await req('POST', '/api/v1/runs')).run;
+  app.telemetry.cap = 3000;
+  try {
+    const r2 = new Recorder(1400);
+    for (let i = 0; i < 200; i++) r2.step({ dyaw: 0.001 + i * 1e-9 }, 0.0167 + i * 1e-9, []);
+    const ps = r2.cut(false);
+    let res, n = 0;
+    for (const p of ps) { res = await req('POST', `/api/v1/runs/${big.id}/telemetry`, p); if (res.status !== 200) break; n++; }
+    assert.ok(n >= 1 && n < ps.length);
+    assert.equal(res.status, 413);
+    assert.match(res.error, /reached the limit of .* MB/);
+    assert.equal((await req('POST', `/api/v1/runs/${big.id}/telemetry`, ps[n])).status, 413);
+    assert.equal(app.telemetry.get(big.id).record.state, 'capped');
+  } finally { app.telemetry.cap = 4 * 1024 * 1024; }
+
+  // Another user cannot add a part to the run, and cannot read a record, also not an own one.
+  const adminCookie = cookie, adminCsrf = csrf;
+  const l = await req('POST', '/api/v1/login', { username: 'guest', password: PW });
+  assert.equal(l.status, 200);
+  csrf = l.csrf;
+  try {
+    assert.equal((await req('POST', `/api/v1/runs/${big.id}/telemetry`, { seq: 0, part: p0.part })).status, 404);
+    const mine = (await req('POST', '/api/v1/runs')).run;
+    assert.equal((await req('POST', `/api/v1/runs/${mine.id}/telemetry`, p0)).status, 200);
+    assert.equal((await req('GET', '/api/v1/admin/runs')).status, 403);
+    assert.equal((await req('GET', `/api/v1/admin/runs/${mine.id}`)).status, 403);
+  } finally { cookie = adminCookie; csrf = adminCsrf; }
+});
+
 test('an administrator restarts the server in the browser, when a supervisor runs it', async () => {
   const meta = await (await fetch(base + '/api/v1/meta')).json();
   assert.ok(meta.startedAt > 0 && meta.server);

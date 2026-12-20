@@ -713,6 +713,8 @@ export function mount(root, api) {
       dyaw = dpitch = 0; usePressed = false;
       const before = S.dist;
       const events = C.step(S, input, dt);
+      // The shell records the same input, dt and events, so that a tool can play the run again (tools/replay.js).
+      if (api.telemetry) api.telemetry.step(input, dt, events);
       if (S.dist > before) {
         if (!moved) { moved = true; showHint(); }
         bob += S.dist - before;

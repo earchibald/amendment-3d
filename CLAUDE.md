@@ -22,6 +22,8 @@ Write all prose in the style of ASD-STE100 Simplified Technical English: one ide
 | `tools/ask.js` | It asks an advisor for text, from a job of the server. It uses the token of the job. | Rare |
 | `tools/admin.js` | Admin commands for a Claude Code session in a terminal. It uses an API key. | Rare |
 | `tools/session.js` | An orchestrator session talks to an implementor session by its name. It uses an API key. | Rare |
+| `tools/replay.js` | It plays the input record of a run again in Node and prints an analysis of the run. It uses an API key. | Rare |
+| `public/telemetry.js` | The format of the input record of a run, and the recorder. The shell, the server and `tools/replay.js` import it. | Seldom |
 | `test/` | Tests for the world, auth and API | With each change |
 | `docs/EVOLUTION.md` | The versioned record of the world. The World tab shows it. | Each change |
 | `wiki/` | A knowledge bundle (Open Knowledge Format): the lore, implementation notes, and the design lessons from the owner's other games. `wiki/README.md` gives its rules. | Lore: each change to the world |
@@ -62,6 +64,7 @@ A change can replace each part of the world, but not these points. If a change t
 
 - The view decides nothing about the world. It reads the keyboard and the mouse, calls `step()`, and draws the state.
 - It calls `api.end({ reason, seconds, metres, ending })` one time when `S.over` gets a value.
+- It calls `api.telemetry.step(input, dt, events)` one time for each call of `step()`, directly after it. `input` and `dt` are the exact values that it gave to `step()`, and `events` is the list that `step()` returned. Give no other data: no values of the device, the browser or the page. A view that does not call it still works, but its runs have no record for `tools/replay.js`.
 - It imports three.js from `/vendor/three.module.min.js` and its own files with `./`. No other import is possible: the page has a strict content security policy, and no network source is permitted.
 - Draw textures on a canvas and make sounds with the Web Audio API. Do not add image, sound or model files without a request.
 - `api.prefs` holds `sound`, `invertY` and `crosshair`. Obey `sound` and `invertY`.
@@ -138,6 +141,20 @@ node tools/session.js rm <name>                          # remove a session that
 - One job runs at a time for all sessions, because they share one working copy. A message can wait in the queue. `.job.lock` exists while a job runs.
 - Without `--write`, the implementor can only read. Give `--write` only for a message that asks for a change.
 - A message to the main session shows in the Chat tab, with the name of the key. The messages of the other sessions show in `log` only.
+
+## The input record of a run, and a replay
+
+The shell records the input of each step of a run, and sends the record to the server (`public/telemetry.js`). The simulation is deterministic, so the record and the seed give the same run again in Node:
+
+```bash
+node tools/replay.js --list [count]     # the newest runs, with a flag for a record
+node tools/replay.js <run id>           # play the run again, compare it with the report of the browser, and print an analysis
+node tools/replay.js <run id> --json    # the same analysis as JSON
+```
+
+- The tool uses the API key in `A3D_API_KEY`, as `tools/admin.js` does. Only an administrator can read a record.
+- The analysis gives the duration, the distance, the ending, the time in each floor of `MAP.floors`, the long stops, the uses of E, the Listener, and a timeline of the events.
+- "THE REPLAY DOES NOT AGREE" means that `core.js` of the world gives another run with the same inputs. The usual cause is a change to the files of the world after the run.
 - If you are the implementor and a message starts with "[This message comes from an orchestrator session", it has the weight of a message of that administrator. The rules of this guide stay in force.
 - The advisors (`claude`, `agy`, `hermes`) are not sessions: each question to them is alone and has no memory.
 

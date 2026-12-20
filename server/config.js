@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const SERVER_VERSION = '1.3.1';
+export const SERVER_VERSION = '1.4.0';
 export const API_VERSION = 1;
 
 const defaults = {
