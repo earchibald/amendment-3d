@@ -578,3 +578,97 @@ test('world 8: a chalk sign points to the Listener, and a take with a look along
   assert.deepEqual([B.listener.x, B.listener.z], [L.x, L.z]);
   assert.deepEqual(take('take', 'wake', 'step', 'over'), [{ t: 'take', id: 'lantern' }, { t: 'wake', id: 'listener' }]);
 });
+
+test('world 9: the Listener does not hunt for 0.25 seconds after its eye opens', async () => {
+  const W = await import('../worlds/9/core.js');
+  const { run, face, stare, take, toLantern } = w5(W);
+  const L = W.MAP.actors[0];
+  assert.equal(L.grace, 0.25);
+  // The adventurer takes the lantern with a look to the north. The Listener is not in view.
+  const S = W.create(3);
+  toLantern(S);
+  face(S, 0);
+  run(S, { use: true });
+  for (let i = 0; i < 90 && !S.listener.awake; i++) run(S, {});
+  assert.equal(S.listener.awake, true);
+  assert.equal(S.listener.seen, false);
+  assert.equal(S.listener.lit, 0);
+  // For 0.25 seconds, it stands still and is silent, also with no look at it. The first step after that time moves it.
+  take('step', 'over');
+  let steps = 0;
+  while (S.listener.x === L.x && S.listener.z === L.z && steps < 60) { run(S, {}); steps++; }
+  assert.ok(steps * DT > 0.25 && steps * DT <= 0.25 + 2 * DT, `it started to walk after ${(steps * DT).toFixed(3)} s`);
+  assert.equal(S.listener.lit, 0.25);
+  // With no look, it then ends the run, as before.
+  run(S, {}, 120);
+  assert.equal(S.over, 'caught');
+  // The adventurer who turns to it in the 0.25 seconds is safe.
+  const B = W.create(3);
+  toLantern(B);
+  face(B, 0);
+  run(B, { use: true });
+  for (let i = 0; i < 90 && !B.listener.awake; i++) run(B, {});
+  run(B, {}, 4);
+  stare(B); run(B, {}, 300);
+  assert.equal(B.over, null);
+  assert.deepEqual([B.listener.x, B.listener.z], [L.x, L.z]);
+  // A new run starts with the time at 0.
+  assert.deepEqual(W.create(4).listener, { x: -2.2, z: -11.5, yaw: Math.PI, since: null, awake: false, lit: 0, seen: false, walk: 0 });
+});
+
+test('world 9: a wall hides the eye of the Listener, and then the Listener walks', async () => {
+  const W = await import('../worlds/9/core.js');
+  const { run, stare, go, take, toLantern, WAY_OUT } = w5(W);
+  const L = W.MAP.actors[0];
+  // The slab hides a point in the dark passage until it is down. The lectern does not hide a point above it.
+  const P = W.create(1);
+  assert.equal(W.lineOfSight(P, { x: 0, y: 1.7, z: -5 }), false);
+  assert.equal(W.lineOfSight(P, { x: 0, y: 1.7, z: -2 }), true, 'the lectern is lower than the line');
+  assert.equal(W.lineOfSight(P, { x: 0, y: 0.5, z: -2 }), false, 'the lectern hides a low point behind it');
+  assert.equal(W.lineOfSight(P, { x: 3.5, y: 1.6, z: 2.5 }), true);
+  assert.equal(W.lineOfSight(P, { x: 3.5, y: 1.6, z: 5 }), false, 'the south wall hides a point behind it');
+  const S = W.create(3);
+  toLantern(S);
+  assert.equal(W.lineOfSight(S, { x: 0, y: 1.7, z: 0.6 }), true, 'with the slab down, the line through the doorway is free');
+  // In the chamber, the adventurer sees the eye. The Listener wakes and stands still.
+  stare(S); run(S, { use: true }); run(S, {}, 90);
+  assert.equal(S.listener.awake, true);
+  assert.equal(S.listener.seen, true);
+  assert.deepEqual([S.listener.x, S.listener.z], [L.x, L.z]);
+  // The adventurer walks backward into the dark passage, with the look to the Listener.
+  // 1.5 m in the passage, the eye is still in view through the opening.
+  go(S, 0, -8, stare); go(S, 0, -6, stare);
+  assert.equal(S.listener.seen, true);
+  assert.deepEqual([S.listener.x, S.listener.z], [L.x, L.z]);
+  take('step', 'over');
+  // Deeper in the passage, the wall of the chamber is in the line. The eye is in the field of view, but the adventurer does not see it.
+  // The look is to the Listener before each step, so the field of view always holds the eye.
+  // A step back takes the adventurer behind the edge of the wall. In the same step, the Listener walks until the eye is in sight again.
+  let moved = false;
+  for (let i = 0; i < 200 && !moved; i++) {
+    stare(S);
+    assert.equal(W.inView(S, W.eyeOf(S.listener)), true);
+    run(S, { f: -0.5 });
+    moved = S.listener.x !== L.x || S.listener.z !== L.z;
+  }
+  assert.ok(moved, 'the wall hid the eye, and the Listener walked');
+  assert.ok(S.z > -6 && S.z < -3.5, `the adventurer is at z ${S.z}`);
+  // The adventurer goes 1 m more. The Listener follows.
+  for (let i = 0; i < 20; i++) { stare(S); run(S, { f: -0.5 }); }
+  // Thus the Listener walks, with step sounds, until the adventurer sees its eye again. Then it stands still.
+  for (let i = 0; i < 60; i++) { stare(S); run(S, {}); }
+  assert.equal(S.over, null);
+  assert.equal(S.listener.seen, true);
+  assert.ok(Math.hypot(S.listener.x - L.x, S.listener.z - L.z) > 0.5, 'it moved');
+  assert.ok(take('step').length >= 1);
+  const at = [S.listener.x, S.listener.z];
+  for (let i = 0; i < 60; i++) { stare(S); run(S, {}); }
+  assert.deepEqual([S.listener.x, S.listener.z], at);
+  // The adventurer goes on to the entrance, backward, with the look to the Listener. The Listener follows from corner to corner and does not catch.
+  for (const [x, z] of WAY_OUT.slice(1)) go(S, x, z, stare);
+  assert.equal(S.over, null);
+  assert.equal(S.leaving, 'exit');
+  assert.ok(S.listener.z <= L.zmax + 1e-9);
+  run(S, { use: true });
+  assert.equal(S.over, 'exit');
+});

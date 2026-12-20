@@ -106,7 +106,8 @@ test('the world files reach a signed-in browser, and only the public ones', asyn
   assert.equal((await get('/worlds/1/core.js')).status, 200);
   assert.equal((await get('/worlds/1/notes.json')).status, 200);
   assert.equal((await get('/worlds/1/..%2f..%2fpackage.json')).status, 404);
-  assert.equal((await get('/worlds/9/view.js')).status, 404);
+  // A world number that is not installed. World 9 exists since change 10.
+  assert.equal((await get('/worlds/9999/view.js')).status, 404);
   const w = await req('GET', '/api/v1/world');
   assert.equal(w.active.world, newest);
   assert.ok(w.notes.features.length && w.evolution.includes('evolution record'));
