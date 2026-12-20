@@ -112,6 +112,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A step with a heavy body and a quiet rough part. | A filter can only remove what is in the sound. The rough part is the difference between the front and the back. | 38 |
 | The lid of a wall eye lifts while the look holds, with a rasp, and a refused look gets a tick. | The 1.5 seconds of the first puzzle were silent, and a wrong look had no answer. Now the wall answers each look. The lid is the same for a right and a wrong eye: a signal, not the answer. | 39 |
 | The open eye of the Listener is a weak lamp with shadows: pale blue, and amber on the plate. | A Listener that came from behind showed nothing in the view. Now its light comes first: a signal with a direction and a strength, as its steps are for the ear. | 40 |
+| Footsteps that tell the kind of the place with an echo: open, tight, dry, the shaft, wood. | The player walks backward for much of a run and cannot see the way. The step is a band that the ear reads: it says "a narrow way", and not which one. | 41 |
+| The steps from below with the tap of a person. | The ear knows a step of a person from a step of stone, with no word. | 41 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -178,6 +180,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | Lid lines that move up with the progress, or two eye textures that blend. | A slit behind the fixed lines is the smaller form, and it needs no look at the picture. The idea is free for a later change. | Not built (39) |
 | An eye lamp that flickers, and that shines through a wall. | The eye had such a lamp before world 40. Stone light is steady, and a light that a wall does not stop tells a wrong place. | 5 to 39, replaced in 40 |
 | A measure of the speed of the graphics card that turns the shadow of the eye lamp off. | The text only permits the form with no shadow. A switch in the middle of a run makes a jump in the picture. The form is one number in the light table. | Not built (40) |
+| One dull footstep each 0.8 m, the same at each place. | It said that the adventurer walks, and nothing about the place. The step of world 41 replaces it. | 1 to 40, replaced in 41 |
+| A step in the exit only by the plain rule of 0.75 m. | The exit has 0.4 m for the centre, so a straight walk gave no dry step. The first step in the exit comes 0.3 m after the last step. | Not built (41) |
+| A reverb for each room. | The text asks for one echo, a copy of the tap. It is simple to make and clear to read. | Not built (41) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

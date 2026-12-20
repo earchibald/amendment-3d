@@ -29,7 +29,7 @@ sources:
 
 | Sound | Event | How | Since |
 |---|---|---|---|
-| Footstep | The adventurer walks 0.8 m | Noise of 0.09 s, low pass at 520 to 680 Hz | world 1 |
+| Footstep | The adventurer walks 0.75 m (0.95 m in a run) | A soft tap of leather: white noise of 0.05 s through a band filter at 900 Hz, level 0.225. Each second step is 8 % lower. The kind of the place gives the echoes: see "Footsteps and places" below. Before world 41: noise of 0.09 s, low pass at 520 to 680 Hz, each 0.8 m, the same at each place | world 1, new in world 41 |
 | Paper | Within 2 m of the lectern | Two swishes in 0.55 s, band pass at 3400 Hz | world 2 |
 | Stone tone | An eye opens | A low tone of 1.8 s: 65, 87 or 117 Hz. Each tone is higher than the one before. | world 4 |
 | Stone rasp | The lid of a wall eye lifts, while the adventurer holds a look at it | Noise in a loop behind a band filter that goes from 300 Hz to 600 Hz with the progress. Level 0.105: 25 % of the stone tone. It stops when the hold ends | world 39 |
@@ -70,9 +70,26 @@ sources:
 | Coal scratch | The adventurer adds a stroke to the tally in the camp | One rough stroke of dry noise of 0.3 s below 2000 Hz, quiet (level 0.09) | world 34 |
 | Brass creak | The glass of the theodolite turns | A quiet noise of 0.16 s below 1700 Hz, whose level shakes. At most one each 0.3 s. At a limit of the turn, the brass click plays one time | world 35 |
 | Listening | The adventurer listens at the bore in the Listening Chamber | Each other sound of the world drops to 30 % in 0.3 s. A breath of air from below plays without end: low noise below 240 Hz | world 36 |
-| Sounds from below | While the adventurer listens, in a cycle of 7 s | Four soft steps: dull pats of 0.1 s below 300 Hz. A scratch of coal of 0.3 s. After the lowering, one small clink at 1480 Hz. Each is behind a low filter at 700 Hz | world 36 |
+| Sounds from below | While the adventurer listens, in a cycle of 7 s | Four soft steps: since world 41, the tap of a footstep with the echo of a room (dull pats of 0.1 s below 300 Hz before). A scratch of coal of 0.3 s. After the lowering, one small clink at 1480 Hz. Each is behind a low filter at 700 Hz | world 36 |
 | Paper, at the tube | The panel of the note opens | The paper sound of the journal | world 25 |
 | Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
+
+# Footsteps and places
+
+Since world 41, the step of the adventurer tells the kind of the place. The simulation gives the kind in the event "foot" (the function `groundOf`). The numbers are in `MAP.footsteps`.
+
+| Kind | Places | Sound |
+|---|---|---|
+| Room | The first room, the Listening Chamber, the Draught Room, the gallery, the camp | The tap, and one echo after 0.09 s at 30 %: open |
+| Narrow way | Each floor that is 1.2 m wide, and each doorway | The band filter at 1400 Hz, and one echo after 0.03 s at 50 %: tight and near |
+| Exit | The last 0.7 m of the entrance passage | The tap with no echo: dry, as in open air |
+| Shaft Head | The room of the shaft | Two echoes, after 0.18 s at 40 % and after 0.36 s at 20 %: the shaft answers |
+| Wood | The floor and the steps of a pit | A hollow knock of 0.08 s at 220 Hz, with no echo |
+
+- An echo is a copy of the tap, later and more quiet. It is not a reverb: the world has no reverb.
+- The step is a band and not the answer: it says "a narrow way", and not which one.
+- The step of a person is a tap. The step of stone is heavy and low. The steps from below at the bore are taps, so the ear knows that a person walks there.
+- Keep the step quiet. It plays many times in a run, and it must not tire the ear.
 
 # Direction
 

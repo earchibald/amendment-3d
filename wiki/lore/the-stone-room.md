@@ -14,6 +14,7 @@ sources:
   - { id: notes20, resource: amendment-3d/worlds/20/notes.json }
   - { id: notes31, resource: amendment-3d/worlds/31/notes.json }
   - { id: notes37, resource: amendment-3d/worlds/37/notes.json }
+  - { id: notes41, resource: amendment-3d/worlds/41/notes.json }
 canon_since: world 1
 ---
 
@@ -45,6 +46,7 @@ canon_since: world 1
 | After the adventurer lowers the lantern down the shaft, the plate lets the Listener go: the bolts draw back, the plate comes up, and it does not lock again in that run. The Listener then hunts in this room only, and it does not go through a doorway. [The Listening Chamber](/lore/the-listening-chamber.md) has the rule. | world 28 |
 | A tally of the builders is cut into the west wall of the entrance passage, 1.2 m south of the doorway and 1.4 m above the floor. At the start of a run it has one upright stroke of 0.08 m: a dark cut with a light edge. The daylight lights it.[^notes37] | world 37 |
 | 2 seconds after each start, a second stroke is cut 0.03 m north of the first one, with a quiet chisel tap and six stone chips. The adventurer looks north then, so the cut is behind. No hand and no tool is at the wall. The stroke stays for the run. A new run starts with one stroke.[^notes37] | world 37 |
+| The footsteps of the adventurer tell the kind of the place: one echo in this room, a tight step in the entrance passage and in each doorway, and a dry step with no echo in the exit, as in open air.[^notes41] | world 41 |
 | A wooden door with two iron bands is in the east wall, 1.5 m north of the south wall, south of the eye and the torch. From the room, it is closed, and it has no text and no use.[^notes20] | world 20 |
 | The door is the south service door of the survey sheet. A bar holds it on the other side. The adventurer opens it from the service passage, which comes from [the Survey Gallery](/lore/the-survey-gallery.md). Then it stays open until the run ends.[^notes20] | world 20 |
 
@@ -82,6 +84,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 [^notes12]: `worlds/12/notes.json`, features W33 to W36 and defaults D58 to D60.
 [^notes31]: `worlds/31/notes.json`, features W126 to W128 and defaults D211 to D215.
 [^notes37]: `worlds/37/notes.json`, features W148 to W150 and defaults D247 to D252. The source is Improvement 16 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
+[^notes41]: `worlds/41/notes.json`, features W162 to W166 and defaults D270 to D276.
 [^notes15]: `worlds/15/notes.json`, feature W2 and defaults D3 and D79 to D85.
 [^notes20]: `worlds/20/notes.json`, features W61 to W63 and defaults D118, D119 and D123.
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.

@@ -17,6 +17,7 @@ sources:
   - { id: notes36, resource: amendment-3d/worlds/36/notes.json }
   - { id: notes38, resource: amendment-3d/worlds/38/notes.json }
   - { id: notes40, resource: amendment-3d/worlds/40/notes.json }
+  - { id: notes41, resource: amendment-3d/worlds/41/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -57,6 +58,7 @@ canon_since: world 5
 - Since world 36, a listening bore of the builders is in the floor, at the first place of the Listener: a square of lighter stone with a round black bore in its middle. Twelve short straight cuts stand in a ring around the bore, as the hours of a clock. Pale dust rises from the bore. At the start of a run, the Listener stands on it and hides it.[^notes36]
 - After the Listener walked away, the adventurer can listen at the bore: "F: Listen". Each other sound goes quiet. From below come a breath of air, and again and again four soft steps of a person and a scratch of coal on stone. After the lantern is below, a small clink of brass follows each scratch. No voice plays.[^notes36]
 - The listening does not stop the Listener: it hunts as before.[^notes36]
+- Since world 41, the four steps from below have the sound of the own steps of the adventurer in a room: a soft tap with one echo. They are not the heavy steps of stone. Thus the ear knows that a person walks below, in a room.[^notes41]
 - While the plate holds it, it does not turn. It looks to the place where the adventurer was at the lock. The adventurer can walk around it.[^notes30]
 - Since world 30, a tally is cut into the back of its body, in the style of the builders: twelve exactly straight strokes in one row, two groups of five and two strokes, 1.2 m above the floor. It has no colour and no glow, and it shows only in the light of a lamp. The adventurer sees it while the plate holds the figure.[^notes30]
 - Since world 28, the plate lets it go in one case. When the adventurer lowers the lantern down the shaft of [the Shaft Head](/lore/the-shaft-head.md), and the lantern is out of view, two far bolts draw back 2 seconds later. The plate comes up, with no bolts, and it does not lock again in that run. The eye of the Listener is pale blue again.[^notes28]
@@ -135,6 +137,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes41]: `worlds/41/notes.json`, features W162 to W166 and defaults D270 to D276. The source is Improvement 20 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes40]: `worlds/40/notes.json`, features W158 to W161 and defaults D264 to D269. The source is Improvement 19 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes38]: `worlds/38/notes.json`, features W151 to W153 and defaults D253 to D257. The source is Improvement 17 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes36]: `worlds/36/notes.json`, features W144 to W147 and defaults D241 to D246.

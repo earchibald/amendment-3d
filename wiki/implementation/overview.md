@@ -84,6 +84,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 38 | 0.38.0 | The steps have a direction | The first sound with a direction: a pure function `stepSound` gives a pan, a filter and a level for each step of the Listener, and the view plays the step through a stereo panner. No rule changes. The source is Improvement 17 of the autonomous improvement. |
 | 39 | 0.39.0 | The lid lifts | A progress of a hold that the view can show (`liftOf`), with no new value in the state: a slit in a carved eye, a sound in a loop that follows the progress, and events for a hold that ends early and for a refusal. The source is Improvement 18 of the autonomous improvement. |
 | 40 | 0.40.0 | The eye is a lamp | A lamp on an actor that moves, with shadows (`lamp` of the actor, `lampOf`): a second moving shadow picture, and meshes that make no shadow from one lamp only. No rule changes. The source is Improvement 19 of the autonomous improvement. |
+| 41 | 0.41.0 | The steps tell the place | Footsteps that the simulation counts (`footsteps`, the event `foot`), a kind for each place (`groundOf`), and a tap with echoes in the view. The steps from below use the same tap. No rule changes. The source is Improvement 20 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

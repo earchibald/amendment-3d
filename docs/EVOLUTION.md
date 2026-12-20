@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.40.0**
-- Current world: **40**
+- Current version: **0.41.0**
+- Current world: **41**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 40)
+## The world in force (world 41)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -188,10 +188,15 @@ A change can replace each part of the world, but not these three points. They ar
 | W159 | The colour follows the eye. Closed (asleep): the lamp is off. Awake: pale blue, the colour of the eye. Held by the plate: dim amber, at 40 % of the awake strength. When the eye opens (W24), the lamp grows from 0 to full in 0.25 seconds. When the plate locks (W35) or lets go (W111), the colour changes in 0.3 seconds. | Improvement 19 |
 | W160 | What the player sees: the Listener walks only while the adventurer does not see its eye. When it is 3.5 m behind, the floor and the walls in front start to turn pale blue. The blue gets stronger with each step, and it is stronger on the side of the Listener. The shadow of the lectern from this lamp moves over the floor as the Listener walks. When the adventurer turns and sees the eye, the light stands still. Around a corner, the blue light comes through the doorway before the figure does. The amber light of a held Listener lies on the plate in front of it. | Improvement 19 |
 | W161 | The lamp changes no rule: the speed, the 0.8 m, the 0.25 seconds, the field of view, the plate and the steps with their direction are as before. The lamp is not lamp-light for chalk: only the lit lantern shows chalk. It has no effect on "the dark" of the Draught Room. The tallies of the builders take its light as from each other lamp. The glow picture of the eye and its bloom are as before. No text shows, and no sound is new. | Improvement 19 |
+| W162 | The footsteps of the adventurer: one made sound for each 0.75 m that the centre really moves on the floor plan (0.95 m in a run). A slide against a wall counts only by its real motion. No step plays while the adventurer stands or falls. The sound is a soft tap of leather on stone: noise of 0.05 seconds through a band filter at 900 Hz. Its level is 25 % of a Listener step at 1 m. It is in the middle of both ears, with no direction. Each second step is 8 % lower in pitch. | Improvement 20 |
+| W163 | The place of the centre at the moment of the step gives each step its echo: a copy of the tap, later and more quiet. A room (the first room, the Listening Chamber, the Draught Room, the gallery, the camp): one echo after 0.09 seconds at 30 %. A narrow way (each floor that is 1.2 m wide: the entrance passage, the dark passage, the two east passages, the service passage, the stair, the way to the Shaft Head, and each doorway below its lintel): one echo after 0.03 seconds at 50 %, with the band filter at 1400 Hz. The step is tight and near. | Improvement 20 |
+| W164 | The exit (the last 0.7 m of the entrance passage): no echo. The step is dry, as in open air. The Shaft Head: two echoes, after 0.18 seconds at 40 % and after 0.36 seconds at 20 %. The shaft answers. Wood (the floor and the steps of a pit): the tap is a hollow knock, with the band filter at 220 Hz and 0.08 seconds long, with no echo. | Improvement 20 |
+| W165 | What the player hears on the way out with the lantern, backward: the steps get tight in the dark passage, they open in the first room, they get tight again in the entrance passage, where the Listener cannot come, and then they are dry in the exit. At the bore, the four soft steps of the person below now use this same tap with the echo of a room, behind their low filter at 700 Hz. Their times and their level are as before. The ear then knows a step of a person from a step of stone. | Improvement 20 |
+| W166 | No rule changes. The steps do not wake, call or slow the Listener. Its heavy steps, with their direction, are as before: much louder and lower. While the adventurer listens at the bore, the steps go to 30 % as each sound of the world, and a step ends the listening as before. The speed, the texts for F, the HUD and the endings are as before. No text shows. | Improvement 20 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 40)
+## Defaults (world 41)
 
 | No. | Default |
 |-----|---------|
@@ -225,7 +230,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 40 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 41 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -464,8 +469,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D267 | The shadow picture of the lamp gets a new picture only when the lamp is on and the Listener moved or turned, or a door, a gate or a plate moved. The body and the head still make their shadows from the torches and the lantern. |
 | D268 | When the Listener stands with its face directly at a wall, the place 0.15 m in front of the head can be in the wall. Then the lamp is at the surface of the head, so its light does not go through the wall. |
 | D269 | The view does not measure the speed of the graphics card. The lamp has its shadow on each device. The form with no shadow is in the view as one number of the light table (`eye.shadow`): with it, the lamp is on only while no wall is between it and the adventurer. The lamp does not count for the exposure of the view, so the view does not get darker when the Listener comes near. |
+| D270 | The source of world 41 is Improvement 20 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. The server cut the text in its last part, "To confirm in the next run". The rules were complete before the cut. |
+| D271 | The text says that the adventurer makes no sound in a walk. But the world had a footstep from world 1: a dull noise each 0.8 m, the same at each place. The step of world 41 replaces it. Its level is 0.225 (0.22 before), but through a band filter. |
+| D272 | The simulation counts the steps: the state has the metres since the last step, the number of steps and the kind of the last step (`foot`). The event "foot" has the kind of the place, so a test can read it. The function `groundOf` gives the kind for a place: wood in a pit, then the exit, then the Shaft Head, then a narrow way, and a room at each other place. |
+| D273 | The exit is shorter than a stride: the centre has only 0.4 m in it. With the plain rule, a straight walk to the daylight gives no step in the exit. Thus the first step in the exit comes 0.3 m after the last step. Then the stride is 0.75 m again. |
+| D274 | A doorway below its lintel is a part of a floor that is 1.2 m wide, so it is a narrow way with no rule of its own. The small floors before the camp and before the Shaft Head are 0.3 m long and 1.2 m wide: they are narrow too. The stair is narrow. |
+| D275 | A fall into a pit has no step, and the count starts again in the pit. The climb out of a pit has two knocks on wood, as the two steps before world 41. The tap is white noise with a fast end. An echo is the same tap again, so each echo has the same pitch. |
+| D276 | "Their level stays" for the steps from below is the level number of the old sound (0.5). The new tap is thinner than the old dull pat, so it can sound more quiet behind the filter at 700 Hz. The ear must judge it. |
 
-## Known properties (world 40)
+## Known properties (world 41)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 40.
+- A test checks the kind of 30 places with `groundOf`: six rooms, ten narrow ways, six doorways, the exit, the Shaft Head and the two pits.
+- From the start, a walk backward to the daylight gives five steps: one "room", three "narrow" and one "exit". Each second step has the low pitch.
+- No step comes while the adventurer stands, or pushes against the plane of daylight. A slide along a wall gives steps for its real motion only. A run has fewer steps for the same way.
+- A fall into a pit has no step in that moment, and the steps in the pit are "wood".
+- The sounds from below have the same times as in world 40.
+- The same inputs give the same state as in world 40, apart from the value `foot`, and the same events apart from "foot": a walk of 900 steps with runs, and a chase.
+- No check heard a step. A test in Node has no sound. The ear must judge the level, the difference between the kinds, and the steps from below.
+
+The properties below are from world 40.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 39.
 - A test reads the lamp with `lampOf`. Asleep: off, 0.15 m in front of the eye, at 1.9 m. After the eye opens, the level grows from 0 to 1 in 0.25 seconds.
@@ -785,6 +808,7 @@ The properties below are from world 17.
 | Improvement 17 | - | (no player) | The source is Improvement 17 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the stone steps of the Listener a direction. Each step plays through one stereo panner and one low-pass filter, with values from the moment of the step. The pan is 0.85 times the sine of the bearing of the Listener from the look. The filter is at 3500 Hz in front and at 700 Hz behind. A step whose Listener is behind a wall has 60 % of its level. A pure function `stepSound` gives the values, with four test cases. No other sound and no rule of the Listener changes. This row is a short form of the text. | 38 |
 | Improvement 18 | - | (no player) | The source is Improvement 18 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let a wall eye begin to open while the player holds a look at it. Near the lectern, a closed eye whose direction is in the look has a progress from 0 to 1 in the 1.5 seconds. A slit of orange grows between the lids, to 60 % of the height of the open eye and 35 % of its glow, with a stone rasp from 300 Hz to 600 Hz. A hold that ends early drops the lid in 0.2 seconds with a soft tick. A full wrong look with no open eye drops it with a lower tick. The order, the times, the tones and the slab do not change. This row is a short form of the text. | 39 |
 | Improvement 19 | - | (no player) | The source is Improvement 19 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Make the open eye of the Listener a weak lamp: one point light 0.15 m in front of the head at 1.9 m, with a reach of 3.5 m and 35 % of the strength of the lantern in the hand, with no flicker and with shadows of 512 points. The body and the head make no shadow from it. Off while asleep, pale blue while awake, dim amber at 40 % while the plate holds it. It grows in 0.25 seconds, and the colour changes in 0.3 seconds. It changes no rule, it is not lamp-light for chalk, and it has no effect on "the dark". On a slow graphics card it can have no shadow, and then it is on only with a free line to the adventurer. This row is a short form of the text. | 40 |
+| Improvement 20 | - | (no player) | The source is Improvement 20 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Give the adventurer footsteps, and let each step tell the kind of place. One soft tap for each 0.75 m of real motion (0.95 m in a run): noise of 0.05 seconds at 900 Hz, at 25 % of a Listener step at 1 m, with no direction, and each second step 8 % lower. A room gives one echo after 0.09 s at 30 %. A narrow way gives one echo after 0.03 s at 50 %, at 1400 Hz. The exit gives no echo. The Shaft Head gives two echoes. Wood in a pit is a hollow knock at 220 Hz. The four steps from below at the bore use the same tap with the echo of a room. No rule changes. This row is a short form of the text. | 41 |
 
 ## Technical changes
 
@@ -868,3 +892,4 @@ The properties below are from world 17.
 | 0.38.0 | 38 | 1.7.0 | 2026-12-20 | Improvement 17 of the autonomous improvement (an idea of Claude): each stone step of the Listener has a direction. It plays in the ear of its side, it is dull behind the adventurer, and it is more quiet behind a wall. |
 | 0.39.0 | 39 | 1.7.0 | 2026-12-20 | Improvement 18 of the autonomous improvement (an idea of Claude): the lid of a wall eye lifts while the adventurer holds a look at it, with a stone rasp. A hold that ends early, and a refused look, have a tick. |
 | 0.40.0 | 40 | 1.7.0 | 2026-12-20 | Improvement 19 of the autonomous improvement (an idea of Claude): the open eye of the Listener is a weak lamp with shadows, pale blue while it is awake and dim amber while the plate holds it. |
+| 0.41.0 | 41 | 1.7.0 | 2026-12-20 | Improvement 20 of the autonomous improvement (an idea of Claude): the footsteps of the adventurer tell the kind of the place with their echo: a room, a narrow way, the exit, the Shaft Head, or the wood of a pit. |

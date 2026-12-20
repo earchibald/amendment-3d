@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3307,4 +3307,95 @@ test('world 40: the open eye of the Listener is a lamp: off while it sleeps, pal
   const before = JSON.stringify(F);
   W.lampOf(F);
   assert.equal(JSON.stringify(F), before);
+});
+
+test('world 41: the adventurer has footsteps, and each step has the kind of its place: a room, a narrow way, the exit, the Shaft Head or wood', async () => {
+  const W = await import('../worlds/41/core.js'), O = await import('../worlds/40/core.js');
+  const F = W.MAP.footsteps;
+  assert.deepEqual([F.stride, F.run, F.tap, F.level, F.lower, F.narrow], [0.75, 0.95, { seconds: 0.05, band: 900 }, 0.25, 0.08, 1.2]);
+  assert.deepEqual(F.kinds, {
+    room: { echoes: [[0.09, 0.3]] },
+    narrow: { band: 1400, echoes: [[0.03, 0.5]] },
+    exit: { echoes: [] },
+    shaft: { echoes: [[0.18, 0.4], [0.36, 0.2]] },
+    wood: { band: 220, seconds: 0.08, echoes: [] },
+  });
+  // The map is that of world 40, with the footsteps as one more part.
+  for (const n of ['floors', 'solids', 'texts', 'props', 'plates', 'zones', 'shafts', 'lights', 'objects', 'tallies', 'puzzle', 'actors', 'pits']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  // The kind of each place. A room: the first room, the chamber, the Draught Room, the gallery, the camp.
+  for (const [x, z] of [[0, 0], [-3, 2], [0, -10], [10, -8], [15, -9], [22, -9.8]]) assert.equal(W.groundOf(x, z), 'room', `${x}, ${z}`);
+  // A narrow way: the entrance passage, the dark passage, the two east passages, the service passage, the stair, the way to the Shaft Head.
+  for (const [x, z] of [[0, 4], [0, -5], [4, -9.8], [11.5, -9.8], [8, 1.5], [13.8, -2], [18.5, -9.8], [19.5, -9.8], [25.5, -9.8], [27.3, -13]]) assert.equal(W.groundOf(x, z), 'narrow', `${x}, ${z}`);
+  // Each doorway below its lintel: the south doorway, the north doorway, the service door, the doorways of the camp and of the Shaft Head.
+  for (const [x, z] of [[0, 3.15], [0, -3.15], [4.05, 1.5], [20.75, -9.8], [27.3, -15.55], [13.8, -5.65]]) assert.equal(W.groundOf(x, z), 'narrow', `${x}, ${z}`);
+  // The exit: the last 0.7 m of the entrance passage. The Shaft Head. The wood of the two pits.
+  const exit = W.MAP.zones.find(q => q.ends === 'exit');
+  assert.equal(+(exit.z1 - exit.z0).toFixed(2), 0.7);
+  assert.deepEqual([W.groundOf(0, 5.5), W.groundOf(0, 5.7), W.groundOf(0, 6)], ['narrow', 'exit', 'exit']);
+  assert.deepEqual([W.groundOf(25.8, -19), W.groundOf(27.3, -16)], ['shaft', 'shaft']);
+  for (const p of W.MAP.pits) assert.equal(W.groundOf((p.x0 + p.x1) / 2, (p.z0 + p.z1) / 2), 'wood');
+  // From the start, a walk backward to the daylight: the open step, then the tight step, then the dry step. Each second step is the low one.
+  const walk = (S, input, n) => { const got = []; for (let i = 0; i < n && !S.over; i++) { got.push(...W.step(S, input, DT)); assert.equal(W.audit(S), ''); } return got; };
+  const S = W.create(4);
+  assert.deepEqual([S.foot, F.early], [{ walk: 0, n: 0, kind: null }, 0.3]);
+  assert.deepEqual(walk(S, {}, 30).filter(e => e.t === 'foot'), [], 'no step while the adventurer stands');
+  const first = walk(S, { f: -1 }, 7).filter(e => e.t === 'foot');
+  assert.deepEqual(first, [], 'no step before 0.75 m');
+  const back = [...walk(S, { f: -1 }, 40), ...walk(S, { f: -1 }, 30)].filter(e => e.t === 'foot');
+  const kinds = back.map(e => e.kind);
+  assert.deepEqual([...new Set(kinds)], ['room', 'narrow', 'exit']);
+  assert.deepEqual(back.map(e => e.n), back.map((e, i) => i + 1));
+  assert.deepEqual(back.map(e => e.low), back.map((e, i) => i % 2 === 1));
+  // The steps are 0.75 m apart: from z 2.1 to z 5.6, the centre moves 3.5 m, and that is 4 steps. The exit is shorter than a stride,
+  // so its first step comes 0.3 m after the last step: the fifth step is the dry one.
+  assert.ok(S.z > 5.9 && S.z <= 6 + 1e-9, 'the adventurer is at the plane of daylight');
+  assert.deepEqual(kinds, ['room', 'narrow', 'narrow', 'narrow', 'exit']);
+  // At the plane of daylight, the adventurer does not move, and no step plays. A slide along a wall counts only by its real motion.
+  assert.deepEqual(walk(S, { f: -1 }, 60).filter(e => e.t === 'foot'), []);
+  const slide = W.create(4);
+  slide.yaw = -Math.PI / 4;
+  const moved0 = slide.dist, slid = walk(slide, { f: -1 }, 90).filter(e => e.t === 'foot');
+  assert.ok(slid.length >= 1 && slid.length <= Math.floor((slide.dist - moved0) / 0.75 + 1e-6), `${slid.length} steps for ${(slide.dist - moved0).toFixed(2)} m`);
+  // While the adventurer runs, a step comes each 0.95 m.
+  const R = W.create(4);
+  R.yaw = Math.PI / 2; R.z = 2; R.x = 3;
+  const ran = walk(R, { f: 1, run: true }, 30).filter(e => e.t === 'foot'), far = R.dist;
+  assert.ok(far > 5, 'the way is free');
+  assert.ok(ran.length >= 3 && ran.length <= Math.floor(far / 0.95 + 1e-6) && ran.length < far / 0.75 - 0.5, `${ran.length} steps for ${far.toFixed(2)} m`);
+  // A fall into a pit has no step. In the pit, the steps are wood.
+  const pit = W.MAP.pits[0], P = atGalleryDoor(W, 'hand');
+  Object.assign(P, { x: pit.x0 - 0.4, z: (pit.z0 + pit.z1) / 2 });
+  P.yaw = -Math.PI / 2;
+  let fell = [];
+  for (let i = 0; i < 20 && !fell.some(e => e.t === 'fall'); i++) fell = W.step(P, { f: 1 }, DT);
+  assert.ok(fell.some(e => e.t === 'fall') && !fell.some(e => e.t === 'foot'));
+  assert.equal(P.foot.walk, 0);
+  const inPit = [];
+  for (let i = 0; i < 40; i++) inPit.push(...W.step(P, { f: i % 20 < 10 ? 1 : -1 }, DT));
+  const wood = inPit.filter(e => e.t === 'foot');
+  assert.ok(wood.length >= 2 && wood.every(e => e.kind === 'wood'), JSON.stringify(wood));
+  // The sounds from below at the bore are as before: the view gives the soft step the new tap. The times do not change.
+  const bore = W.MAP.objects.find(o => o.id === 'bore');
+  assert.deepEqual(W.heardBelow(P, bore), O.heardBelow(atGalleryDoor(O, 'hand'), O.MAP.objects.find(o => o.id === 'bore')));
+  // No rule changes: the same inputs give the same state as in world 40, apart from the count of the footsteps, and the same events apart from "foot".
+  const same = T => { const U = { ...T, world: 0 }; delete U.foot; return JSON.stringify(U); };
+  const bare = list => JSON.stringify(list.filter(e => e.t !== 'foot'));
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand'), got = [];
+    for (let i = 0; i < 900; i++) got.push(...C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02, run: i % 200 > 150 }, DT));
+    return [same(T), bare(got), got.filter(e => e.t === 'foot').length];
+  };
+  const a = tour(W), b = tour(O);
+  assert.deepEqual([a[0], a[1], b[2]], [b[0], b[1], 0]);
+  assert.ok(a[2] > 5);
+  const chase = C => {
+    const T = C.create(41), got = [];
+    Object.assign(T, { x: 0, z: -8 });
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 400 && !T.over; i++) got.push(...C.step(T, { f: 1, turn: Math.sin(i / 20) }, DT));
+    return [same(T), bare(got)];
+  };
+  assert.deepEqual(chase(W), chase(O));
 });
