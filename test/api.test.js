@@ -5,6 +5,7 @@ import os from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
 import { createApp } from '../server/index.js';
+import { historyChanges, shorten } from '../server/worlds.js';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'amendment-3d-test-'));
 // A stand-in advisor: it reads the prompt and prints the text that the test sets.
@@ -283,6 +284,11 @@ test('a user who is not an administrator can queue a change but cannot build it 
   assert.equal(q.change.state, 'queued');
   assert.equal(q.change.user, 'guest');
   assert.equal((await req('POST', `/api/v1/changes/${e.change.id}/implement`)).status, 403);
+  // The top bar of a user shows the active world. The user can read the list of worlds, but cannot activate a world.
+  const b = await req('GET', '/api/v1/bootstrap');
+  assert.equal(b.worlds[b.worlds.length - 1].world, newest);
+  assert.ok(b.worlds.every(w => w.title && w.version && w.change));
+  assert.equal((await req('POST', '/api/v1/admin/worlds/1/activate')).status, 403);
   // A user cannot act on the change of another user.
   const other = (await req('GET', '/api/v1/changes')).changes.find(a => a.user === 'tester');
   assert.equal((await req('POST', `/api/v1/changes/${other.id}/waive`)).status, 404);
@@ -381,4 +387,22 @@ test('an orchestrator with an API key talks to named implementor sessions', asyn
   { const g = await api("GET", one); assert.equal(g.status, 404, JSON.stringify(g).slice(0, 300)); }
   assert.equal((await api('GET', '/api/v1/jobs/999999')).status, 404);
   assert.equal((await fetch(base + '/api/v1/agent-sessions')).status, 401);
+});
+
+test('each world has a short change text from the version history; a bad document gives no text and no error', async () => {
+  const md = ['# Record', '## Version history', '', '| Version | World | Server | Date | Content |', '|---|---|---|---|---|',
+    '| 0.1.0 | 1 | 1.0.0 | d | The first room. |', '| 0.2.0 | 2 | 1.0.0 | d | Issue 7: each `door` asks first. |', '| 0.2.1 | 2 | 1.0.0 | d | T1: a later fix. |',
+    '| 0.3.0 | 3 | 1.0.0 | d | Change 3: ' + 'A long sentence about the room. '.repeat(20) + '|', '', '## Next', '| 0.9.0 | 9 | x | d | Not in the table. |'].join('\n');
+  const m = historyChanges(md);
+  assert.equal(m.get(1), 'The first room.');
+  assert.equal(m.get(2), 'Each door asks first.'); // the first row of a world, with no name of the request
+  assert.ok(m.get(3).length <= 300 && m.get(3).endsWith('room.'));
+  assert.equal(m.has(9), false);
+  for (const bad of [undefined, null, 42, {}, '', '## Version history', '## Version history\n| x |\n| y |', '| 1 | 2 |']) assert.equal(historyChanges(bad).size, 0);
+  assert.equal(shorten('word '.repeat(100)).slice(-1), '…');
+  assert.ok(shorten('word '.repeat(100)).length <= 300);
+  // The server reads docs/EVOLUTION.md. An administrator gets the same list.
+  const b = await req('GET', '/api/v1/bootstrap');
+  assert.match(b.worlds.find(w => w.world === 1).change, /^The first room/);
+  assert.ok(b.worlds.every(w => w.change && w.change.length <= 300));
 });

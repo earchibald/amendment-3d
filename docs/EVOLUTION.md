@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.9.0**
+- Current version: **0.9.1**
 - Current world: **9**
 
 ## Version scheme
@@ -161,6 +161,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | T5 | A crosshair in the middle of the view shows the exact point that the adventurer looks at. The shell draws it, so each world has it. The preference "Crosshair" in Settings turns it off. A panel of the world covers it. | 0.4.3 |
 | T6 | The grinding sound of the slab is quieter (GitHub issue 2). Its gain is 0.1 (before: 0.5), and its level changes less. Before, the sound clipped. Now its level is below the stone tones of the eyes. This is a fix in world 5, with no new world. | 0.5.1, 0.6.1 |
 | T7 | The sessions of the implementor have fixed names and a register on the server. The conversation of the Chat tab is `implementor-<user>`. An orchestrator session (Claude Code in a terminal, with an API key) makes more sessions, sends a message to a session by its name and reads the answer: `tools/session.js`. Claude Code gets the same name with the prefix `a3d-`. A message from an orchestrator to the main session shows in the Chat tab with a mark. | 0.8.1 |
+| T8 | The top bar has a world selector. It shows the active world. An administrator opens a list of the installed worlds and activates one. When the active world is not the newest, a second button goes to the newest world; its tooltip tells what that world brought. The text comes from the field `change` of the manifest, else from the first row of the world in the version history. `GET /api/v1/bootstrap` gives the list `worlds`. Issue 4. | 0.9.1 |
 
 ## Version history
 
@@ -183,3 +184,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.8.0 | 8 | 1.2.1 | 2026-12-19 | Change 9: a chalk sign beside the words of Orla Venn, an eye and an arrow, points to the Listener. |
 | 0.8.1 | 8 | 1.3.0 | 2026-12-19 | T7: named sessions of the implementor, and the tool for an orchestrator session. |
 | 0.9.0 | 9 | 1.3.0 | 2026-12-19 | Change 10: the Listener does not hunt for 0.25 seconds after its eye opens. A wall hides its eye: with no line of sight, it walks. |
+| 0.9.1 | 9 | 1.3.1 | 2026-12-19 | T8: a world selector in the top bar, with a quick button to the newest world. |

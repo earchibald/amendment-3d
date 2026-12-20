@@ -30,7 +30,7 @@ Write all prose in the style of ASD-STE100 Simplified Technical English: one ide
 
 A world directory holds:
 
-- `manifest.json`: `world` (number, same as the directory name), `version`, `title`.
+- `manifest.json`: `world` (number, same as the directory name), `version`, `title`. An optional `change` is a short text about what the world brought (300 characters at most). The world selector in the top bar shows it. Without it, the selector uses the first row of the world in the version history of `docs/EVOLUTION.md`.
 - `core.js`: the world definition and the pure simulation. No DOM, no three.js. The view and the gate import it.
 - `view.js`: the 3D view and the input in the browser. It can have more modules and an `assets/` directory.
 - `notes.json`: the description that the World tab and the advisors read (`summary`, `features`, `defaults`, `note`, `controls`).

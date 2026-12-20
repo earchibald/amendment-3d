@@ -146,6 +146,7 @@ async function start() {
   $('gate').hidden = true; $('shell').hidden = false;
   $('who').textContent = me.user.username;
   showVersion();
+  drawWorldBar();
   backNote();
   $('t-chat').hidden = !isAdmin();
   fitTop();
@@ -422,6 +423,166 @@ async function restartServer() {
   }
 }
 
+/* ---------- The world selector in the top bar ---------- */
+// Each user sees the active world. An administrator can activate an installed world here, as in Settings, section "Worlds".
+// When the active world is not the newest world, a second button goes to the newest world with one click.
+// Activates a world. The server runs the gate first, so the request can take some seconds. Settings and the top bar use this function.
+async function activateWorld(n) {
+  const r = await post(`/admin/worlds/${n}/activate`);
+  return { ok: r.ok, text: r.ok ? `World ${n} is active.` : `${r.error || 'The request failed.'} ${r.gate && r.gate.error ? r.gate.error : ''}`.trim() };
+}
+// A control gets its tooltip in "title". Its accessible name is the visible label and then the same text, so a screen reader gets the tooltip too.
+const spoken = t => t.split('\n').map(l => (/[.!?:…]$/.test(l) ? l : l + '.')).join(' ');
+function tipped(el, label, tip) { el.title = tip; el.removeAttribute('data-tip'); el.setAttribute('aria-label', `${label}. ${spoken(tip)}`); return el; }
+const allWorlds = () => (boot.worlds && boot.worlds.length ? boot.worlds : [boot.active]);
+const newestWorld = () => allWorlds().reduce((a, w) => (w.world > a.world ? w : a));
+const worldInfo = n => allWorlds().find(w => w.world === n) || { world: n, version: '?', title: '', change: '' };
+const wsel = {
+  root: $('wsel'),
+  text: h('span', { class: 'wsel-text', tabindex: '0' }),
+  label: h('span', { class: 'wsel-label', 'aria-hidden': 'true' }),
+  btn: h('button', { class: 'btn wsel-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'wsel-pop' }),
+  quick: h('button', { class: 'btn primary wsel-quick', type: 'button' }),
+  msg: h('p', { class: 'wsel-msg', role: 'status', 'aria-live': 'polite' }),
+  body: h('div', { class: 'wsel-body' }),
+  pop: null, busy: false,
+};
+wsel.pop = h('div', { class: 'wsel-pop', id: 'wsel-pop', hidden: true }, wsel.msg, wsel.body);
+wsel.btn.append(h('span', { class: 'wsel-btn-label' }), h('span', { class: 'wsel-caret', 'aria-hidden': 'true' }, '▾'));
+// The visible text of the active world: "World 6 · Exits that ask first". A narrow window cuts the title with an ellipsis.
+const worldLine = w => [h('span', { class: 'wsel-n' }, `World ${w.world}`), w.title ? h('span', { class: 'wsel-title' }, ` · ${w.title}`) : null];
+function drawWorldBar() {
+  if (!boot || !me) return;
+  const R = wsel.root, a = worldInfo(boot.active.world), top = newestWorld(), admin = isAdmin();
+  const behind = mounted && mounted !== a.world ? `\nThis page still shows world ${mounted}. Load the page again to enter world ${a.world}.` : '';
+  if (!admin) {
+    // A user who is not an administrator sees the text only. The tooltip tells what the world brought.
+    const tip = `The active world: ${a.world}, version ${a.version}${a.title ? `, "${a.title}"` : ''}.\n${a.change || a.title}\nAn administrator can change the active world.${behind}`;
+    wsel.text.title = tip; wsel.text.removeAttribute('data-tip');
+    wsel.text.replaceChildren(h('span', { class: 'wsel-label', 'aria-hidden': 'true' }, worldLine(a)), h('span', { class: 'sr' }, spoken(tip)));
+    if (wsel.text.parentElement !== R) R.replaceChildren(wsel.text);
+    return;
+  }
+  if (wsel.btn.parentElement !== R) R.replaceChildren(wsel.btn, wsel.quick, wsel.pop);
+  wsel.btn.firstChild.replaceChildren(...worldLine(a));
+  tipped(wsel.btn, `World ${a.world}${a.title ? `, "${a.title}"` : ''}`,
+    `Change the active world\nWorld ${a.world}, version ${a.version}, is active.\nOpen the list of the installed worlds. A choice activates that world after its check passes.${behind}`);
+  const late = top.world !== a.world;
+  if (!late && document.activeElement === wsel.quick) wsel.btn.focus();
+  wsel.quick.hidden = !late;
+  if (late) {
+    wsel.quick.textContent = `Go to world ${top.world}`;
+    tipped(wsel.quick, `Go to world ${top.world}`,
+      `Go to world ${top.world} (${top.version}), "${top.title}"\n${top.change || top.title}\nWorld ${a.world} is active now. World ${top.world} is the newest world. One click activates it after its check passes.`);
+  }
+  wsel.btn.disabled = wsel.quick.disabled = wsel.busy;
+  if (!wsel.pop.hidden && wsel.body.dataset.mode === 'list') drawWorldList();
+}
+// The newest list of worlds and the active world. The bar follows the server: the event "world", a new connection, and a return to the page.
+async function refreshWorlds() {
+  const r = await get('/bootstrap');
+  if (!r.ok || !boot) return;
+  boot.worlds = r.worlds; boot.active = r.active;
+  drawWorldBar();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && me && boot) refreshWorlds(); });
+function placePop() {
+  const p = wsel.pop;
+  p.style.left = '0px';
+  const over = p.getBoundingClientRect().right - (innerWidth - 8);
+  if (over > 0) p.style.left = `${-over}px`;
+}
+function openPop(mode) {
+  wsel.body.dataset.mode = mode;
+  wsel.pop.hidden = false;
+  wsel.btn.setAttribute('aria-expanded', String(mode === 'list'));
+  placePop();
+}
+function closePop(focus) {
+  if (wsel.busy) return;
+  wsel.pop.hidden = true; wsel.msg.textContent = ''; wsel.msg.className = 'wsel-msg'; wsel.body.replaceChildren(); wsel.body.dataset.mode = '';
+  wsel.btn.setAttribute('aria-expanded', 'false');
+  if (focus) wsel.btn.focus();
+}
+function drawWorldList() {
+  const act = boot.active.world, top = newestWorld().world;
+  const keep = wsel.body.contains(document.activeElement) ? document.activeElement.dataset.world : null;
+  wsel.body.replaceChildren(
+    h('p', { class: 'wsel-head' }, 'Installed worlds'),
+    h('ul', { class: 'wsel-list' }, allWorlds().slice().reverse().map(w => {
+      const on = w.world === act;
+      const b = h('button', { class: 'wsel-item', type: 'button', 'data-world': String(w.world), 'aria-current': on ? 'true' : null, 'aria-disabled': on ? 'true' : null,
+        onclick: () => { if (!on) goWorld(w.world); } },
+        h('span', { class: 'wsel-n' }, `World ${w.world}`), h('span', { class: 'wsel-v' }, w.version), h('span', { class: 'wsel-t' }, w.title),
+        on ? h('span', { class: 'tag ok' }, 'active') : null, w.world === top ? h('span', { class: 'tag' }, 'newest') : null);
+      tipped(b, `World ${w.world}, version ${w.version}, "${w.title}"${on ? ', active' : ''}${w.world === top ? ', newest' : ''}`,
+        `${w.change || w.title}\n${on ? 'This world is active.' : 'Activate this world. The server checks it first.'}`);
+      return h('li', {}, b);
+    })));
+  const items = [...wsel.body.querySelectorAll('.wsel-item')];
+  (items.find(b => b.dataset.world === keep) || (keep === null ? null : items[0]))?.focus();
+}
+async function openWorldList() {
+  if (!wsel.pop.hidden && wsel.body.dataset.mode === 'list') return closePop(true);
+  wsel.msg.textContent = ''; wsel.msg.className = 'wsel-msg';
+  openPop('list');
+  drawWorldList();
+  await refreshWorlds(); // a world from a terminal session can be new since the page loaded
+  if (wsel.pop.hidden) return;
+  const items = [...wsel.body.querySelectorAll('.wsel-item')];
+  (items.find(b => b.getAttribute('aria-current') !== 'true') || items[0])?.focus();
+}
+// During a run in this page, the page asks first: the page loads the new world, and the run stops.
+function goWorld(n, sure) {
+  if (wsel.busy) return;
+  if (phase === 'running' && !sure) {
+    const back = !wsel.pop.hidden && wsel.body.dataset.mode === 'list'; // "Cancel" goes back to the list when the list was open
+    openPop('ask');
+    wsel.msg.textContent = '';
+    const yes = h('button', { class: 'btn primary', type: 'button', onclick: () => goWorld(n, true) }, `Stop the run and go to world ${n}`);
+    wsel.body.replaceChildren(h('p', {}, `A run is in progress in this page. The run stops, and the page loads world ${n}.`),
+      h('div', { class: 'row' }, yes, h('button', { class: 'btn', type: 'button', onclick: () => (back ? openWorldList() : closePop(true)) }, 'Cancel')));
+    yes.focus();
+    return;
+  }
+  activateFromBar(n);
+}
+async function activateFromBar(n) {
+  const from = document.activeElement;
+  wsel.busy = true;
+  openPop('busy');
+  wsel.body.replaceChildren();
+  wsel.msg.className = 'wsel-msg';
+  wsel.msg.replaceChildren(h('i', { class: 'spin' }), `The check runs for world ${n}…`);
+  drawWorldBar();
+  const r = await activateWorld(n);
+  wsel.busy = false;
+  if (r.ok && phase === 'running') return location.reload(); // the user agreed that the run stops
+  wsel.msg.className = 'wsel-msg ' + (r.ok ? 'ok' : 'bad');
+  wsel.msg.textContent = r.text;
+  if (r.ok) await refreshWorlds(); else drawWorldBar();
+  // The focus goes back to the control that started the change. A control that is gone gives the focus to the selector.
+  (from === wsel.quick && !wsel.quick.hidden ? wsel.quick : wsel.btn).focus();
+}
+wsel.btn.addEventListener('click', () => openWorldList());
+wsel.quick.addEventListener('click', () => goWorld(newestWorld().world));
+wsel.root.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !wsel.pop.hidden) { e.preventDefault(); e.stopPropagation(); closePop(true); return; }
+  const items = [...wsel.body.querySelectorAll('.wsel-item')], i = items.indexOf(document.activeElement);
+  if (wsel.pop.hidden || !items.length) return;
+  if (e.key === 'ArrowDown' && document.activeElement === wsel.btn) items[0].focus();
+  else if (i < 0) return;
+  else if (e.key === 'ArrowDown') items[(i + 1) % items.length].focus();
+  else if (e.key === 'ArrowUp') items[(i + items.length - 1) % items.length].focus();
+  else if (e.key === 'Home') items[0].focus();
+  else if (e.key === 'End') items[items.length - 1].focus();
+  else return;
+  e.preventDefault();
+});
+// A click or the focus outside the selector closes the list. A running check keeps its message open.
+document.addEventListener('pointerdown', e => { if (!wsel.pop.hidden && !wsel.root.contains(e.target)) closePop(false); });
+wsel.root.addEventListener('focusout', e => { if (!wsel.pop.hidden && e.relatedTarget && !wsel.root.contains(e.relatedTarget)) closePop(false); });
+
 /* ---------- Events from the server ---------- */
 let es = null;
 function connect() {
@@ -430,6 +591,7 @@ function connect() {
   const on = (type, fn) => es.addEventListener(type, e => fn(JSON.parse(e.data)));
   on('hello', d => {
     if (restarting) return;
+    refreshWorlds();
     if (d.api !== boot.system.api || d.server !== boot.system.server || (d.build || '') !== (boot.system.build || '')) return toast('The server changed. Load the page again.', { label: 'Reload', run: () => location.reload() });
     loadChanges();
   });
@@ -451,6 +613,7 @@ function connect() {
   on('world', d => {
     const newer = d.active !== mounted || d.reload;
     boot.active = { ...boot.active, world: d.active };
+    refreshWorlds(); // the top bar of each open page follows the active world
     if (!newer) return;
     // The start panel shows nothing that the user can lose, so the page loads the new world at once.
     if (phase === 'idle' && tab === 'play') return location.reload();
@@ -659,7 +822,7 @@ async function loadSettings() {
     sheets.push(h('article', { class: 'sheet' }, h('h2', {}, 'Worlds'), h('p', { class: 'sub' }, 'A world becomes active only after its check passes: a bot must leave through the entrance, and 200 random walks must cause no fault.'),
       h('div', { class: 'scroll' }, h('table', {}, h('tr', {}, h('th', {}, 'World'), h('th', {}, 'Version'), h('th', {}, 'Title'), h('th', {}, '')),
         A.worlds.slice().reverse().map(x => h('tr', {}, h('td', {}, String(x.world)), h('td', {}, x.version), h('td', {}, x.title),
-          h('td', {}, x.world === A.active ? h('span', { class: 'tag ok' }, 'active') : h('button', { class: 'btn', type: 'button', onclick: async e => { e.target.disabled = true; rm.className = 'form-msg'; rm.textContent = 'The check runs…'; const r = await post(`/admin/worlds/${x.world}/activate`); rm.className = 'form-msg' + (r.ok ? ' ok' : ''); rm.textContent = r.ok ? `World ${x.world} is active.` : `${r.error} ${r.gate && r.gate.error ? r.gate.error : ''}`; if (r.ok) loadSettings(); else e.target.disabled = false; } }, x.world === A.previous ? 'Go back to this one' : 'Activate')))))),
+          h('td', {}, x.world === A.active ? h('span', { class: 'tag ok' }, 'active') : h('button', { class: 'btn', type: 'button', onclick: async e => { e.target.disabled = true; rm.className = 'form-msg'; rm.textContent = 'The check runs…'; const r = await activateWorld(x.world); rm.className = 'form-msg' + (r.ok ? ' ok' : ''); rm.textContent = r.text; if (r.ok) loadSettings(); else e.target.disabled = false; } }, x.world === A.previous ? 'Go back to this one' : 'Activate')))))),
       rm));
 
     // System

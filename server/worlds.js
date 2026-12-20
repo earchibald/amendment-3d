@@ -9,19 +9,78 @@ import { getSetting, setSetting, audit } from './db.js';
 const DIR = path.join(ROOT, 'worlds');
 // Files that the browser may read.
 const PUBLIC = /^(view\.js|view\.css|core\.js|notes\.json|manifest\.json|[\w-]+\.js|assets\/[\w.-]+\.(png|svg|jpg|webp|woff2|mp3|ogg|json|css|js|glb))$/;
+const EVOLUTION = path.join(ROOT, 'docs', 'EVOLUTION.md');
+
+// Makes a text short: at most about "max" characters, cut at the end of a sentence when possible.
+export function shorten(text, max = 300) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const head = s.slice(0, max + 1);
+  let cut = -1;
+  for (const m of head.matchAll(/[.!?](?=\s)/g)) cut = m.index;
+  if (cut >= max / 3) return head.slice(0, cut + 1);
+  const space = head.lastIndexOf(' ', max - 1);
+  return (space > max / 3 ? head.slice(0, space) : head.slice(0, max - 1)).replace(/[\s,;:]+$/, '') + '…';
+}
+
+// Reads the table "Version history" of docs/EVOLUTION.md. For each world, the "Content" cell of the first row of that world tells what the world brought.
+// The result maps a world number to a short text. A missing or malformed document gives an empty map. This function never throws.
+export function historyChanges(md) {
+  const out = new Map();
+  try {
+    const lines = String(md || '').replace(/\r/g, '').split('\n');
+    const start = lines.findIndex(l => /^#{1,6}\s+version history\s*$/i.test(l.trim()));
+    if (start < 0) return out;
+    const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+    let cols = null;
+    for (const l of lines.slice(start + 1)) {
+      if (/^#{1,6}\s/.test(l.trim())) break;
+      if (!/^\s*\|.*\|\s*$/.test(l)) { if (cols) break; continue; }
+      const row = cells(l);
+      if (row.every(c => /^:?-*:?$/.test(c))) continue;
+      if (!cols) {
+        const find = re => row.findIndex(c => re.test(c));
+        cols = { world: find(/^world$/i), content: find(/^content$/i) };
+        if (cols.world < 0) cols.world = 1;
+        if (cols.content < 0) cols.content = row.length - 1;
+        continue;
+      }
+      const n = Number.parseInt(row[cols.world], 10), text = row[cols.content] || '';
+      if (!Number.isInteger(n) || out.has(n) || !text) continue;
+      // "Change 4: ..." and "Issue 1: ..." name the request. The summary keeps the content only.
+      const plain = text.replace(/`([^`]*)`/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/^(change|issue)\s+\d+\s*:\s*/i, '');
+      if (plain) out.set(n, shorten(plain[0].toUpperCase() + plain.slice(1)));
+    }
+  } catch { /* a malformed document gives no summary */ }
+  return out;
+}
 
 export class Worlds {
-  constructor(db) { this.db = db; }
+  constructor(db) { this.db = db; this.history = { at: -1, map: new Map() }; }
 
+  // The summaries from the version history. The server reads the document again only when it changed.
+  changes() {
+    try {
+      const at = fs.existsSync(EVOLUTION) ? fs.statSync(EVOLUTION).mtimeMs : 0;
+      if (at !== this.history.at) this.history = { at, map: at ? historyChanges(fs.readFileSync(EVOLUTION, 'utf8')) : new Map() };
+    } catch { this.history = { at: -1, map: new Map() }; }
+    return this.history.map;
+  }
+
+  // Each world has "change": a short text about what the world brought. The source is the field "change" of the manifest,
+  // else the version history in docs/EVOLUTION.md, else the title.
   list() {
     if (!fs.existsSync(DIR)) return [];
     const out = [];
+    const history = this.changes();
     for (const name of fs.readdirSync(DIR)) {
       if (!/^\d+$/.test(name)) continue;
       try {
         const m = JSON.parse(fs.readFileSync(path.join(DIR, name, 'manifest.json'), 'utf8'));
         if (m.world !== +name) continue;
-        out.push({ world: m.world, version: String(m.version), title: String(m.title || '') });
+        const title = String(m.title || '');
+        const own = typeof m.change === 'string' ? shorten(m.change) : '';
+        out.push({ world: m.world, version: String(m.version), title, change: own || history.get(m.world) || title });
       } catch { /* a directory with no valid manifest is not a world */ }
     }
     return out.sort((a, b) => a.world - b.world);

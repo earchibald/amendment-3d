@@ -106,7 +106,8 @@ export async function createApp(overrides = {}) {
   /* ---------- Start data and events ---------- */
   // "startedAt" tells the browser that the server process is a new one.
   const system = () => ({ server: SERVER_VERSION, api: API_VERSION, build: build(), startedAt: started });
-  on('GET', '/api/v1/bootstrap', {}, c => ({ ...me(c.s), active: worlds.active(), options: options(db), agents: agents.list(), chat: chat.status(c.s.user.id), system: { ...system(), stale: isAdmin(c) && stale(), canRestart: isAdmin(c) && !!cfg.restart } }));
+  // "worlds" lets the top bar show the installed worlds and the newest one. Each user can read it. Only an administrator can activate a world.
+  on('GET', '/api/v1/bootstrap', {}, c => ({ ...me(c.s), active: worlds.active(), worlds: worlds.list(), options: options(db), agents: agents.list(), chat: chat.status(c.s.user.id), system: { ...system(), stale: isAdmin(c) && stale(), canRestart: isAdmin(c) && !!cfg.restart } }));
   on('GET', '/api/v1/events', { raw: true }, c => {
     c.res.writeHead(200, { ...HEADERS, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
     c.res.write(`retry: 2000\nevent: hello\ndata: ${JSON.stringify({ ...system(), active: worlds.active() })}\n\n`);

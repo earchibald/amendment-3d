@@ -244,3 +244,38 @@ button, input, textarea, select { font: inherit; color: inherit; }
   filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
 .reticle i { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #f4eee0; }
 .reticle[hidden] { display: none; }
+
+/* The world selector in the top bar. A narrow window cuts the title of the world with an ellipsis. */
+.wsel { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
+.wsel-text, .wsel-btn { display: inline-flex; align-items: baseline; min-width: 0; max-width: 300px; white-space: nowrap; font-size: 13px; }
+.wsel-text { color: var(--muted); }
+.wsel-text .wsel-label, .wsel-btn-label { display: flex; min-width: 0; }
+.wsel-n { font-weight: 700; color: var(--text); flex: none; }
+.wsel-title { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.wsel-btn { padding: 4px 10px 4px 12px; gap: 6px; }
+.wsel-caret { color: var(--muted); flex: none; }
+.wsel-quick { padding: 4px 12px; font-size: 13px; white-space: nowrap; flex: none; }
+.wsel-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 70; width: min(400px, calc(100vw - 16px)); background: var(--ivory); color: var(--ink); border-top: 4px solid var(--brass); border-radius: 12px; padding: 10px 12px 12px; box-shadow: 0 18px 50px rgba(0,0,0,.6); display: grid; gap: 8px; }
+.wsel-pop p { margin: 0; }
+.wsel-msg { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.wsel-msg:empty { display: none; }
+.wsel-msg.ok { color: #14602c; } .wsel-msg.bad { color: #9b1420; }
+.wsel-head { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #5a5f63; }
+.wsel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: min(60dvh, 420px); overflow-y: auto; }
+.wsel-item { width: 100%; display: flex; gap: 8px; align-items: baseline; text-align: left; background: transparent; border: 0; border-radius: 8px; padding: 7px 10px; cursor: pointer; color: var(--ink); }
+.wsel-item:hover, .wsel-item:focus-visible { background: rgba(0,0,0,.08); }
+.wsel-item:focus-visible { outline-offset: -2px; }
+.wsel-item[aria-disabled=true] { cursor: default; }
+.wsel-item .wsel-n { color: var(--ink); }
+.wsel-item .wsel-v { color: #5a5f63; font-size: 13px; flex: none; }
+.wsel-item .wsel-t { flex: 1; min-width: 0; }
+.wsel-item .tag { flex: none; align-self: center; }
+.wsel-pop .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.wsel-pop .btn { color: var(--ink); border-color: var(--ink); }
+.wsel-pop .btn.primary { border-color: var(--brass); }
+.wsel + .ver { margin-left: 0; }
+@media (max-width: 1240px) { .wsel-text, .wsel-btn { max-width: 230px; } }
+@media (max-width: 640px) { .wsel-text, .wsel-btn { max-width: 52vw; font-size: 12px; } .wsel-quick { font-size: 12px; padding: 3px 9px; } }
+/* The tabs have the flex basis 0. Without a minimum width, the selector would cover them before the top bar wraps. */
+@media (min-width: 641px) { .tabs { min-width: max-content; } }
+@media (max-width: 640px) { .wsel { flex-basis: 100%; } }
