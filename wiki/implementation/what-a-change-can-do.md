@@ -18,6 +18,7 @@ sources:
 - The simulation is pure and seeded. The same seed and the same inputs give the same run.[^guide]
 - A bot must be able to leave through the entrance. For a lock, a key or a moving wall, the world gives the bot a solver.[^guide]
 - One change is one thing. A list of five things is five changes.
+- The shell draws a crosshair in the middle of the view. A change can use "the point that the adventurer looks at" with that precision.
 - The server stores no state of the world between runs. Each run starts new. A thing that must stay from run to run needs a change to the server.
 
 # Building blocks that exist (world 4)
@@ -30,6 +31,8 @@ sources:
 | Object | `objects` | A thing to use with E inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page.[^core4] |
 | Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core4] |
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core4] |
+| Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core4] |
+| Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core4] |
 | Zone | `zones` | A rectangle on the floor. A zone with `ends` ends the run.[^core4] |
 | Light | `lights` | A torch, daylight or a glow.[^core4] |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core4] |
@@ -46,7 +49,7 @@ The bot of the gate does not solve the puzzle. It leaves through the entrance, w
 - Medium: a new kind of object or use; a new HUD instrument; a second door or a second puzzle; a second room; a new ending.
 - Costly: a thing that moves by itself, a creature, state that stays between runs, more than one player.
 
-This list is a judgement of the session that wrote this page, from the code of world 3 and world 4. It is not a measured result.
+This list is a judgement of the session that wrote this page, from the code of world 4 and world 4. It is not a measured result.
 
 # A good change text
 

@@ -16,7 +16,7 @@ sources:
 | Part | Path | Content |
 |---|---|---|
 | Stable core | `server/` | A Node web service with no npm dependencies: accounts, storage in SQLite, runs, advisors, the chat bridge, the change procedure.[^guide] |
-| Stable shell | `public/` | The page in the browser: sign-in and the tabs Play, World, Settings and Chat.[^guide] |
+| Stable shell | `public/` | The page in the browser: sign-in, the tabs Play, World, Settings and Chat, and the crosshair.[^guide] |
 | Worlds | `worlds/<n>/` | One directory for each world: `manifest.json`, `core.js` (pure simulation), `view.js` (three.js view), `notes.json`.[^guide] |
 | Gate | `tools/check.js` | A headless check. A bot must leave through the entrance, and 200 random walks must cause no fault.[^guide] |
 | Record | `docs/EVOLUTION.md` | Each world, each default and each version.[^evolution] |
@@ -43,6 +43,7 @@ sources:
 | 1 | 0.1.0 | The first room | The stone room, the entrance, two torches. |
 | 2 | 0.2.0 | The journal of Orla Venn | The lectern, the journal, the reading panel, the start line. |
 | 3 | 0.3.x | The compass | The first instrument of the head-up display. |
+| 4 | 0.4.x | The three sightings | The first puzzle: a torn page, three stone eyes, a slab that sinks, a dark passage. |
 | 4 | 0.4.0 | The three sightings | The first puzzle: a torn page, three stone eyes, a slab that sinks, and a dark passage behind the north wall. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
