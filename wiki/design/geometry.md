@@ -1,0 +1,91 @@
+---
+type: Design
+title: Geometry
+description: The sizes that repeat in the world: the walls, the openings, the passages, the furniture and the ranges, with the floor plan of world 18.
+tags: [design, geometry, sizes, map]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T20:00:00Z }
+sources:
+  - { id: core18, resource: amendment-3d/worlds/18/core.js }
+  - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
+---
+
+![The floor plan of world 18](/design/images/floor-plan.svg)
+
+# Units and directions
+
+- One unit is 1 m. A time is in seconds.[^core18]
+- x goes east, z goes south and y goes up. North is the wall opposite the entrance.
+- The compass, the journal and the chalk use the same directions.
+
+# The adventurer
+
+| Size | Value |
+|---|---|
+| Radius | 0.3 m |
+| Height | 1.8 m |
+| Eye height | 1.6 m |
+| Walk and run | 3.2 m/s and 5.2 m/s |
+| A quarter turn | 90 degrees in 0.2 seconds |
+| Field of view | 72 degrees from top to bottom |
+
+# The sizes that repeat
+
+| Thing | Size | Where |
+|---|---|---|
+| Wall | 0.3 m thick | Each wall |
+| Room height | 3 m | Each room and each passage |
+| Passage | 1.2 m wide | The entrance, the dark passage, the two east passages |
+| Opening for a slab or a door | 1.2 m wide and 2.2 m high | The north slab, the east slab, the door of the Draught Room, the east archway of the gallery |
+| Lintel above an opening | From 2.2 m to the roof | The same places |
+| Carved eye on a wall | 0.5 m wide, at 1.6 m | The first room |
+| Torch | At 2.3 m, in the middle of a wall | The first room |
+| Range for F | 1.5 m from the centre of the thing | The torn page, the lantern, the shelf, the pedestals |
+
+# The sizes that differ, with the reason
+
+| Thing | Size | Reason |
+|---|---|---|
+| The doorway of the first room | 1.2 m wide and 2.1 m high | It is the oldest opening (world 1). |
+| The frame of the daylight | 0.8 m wide and 2.2 m high, with jambs of 0.2 m | The change text of world 15 gave these numbers. |
+| The arch of the shaft | 1.4 m wide and 2.4 m high | It is a different kind of opening: a seal, not a door (world 16). |
+| The range of the journal | 2 m | It is also the range of the three sightings (world 2). |
+| The range of the survey sheet | 1.8 m | The table is large (world 16). |
+
+# The rooms
+
+| Room | Size (west to east, north to south) | Light |
+|---|---|---|
+| First room | 8 m by 6 m | Two torches |
+| Entrance passage | 1.2 m by 3 m, with the daylight at its end | The daylight |
+| Dark passage | 1.2 m by 4 m | None |
+| Listening Chamber | 6 m by 5 m | The lantern, before the take |
+| Draught Room | 6 m by 5 m | None |
+| Survey Gallery | 5 m by 8 m | The coal lump |
+
+# The furniture
+
+| Thing | Size |
+|---|---|
+| Lectern | 0.6 m by 0.5 m, 1.1 m high |
+| Plate | 1.2 m by 1.2 m, 0.04 m above the floor |
+| Listener | 0.6 m by 0.4 m, 1.7 m high, with a head of 0.4 m |
+| Lantern | 0.2 m by 0.2 m, 0.24 m high |
+| Pedestal | 0.4 m by 0.4 m, 1 m high |
+| Shelf | 0.5 m by 0.4 m, 1 m high |
+| Pit | 1.6 m by 1.6 m, with a wooden floor 1.2 m down |
+| Survey table | 1.4 m by 0.9 m, 0.9 m high |
+| Vent | 0.4 m by 0.2 m |
+
+# Rules for new geometry
+
+1. Give each size and each place in metres, in `MAP`. The view draws each entry.
+2. Use the sizes that repeat: a wall of 0.3 m, a height of 3 m, a passage of 1.2 m, an opening of 1.2 m by 2.2 m.
+3. A thing that the adventurer must look at is at 1.6 m, the eye height.
+4. A thing in the middle of a room is in the way. This is good when the adventurer must go around it, as with the lectern and the table.
+5. Keep the forms simple: boxes, planes, a ball, a cone. The implementor cannot see the view.
+6. Measure before you connect two rooms. The change of world 16 asked for a passage of 2.5 m between two places that are 16 m apart.
+7. The adventurer can always get to the entrance.
+8. When the map changes, change `floor-plan.svg`.
+
+[^core18]: `worlds/18/core.js`, `PLAYER` and `MAP`.

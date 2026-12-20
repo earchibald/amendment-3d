@@ -14,6 +14,7 @@ SECTIONS = [
     ("topics", "Topics", "One page for each design subject, with the lessons from all sources."),
     ("lore", "Lore", "The canon of the world of Amendment 3D."),
     ("implementation", "Implementation", "How the game is built and what a change can do."),
+    ("design", "Design", "The design guide: the style of each thing that a player sees, hears or reads, and the sketchbook."),
     ("experiments", "Experiments", "The owner's game projects: decisions, results, ideas."),
     ("references", "References", "External games, texts and research that the projects use."),
 ]
@@ -55,7 +56,7 @@ def pages():
                 errors.append(f"{r}: missing `{key}`")
         if fm.get("status") and fm["status"] not in STATUS:
             errors.append(f"{r}: unknown status `{fm['status']}`")
-        if len(rel.parts) == 2 and rel.parts[0] in ("experiments", "references", "topics", "lore", "implementation") and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*\.md", p.name):
+        if len(rel.parts) == 2 and rel.parts[0] in ("experiments", "references", "topics", "lore", "implementation", "design") and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*\.md", p.name):
             warnings.append(f"{r}: the file name has characters other than letters, digits and hyphens")
         for target in re.findall(r"\]\((/[^)#\s]+)", body):
             if not (WIKI / target.lstrip("/")).exists():

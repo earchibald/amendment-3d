@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 470" font-family="Georgia, 'Times New Roman', serif">
+  <title>The floor plan of world 18</title>
+  <desc>A wireframe from the numbers of MAP in worlds/18/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
+  <rect width="520" height="470" fill="#1c1a18"/>
+  <text x="14" y="24" fill="#ece7dc" font-size="15">The floor plan of world 18 (1 square = 1 m, north is up)</text>
+  <!-- The group has metres: x from -4.3 to 19.1, z from -14.1 to 6.5. -->
+  <g transform="translate(110,330) scale(20)">
+    <g stroke="#2e2b28" stroke-width="0.02">
+      <path d="M-5 -14 H20 M-5 -13 H20 M-5 -12 H20 M-5 -11 H20 M-5 -10 H20 M-5 -9 H20 M-5 -8 H20 M-5 -7 H20 M-5 -6 H20 M-5 -5 H20 M-5 -4 H20 M-5 -3 H20 M-5 -2 H20 M-5 -1 H20 M-5 0 H20 M-5 1 H20 M-5 2 H20 M-5 3 H20 M-5 4 H20 M-5 5 H20 M-5 6 H20"/>
+      <path d="M-4 -14.5 V6.8 M-3 -14.5 V6.8 M-2 -14.5 V6.8 M-1 -14.5 V6.8 M0 -14.5 V6.8 M1 -14.5 V6.8 M2 -14.5 V6.8 M3 -14.5 V6.8 M4 -14.5 V6.8 M5 -14.5 V6.8 M6 -14.5 V6.8 M7 -14.5 V6.8 M8 -14.5 V6.8 M9 -14.5 V6.8 M10 -14.5 V6.8 M11 -14.5 V6.8 M12 -14.5 V6.8 M13 -14.5 V6.8 M14 -14.5 V6.8 M15 -14.5 V6.8 M16 -14.5 V6.8 M17 -14.5 V6.8 M18 -14.5 V6.8 M19 -14.5 V6.8"/>
+    </g>
+    <!-- The floors. -->
+    <g fill="#3a3733" stroke="#b3a892" stroke-width="0.05">
+      <rect x="-4" y="-3" width="8" height="6"/>
+      <rect x="-0.6" y="3" width="1.2" height="3.3"/>
+      <rect x="-0.6" y="-7.3" width="1.2" height="4.3" fill="#26231f"/>
+      <rect x="-3" y="-12.3" width="6" height="5" fill="#26231f"/>
+      <rect x="3" y="-10.4" width="1.8" height="1.2" fill="#26231f"/>
+      <rect x="4.8" y="-12.3" width="6" height="5" fill="#26231f"/>
+      <rect x="10.8" y="-10.4" width="1.8" height="1.2" fill="#26231f"/>
+      <rect x="12.6" y="-13.8" width="5" height="8" fill="#26231f"/>
+      <rect x="17.6" y="-10.4" width="1.5" height="1.2" fill="#26231f" stroke-dasharray="0.15 0.1"/>
+    </g>
+    <!-- The doors and the gates. -->
+    <g stroke="#f0a843" stroke-width="0.12">
+      <path d="M-0.6 -3.15 H0.6"/><path d="M3.15 -10.4 V-9.2"/><path d="M10.95 -10.4 V-9.2"/>
+    </g>
+    <path d="M-0.4 6.3 H0.4" stroke="#fff1d6" stroke-width="0.14"/>
+    <path d="M14.4 -13.8 H15.8" stroke="#6f6c68" stroke-width="0.16"/>
+    <!-- The things. -->
+    <rect x="-0.3" y="-0.25" width="0.6" height="0.5" fill="#8f897e"/>
+    <rect x="-2.6" y="0.6" width="1.2" height="1.2" fill="none" stroke="#8f897e" stroke-width="0.06"/>
+    <circle cx="-3.9" cy="0" r="0.15" fill="#ffa85c"/><circle cx="3.9" cy="0" r="0.15" fill="#ffa85c"/>
+    <rect x="3.3" y="-2.55" width="0.24" height="0.3" fill="#e2d2a8"/>
+    <rect x="-0.1" y="-11.9" width="0.2" height="0.2" fill="#ffb060"/>
+    <rect x="-2.5" y="-11.7" width="0.6" height="0.4" fill="#9fd0ff"/>
+    <rect x="4.8" y="-8.45" width="0.4" height="0.5" fill="#8f897e"/>
+    <g fill="#0b0a09" stroke="#2fae90" stroke-width="0.045"><rect x="5.8" y="-11.8" width="1.6" height="1.6"/><rect x="7.4" y="-9.4" width="1.6" height="1.6"/></g>
+    <g fill="#8f897e"><rect x="8.6" y="-11.5" width="0.4" height="0.4"/><rect x="8.6" y="-10" width="0.4" height="0.4"/><rect x="8.6" y="-8.5" width="0.4" height="0.4" stroke="#2fae90" stroke-width="0.06"/></g>
+    <rect x="14.4" y="-10.25" width="1.4" height="0.9" fill="#705839"/>
+    <g fill="#1c1712" stroke="#77746f" stroke-width="0.03"><rect x="17.55" y="-12" width="0.1" height="0.4"/><rect x="17.55" y="-10" width="0.1" height="0.4"/><rect x="17.55" y="-8" width="0.1" height="0.4"/></g>
+    <rect x="-0.6" y="5.6" width="1.2" height="0.7" fill="none" stroke="#ece7dc" stroke-width="0.04" stroke-dasharray="0.12 0.08"/>
+    <!-- The start. -->
+    <path d="M0 2.4 L0 1.8 M-0.15 2 L0 1.8 L0.15 2" fill="none" stroke="#ece7dc" stroke-width="0.06"/>
+    <g fill="#ece7dc" font-size="0.42">
+      <text x="-3.8" y="-2.4">First room</text><text x="-3.8" y="-1.9" fill="#b3a892">8 by 6</text>
+      <text x="0.8" y="4.9">Entrance</text><text x="0.8" y="5.4" fill="#b3a892">3 long, daylight</text>
+      <text x="-2.8" y="-8">Listening Chamber</text><text x="-2.8" y="-8.5" fill="#b3a892">6 by 5</text>
+      <text x="5" y="-12.6">Draught Room 6 by 5</text>
+      <text x="12.7" y="-14.1">Survey Gallery 5 by 8</text>
+      <text x="17.7" y="-8.7" fill="#b3a892">dark</text>
+      <text x="0.8" y="-5">Dark passage</text><text x="0.8" y="-4.5" fill="#b3a892">4 long</text>
+      <text x="-3.3" y="1.2" fill="#b3a892" font-size="0.36">plate</text>
+      <text x="0.45" y="0.2" fill="#b3a892" font-size="0.36">lectern</text>
+      <text x="-1.6" y="-11.3" fill="#b3a892" font-size="0.36">Listener, lantern</text>
+      <text x="13.4" y="-8.9" fill="#b3a892" font-size="0.36">table</text>
+      <text x="14.2" y="-13.2" fill="#b3a892" font-size="0.36">plug</text>
+    </g>
+  </g>
+  <g font-size="12" fill="#b3a892">
+    <text x="14" y="452">Brass line: a slab or a door that opens. Blue-green: coal. Dashes: an exit zone or an undefined area.</text>
+  </g>
+</svg>

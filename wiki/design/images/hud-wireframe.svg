@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="'Segoe UI', system-ui, sans-serif">
+  <title>The wireframe of the view during a run (world 18)</title>
+  <desc>The places of the texts and the instruments on the stage, from worlds/18/view.js and public/shell.css. The stage in the drawing is 960 by 540 points. The 3D picture is not drawn.</desc>
+  <rect width="960" height="600" fill="#1c1a18"/>
+  <rect x="0" y="0" width="960" height="540" fill="#07080a" stroke="#3a3733"/>
+  <!-- The compass: 260 by 38, 12 from the top, in the middle. -->
+  <rect x="350" y="12" width="260" height="38" rx="6" fill="rgba(10,8,6,0.55)" stroke="rgba(214,190,140,0.45)"/>
+  <rect x="479" y="12" width="2" height="6" fill="#ffffff"/>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="480" y="33" fill="#ffffff">N</text><text x="415" y="33" fill="#f3ead6" font-size="11" font-weight="400">NW</text><text x="545" y="33" fill="#f3ead6" font-size="11" font-weight="400">NE</text>
+  </g>
+  <text x="624" y="36" fill="#b3a892" font-size="13">The compass: 260 by 38, 12 from the top. An open eye makes its mark orange.</text>
+  <!-- The start line: 64 from the top. -->
+  <rect x="330" y="64" width="300" height="32" rx="16" fill="rgba(10,8,6,0.62)" stroke="rgba(179,168,146,0.28)"/>
+  <text x="480" y="85" fill="#ece7dc" font-size="15" text-anchor="middle">Find out what happened to Orla Venn.</text>
+  <text x="644" y="85" fill="#b3a892" font-size="13">The start line: the first 8 seconds.</text>
+  <!-- The crosshair of the shell. -->
+  <circle cx="480" cy="270" r="1.5" fill="#f4eee0"/>
+  <circle cx="480" cy="270" r="11" fill="none" stroke="rgba(244,238,224,0.5)"/>
+  <text x="500" y="274" fill="#b3a892" font-size="13">The crosshair: the shell draws it.</text>
+  <!-- The parchment panel. -->
+  <rect x="200" y="130" width="560" height="270" rx="4" fill="none" stroke="#c9b07c" stroke-dasharray="8 6"/>
+  <text x="212" y="150" fill="#c9b07c" font-size="13">The parchment panel: 560 wide or 82 % of the view, in the middle. It shows for a text to read.</text>
+  <!-- The prompt: 96 from the bottom. The hint: 44 from the bottom. -->
+  <rect x="410" y="412" width="140" height="32" rx="16" fill="rgba(10,8,6,0.62)" stroke="rgba(179,168,146,0.28)"/>
+  <text x="480" y="433" fill="#ece7dc" font-size="15" font-weight="600" text-anchor="middle">F: Read</text>
+  <text x="564" y="433" fill="#b3a892" font-size="13">The prompt: 96 from the bottom.</text>
+  <rect x="240" y="464" width="480" height="32" rx="16" fill="rgba(10,8,6,0.62)" stroke="rgba(179,168,146,0.28)"/>
+  <text x="480" y="485" fill="#ece7dc" font-size="15" text-anchor="middle">W A S D: move. Mouse: look. Q, E: quarter turn. F: use.</text>
+  <text x="734" y="485" fill="#b3a892" font-size="13">The hint: 44 from the bottom.</text>
+  <text x="12" y="530" fill="#b3a892" font-size="12" opacity="0.8">World 18 · version 0.18.0</text>
+  <!-- The lantern in the hand: a thing in the world, not on the screen. -->
+  <rect x="800" y="400" width="70" height="90" fill="none" stroke="#ffb060" stroke-dasharray="4 4"/>
+  <text x="700" y="392" fill="#b3a892" font-size="13">The lantern in the hand: a model in the world.</text>
+  <text x="12" y="570" fill="#b3a892" font-size="13">A text of the view has the class "hud". A pill has the class "hud hint": the shell gives its style. No text of the view is in the middle of the picture during a walk.</text>
+</svg>

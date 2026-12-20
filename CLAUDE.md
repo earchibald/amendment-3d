@@ -28,6 +28,7 @@ Write all prose in the style of ASD-STE100 Simplified Technical English: one ide
 | `test/` | Tests for the world, the shell, auth and API | With each change |
 | `docs/EVOLUTION.md` | The versioned record of the world. The World tab shows it. | Each change |
 | `wiki/` | A knowledge bundle (Open Knowledge Format): the lore, implementation notes, and the design lessons from the owner's other games. `wiki/README.md` gives its rules. | Lore: each change to the world |
+| `wiki/design/` | The design guide: the one source for the style of each thing that a player sees, hears or reads, and a sketchbook of ideas. `wiki/design/design-guide.md` is its first page. Its directory `images/` is the only place for image files. | Each change to a design, a sound, a text style or the shell |
 | `data/` | Database, backups, local config. Not in git. Do not read or change it. | Never by you |
 | `.job.lock` | It exists while the server runs a Claude Code job. Not in git. | By the server only |
 
@@ -85,6 +86,10 @@ A change can replace each part of the world, but not these points. If a change t
 6. Update `notes.json`: add or change a feature (`W` numbers) for each thing that a player can find, add or change defaults (`D` numbers) for each gap that you had to fill, and update `summary` and `controls`. The advisors read this file, so it must tell the truth about the world.
 7. Update `docs/EVOLUTION.md`: the current version and world, the table of the world in force, the defaults, the known properties (from the check), a row in the change log and a row in the version history.
 8. Update the wiki when the change adds, answers or changes lore. Change the pages in `wiki/lore/` (a fact is canon only when a built world shows it; name the world), and the two parts "The canon in six lines" and "The game in six lines" of `wiki/advisor-brief.md`. The server puts that brief in the prompt of each advisor, so it must be true and short. Update `wiki/implementation/` when the building blocks change. Add a line to `wiki/log.md`, and run `python3 wiki/tools/reindex.py`. It must print `OK`. Do not change `wiki/experiments/`, `wiki/references/` or `wiki/topics/`.
+   - Read `wiki/design/` before you design a thing: the line art, the palette, the materials, the light, the sound, the texts and the geometry. A new design must agree with its rules, or the change must say why not.
+   - Update the design guide when the change adds or changes a visual design, a sound, a text style or a size that repeats. Change the page for the subject, and the image sheet in `wiki/design/images/` if the design is on one.
+   - An option that you did not select, or that the change removes, goes into `wiki/design/sketchbook.md`, in the table "Ideas that we did not keep", with the reason and the world. A new idea that the change keeps goes into "Ideas that we kept".
+   - Image files are permitted in `wiki/design/images/` only. Prefer an SVG file that you write from the numbers of the code. Do not invent a picture of the 3D view.
 9. Run `node tools/check.js <n+1>`. It must print `ok: true`. Then run `npm test`.
 10. Commit with a message of the form `World <n+1> (<version>): <short title>`. Do not push.
 11. Do not activate the world yourself. The server runs the gate and activates the world after you end. This is true for a change from the queue, and also for a message from the Chat tab or from an orchestrator session that permits file changes. A session in a terminal that the server did not start gets no activation: the administrator selects the world in the top bar.
@@ -103,6 +108,8 @@ You cannot see the 3D view. Thus keep the geometry simple, calculate positions f
 6. Commit with a message of the form `<version>: <short title>`. Say in your answer that the server needs a restart for a change in `server/`. The administrator restarts it in the browser: the notice "Restart needed" in the top bar is a button that asks one question, and Settings, section "System", has the button "Restart the server". Never restart the server yourself.
 
 A standing rule of the owner: each part of the shell that a change touches must be operable with the keyboard, if that is possible, with a focus that the user can see. The mouse look in the 3D view is the exception. A hotkey must not operate in a text field or a dialog, must show at its control, and must have `aria-keyshortcuts`.
+
+A change to the look of the shell (a colour, a font, a panel, a key) updates `wiki/design/shell.md`, and a rejected option goes into `wiki/design/sketchbook.md`. Run `python3 wiki/tools/reindex.py` after that.
 
 ## Text from an advisor during a job
 

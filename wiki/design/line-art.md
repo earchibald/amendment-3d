@@ -1,0 +1,152 @@
+---
+type: Design
+title: Line art and designs on things
+description: The eyes, the chalk of Orla Venn, the carved draught lines, the coal, the pages and the soot: how the code draws each one, where it is, what it means, and the rules for a new design.
+tags: [design, line-art, eyes, chalk, coal]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T20:00:00Z }
+sources:
+  - { id: view18, resource: amendment-3d/worlds/18/view.js }
+  - { id: core18, resource: amendment-3d/worlds/18/core.js }
+  - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
+---
+
+# The four hands
+
+Each line in the world comes from one of four hands. A new design must say which hand made it.
+
+| Hand | Look | Who | Example |
+|---|---|---|---|
+| The carver | A dark cut in stone with a light edge. No colour. | The builders of the rooms. No world says who they are. | The closed eyes, the draught lines |
+| The room | A form that glows from inside. | The room itself, when it answers. | The open eyes, the coal |
+| The chalk | Rough pale lines, drawn three times. | [Orla Venn](/lore/orla-venn.md), and only she. | The chalk words, the chalk signs, the floor marks |
+| The ink and the finger | Dark lines on parchment; clear lines in soot. | Orla Venn for the ink. The finger in the soot is not known. | The journal, the torn page, the eye on the lantern |
+
+All numbers below are points on a canvas that is 256 high, unless the text says another size.[^view18]
+
+# The eye
+
+![The eye in its six forms](/design/images/line-art-eyes.svg)
+
+## The outline
+
+The function `eyePath` makes one outline for each eye that the code draws on a square canvas.
+
+- Two curves from the left corner to the right corner: one above, one below.
+- The eye is 0.92 of the canvas wide and 0.44 high. Thus its width is 2.1 times its height.
+- The corners are points. The eye has no round end.
+
+## The forms
+
+| Form | Function | How the code draws it | Where | Meaning |
+|---|---|---|---|---|
+| Closed, carved | `eyeClosed` | A dark line (18, 15, 12 at 0.9, width 7) with a light line below it (190, 180, 165 at 0.55, width 5, 3 lower). The outline, the line of the lid and five short lashes. Round ends. | East wall, west wall and north slab of the first room (0.5 m, at 1.6 m). The plate (0.72 m, flat). The head of the Listener before it wakes (0.3 m). | The thing sleeps. It did not answer yet. |
+| Open, orange | `eyeOpen` | A dark ground `#1a0d05` in the outline. A round iris with a gradient: `#fff0b0`, `#ff9a2a` at 35 %, `#b53c00`. A slit pupil `#120803`, 0.22 by 0.7 of the half height. An outline `#ff8a2a`, width 6. The picture has its own light: no lamp lights it. | The three wall eyes after their sighting, with an orange glow and a small orange lamp. The mark of the compass for that direction also becomes `#ff8a2a`. | The room answered a look of the adventurer. |
+| Open, pale blue | `eyeBlue` | The same form. Ground `#050a12`, iris `#f2fbff`, `#9fd0ff`, `#2f6fb0`, pupil `#03060c`, outline `#a9d6ff`. | The Listener after it wakes, with a pale blue glow. | The Listener is awake, and it hunts. |
+| Open, dim amber | The picture of `eyeOpen` with the tint `#8f6a35` | The orange eye, made dim. The lamp at the eye is `#c98a3a` and weak. | The Listener after the plate locks it. | The Listener is held. |
+| Chalk | `chalkSigns`, the sign `eye` | Rough chalk lines of width 11. The outline, a round iris (radius 46) and a filled round pupil (radius 17). The iris and the pupil are to the side of the arrow. | Beside the chalk words in the Listening Chamber. | "Look there." A warning of Orla Venn. |
+| Rubbed in soot | `sootPane` | Clear lines in dark soot: the outline, a round iris and a dot. The line is 3.5 % of the pane. The eye is 2 times as wide as it is high. | One pane of the lantern (world 18). The eye is 0.06 m wide. | Not known. See the lore of the Listening Chamber. |
+
+## Rules for a new eye
+
+1. Use the outline of `eyePath`. Do not draw a round eye or an eye with round ends.
+2. A carved eye has no colour. A dark cut and a light edge are its only parts.
+3. An eye that glows has a dark ground, a round iris and a slit pupil. Its picture has its own light.
+4. An eye from a hand (chalk, soot) has a round iris and a round pupil. Its lines are rough.
+5. The colours have meanings. Orange is the room that answers. Pale blue is the Listener awake. Amber is the Listener held. A new colour needs a new meaning, and the lore page must have it.
+6. An eye is at the eye height of the adventurer, 1.6 m, when it is on a wall.
+7. Do not put an eye on a thing with no reason. Each eye in the world is a thing that looks or that asks for a look.
+
+# The chalk of Orla Venn
+
+![The chalk words, signs and floor marks](/design/images/line-art-chalk.svg)
+
+## How the code draws chalk
+
+- The colour is 236, 232, 220. Each stroke or each line of words is drawn 3 times, with an opacity from 0.5 to 0.7 and a small shift: 1.2 points for words, 2.5 points for a sign.
+- After that, the code takes away 2600 small points for each area of 1024 by 256. The result looks like chalk on rough stone.
+- A sign has a line of width 11, with round ends and round corners.
+- The picture is a flat plane, 6 mm in front of the wall. A lamp lights it, as it lights the wall.
+
+## The words
+
+- The function is `chalkWords`. The font is italic Georgia, or a serif font of the device.
+- The canvas is 1024 by 256. The lines are in the middle. Three lines have a size of 64 points.
+- On the wall, the words are 2 m wide and 0.5 m high.
+- Each chalk text ends with "O.V.".
+
+| Text | Where | Since |
+|---|---|---|
+| "It walks when you do not look. Do not turn your back. O.V." | North wall of the Listening Chamber, above the lantern, at 1.4 m | world 5 |
+| "Lamp-light shows the chalk; only the dark shows the coal. O.V." | Above the door of the Draught Room, at 2.55 m | world 12 |
+
+## The signs
+
+The function is `chalkSigns`. A sign is a drawing with no words.
+
+| Sign | Form | Where | Since |
+|---|---|---|---|
+| `arrow-west` and `eye` | An arrow to the left on 60 % of the width, and an eye that looks along the arrow. 1.2 m by 0.3 m. | Beside the words in the Listening Chamber. It points to the Listener. | world 8 |
+| `lamp` | A lantern: a ring, a roof, a box, a foot and a flame. 0.3 m wide. | On the wall above the shelf in the Draught Room | world 13, alone since world 14 |
+| `arrow-down` | An arrow that points down. | Not in use. World 14 removed it: see the [sketchbook](/design/sketchbook.md). | world 13 only |
+
+## The floor marks
+
+- Short lines of 0.22 m by 0.05 m, 0.4 m apart, along a way (`MAP.trails`).[^core18]
+- The colour is `#ece8dc`, with an opacity of 0.85 at most.
+- A mark shows only in the light of the lantern: 5 m around the adventurer, or 3 m around the lantern that stands.
+- They are in the Draught Room, between the pits (world 12).
+
+## Rules for new chalk
+
+1. Chalk is the hand of Orla Venn. No other thing in the world has chalk.
+2. Her words on the walls are final. A change does not edit them. A change can add a new text only with the words that the player gives.
+3. A hint from her is a drawing, not a sentence. It has no arrow that points at the answer (world 14).
+4. Chalk has one colour. It does not glow. It needs a lamp.
+5. Use the signs that exist before you make a new sign. A new sign has the same line of width 11 and the same rough stroke.
+
+# The carved lines
+
+![The draught lines and the coal](/design/images/line-art-carving-and-coal.svg)
+
+- The function is `draughtLines`. It draws the carving on the stone plug of the shaft in the Survey Gallery (world 16).
+- A dark line (14, 12, 10 at 0.92, width 7) has a light line beside it (190, 180, 165 at 0.5, width 5, 3 points to the right and below). This is the same pair as on a carved eye.
+- The edge of an arch is 10 points from the sides, with a round top.
+- Three wavy lines go from the top to the foot, at 30 %, 50 % and 70 % of the width. Each has 2.5 waves.
+- The meaning is a draught: moving air.
+
+Rules for a new carving:
+
+1. A carving is a dark cut with a light edge. It has no colour and no glow.
+2. The line weights are 7 and 5 on a canvas of 256. Keep them for a new carving of the same size.
+3. A carving is a sign of the builders. It is as old as the room. It is never a message to the adventurer in words.
+
+# The coal
+
+- Coal is the only blue-green thing in the world. Its colour in a line is `#2fae90` (`LIGHT.coal.color`).
+- Coal glows only in the dark (`MAP.dark`). In the light of a lamp, it does not show. The lump on the survey table is the exception: it glows at all times.
+- A **vein** is a line that branches, on a pedestal (`coalVeins`): a glow of width 26, a core of width 9 and branches of width 5. Only the pedestal with the latch has veins (world 12, thick since world 13).
+- A **seam** is a straight line on the floor: 0.045 m wide on the rim of a pit (world 13), and 0.05 m wide along the edge of the floor of the Survey Gallery (world 16).
+- A **lump** is 0.15 m wide, in a brass dish, with a halo and a weak lamp (world 16).
+- The meaning comes from the chalk words: "only the dark shows the coal."
+
+Rules for new coal:
+
+1. Coal marks a thing that the adventurer must find or must not step into. It is a signal, not a decoration.
+2. Do not use blue-green for a thing that is not coal.
+3. Coal does not show in the light of the lantern. A design that needs coal needs the dark.
+
+# The pages and the journal
+
+- The open book on the lectern has the texture `bookPages`: parchment `#e6d6ad`, a dark spine, and lines of writing in the colour 40, 26, 14 at 0.8.
+- The writing on the right page stops in the middle of line 8. The journal text stops in the middle of a sentence, and the book shows it.
+- The torn page (`tornPage`) is parchment `#e2d2a8` with a rough top edge and four lines of writing.
+- The survey sheet on the table has the texture of the book pages.
+- The lines on a page are bars, not letters. The adventurer reads the text in the parchment panel: see [Text and HUD](/design/text-and-hud.md).
+
+# What is not line art yet
+
+Empty for now: no world has a map, a drawing on parchment with forms, a mark of a mason, or a number on a thing. Orla Venn is a mapmaker, so a map is a probable next design. When a change adds one, write its rules here.
+
+[^view18]: `worlds/18/view.js`, the functions `eyePath`, `eyeClosed`, `eyeOpen`, `eyeBlue`, `chalkWords`, `chalkSigns`, `draughtLines`, `coalVeins`, `sootPane`, `bookPages` and `tornPage`.
+[^core18]: `worlds/18/core.js`, `MAP.eyes`, `MAP.texts`, `MAP.trails`, `MAP.pits` and `MAP.dark`.

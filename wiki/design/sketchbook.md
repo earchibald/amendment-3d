@@ -1,0 +1,111 @@
+---
+type: Design
+title: Sketchbook
+description: The soft part of the design guide: sketches, wireframes, ideas that we kept and ideas that we did not keep, each with its reason and its world.
+tags: [design, sketchbook, ideas, decisions]
+status: draft
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T20:00:00Z }
+sources:
+  - { id: evolution, resource: amendment-3d/docs/EVOLUTION.md }
+  - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
+  - { id: lore, resource: amendment-3d/wiki/lore/index.md }
+---
+
+# How to use the sketchbook
+
+- This page is not canon and not a rule. It is the memory of the design work.
+- Add an idea when you have it. Add a decision when a change makes it.
+- An idea that we did not keep stays here, with the reason. Thus no designer suggests it again with no new reason.
+- Each row names the world or the version. The record is `docs/EVOLUTION.md`.[^evolution]
+
+# Sketches
+
+| Sketch | Content |
+|---|---|
+| [The eye in its forms](/design/images/line-art-eyes.svg) | Six eyes on one sheet, with the rules for a new eye. |
+| [The chalk of Orla Venn](/design/images/line-art-chalk.svg) | The words, the signs and the floor marks. |
+| [Carved lines and coal lines](/design/images/line-art-carving-and-coal.svg) | The plug of the shaft, a vein and a seam. |
+| [The palette](/design/images/palette.svg) | Each colour as a swatch. |
+
+Sketches by the owner: empty for now. The owner can put a file in `wiki/design/images/` and add a row here.
+
+# Wireframes
+
+| Wireframe | Content |
+|---|---|
+| [The floor plan of world 18](/design/images/floor-plan.svg) | The four rooms and the things in them, from the numbers of the map. |
+| [The view during a run](/design/images/hud-wireframe.svg) | The places of the compass, the texts and the panel on the stage. |
+
+# Screenshots
+
+Empty for now. No session that wrote this guide saw the 3D view, so the guide has no picture of it.
+
+A session with a headless browser can fill this part. World 17 had such a check, with 18 fixed views. Put each picture in `wiki/design/images/`, with a name that starts with `shot-` and has the world number, for example `shot-18-listening-chamber.png`. Add a row here with the world, the place and what the picture shows.
+
+| Picture | World | Place | What it shows |
+|---|---|---|---|
+| (none) | | | |
+
+# Ideas that we kept
+
+| Idea | Reason | World |
+|---|---|---|
+| The eye is the one motif of the rooms: closed, open, and in more than one colour. | One form with states is easy to learn, and each new use adds to the story. | 4, then 5, 8, 12, 18 |
+| Chalk is the hand of Orla Venn. | The player knows at once who left a mark. | 5 |
+| A drawing in chalk, not a sentence, for a hint. | Her words are final, and the owner wants hints with no words. | 8, 13, 14 |
+| "Only the dark shows the coal": blue-green coal that glows with no lamp near. | One rule gives the latch, the rims of the pits and the light of the gallery. | 12, 13, 16 |
+| The compass as a strip at the top, not a dial. | A strip is easy to read in a first-person view. | 3 |
+| Each prompt starts with its key: "F: Read". | The player sees which key has an effect, and no key has two functions. | 2, 11 |
+| Each exit asks first, and an undefined area is an exit with its own ending. | A player must not leave by accident. | 6 |
+| The Listener stops only while the player sees its eye on the screen, with a free line of sight. | The rule agrees with the picture. | 7, 9 |
+| A plate that only the Listener can lock. | The adversary becomes the key to the next room. | 12 |
+| The door of daylight: a frame with a plane of light. | The end of a run is a place. | 15 |
+| One table, `LIGHT`, for each number of the light. | A change to the light is one number, and a designer finds it. | 17 |
+| A dark room has a weak, cool light. | The player sees the form of a room. | 17 |
+| The lantern as a model in the world, with its light at its flame and shadows from its posts. | The lamp is a thing of Orla Venn, and its shadows show that the light is real. | 18 |
+| The rules of the keys of the shell in a module with tests. | A browser test does not exist, so the rules need a test in Node. | 0.15.1 |
+
+# Ideas that we did not keep
+
+| Idea | Why not | World |
+|---|---|---|
+| An arrow in the chalk drawing above the shelf, which points down to the shelf. | The owner: it is too explicit. A small lantern alone is the hint. | Built in 13, removed in 14 |
+| A ring of soot and wax on the shelf, in the place of the drawing. | The owner selected the smaller change: the drawing with no arrow. The idea is free for a later use. | Not built (14) |
+| AgX tone mapping. | The picture was pale and flat. ACES stays. | Tried in 17 |
+| The Listener stops when the compass pointer is within 30 degrees of it. | It did not agree with the picture: the player saw the Listener, and it walked. | 5 and 6, removed in 7 |
+| Walls do not count for the look at the Listener. | The owner: it can advance when it is not in the line of sight. | 5 to 8, removed in 9 |
+| E for "use" and also for a quarter turn. | One key had two functions. | 10, removed in 11 |
+| A flat lantern at the lower right of the screen. | It was a picture on the view, not a thing in the world. | 5 to 17, removed in 18 |
+| An orange mark for north on the compass. | Orange must mean "this eye is open". North is white. | 3, removed in 4 |
+| An end of the entrance passage with a plane of light and no frame. | The end of a run was the edge of the world, with no visible cause for the stop. | 1 to 14, removed in 15 |
+| Thin veins of coal, 3 points wide. | The player did not see them from a distance and found the latch by luck. | 12, thick in 13 |
+| Seams of coal of 0.07 m, at full brightness. | They were too strong with the new light. They are 0.045 m and less bright. | 13 to 16, changed in 17 |
+| A grind sound with a level of 0.5. | It was too loud, and it clipped. | 4 and 5, quiet in 0.5.1 |
+| A dark with almost no light. | The owner: "irritatingly dark". The player fell into the pits. | 12, changed in 13 and 17 |
+| A door in the north wall of the Draught Room. | The door is in the east wall. A text asked for the north; the owner decided for the east. | Not built (16) |
+| A passage of 2.5 m from the Survey Gallery to a barred door in the first room. | The two places are 16 m apart. The owner moved the shortcut to a later change. The survey sheet names the door. | Not built (16) |
+| A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
+| The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
+| A lantern that makes no shadow. | The posts and the base now make shadows. | 17, removed in 18 |
+| Letters as hotkeys of the tabs (P, W, S, C). | W and S are keys of a run. The digits 1 to 4 have no conflict. | Not built (0.15.1) |
+
+# Open ideas
+
+These ideas are in the record or the lore, and no world has them. They are not canon.
+
+| Idea | Source |
+|---|---|
+| "The south service door back to the entry hall", barred, as a shortcut. | The survey sheet of Orla Venn (world 16) |
+| The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
+| A map by Orla Venn. She is a mapmaker, and no world shows a map. | The lore of Orla Venn |
+| The final text of the journal, from Antigravity. | Default D9 |
+| A bloom for the lights. | A session builds it now: see [Light](/design/light.md). |
+| A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |
+
+# Notes for the next designer
+
+- Before a new sign, look at the sheets of the line art. A fifth hand in the world needs a reason.
+- Before a new colour, look at the palette. Blue-green, orange and pale blue have meanings.
+- When a change rejects an option, write it in the table "Ideas that we did not keep" in the same job.
+
+[^evolution]: `docs/EVOLUTION.md`, the change log, the defaults and the version history.

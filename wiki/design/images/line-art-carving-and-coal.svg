@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 640" font-family="Georgia, 'Times New Roman', serif">
+  <title>Carved lines and coal lines (world 18)</title>
+  <desc>The draught lines have the numbers of draughtLines in worlds/18/view.js. The coal veins come from random numbers in the code (coalVeins, seed 139), so the vein in this sheet is an example of the line weights and not a copy.</desc>
+  <defs>
+    <!-- One wavy line: x = sin(k / 40 * 5 * pi) * 8.96, y = 61.44 + 4.352 * k, for k from 0 to 40 in steps of 2. -->
+    <path id="wave" d="M0 61.44 L6.34 70.14 L8.96 78.85 L6.34 87.55 L0 96.26 L-6.34 104.96 L-8.96 113.66 L-6.34 122.37 L0 131.07 L6.34 139.78 L8.96 148.48 L6.34 157.18 L0 165.89 L-6.34 174.59 L-8.96 183.3 L-6.34 192 L0 200.7 L6.34 209.41 L8.96 218.11 L6.34 226.82 L0 235.52"/>
+    <g id="plug" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 256 L10 71.68 Q128 -30.72 246 71.68 L246 256"/>
+      <use href="#wave" x="76.8"/><use href="#wave" x="128"/><use href="#wave" x="179.2"/>
+    </g>
+  </defs>
+  <rect width="1500" height="640" fill="#2a2724"/>
+  <text x="30" y="44" fill="#ece7dc" font-size="26">Carved lines and coal lines (world 18)</text>
+
+  <!-- The plug of the shaft: a canvas of 256 by 256 on a stone of 1.4 m by 2.4 m. The sheet shows it with that shape. -->
+  <g transform="translate(30,80)">
+    <rect width="280" height="480" fill="#6f6c68"/>
+    <g transform="scale(1.09375,1.875)">
+      <use href="#plug" transform="translate(3,3)" stroke="rgba(190,180,165,0.5)" stroke-width="5"/>
+      <use href="#plug" stroke="rgba(14,12,10,0.92)" stroke-width="7"/>
+    </g>
+    <text x="300" y="30" fill="#ece7dc" font-size="18">The plug of the shaft, in the Survey Gallery</text>
+    <text x="300" y="56" fill="#b3a892" font-size="15">A stone of 1.4 m by 2.4 m. The texture is a square of 256 points.</text>
+    <text x="300" y="78" fill="#b3a892" font-size="15">Dark cut: 14, 12, 10 at 0.92, width 7.</text>
+    <text x="300" y="100" fill="#b3a892" font-size="15">Light edge: 190, 180, 165 at 0.5, width 5, 3 points to the right and below.</text>
+    <text x="300" y="122" fill="#b3a892" font-size="15">The edge of an arch, 10 points from the sides, with a round top.</text>
+    <text x="300" y="144" fill="#b3a892" font-size="15">Three wavy lines at 30 %, 50 % and 70 % of the width: 2.5 waves each.</text>
+    <text x="300" y="166" fill="#b3a892" font-size="15">Meaning: a draught. No hand of a person: the builders carved it.</text>
+  </g>
+
+  <!-- Coal: the weights of a vein and of a seam. -->
+  <g transform="translate(700,260)">
+    <rect width="256" height="256" fill="#77746f"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M96 5 L112 28 L90 52 L104 80 L84 104 L100 132 L88 158 L110 184 L96 212 L108 251" stroke="rgba(60,230,190,0.22)" stroke-width="26"/>
+      <path d="M96 5 L112 28 L90 52 L104 80 L84 104 L100 132 L88 158 L110 184 L96 212 L108 251" stroke="rgba(150,255,225,0.95)" stroke-width="9"/>
+      <path d="M90 52 L52 70 M100 132 L140 150 M110 184 L150 200" stroke="rgba(120,250,215,0.85)" stroke-width="5"/>
+      <path d="M176 5 L164 30 L182 58 L170 84 L190 112 L174 140 L186 170 L172 198 L184 226 L176 251" stroke="rgba(60,230,190,0.22)" stroke-width="26"/>
+      <path d="M176 5 L164 30 L182 58 L170 84 L190 112 L174 140 L186 170 L172 198 L184 226 L176 251" stroke="rgba(150,255,225,0.95)" stroke-width="9"/>
+    </g>
+    <text x="280" y="20" fill="#ece7dc" font-size="18">A vein of coal (an example)</text>
+    <text x="280" y="46" fill="#b3a892" font-size="15">Glow: 60, 230, 190 at 0.22, width 26 of 256.</text>
+    <text x="280" y="68" fill="#b3a892" font-size="15">Core: 150, 255, 225 at 0.95, width 9. Branch: width 5.</text>
+    <text x="280" y="90" fill="#b3a892" font-size="15">Five veins from the top to the foot, with random turns.</text>
+    <text x="280" y="112" fill="#b3a892" font-size="15">On the south pedestal only. It shows only in the dark.</text>
+    <rect x="280" y="150" width="400" height="60" fill="#2b2926"/>
+    <rect x="280" y="176" width="400" height="6" fill="#2fae90"/>
+    <text x="280" y="236" fill="#ece7dc" font-size="18">A seam of coal</text>
+    <text x="280" y="260" fill="#b3a892" font-size="15">A straight line in the colour #2fae90 (LIGHT.coal.color).</text>
+    <text x="280" y="282" fill="#b3a892" font-size="15">0.045 m wide on the rim of a pit. 0.05 m wide along a floor edge, 0.04 m from the wall.</text>
+  </g>
+  <g transform="translate(330,300)" fill="#ece7dc" font-size="16">
+    <text y="0">Rule: a carving is a dark cut with</text>
+    <text y="24">a light edge. It has no colour of its own.</text>
+    <text y="60">Rule: coal is blue-green, and it</text>
+    <text y="84">glows only in the dark. No other</text>
+    <text y="108">thing in the world is blue-green.</text>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+---
+type: Design
+title: Text in the world and in the HUD
+description: The prompts, the parchment panel, the compass, the start line and the fonts, with the rules for the wording of a text.
+tags: [design, text, hud, fonts]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T20:00:00Z }
+sources:
+  - { id: view18, resource: amendment-3d/worlds/18/view.js }
+  - { id: core18, resource: amendment-3d/worlds/18/core.js }
+  - { id: shell, resource: amendment-3d/public/shell.css }
+  - { id: guide, resource: amendment-3d/CLAUDE.md }
+---
+
+![The wireframe of the view during a run](/design/images/hud-wireframe.svg)
+
+# Two voices
+
+| Voice | Where | Style |
+|---|---|---|
+| The game | The prompts, the hints, the endings, the World tab, the shell | Simplified Technical English: one idea in each sentence, active voice, short. |
+| Orla Venn | The journal, the torn page, the survey sheet, the chalk words | Her own words, in the first person. Short lines. A text ends with "O.V." or stops in the middle of a sentence. |
+
+The game never speaks in the world. A wall, a page or a sign in the world has only the voice of Orla Venn, or no words.
+
+# The prompt
+
+- A prompt shows when a key has an effect. It has the form "key, colon, verb, object": "F: Read", "F: Take the lantern", "F: Leave the dungeon".[^core18]
+- The key is F since world 11. Each prompt starts with "F:".
+- The verb is an instruction with a capital letter. The prompt has no full stop.
+- With no prompt, F does nothing.
+- The prompt is a pill, 96 points above the bottom of the view, in the middle, with a weight of 600.[^view18]
+- An object in range wins over an exit. Thus one prompt shows at a time.
+
+| Prompt | Where |
+|---|---|
+| F: Read | The journal, the torn page, the survey sheet |
+| F: Take the lantern | The lantern on the floor or on the shelf |
+| F: Set down lantern | The shelf, with the lantern in the hand |
+| F: Press | A pedestal |
+| F: Leave the dungeon | The exit at the entrance |
+| F: Go into the dark | An undefined area |
+
+# The parchment panel
+
+- The panel shows a text of Orla Venn that the adventurer reads. It is in the middle of the view, 560 points wide or 82 % of the view.
+- The background is a gradient from `#ecdcb2` to `#c9b07c`. The text is `#2e2013`, in Georgia, 18 points, with a line height of 1.5.
+- The title is italic, 15 points, in the middle, with a thin line below it.
+- The foot says "F: Close", in a small sans-serif font. F closes the panel, and a movement closes it.
+- The panel has no picture and no button.
+
+# The compass
+
+- The compass is a strip at the top of the view: 260 by 38 points, 12 points from the top (world 3).
+- It shows 120 degrees of the horizon, with a mark each 15 degrees and the names N, NE, E, SE, S, SW, W and NW.
+- The mark for north is white. The other main marks are `#f3ead6`. A white pointer in the middle is the direction of the look.
+- When a wall eye is open, the mark of its direction is orange, `#ff8a2a`, with a glow.
+- The compass is the only instrument of the HUD.
+
+# The other texts of the view
+
+| Text | Place | Rule |
+|---|---|---|
+| Start line | A pill, 64 points from the top | One line, for the first 8 seconds of a run: "Find out what happened to Orla Venn." |
+| Hint | A pill, 44 points from the bottom | The keys, until the player moves. Then no hint. |
+| Version | Bottom left, 12 points, muted | "World 18 · version 0.18.0" |
+
+- Each text of the view has the class `hud`. A pill has the class `hud hint`, and the shell gives its style.[^shell]
+- A text of the view has a dark shadow, so it shows on a bright picture.
+- The shell draws the crosshair in the middle of the view. The view does not draw a second one.
+
+# The fonts
+
+| Font | Where |
+|---|---|
+| Georgia, or a serif font of the device | The parchment panel. The chalk words, in italic. |
+| Schibsted Grotesk, or a sans-serif font of the device | The prompts, the hints, the compass, and the body text of the shell |
+| Bodoni Moda, or a serif font of the device | The name of the game and the titles of the panels of the shell |
+
+# Rules for a new text
+
+1. Decide the voice first: the game or Orla Venn.
+2. A text of the game is Simplified Technical English. A text in the world is not a text of the game.
+3. A prompt starts with its key and a colon. It names one action.
+4. Do not put a number that changes each step on the screen. A signal is a band or a direction, never the answer.
+5. Do not add a text when a visual hint can do the work: see [Taste of the owner](/design/taste.md).
+6. The words of Orla Venn that are in a world are final. A new text of hers comes from the change text of the player, or from an advisor through `tools/ask.js`.
+7. The journal text on the lectern is still a temporary text (default D9). Antigravity must write the final text.
+
+[^view18]: `worlds/18/view.js`, the start of `mount`: the compass, the prompt, the panel and `fillPanel`.
+[^core18]: `worlds/18/core.js`, `MAP.objects`, `MAP.zones`, `MAP.intro` and `UNDEFINED_PROMPT`.
+[^shell]: `public/shell.css`, the rules for `.hud`.
+[^guide]: `CLAUDE.md`, the section "Writing style" and the rule for the keys.

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 760" font-family="Georgia, 'Times New Roman', serif">
+  <title>The eye in its forms: a sheet of the line art of world 18</title>
+  <desc>Each eye has the numbers of the canvas code in worlds/18/view.js: eyePath, eyeClosed, eyeOpen, eyeBlue, chalkSigns and sootPane. A cell is one canvas of 256 by 256 points.</desc>
+  <defs>
+    <!-- eyePath for a canvas of 256: c = 128, half width w = 0.46 * 256 = 117.76, h = 0.22 * 256 = 56.32. -->
+    <path id="eye" d="M10.24 128 Q128 15.36 245.76 128 Q128 240.64 10.24 128 Z"/>
+    <clipPath id="in-eye"><use href="#eye"/></clipPath>
+    <radialGradient id="iris-orange" gradientUnits="userSpaceOnUse" cx="128" cy="128" r="64.77">
+      <stop offset="0" stop-color="#fff0b0"/><stop offset="0.35" stop-color="#ff9a2a"/><stop offset="1" stop-color="#b53c00"/>
+    </radialGradient>
+    <radialGradient id="iris-blue" gradientUnits="userSpaceOnUse" cx="128" cy="128" r="64.77">
+      <stop offset="0" stop-color="#f2fbff"/><stop offset="0.35" stop-color="#9fd0ff"/><stop offset="1" stop-color="#2f6fb0"/>
+    </radialGradient>
+    <g id="carved-closed" fill="none" stroke-linecap="round">
+      <use href="#eye"/>
+      <path d="M10.24 128 Q128 189.95 245.76 128"/>
+      <path d="M57.34 147.15 L47.92 168.55 M92.67 155.03 L87.96 176.44 M128 162.92 L128 184.32 M163.33 155.03 L168.04 176.44 M198.66 147.15 L208.08 168.55"/>
+    </g>
+  </defs>
+  <rect width="1700" height="760" fill="#2a2724"/>
+  <text x="30" y="44" fill="#ece7dc" font-size="26">The eye in its forms (world 18)</text>
+  <text x="30" y="72" fill="#b3a892" font-size="16">One outline for all: 0.92 of the canvas wide, 0.44 high. A cell is one canvas of 256 points.</text>
+
+  <!-- 1. The closed eye, carved in stone. -->
+  <g transform="translate(30,100)">
+    <rect width="256" height="256" fill="#7d776d"/>
+    <use href="#carved-closed" transform="translate(0,3)" stroke="rgba(190,180,165,0.55)" stroke-width="5"/>
+    <use href="#carved-closed" stroke="rgba(18,15,12,0.9)" stroke-width="7"/>
+    <text x="0" y="286" fill="#ece7dc" font-size="18">1. Closed, carved</text>
+    <text x="0" y="308" fill="#b3a892" font-size="14">Dark cut 7, light edge 5, 3 below.</text>
+    <text x="0" y="326" fill="#b3a892" font-size="14">Walls, slab, plate, Listener asleep.</text>
+  </g>
+
+  <!-- 2. The open eye of the walls: orange. -->
+  <g transform="translate(310,100)">
+    <rect width="256" height="256" fill="#3a3733"/>
+    <g clip-path="url(#in-eye)">
+      <rect width="256" height="256" fill="#1a0d05"/>
+      <circle cx="128" cy="128" r="64.77" fill="url(#iris-orange)"/>
+      <ellipse cx="128" cy="128" rx="12.39" ry="39.42" fill="#120803"/>
+    </g>
+    <use href="#eye" fill="none" stroke="#ff8a2a" stroke-width="6"/>
+    <text x="0" y="286" fill="#ece7dc" font-size="18">2. Open, orange</text>
+    <text x="0" y="308" fill="#b3a892" font-size="14">Outline #ff8a2a, 6. Pupil: a slit.</text>
+    <text x="0" y="326" fill="#b3a892" font-size="14">A wall eye after its sighting.</text>
+  </g>
+
+  <!-- 3. The open eye of the Listener: pale blue. -->
+  <g transform="translate(590,100)">
+    <rect width="256" height="256" fill="#3a3733"/>
+    <g clip-path="url(#in-eye)">
+      <rect width="256" height="256" fill="#050a12"/>
+      <circle cx="128" cy="128" r="64.77" fill="url(#iris-blue)"/>
+      <ellipse cx="128" cy="128" rx="12.39" ry="39.42" fill="#03060c"/>
+    </g>
+    <use href="#eye" fill="none" stroke="#a9d6ff" stroke-width="6"/>
+    <text x="0" y="286" fill="#ece7dc" font-size="18">3. Open, pale blue</text>
+    <text x="0" y="308" fill="#b3a892" font-size="14">Outline #a9d6ff, 6. Same shape.</text>
+    <text x="0" y="326" fill="#b3a892" font-size="14">The Listener awake.</text>
+  </g>
+
+  <!-- 4. The eye of the locked Listener: the orange eye, made dim with the colour 8f6a35. -->
+  <g transform="translate(870,100)">
+    <rect width="256" height="256" fill="#3a3733"/>
+    <g clip-path="url(#in-eye)" opacity="0.55">
+      <rect width="256" height="256" fill="#1a0d05"/>
+      <circle cx="128" cy="128" r="64.77" fill="url(#iris-orange)"/>
+      <ellipse cx="128" cy="128" rx="12.39" ry="39.42" fill="#120803"/>
+    </g>
+    <use href="#eye" fill="none" stroke="#8f6a35" stroke-width="6"/>
+    <text x="0" y="286" fill="#ece7dc" font-size="18">4. Open, dim amber</text>
+    <text x="0" y="308" fill="#b3a892" font-size="14">Form 2 with the tint #8f6a35.</text>
+    <text x="0" y="326" fill="#b3a892" font-size="14">The Listener locked on the plate.</text>
+  </g>
+
+  <!-- 5. The chalk eye of a sign: w = 150, h = 78 on a canvas that is 256 high. The iris and the pupil are to the left. -->
+  <g transform="translate(1150,100)">
+    <rect width="384" height="256" fill="#3a3733"/>
+    <g fill="none" stroke="rgba(236,232,220,0.85)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M42 128 Q192 -28 342 128 Q192 284 42 128"/>
+      <circle cx="147" cy="128" r="46"/>
+    </g>
+    <circle cx="135" cy="128" r="17" fill="rgba(236,232,220,0.75)"/>
+    <text x="0" y="286" fill="#ece7dc" font-size="18">5. Chalk, by Orla Venn</text>
+    <text x="0" y="308" fill="#b3a892" font-size="14">Line 11 of 256. The eye looks along its arrow.</text>
+    <text x="0" y="326" fill="#b3a892" font-size="14">Beside the chalk words in the Listening Chamber.</text>
+  </g>
+
+  <!-- 6. The eye in the soot of the lantern: clear glass where a finger took the soot away. w = 48, h = 24 on a pane of 256. -->
+  <g transform="translate(30,470)">
+    <rect width="256" height="256" fill="#ffc98a"/>
+    <rect width="256" height="256" fill="rgba(18,14,10,0.9)"/>
+    <g fill="none" stroke="#ffc98a" stroke-width="8.96" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M80 128 Q128 80 176 128 Q128 176 80 128"/>
+      <circle cx="128" cy="128" r="14.88"/>
+    </g>
+    <circle cx="128" cy="128" r="4.8" fill="#ffc98a"/>
+    <text x="0" y="286" fill="#ece7dc" font-size="18" transform="translate(280,-190)">6. Rubbed into soot</text>
+    <text x="280" y="118" fill="#b3a892" font-size="14">The eye is 0.06 m wide on a pane of 0.16 m.</text>
+    <text x="280" y="138" fill="#b3a892" font-size="14">Line 3.5 % of the pane. A round iris and a dot.</text>
+    <text x="280" y="158" fill="#b3a892" font-size="14">One pane of the lantern. No words. The hand is not known.</text>
+  </g>
+
+  <!-- The rules. -->
+  <g transform="translate(760,470)" fill="#ece7dc" font-size="16">
+    <text y="20" font-size="20">Rules for a new eye</text>
+    <text y="52">Use the outline of eyePath: two curves, width to height 2.1 to 1.</text>
+    <text y="76">A carved eye is a dark cut with a light edge below it. It has no colour.</text>
+    <text y="100">An eye that glows has a dark ground, a round iris and a slit pupil.</text>
+    <text y="124">Orange is the room that answers. Pale blue is the Listener awake. Amber is the Listener held.</text>
+    <text y="148">An eye by a hand (chalk, soot) has a round iris and a round pupil, and rough lines.</text>
+    <text y="172">Do not use a new eye colour for a small thing. A new colour is a new meaning.</text>
+    <text y="196" fill="#b3a892">Source: worlds/18/view.js. The numbers are points on a canvas of 256.</text>
+  </g>
+</svg>

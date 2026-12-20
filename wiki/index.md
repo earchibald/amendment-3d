@@ -39,6 +39,22 @@ How the game is built and what a change can do.
 * [How Amendment 3D is built](implementation/overview.md) - The parts of the game, the path of a change from a run to a new world, and where the exact rules are.
 * [What a change can do](implementation/what-a-change-can-do.md) - The technical limits and the existing building blocks that an advisor must know before it suggests a change.
 
+# Design
+
+The design guide: the style of each thing that a player sees, hears or reads, and the sketchbook.
+
+* [Design guide - start here](design/design-guide.md) - The one source for the style of Amendment 3D: how to use the guide, its pages, the rule that keeps it current, and the list of the parts that are still empty.
+* [Geometry](design/geometry.md) - The sizes that repeat in the world: the walls, the openings, the passages, the furniture and the ranges, with the floor plan of world 18.
+* [Light](design/light.md) - The table LIGHT of the view, the lamps of the world, the shadows, the dark and the exposure, with a place for the bloom that a later change adds.
+* [Line art and designs on things](design/line-art.md) - The eyes, the chalk of Orla Venn, the carved draught lines, the coal, the pages and the soot: how the code draws each one, where it is, what it means, and the rules for a new design.
+* [Materials and textures](design/materials-and-textures.md) - How the world makes stone, wood, iron, brass and glass with no image file, the scale of a texture, and the rules for a new material.
+* [Palette](design/palette.md) - Each colour of the world and of the shell, with its value, its use and its meaning, and the rules for a new colour.
+* [Sketchbook](design/sketchbook.md) - The soft part of the design guide: sketches, wireframes, ideas that we kept and ideas that we did not keep, each with its reason and its world.
+* [Sound](design/sound.md) - Each made sound of the world, how the code makes it, its character, and the rules for a new sound.
+* [Text in the world and in the HUD](design/text-and-hud.md) - The prompts, the parchment panel, the compass, the start line and the fonts, with the rules for the wording of a text.
+* [The shell](design/shell.md) - The look of the page around the world: the top bar and the tabs, the panels, the buttons, the colours, the focus ring and the keys.
+* [The taste of the owner](design/taste.md) - What the owner said about style in the changes and in the chat, as rules for a designer: restraint, visual hints with no words, and a dark that is not black.
+
 # Experiments
 
 The owner's game projects: decisions, results, ideas.

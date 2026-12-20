@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" font-family="Georgia, 'Times New Roman', serif">
+  <title>The palette of Amendment 3D (world 18 and the shell)</title>
+  <desc>Each colour is a value in worlds/18/view.js or public/shell.css. The stone, the flagstone and the wood have a range of tones; the swatch is the middle of the range.</desc>
+  <rect width="1240" height="760" fill="#1c1a18"/>
+  <text x="30" y="44" fill="#ece7dc" font-size="26">The palette (world 18 and the shell)</text>
+  <g font-size="14" fill="#ece7dc">
+    <text x="30" y="84" font-size="18">Stone</text>
+    <g transform="translate(30,96)">
+      <rect width="110" height="70" fill="#7a7870"/><text y="88">Wall block</text><text y="106" fill="#b3a892">tone 96 to 140</text>
+      <rect x="130" width="110" height="70" fill="#3a3733"/><text x="130" y="88">Wall joint</text><text x="130" y="106" fill="#b3a892">#3a3733</text>
+      <rect x="260" width="110" height="70" fill="#646059"/><text x="260" y="88">Flagstone</text><text x="260" y="106" fill="#b3a892">tone 78 to 114</text>
+      <rect x="390" width="110" height="70" fill="#4a4640"/><text x="390" y="88">Roof</text><text x="390" y="106" fill="#b3a892">#4a4640</text>
+      <rect x="520" width="110" height="70" fill="#8f897e"/><text x="520" y="88">Carved stone</text><text x="520" y="106" fill="#b3a892">#8f897e</text>
+      <rect x="650" width="110" height="70" fill="#6f6c68"/><text x="650" y="88">Plug</text><text x="650" y="106" fill="#b3a892">#6f6c68 tint</text>
+      <rect x="780" width="110" height="70" fill="#5d5a55"/><text x="780" y="88">Door stone</text><text x="780" y="106" fill="#b3a892">#5d5a55</text>
+    </g>
+    <text x="30" y="244" font-size="18">Wood, iron, brass, glass</text>
+    <g transform="translate(30,256)">
+      <rect width="110" height="70" fill="#705839"/><text y="88">Plank</text><text y="106" fill="#b3a892">tone 70 to 100</text>
+      <rect x="130" width="110" height="70" fill="#4a2c1a"/><text x="130" y="88">Book cover</text><text x="130" y="106" fill="#b3a892">#4a2c1a</text>
+      <rect x="260" width="110" height="70" fill="#1c1712"/><text x="260" y="88">Iron</text><text x="260" y="106" fill="#b3a892">#1c1712</text>
+      <rect x="390" width="110" height="70" fill="#1b1713"/><text x="390" y="88">Iron band</text><text x="390" y="106" fill="#b3a892">#1b1713</text>
+      <rect x="520" width="110" height="70" fill="#b08a3c"/><text x="520" y="88">Brass</text><text x="520" y="106" fill="#b3a892">#b08a3c</text>
+      <rect x="650" width="110" height="70" fill="#ffc98a" opacity="0.5"/><text x="650" y="88">Glass pane</text><text x="650" y="106" fill="#b3a892">#ffc98a at 0.25</text>
+      <rect x="780" width="110" height="70" fill="#120e0a"/><text x="780" y="88">Soot</text><text x="780" y="106" fill="#b3a892">18, 14, 10 at 0.9</text>
+    </g>
+    <text x="30" y="404" font-size="18">Parchment and chalk</text>
+    <g transform="translate(30,416)">
+      <rect width="110" height="70" fill="#e6d6ad"/><text y="88">Book page</text><text y="106" fill="#b3a892">#e6d6ad</text>
+      <rect x="130" width="110" height="70" fill="#e2d2a8"/><text x="130" y="88">Torn page</text><text x="130" y="106" fill="#b3a892">#e2d2a8</text>
+      <rect x="260" width="110" height="70" fill="#d9c391"/><text x="260" y="88">Panel</text><text x="260" y="106" fill="#b3a892">#ecdcb2 to #c9b07c</text>
+      <rect x="390" width="110" height="70" fill="#2e2013"/><text x="390" y="88">Ink</text><text x="390" y="106" fill="#b3a892">#2e2013</text>
+      <rect x="520" width="110" height="70" fill="#ece8dc"/><text x="520" y="88">Chalk</text><text x="520" y="106" fill="#b3a892">236, 232, 220</text>
+    </g>
+    <text x="30" y="564" font-size="18">Light and eyes</text>
+    <g transform="translate(30,576)">
+      <rect width="110" height="70" fill="#ffa85c"/><text y="88">Torch</text><text y="106" fill="#b3a892">#ffa85c</text>
+      <rect x="130" width="110" height="70" fill="#ffb060"/><text x="130" y="88">Lantern</text><text x="130" y="106" fill="#b3a892">#ffb060</text>
+      <rect x="260" width="110" height="70" fill="#fff1d6"/><text x="260" y="88">Daylight</text><text x="260" y="106" fill="#b3a892">#fff1d6</text>
+      <rect x="390" width="110" height="70" fill="#2fae90"/><text x="390" y="88">Coal</text><text x="390" y="106" fill="#b3a892">#2fae90</text>
+      <rect x="520" width="110" height="70" fill="#ff8a2a"/><text x="520" y="88">Eye, open</text><text x="520" y="106" fill="#b3a892">#ff8a2a</text>
+      <rect x="650" width="110" height="70" fill="#9fd0ff"/><text x="650" y="88">Eye, Listener</text><text x="650" y="106" fill="#b3a892">#9fd0ff</text>
+      <rect x="780" width="110" height="70" fill="#8f6a35"/><text x="780" y="88">Eye, locked</text><text x="780" y="106" fill="#b3a892">#8f6a35 tint</text>
+      <rect x="910" width="110" height="70" fill="#07080a" stroke="#3a3733"/><text x="910" y="88">The dark</text><text x="910" y="106" fill="#b3a892">#07080a</text>
+    </g>
+    <text x="960" y="84" font-size="18">The shell</text>
+    <g transform="translate(960,96)">
+      <rect width="110" height="50" fill="#0e0c0a" stroke="#3a3733"/><text x="124" y="22">Page</text><text x="124" y="40" fill="#b3a892">#0e0c0a</text>
+      <rect y="62" width="110" height="50" fill="#1c1712"/><text x="124" y="84">Panel, dark</text><text x="124" y="102" fill="#b3a892">#1c1712</text>
+      <rect y="124" width="110" height="50" fill="#f4eee0"/><text x="124" y="146">Ivory</text><text x="124" y="164" fill="#b3a892">#f4eee0</text>
+      <rect y="186" width="110" height="50" fill="#1b1814" stroke="#3a3733"/><text x="124" y="208">Ink</text><text x="124" y="226" fill="#b3a892">#1b1814</text>
+      <rect y="248" width="110" height="50" fill="#ece7dc"/><text x="124" y="270">Text</text><text x="124" y="288" fill="#b3a892">#ece7dc</text>
+      <rect y="310" width="110" height="50" fill="#b3a892"/><text x="124" y="332">Muted</text><text x="124" y="350" fill="#b3a892">#b3a892</text>
+      <rect y="372" width="110" height="50" fill="#f0a843"/><text x="124" y="394">Brass</text><text x="124" y="412" fill="#b3a892">#f0a843</text>
+    </g>
+  </g>
+</svg>

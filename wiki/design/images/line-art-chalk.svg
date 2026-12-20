@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" font-family="Georgia, 'Times New Roman', serif">
+  <title>The chalk of Orla Venn: words, signs and floor marks (world 18)</title>
+  <desc>The numbers come from chalkWords and chalkSigns in worlds/18/view.js. A canvas is 256 points high. The code draws each stroke 3 times with a small shift and then takes small points away; this sheet shows one clean stroke.</desc>
+  <rect width="1500" height="900" fill="#2a2724"/>
+  <text x="30" y="44" fill="#ece7dc" font-size="26">The chalk of Orla Venn (world 18)</text>
+  <text x="30" y="72" fill="#b3a892" font-size="16">Colour 236, 232, 220 with an opacity of 0.5 to 0.7, three times. Round ends. Line 11 on a canvas that is 256 high.</text>
+
+  <!-- The sign of world 8: an arrow to the west and an eye, on a canvas of 1024 by 256. The arrow has the left 640 points. -->
+  <g transform="translate(30,100)">
+    <rect width="1024" height="256" fill="#3a3733"/>
+    <g fill="none" stroke="rgba(236,232,220,0.85)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M600 128 L50 128"/>
+      <path d="M160 50 L50 128 L160 206"/>
+      <path d="M682 128 Q832 -28 982 128 Q832 284 682 128"/>
+      <circle cx="787" cy="128" r="46"/>
+    </g>
+    <circle cx="775" cy="128" r="17" fill="rgba(236,232,220,0.75)"/>
+    <text x="0" y="284" fill="#ece7dc" font-size="18">The sign "arrow-west" and "eye": 1.2 m by 0.3 m, beside the chalk words in the Listening Chamber. It points to the Listener.</text>
+  </g>
+
+  <!-- The lantern of world 14: a canvas of 154 by 256. -->
+  <g transform="translate(1100,100)">
+    <rect width="154" height="256" fill="#3a3733"/>
+    <g fill="none" stroke="rgba(236,232,220,0.85)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="77" cy="30" r="14"/>
+      <path d="M15 84 L77 46 L139 84"/>
+      <rect x="29" y="84" width="96" height="122"/>
+      <path d="M11 212 L143 212"/>
+      <path d="M77 178 Q51 150 77 112 Q103 150 77 178"/>
+    </g>
+    <text x="170" y="40" fill="#ece7dc" font-size="18">The sign "lamp"</text>
+    <text x="170" y="64" fill="#b3a892" font-size="14">0.35 m by 0.58 m,</text>
+    <text x="170" y="84" fill="#b3a892" font-size="14">above the shelf in</text>
+    <text x="170" y="104" fill="#b3a892" font-size="14">the Draught Room.</text>
+    <text x="170" y="134" fill="#b3a892" font-size="14">It has no arrow:</text>
+    <text x="170" y="154" fill="#b3a892" font-size="14">see the sketchbook.</text>
+  </g>
+
+  <!-- The arrow down: in the code, not in use in world 18. -->
+  <g transform="translate(30,420)">
+    <rect width="256" height="256" fill="#3a3733"/>
+    <g fill="none" stroke="rgba(236,232,220,0.4)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 20">
+      <path d="M128 36 L128 214"/>
+      <path d="M70 150 L128 214 L186 150"/>
+    </g>
+    <text x="0" y="284" fill="#ece7dc" font-size="18">The sign "arrow-down"</text>
+    <text x="0" y="306" fill="#b3a892" font-size="14">In the code. Not in use: world 14 removed it.</text>
+  </g>
+
+  <!-- The words: italic Georgia, in the middle of a canvas of 1024 by 256. -->
+  <g transform="translate(330,420)">
+    <rect width="1024" height="256" fill="#3a3733"/>
+    <g fill="rgba(236,232,220,0.85)" font-style="italic" font-size="64" text-anchor="middle">
+      <text x="512" y="64">It walks when you do not look.</text>
+      <text x="512" y="149">Do not turn your back.</text>
+      <text x="512" y="234">O.V.</text>
+    </g>
+    <text x="0" y="284" fill="#ece7dc" font-size="18">The words: italic Georgia, 64 points for 3 lines, in the middle. 2 m by 0.5 m on the wall, 1.4 m high.</text>
+  </g>
+
+  <!-- The floor marks. -->
+  <g transform="translate(30,760)">
+    <rect width="700" height="60" fill="#2b2926"/>
+    <g fill="#ece8dc" opacity="0.85">
+      <rect x="20" y="25" width="55" height="12.5"/><rect x="120" y="25" width="55" height="12.5"/><rect x="220" y="25" width="55" height="12.5"/>
+      <rect x="320" y="25" width="55" height="12.5"/><rect x="420" y="25" width="55" height="12.5"/><rect x="520" y="25" width="55" height="12.5"/><rect x="620" y="25" width="55" height="12.5"/>
+    </g>
+    <text x="0" y="86" fill="#ece7dc" font-size="18">The floor marks: lines of 0.22 m by 0.05 m, 0.4 m apart, colour #ece8dc. They show only in the light of the lantern.</text>
+  </g>
+  <g transform="translate(780,760)" fill="#ece7dc" font-size="16">
+    <text y="14">Chalk is the hand of Orla Venn, and only her hand.</text>
+    <text y="38">Her words are final. A new hint is a drawing, with no words and no arrow at the answer.</text>
+    <text y="62" fill="#b3a892">Source: worlds/18/view.js and worlds/18/core.js (MAP.texts, MAP.trails).</text>
+  </g>
+</svg>

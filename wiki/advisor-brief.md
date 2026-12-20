@@ -56,13 +56,24 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 | 11 | Each action must answer, also a refused one. Silence is the worst answer. | [signals](/topics/signals-light-and-instruments.md) |
 | 12 | Loops are better than dead ends, and each space must promise something. | [generation](/topics/generation-and-reachability.md) |
 
+# The style in six lines
+
+The full rules are in the [design guide](/design/design-guide.md).
+
+- The builders carve: a dark cut with a light edge, no colour. Chalk is the hand of Orla Venn only. Her words are final.
+- The eye is the one motif. Closed is asleep, orange is the room that answers, pale blue is the Listener awake, amber is the Listener held.
+- Blue-green is coal only. It glows only in the dark.
+- Light is warm and has a source. A dark room is dim, not black.
+- A hint is a thing in the world with no words and no arrow at the answer. A text for a key has the form "F: Read".
+- The sizes that repeat: wall 0.3 m, height 3 m, passage 1.2 m, opening 1.2 m by 2.2 m, eye at 1.6 m, range 1.5 m.
+
 # The taste of the owner
 
 - The game library leans to puzzle, adventure and role-playing games. The frequent tags are story-rich, atmospheric, puzzle and exploration.
 - Much play time went to Portal 2, Blue Prince, The Talos Principle, The Witness and Outer Wilds. The library has the grid crawlers Legend of Grimrock 1 and 2.
 - The owner prefers restraint in effects: no screen shake, few callouts.
 - The owner wants visual hints with no words, and not explicit guidance. An arrow that points at the answer is too explicit (owner, about world 13).
-- Source: [owner-game-taste](/references/owner-game-taste.md). It rests on ownership and play time only.
+- Source: [owner-game-taste](/references/owner-game-taste.md). It rests on ownership and play time only. More: [the taste of the owner](/design/taste.md).
 
 # The nearest earlier projects
 

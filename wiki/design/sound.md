@@ -1,0 +1,74 @@
+---
+type: Design
+title: Sound
+description: Each made sound of the world, how the code makes it, its character, and the rules for a new sound.
+tags: [design, sound, audio]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T20:00:00Z }
+sources:
+  - { id: view18, resource: amendment-3d/worlds/18/view.js }
+  - { id: evolution, resource: amendment-3d/docs/EVOLUTION.md }
+---
+
+# How the world makes sound
+
+- The world has no sound file. The view makes each sound with the Web Audio API.[^view18]
+- Most sounds are noise through a filter, with a level that changes in time (the function `noiseSound`). Some sounds are a few tones.
+- Each sound obeys the preference "sound" of the user.
+- A browser gives no sound before the first click or key. Thus the first sound of a run comes after the player moved.
+
+# The three families
+
+| Family | How | Character |
+|---|---|---|
+| Stone | Low noise, below 400 Hz, or low tones | Heavy and short. A stone that moves grinds. |
+| Metal and glass | High, short tones or high noise, above 1400 Hz | Small and clear. |
+| Air and paper | Noise in a band | Soft. |
+
+# Each sound
+
+| Sound | Event | How | Since |
+|---|---|---|---|
+| Footstep | The adventurer walks 0.8 m | Noise of 0.09 s, low pass at 520 to 680 Hz | world 1 |
+| Paper | Within 2 m of the lectern | Two swishes in 0.55 s, band pass at 3400 Hz | world 2 |
+| Stone tone | An eye opens | A low tone of 1.8 s: 65, 87 or 117 Hz. Each tone is higher than the one before. | world 4 |
+| Dull sound | The eyes close | Noise of 0.35 s, low pass at 150 Hz | world 4 |
+| Grind | The north slab sinks; a door slides | Noise, low pass at 340 Hz, quiet | world 4, quiet since version 0.5.1 |
+| Clink | The adventurer takes the lantern or sets it down | Two tones, 1480 and 2210 Hz, 0.4 s | world 5 |
+| Wake tone | The Listener wakes | Two tones of 46 and 47 Hz with a slow beat, 2.5 s | world 5 |
+| Stone step | The Listener walks 0.5 m | Noise of 0.16 s, low pass at 240 Hz. A nearer step is louder. | world 5 |
+| Caught | The Listener reaches the adventurer | Noise of 0.9 s, low pass at 120 Hz | world 5 |
+| Scrape | The adventurer steps on the plate | Noise of 0.22 s, low pass at 1100 Hz | world 12 |
+| Clunk and bolts | The plate locks | A heavy noise at 110 Hz, then two short high sounds | world 12 |
+| Far grind | The east slab rises | Noise of 2.5 s, low pass at 170 Hz, very quiet | world 12 |
+| Latch | The south pedestal | Two short clicks | world 12 |
+| Clack | A pedestal with no latch | A hollow noise of 0.14 s at 420 Hz | world 12 |
+| Fall | The adventurer falls into a pit | Noise of 0.32 s at 190 Hz | world 12 |
+| Wind in leaves | The first time near the daylight | High noise of 2 s that rustles, very quiet | world 15 |
+| Hum | In the Survey Gallery | Low noise in a loop, below 150 Hz, without end | world 16 |
+| Hiss | The draught blows the lantern out | High noise of 0.4 s, above 3200 Hz | world 16 |
+| Whoosh | A torch lights the lantern | Soft noise of 0.7 s that grows and goes | world 16 |
+
+# The character
+
+- The rooms are quiet. A sound is an answer to an action or a sign of danger.
+- A danger has a sound before it hits: the wake tone comes 2 seconds after the take, and each step of the Listener has a sound.
+- A refused action has an answer too: the dull sound, the clack.
+- Sounds in a row can rise: the three stone tones go up, so the player hears progress.
+- A far thing is quiet and low. A near thing is louder.
+
+# Rules for a new sound
+
+1. Make it with the Web Audio API. Do not add a sound file.
+2. Select the family first: stone, metal and glass, or air and paper.
+3. One event has one sound. Do not put two sounds on one event, apart from a short second part (the bolts after the clunk).
+4. Keep it quiet. In version 0.5.1, the grind of the slab was too loud and clipped, and its level went from 0.5 to 0.1.
+5. A sound with no end (the hum) is only for a place, and it stops when the adventurer leaves the place.
+6. Give each action an answer, also a refused action.
+7. Add the sound to the table of this page.
+
+# Music
+
+Empty for now. No world has music. The owner did not ask for music.
+
+[^view18]: `worlds/18/view.js`, the part "Sound": `footstep`, `paper`, `stoneTone`, `noiseSound` and the functions after it.
