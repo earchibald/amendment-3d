@@ -24,6 +24,7 @@ canon_since: world 2
 | The game shows this aim at the start of a run: "Find out what happened to Orla Venn."[^core5] | world 2 |
 | A page that was torn from the journal lies on the floor in the north-east corner.[^notes5] | world 4 |
 | Her lantern stands in [the Listening Chamber](/lore/the-listening-chamber.md), at the north wall.[^notes5] | world 5 |
+| The lantern is a brass lamp with glass panes. An open eye is rubbed with a finger into the soot of one pane. It has no words. | world 18 |
 | She wrote chalk words on the wall above it and signed them "O.V."[^core5] | world 5 |
 
 ## The last page of the journal (on the lectern)

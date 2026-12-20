@@ -33,14 +33,14 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 17)
+# Building blocks that exist (world 18)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
 | Floor | `floors` | A rectangle to walk on, with a kind of surface and a kind of roof. The dark kinds have no warm fill light: they have a weak, cool one (world 17).[^core5] |
 | Solid | `solids` | A box that blocks the adventurer: a wall, a lintel, the lectern.[^core5] |
 | Door | `solids`, with `door: true` | A slab that sinks into the floor. It blocks the adventurer until it is fully down. One puzzle opens it.[^core5] |
-| Object | `objects` | A thing to use with F inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page. The use `take` puts the object in the list of carried things (`S.carried`). The lantern is the only one, and the view shows it at the lower right.[^core5] |
+| Object | `objects` | A thing to use with F inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page. The use `take` puts the object in the list of carried things (`S.carried`). The lantern is the only one. Since world 18, the view shows it as a model in the world at the hand of the adventurer, with its light at its flame. The object has the numbers of its form (`model`), of its place in the hand (`hand`) and of the end of its flame (`out`). A new carried thing can use the same pattern.[^core5] |
 | Actor | `actors` | A thing that moves. The Listener is the only one: it sleeps until an object is taken, it waits a short time after it wakes (`grace`), it stands still while the adventurer sees its eye, and it walks on the shortest way to the adventurer at other times. It has a speed, a reach that ends the run, and a limit to the south.[^core9] |
 | Field of view | `view` | The angle of the view from top to bottom, and the shape of the window. The function `inView()` tells if a point is in the picture on the screen. It knows the look to the left and right, and up and down. The view sends the shape of its window with each step.[^core7] |
 | Line of sight | `solids` | The function `lineOfSight()` tells if a straight line from the eye of the adventurer to a point is free. Each solid blocks it with its full height, and a slab with the height that it has now. The function `sees()` is the two together: in the picture, and with a free line. A change can use it for each thing that reacts to a look.[^core9] |
@@ -57,7 +57,7 @@ sources:
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |
 | Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core5] |
 | Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "F: Leave the dungeon"), and F ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
-| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "F: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 16 has one, behind the archway in the east wall of the Survey Gallery.[^core6] |
+| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "F: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 18 has one, behind the archway in the east wall of the Survey Gallery.[^core6] |
 | Draught | `draught` | A floor where the wind blows a carried object out, and the kind of light that lights it again within a distance. The state has `lamp.lit`. An unlit lantern gives no light (world 16). |
 | Vent and dust | `vents` | An iron vent on a wall. The view sends pale points from the vents across the room of the draught. They have no effect on the rules (world 16). |
 | Prop | `props` | A thing that the view draws and that has no rule: a coal lump in a dish, a theodolite (world 16). A table is a solid of the kind `table`. |

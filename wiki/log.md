@@ -1,6 +1,7 @@
 # Wiki update log
 
 ## 2026-12-19
+* **Update**: World 18, from change 17. The lantern is a brass lamp with a flame and an eye in the soot of one pane. [The Listening Chamber](/lore/the-listening-chamber.md), [Orla Venn](/lore/orla-venn.md), the [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 17, from a request of the owner. No lore changed: the map and the rules are those of world 16. [What a change can do](/implementation/what-a-change-can-do.md), the [overview](/implementation/overview.md) and the [advisor brief](/advisor-brief.md) have the new light: shadows, a fill light in the dark places, and an exposure that adapts.
 * **Creation**: [The Survey Gallery](/lore/the-survey-gallery.md), for world 16: the fourth room, the draught and the lantern, the survey table and sheet, the sealed shaft and the east archway.
 * **Update**: World 16, from change 16. [The Draught Room](/lore/the-draught-room.md) has the gallery behind its east door. [Orla Venn](/lore/orla-venn.md) has her survey sheet. The [advisor brief](/advisor-brief.md) has the gallery and the places of the rooms. The implementation pages follow.

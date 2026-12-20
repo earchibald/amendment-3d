@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -1189,4 +1189,39 @@ test('world 16: the draught blows the carried lantern out at the threshold, and 
   N.lamp = null;
   assert.doesNotThrow(() => W.step(N, { f: 1 }, DT));
   assert.equal(W.audit(N), '');
+});
+
+test('world 18: the map has the form of the lantern, and the rules are those of world 17', async () => {
+  const W = await import('../worlds/18/core.js'), O = await import('../worlds/17/core.js');
+  const lamp = W.MAP.objects.find(o => o.id === 'lantern'), old = O.MAP.objects.find(o => o.id === 'lantern'), shelf = W.MAP.objects.find(o => o.id === 'shelf');
+  const m = lamp.model, sum = (...n) => +n.reduce((a, b) => a + b, 0).toFixed(3);
+  // The model: a base of 0.2 m by 0.03 m, posts of 0.02 m by 0.15 m, a roof of 0.04 m and a ring of 0.06 m. The total height is 0.24 m.
+  assert.deepEqual([m.base, m.post, m.roof, m.ring[0]], [[0.2, 0.03], [0.02, 0.15], 0.04, 0.06]);
+  assert.equal(sum(m.base[1], m.post[1], m.roof, m.ring[1]), 0.24);
+  // The panes, the eye in the soot, the flame, the glow and the light.
+  assert.deepEqual([m.pane, m.eye, m.flame, m.halo, m.color, m.flicker], [0.25, 0.06, [0.03, 0.06], 0.4, '#ffb060', 0.07]);
+  assert.ok(m.eye < m.base[0] - 2 * m.post[0], 'the eye is narrower than a pane');
+  assert.ok(m.flame[1] < m.post[1], 'the flame is lower than the cage');
+  // The soot pane looks into the room: south in the Listening Chamber, where the wall is to the north, and east on the shelf at the west wall.
+  assert.deepEqual([m.soot, shelf.soot], ['south', 'east']);
+  assert.equal(W.blocked(lamp.x, lamp.z - 0.6), true, 'a wall is to the north of the lantern');
+  assert.equal(W.blocked(shelf.x - 0.3, shelf.z), true, 'a wall is to the west of the shelf');
+  // The hand: 0.35 m to the right, 0.35 m below and 0.5 m in front of the eye. The nearest place of the lantern is in the circle of the adventurer.
+  assert.deepEqual(lamp.hand, { right: 0.35, down: 0.35, front: 0.5, bob: 0.015, swing: 5, lag: 0.1, rest: 1 });
+  assert.ok(Math.hypot(lamp.hand.right, lamp.hand.front) * 0.28 + 0.15 <= W.PLAYER.radius + 0.03);
+  assert.ok(lamp.hand.down < W.PLAYER.eye);
+  // The end of the flame, and its new start.
+  assert.deepEqual(lamp.out, { ember: 0.01, fade: 3, smoke: 10, rise: 0.3, clear: 2, grow: 0.4 });
+  // No rule changed: the reach, the range, the place and the text of the lantern are the same, and each other part of the map is the same.
+  assert.deepEqual([lamp.reach, lamp.carry, lamp.range, lamp.prompt, lamp.x, lamp.z], [3, 5, 1.5, 'F: Take the lantern', old.x, old.z]);
+  const rest = M => JSON.stringify({ ...M, objects: M.objects.map(({ model, hand, out, soot, ...o }) => o) });
+  assert.equal(rest(W.MAP), rest(O.MAP));
+  assert.deepEqual(W.ENDINGS, O.ENDINGS);
+  // The same inputs give the same run in the two worlds, also with the lantern in the hand and the draught.
+  const play = C => {
+    const S = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 500; i++) C.step(S, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return JSON.stringify({ ...S, world: 0 });
+  };
+  assert.equal(play(W), play(O));
 });

@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.17.0**
-- Current world: **17**
+- Current version: **0.18.0**
+- Current world: **18**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 17)
+## The world in force (world 18)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -46,17 +46,17 @@ A change can replace each part of the world, but not these three points. They ar
 | W17 | When the north eye opens, the view shakes a little, a grinding sound plays for 3 seconds, and a slab in the middle of the north wall sinks into the floor. The slab is 1.2 m wide and 2.2 m high. It stays open until the run ends. | Change 4 |
 | W18 | Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into the Listening Chamber. | Change 4, change 5 |
 | W19 | The Listening Chamber is the second room. It is 6 m wide, 5 m long and 3 m high. The dark passage meets the middle of its south wall. The chamber has no torch. | Change 5 |
-| W20 | The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a small box of 0.2 m, and its warm light reaches 3 m. | Change 5 |
+| W20 | The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a brass lamp, 0.2 m wide and 0.24 m high: a base, four corner posts, a pyramid roof and a wire ring. Four glass panes are between the posts. One pane has dark soot, and a finger rubbed an open eye into the soot. That pane looks into the room. A small bright flame burns in the middle, with a round glow. Its warm orange light reaches 3 m. | Change 5 |
 | W21 | Chalk words are on the north wall above the lantern, at a height of 1.4 m: "It walks when you do not look. Do not turn your back. O.V." To the left of the words is a chalk sign: an open eye, and an arrow that points left, to the corner where the Listener stands. It tells where to look when you take the lantern. | Change 5, change 9 |
 | W22 | The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It is a stone figure, 1.7 m high, with a stone ball as its head. One closed eye is carved on the head. It does not move while the lantern is in its place. | Change 5 |
-| W23 | Within 1.5 m of the lantern, the text "F: Take the lantern" shows. F takes it. The adventurer now carries it: a small lantern shows at the lower right of the view, and its light reaches 5 m around you. It is the first thing that you can carry. | Change 5 |
+| W23 | Within 1.5 m of the lantern, the text "F: Take the lantern" shows. F takes it. The adventurer now carries it: the same lamp hangs in the world at the right hand, 0.35 m to the right of the eye, 0.35 m below it and 0.5 m in front of it. Its light reaches 5 m around the adventurer. It bobs and swings a little in a walk, it follows a turn a moment later, and it comes to rest when the adventurer stands. It is the first thing that the adventurer can carry. | Change 5, change 17 |
 | W24 | Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue. For 0.25 seconds after its eye opens, the Listener does not hunt: it does not walk, and it does not end the run. | Change 5, change 10 |
 | W25 | You see the Listener when its eye is in your field of view: the eye is in the picture on your screen, between the four edges, and no wall is between you and the eye. A wall hides it: then the Listener can walk, also when you look in its direction. While you see it, it stands still and makes no sound. | Change 5, change 8, change 10 |
 | W26 | The Listener moves closer only while you do not see its eye: the eye is not in your field of view, or a wall hides it. Then it walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you. | Change 5, change 8 |
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 16 has one undefined area: the way behind the archway in the east wall of the Survey Gallery. | Issue 1, change 12 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 18 has one undefined area: the way behind the archway in the east wall of the Survey Gallery. | Issue 1, change 12 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
@@ -74,7 +74,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W45 | Behind the open door, a dark passage of 1.5 m goes east into the Survey Gallery, the fourth room. The entrance in the first room works as before. | Change 12, change 16 |
 | W46 | The Survey Gallery is 5 m from west to east, 8 m from north to south and 3 m high. It is dark. The passage meets the middle of its west wall. A low wind hum plays in it without end. | Change 16 |
 | W47 | Three iron vents are in the east wall, 2 m apart. Pale grey dust comes out of them and goes west across the room. Thin seams of coal glow blue-green along the edges of the floor, so the adventurer sees where the walls are. | Change 16 |
-| W48 | If the adventurer goes into the gallery with the lit lantern in the hand, the draught blows it out at once, with a sharp hiss. Its light goes out, and the lantern at the lower right of the view is dark. | Change 16 |
+| W48 | If the adventurer goes into the gallery with the lit lantern in the hand, the draught blows it out at once, with a sharp hiss. The flame, its glow and its light go off at once, and the panes look dark. The wick is a red point that fades in 3 seconds, and ten grey points of smoke rise from the roof and fade in 2 seconds. When a torch lights the lantern again, the flame grows to its full size in 0.4 seconds. | Change 16, change 17 |
 | W49 | When the adventurer carries the unlit lantern within 1.5 m of one of the two wall torches in the first room, it lights again with a soft whoosh. A lantern on the shelf of the Draught Room stays lit, because it does not go into the gallery. | Change 16 |
 | W50 | A wooden survey table stands in the middle of the gallery: 1.4 m by 0.9 m, and 0.9 m high. A lump of coal in a brass dish glows blue-green on it, with a dim light of 2.5 m. A brass theodolite on a small tripod points at the north wall. | Change 16 |
 | W51 | Within 1.8 m of the table, the text "F: Read" shows. F opens the parchment panel "Orla’s survey sheet": "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V." | Change 16 |
@@ -83,10 +83,11 @@ A change can replace each part of the world, but not these three points. They ar
 | W54 | The torches, the lantern and the daylight make shadows. A wall stops the light of a lamp. The lectern, the pedestals, the table and the Listener each have a shadow. With the lantern in your hand, the shadow of the Listener is on the wall behind it. | Request of the owner |
 | W55 | The view adapts to the light as an eye does. In a dark place, the view gets brighter in about 4 seconds. In a bright place, it gets darker in about 1 second. No place is fully black: a dark place has a weak, cool light, and you see the form of its walls. | Request of the owner |
 | W56 | The lantern in your hand lights the room around you, to its walls. Its light is at your right hand, so you see the shadows that it makes. A lantern that stands lights the area around it. | Request of the owner |
+| W57 | The light of the lantern is at its flame, in the cage. The four posts and the base make shadows from it: four soft dark bands go out from the lantern across the floor and the walls, and a dark square is below the base. With the lantern in the hand, the bands sway on the walls as the adventurer walks. | Change 17 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 17)
+## Defaults (world 18)
 
 | No. | Default |
 |-----|---------|
@@ -120,7 +121,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 16 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 18 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -187,11 +188,27 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D95 | The map and the rules are the same as in world 16: the places of all things, the 3 m of the dark, the draught, the Listener and the texts for F. Only the view changed. The dark does not hide the eye of the Listener (D39). |
 | D96 | The stone of the dark places has almost the same colour as the stone of the first room. Before, it gave back 7 % of the light, so the lantern showed almost nothing. The dark places are dark now because they have no lamp. |
 | D97 | The light of a lamp gets weak with the distance more slowly than in nature. The rooms are small: with the law of nature, the wall near the lamp gets all the light. |
-| D98 | The lectern, the plate, the pedestals, the shelf and the Listener have a lighter stone than before, so that you see them in front of a wall. The shelf and the lantern make no shadow. |
+| D98 | The lectern, the plate, the pedestals, the shelf and the Listener have a lighter stone than before, so that you see them in front of a wall. The shelf makes no shadow. Since world 18, the posts and the base of the lantern make shadows. |
 | D99 | The flames change with a slow random motion, not with a regular pulse: 14 % for a torch and 7 % for the lantern. The seams of coal are 0.045 m wide (0.07 m before) and less bright. The dust of the gallery shows less in the dark. |
 | D100 | The tone mapping is ACES, as before. Claude Code also tried AgX: the picture was pale and flat. No file came into the repository: the shadows and the exposure are parts of three.js r170. |
+| D101 | Claude suggested the change text of world 18, and the player selected it. The change is in the view only. The rules are the same: the reach of 3 m and 5 m, the places, the texts for F, the draught and the Listener. |
+| D102 | The roof of the lantern is a pyramid with four sides, and the ring is a small torus. The other parts are boxes and flat panes. The roof and the ring make no shadow, so the roof of the room above the lantern has light. The text names only the posts and the base for shadows. |
+| D103 | The heights are 0.03 m for the base, 0.15 m for the posts, 0.04 m for the roof and 0.02 m for the ring: 0.24 m together. The soot pane is 0.16 m wide, and the eye in it is 0.06 m wide. |
+| D104 | In the hand, "0.35 m below your eye" is the height of the flame. The lantern follows the turn to the left and right, not the look up and down: it hangs from a hand. So a look far up takes it out of the view. |
+| D105 | "Walls must not cut it": when a wall is at the place of the lantern, the lantern comes nearer to the adventurer, down to 0.2 m from the centre. Thus the lantern and its light are never in a wall. Very near a wall, the lantern is large in the view. |
+| D106 | In the hand, the soot pane with the eye looks at the adventurer. The lantern swings about its ring. "Comes to rest in 1 second" is a smooth end of the motion: after 1 second, less than 2 % of it is left. |
+| D107 | The glow around the flame is 0.4 m wide. In the hand it is near the eye, so it is weaker there than on the floor or on the shelf. |
+| D108 | On the floor of the Listening Chamber, the soot pane looks south, to the passage. On the shelf of the Draught Room, it looks east, into the room. The light of a lantern that stands is now 0.1 m above its foot, not 0.3 m, so it lights the floor at a flat angle. |
+| D109 | The ember and the smoke show only after the draught blows the flame out in this run. The smoke rises 0.3 m above the roof of the lantern and moves with the lantern. |
 
-## Known properties (world 17)
+## Known properties (world 18)
+
+- World 18 changes only the view and the numbers of the lantern model in the map. A test checks these numbers, and it checks that each other part of the map is the same as in world 17.
+- The same inputs give the same run in world 17 and world 18, also with the lantern in the hand in the draught of the gallery.
+- No check looked at the picture of world 18. The check in a headless browser of world 17 did not run for this world. The owner must look at the model, the shadows, the motion in the hand, the ember and the smoke.
+- A possible fault to look for: the lantern in the hand is 0.6 m from the eye, and its glow is near the edge of the view. If it covers too much, a later change can make the glow smaller in the hand.
+
+The properties below are from world 17.
 
 - World 17 comes from a request of the owner in a terminal session, not from a change in the queue. It changes only the view: `core.js` differs from world 16 in its number, its version and its first comment.
 - A check in a headless browser took pictures of 18 fixed views of world 15 and of world 17. With the lantern in the hand in the Listening Chamber, 97 % of the picture of world 15 was almost black (a luma below 10 of 255). In world 17, it is 4 %. In the first room, the median luma went from 41 to 78.
@@ -272,6 +289,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 15 | 22 | earchibald | Close the entrance with a daylight door, so that the end of a run is a place and not the end of the world. A stone door frame closes the south end of the entrance passage, 3 m from the doorway, with jambs of 0.2 m, a lintel of 0.2 m and an opening of 0.8 m by 2.2 m. A solid plane of warm white-gold light fills it and stops the adventurer. A soft light at 2.6 m, 2 m high, reaches 2.5 m. The exit starts at 2.3 m and is 0.7 m long, and "F: Leave the dungeon" shows in all of it. No step ends the run. The first time within 0.5 m of the plane, wind in leaves sounds for 2 seconds. This row is a short form of the text. | 15 |
 | 16 | 24 | earchibald | Add the fourth room behind the door of the Draught Room: the Survey Gallery (5 m by 8 m, dark), at the end of a passage of 1.5 m. A wind hum plays, and three iron vents in the east wall blow pale dust west. The wind blows a carried lantern out at once, and a wall torch in the first room lights it again within 1.5 m. A wooden survey table has a coal lump in a brass dish, a brass theodolite, and the survey sheet of Orla Venn ("F: Read"). A stone plug with three wavy lines seals an arch in the north wall. An open archway in the east wall goes to an undefined exit. The text asked for an adaptation to a north door and for a passage with a barred door to the first room. The owner decided in the chat: the door stays in the east wall, and the passage is not in this change. This row is a short form of the text. | 16 |
 | Request | - | earchibald | The source is a request of the owner in a terminal session, not a change of the queue: tune the lighting, which was not smooth and was "irritatingly dark" when it was dark, and give more attention to the rendering. | 17 |
+| 17 | 25 | earchibald | Rebuild the lantern of Orla Venn as a real lamp in the world, with no rule changes. The model: a brass base, four corner posts, a pyramid roof, a wire ring, and four glass panes. One pane has soot with an open eye that a finger rubbed into it. A flame of 0.06 m with a glow of 0.4 m is in the cage, and the warm orange light is at the flame, with a flicker of 7 %. The posts and the base make shadows. In the hand, the same model hangs in the world, 0.35 m right, 0.35 m below and 0.5 m in front of the eye: it bobs, swings, follows a turn late and comes to rest. When the draught blows it out, the wick is a red point that fades, and smoke rises. A new flame grows in 0.4 seconds. Claude suggested the text, and the player selected it. This row is a short form of the text. | 18 |
 
 ## Technical changes
 
@@ -326,3 +344,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.15.1 | 15 | 1.5.2 | 2026-12-19 | T13: Enter enters the world, and the digits 1 to 4 select the tabs. The rule for keyboard operation of the shell. |
 | 0.16.0 | 16 | 1.5.2 | 2026-12-19 | Change 16: the Survey Gallery behind the east door of the Draught Room, with the draught that blows the lantern out, the survey table and sheet of Orla Venn, the sealed shaft and a new way into the dark. |
 | 0.17.0 | 17 | 1.5.2 | 2026-12-19 | Request of the owner: a new light. Shadows from the torches, the lantern and the daylight; a weak, cool fill light in the dark places; an exposure that adapts; a softer falloff; a lighter stone for the carved things. The map and the rules are those of world 16. |
+| 0.18.0 | 18 | 1.5.2 | 2026-12-19 | Change 17: the lantern is a real lamp in the view, with a flame, shadows of its posts, a place at the hand in the world, and an ember and smoke when the draught blows it out. |

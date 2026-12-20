@@ -12,6 +12,7 @@ sources:
   - { id: notes8, resource: amendment-3d/worlds/8/notes.json }
   - { id: notes9, resource: amendment-3d/worlds/9/notes.json }
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
+  - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
 
@@ -24,7 +25,9 @@ canon_since: world 5
 
 ## The lantern and the chalk words
 
-- The lantern of [Orla Venn](/lore/orla-venn.md) stands on the floor at the middle of the north wall, 0.5 m from the wall. It is a small box of 0.2 m with a warm light that reaches 3 m.[^notes5]
+- The lantern of [Orla Venn](/lore/orla-venn.md) stands on the floor at the middle of the north wall, 0.5 m from the wall. Its warm light reaches 3 m.[^notes5]
+- Since world 18, the lantern is a brass lamp, 0.2 m wide and 0.24 m high: a base, four posts, a pyramid roof, a wire ring and four glass panes, with a flame in the middle. One pane has dark soot, and a finger rubbed an open eye into the soot. It has no words. That pane looks into the room.[^notes18]
+- The posts of the lantern make four shadow bands on the floor and the walls. In the hand, the lantern hangs at the right side, and the bands sway as the adventurer walks.[^notes18]
 - Chalk words in her hand are on the north wall above it: "It walks when you do not look. Do not turn your back. O.V."[^core5]
 - Since world 8, a chalk sign is to the west of the words, at the same height: an open eye, and an arrow that points west, to the corner of the Listener. The sign has no words.[^notes8]
 - The sign shows the safe look for the take: the adventurer turns to the Listener first, and then takes the lantern.[^notes8]
@@ -75,6 +78,7 @@ A later change can replace the second part.
 
 - Why does it wake when the lantern goes away? Does it guard the lantern, or does the light of the lantern hold it asleep?
 - Why did Orla Venn leave her lantern? Where did she go from here without a light?
+- Who rubbed the eye into the soot of the lantern, and why? It is the same open eye as in her chalk sign beside the words (world 18).
 - Is the Listener the thing that was in the room when she arrived?
 - What does the amber eye mean? Is the Listener asleep, held, or at rest?
 
@@ -96,6 +100,7 @@ A later change can replace the second part.
 
 [^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.
 [^core5]: `worlds/5/core.js`, `MAP.actors`, `MAP.texts`, `MAP.objects` and `ENDINGS`.
+[^notes18]: `worlds/18/notes.json`, features W20, W23, W48 and W57 and defaults D101 to D109.
 [^notes12]: `worlds/12/notes.json`, features W35 to W37, W42 and defaults D26 and D58 to D61.
 [^notes9]: `worlds/9/notes.json`, features W24 to W28 and defaults D39 and D45 to D49.
 [^notes8]: `worlds/8/notes.json`, feature W21 and defaults D41 to D44.
