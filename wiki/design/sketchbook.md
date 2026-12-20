@@ -101,6 +101,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The tally of the shaft gets one stroke while the lantern goes down. | The wait of the lowering gets a moment that the player can see, and her line "Something below counts for me" gets a picture. It is an idea of Hermes. | 32 |
 | A look through the theodolite, with a before and an after. | An instrument of the mapmaker gets a use. Before the lowering the glass is black, and after it the player sees one sleeper in the light of the lamp that the player gave away. The picture is a flat canvas. | 33 |
 | A tally of seven on the plinth in the glass. | With the twelve on the back of the Listener, the player can see that the figures have numbers, with no word. | 33 |
+| The player adds the twenty-seventh stroke to her tally, with the lump of coal that she left. | The lump was only a picture. The act is small and needs no word, and the walk back through the camp finds it. It is an idea of Hermes. | 34 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -153,6 +154,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A light or a glow at the new cut, so that the player does not miss it. | The text asks for no light. A reviewer saw that a player can miss the 0.2 seconds. The idea is free for a later change. | Not built (32) |
 | A view of the round room in the 3D world, through the bore. | The text asks for a drawn picture in a glass. The place below is not built, and the picture shows one plinth only. | Not built (33) |
 | The dust below the bore as chalk dust. | The plug is stone. The dust is pale stone dust, with the same look. | Not built (33) |
+| A line on the end screen for the added stroke. | The text says that the ending does not change. Two reviewers said that the stroke answers no question. | Not built (34) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

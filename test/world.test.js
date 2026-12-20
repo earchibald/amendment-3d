@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2741,4 +2741,85 @@ test('world 33: the glass of the theodolite is in range at the east end of the t
   assert.equal(play(W), play(O));
   const walk = C => { const T = C.create(7); for (let i = 0; i < 400; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0 }, DT); return JSON.stringify({ ...T, world: 0 }); };
   assert.equal(walk(W), walk(O));
+});
+
+test('world 34: after the note in coal, F at the lump below the tally adds the twenty-seventh stroke, one time', async () => {
+  const W = await import('../worlds/34/core.js'), O = await import('../worlds/33/core.js');
+  const { run, go, take } = w5(W);
+  const tally = W.MAP.texts.find(t => t.id === 'tally'), lump = W.MAP.objects.find(o => o.id === 'coal-bit'), camp = W.MAP.floors.find(f => f.id === 'camp');
+  const tube = W.MAP.objects.find(o => o.id === 'tube'), secs = s => Math.round(s / DT);
+  // The lump is at its old place, below the last stroke. It is an object now, with a text and a range of 1.5 m.
+  const old = O.MAP.props.find(p => p.id === 'coal-bit');
+  assert.deepEqual([lump.x, lump.y, lump.z, lump.size, lump.kind], [old.x, old.y, old.z, old.size, old.kind]);
+  assert.deepEqual([lump.use, lump.prompt, lump.range, lump.after, lump.adds], ['mark', 'F: Add a stroke', 1.5, 'word', 'tally']);
+  assert.deepEqual(W.MAP.props, O.MAP.props.filter(p => p.id !== 'coal-bit'));
+  assert.equal(W.MAP.solids.some(s => s.id === 'coal-bit'), false);
+  // The first 26 strokes are those of world 33. The new stroke is 0.03 m past the last one: to the west, because the adventurer looks south at the wall.
+  const before = W.tallyOf(tally), ups = before.filter(s => !s.cross), last = ups[ups.length - 1], more = W.addedStroke(tally);
+  assert.deepEqual(before, O.tallyOf(O.MAP.texts.find(t => t.id === 'tally')));
+  assert.deepEqual([before.length, +(more.x - last.x).toFixed(4), tally.tally.gap, tally.tally.more.fade, tally.tally.more.sound, tally.tally.more.by], [26, 0.03, 0.03, 0.5, 0.3, 'coal-bit']);
+  assert.equal(+(tally.x - last.x).toFixed(3), lump.x, 'the lump lies below the 26th stroke');
+  assert.equal(+((tally.x - last.x) - (tally.x - more.x)).toFixed(3), 0.03, 'the new stroke is 0.03 m west of it');
+  assert.ok(more.x + 0.03 < tally.width / 2 && tally.x - more.x > camp.x0, 'the new stroke is on the plane of the tally and on the wall');
+  // With the new stroke, the tally has five groups of five and two strokes.
+  assert.equal(ups.length + 1, 22);
+  assert.deepEqual([before.filter(s => s.cross).length, (before.length + 1) % 5], [5, 2]);
+  // The other things of the map are those of world 33.
+  for (const k of ['floors', 'solids', 'plates', 'zones', 'shafts', 'actors', 'lights']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  assert.deepEqual(W.MAP.texts.map(t => (t.id === 'tally' ? { ...t, tally: { ...t.tally, more: undefined } } : t)), O.MAP.texts.map(t => (t.id === 'tally' ? { ...t, tally: { ...t.tally, more: undefined } } : t)));
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== 'coal-bit'), O.MAP.objects);
+  // Before the note: at the lump, no text shows, and F does nothing.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of [[13.4, -9.8], [14, -8.9], [16.2, -8.9], [17.2, -9.8], [21.2, -9.8], [21.5, -9.1], [22.4, -9]]) go(S, x, z);
+  assert.ok(Math.hypot(S.x - lump.x, S.z - lump.z) < lump.range);
+  assert.deepEqual([S.near, W.strokeAdded(S, tally)], [null, false]);
+  take();
+  run(S, { use: true }, 3);
+  assert.deepEqual(take('mark'), []);
+  // To the Shaft Head: two pulls, four hauls, and the note.
+  for (const [x, z] of [[24.3, -9.1], [24.5, -9.8], [27.3, -9.8], [27.3, -16.1]]) go(S, x, z);
+  run(S, { use: true }); run(S, {}, secs(0.5)); run(S, { use: true }); run(S, {}, secs(7.5));
+  for (let n = 0; n < 4; n++) { run(S, { use: true }); run(S, {}, secs(0.3)); }
+  assert.equal(S.near, 'tube');
+  run(S, { use: true }); run(S, { use: true });
+  assert.deepEqual([S.flags.word, S.reading], [true, null]);
+  // Back in the camp: within 1.5 m of the lump, the text shows. Farther away, it does not.
+  for (const [x, z] of [[27.3, -9.8], [24.5, -9.8], [24.3, -9.1]]) go(S, x, z);
+  assert.equal(S.near, null);
+  go(S, 22.4, -9);
+  assert.deepEqual([S.near, W.promptOf(S, lump)], ['coal-bit', 'F: Add a stroke']);
+  // F adds the stroke at once. The adventurer does not carry the lump, and the lump and the tally have no text from then.
+  const carried = [...S.carried], rest = JSON.stringify([S.rope, S.listener, S.lamp, S.plate, S.gates]);
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take('mark', 'take'), [{ t: 'mark', id: 'coal-bit', on: 'tally' }]);
+  assert.deepEqual([W.strokeAdded(S, tally), S.near, S.carried], [true, null, carried]);
+  run(S, { use: true }, 3); run(S, {}, 30);
+  assert.deepEqual(take('mark'), [], 'the stroke comes one time');
+  assert.deepEqual([S.near, W.strokeAdded(S, tally)], [null, true]);
+  assert.equal(JSON.stringify([S.rope, S.listener, S.lamp, S.plate, S.gates]), rest, 'the act changes no other rule');
+  // The ending is as before: the line of the note, and no line for the stroke.
+  const T = JSON.parse(JSON.stringify(S)); delete T.flags['added-tally'];
+  assert.deepEqual(W.endingOf(S, 'exit'), O.endingOf(T, 'exit'));
+  assert.ok(W.endingOf(S, 'exit').text.endsWith('You carry word from Orla Venn.'));
+  // Out through the gallery and the service passage, and through the entrance. The stroke stays to the end of the run.
+  for (const [x, z] of [[21.5, -9.1], [21.2, -9.8], [17.2, -9.8], [16.2, -8.9], [13.8, -8.9], [13.8, 1.8], [5.5, 1.8], [5.2, 1.5]]) go(S, x, z);
+  run(S, { use: true }); run(S, {}, 50);
+  for (const [x, z] of [[3.4, 1.5], [0, 2.5], [0, 6]]) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.deepEqual([S.over, W.strokeAdded(S, tally)], ['exit', true]);
+  // A run with no stroke is the same as in world 33: the same inputs give the same state.
+  const play = C => {
+    const P = atGalleryDoor(C, 'hand');
+    Object.assign(P, { x: 27.3, z: -16.1 });
+    const use = new Set([5, 20, 400, 420, 440, 460, 500, 520, 700, 715, 1000]);
+    for (let i = 0; i < 1300; i++) C.step(P, { use: use.has(i) }, DT);
+    assert.equal(C.audit(P), '');
+    return JSON.stringify({ ...P, world: 0 });
+  };
+  assert.equal(play(W), play(O));
+  assert.match(play(W), /"word":true/);
+  // A new run starts with 26 strokes and the lump on the floor, with no text.
+  const N = W.create(1);
+  assert.deepEqual([W.strokeAdded(N, tally), N.flags.word], [false, undefined]);
 });

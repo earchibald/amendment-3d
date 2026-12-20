@@ -157,6 +157,7 @@ Rules for a new carving:
 - A **lump** is 0.15 m wide, in a brass dish, with a halo and a weak lamp (world 16).
 - The meaning comes from the chalk words: "only the dark shows the coal."
 - A **tally** is the one mark that a hand made with coal (`coalTally`, world 22). Orla Venn drew it with a lump of coal on the south wall of her camp: 26 strokes of 0.12 m, 0.03 m apart, in groups of five with the fifth across, and 0.1 m between the groups. The canvas is 1200 by 240 points, and each stroke is drawn 3 times with a width of 9 to 13 points. It glows at all times, as a lump does, with the opacity of a seam.
+- Since world 34, the adventurer can add one stroke to the tally. It is on its own small plane of 0.06 m by 0.16 m, at 1000 points for each metre, with the same rough stroke of 9 to 13 points and the same coal colour. It is 0.03 m past the 26th stroke, and it fades in over 0.5 seconds. It is the first mark in the world from the hand of the adventurer.
 - The tally is an exception to the rule of the hands: it is the hand of Orla Venn in the colour of the room. The reason is in the lore: her lamp dies in the gallery, so she works "by phosphor coal", and chalk has no light in the camp. The small lump below the last stroke shows what she drew with.
 
 Rules for new coal:
