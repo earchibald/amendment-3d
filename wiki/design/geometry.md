@@ -10,7 +10,7 @@ sources:
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 ---
 
-![The floor plan of world 21](/design/images/floor-plan.svg)
+![The floor plan of world 22](/design/images/floor-plan.svg)
 
 # Units and directions
 
@@ -36,7 +36,7 @@ sources:
 | Wall | 0.3 m thick | Each wall |
 | Room height | 3 m | Each room and each passage |
 | Passage | 1.2 m wide | The entrance, the dark passage, the two east passages, the service passage |
-| Opening for a slab or a door | 1.2 m wide and 2.2 m high | The north slab, the east slab, the door of the Draught Room, the east archway of the gallery |
+| Opening for a slab or a door | 1.2 m wide and 2.2 m high | The north slab, the east slab, the door of the Draught Room, the east archway of the gallery, the east archway of the camp |
 | Lintel above an opening | From 2.2 m to the roof | The same places |
 | Carved eye on a wall | 0.5 m wide, at 1.6 m | The first room |
 | Torch | At 2.3 m, in the middle of a wall | The first room |
@@ -49,6 +49,8 @@ sources:
 | The doorway of the first room | 1.2 m wide and 2.1 m high | It is the oldest opening (world 1). |
 | The two doorways of the service passage | 1.2 m wide and 2.1 m high | A doorway for a person, not for a slab. The change text of world 20 gave the numbers. |
 | The roof of the service passage | 2.5 m | A service passage is lower than a room (world 20). A floor with `height` has its own roof. |
+| The roof of the stair and of the camp | 2.2 m above the gallery floor; 2.5 m above the camp floor | The improvement text of world 22 gave the numbers. A floor with `level` is below the ground, and its `height` is the place of its roof above the ground. |
+| A step of a stair | 0.3 m long and 0.2 m high | The adventurer walks over it with no key, and the eye follows the floor (world 22). |
 | The frame of the daylight | 0.8 m wide and 2.2 m high, with jambs of 0.2 m | The change text of world 15 gave these numbers. |
 | The arch of the shaft | 1.4 m wide and 2.4 m high | It is a different kind of opening: a seal, not a door (world 16). |
 | The range of the journal | 2 m | It is also the range of the three sightings (world 2). |
@@ -65,6 +67,8 @@ sources:
 | Draught Room | 6 m by 5 m | None |
 | Survey Gallery | 5 m by 8 m | The coal lump |
 | Service passage | 1.2 m wide: 7.3 m south, then 9.2 m west | None |
+| Stair | 1.2 m wide: five steps of 0.3 m, each 0.2 m lower (world 22) | None |
+| Camp | 4 m by 3 m, 2.5 m high, 1 m below the other rooms (world 22) | The coal lump |
 
 # The furniture
 
@@ -83,6 +87,9 @@ sources:
 | Bar of the service door | 1.4 m long, 1.1 m above the floor |
 | Stool | 0.3 m by 0.3 m, 0.4 m high, 0.05 m from the wall (world 21) |
 | Chalk map | 2.6 m by 2 m on the wall, with its centre at 1.4 m. Its scale is 0.1 m for each metre (world 21) |
+| Bedroll | 1.8 m by 0.6 m, 0.08 m high, with a roll of 0.15 m at one end (world 22) |
+| Satchel | 0.35 m by 0.15 m, 0.25 m high, with an open flap (world 22) |
+| Tally | 0.95 m wide, strokes of 0.12 m, with its centre 1.3 m above the floor (world 22) |
 
 # Rules for new geometry
 

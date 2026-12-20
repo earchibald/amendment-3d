@@ -49,12 +49,12 @@ canon_since: world 16
 - The map is a plan of the rooms with north up, at 0.1 m for each metre. It has no words and no letters. Its signs are a square at the plate, an open eye at the place of the Listener, two squares for the pits, three wavy lines at the plug, and a short line across the service door: the bar.[^notes21]
 - A line of chalk dashes goes from the entrance through the first room, the chamber, the Draught Room and the gallery, and out through the east archway. Behind the archway, the map has five steps of a stair that goes down. The dashes end on the stair. No dashes come back, and no dashes are in the service passage.[^notes21]
 - A lantern is not lit when it comes from the gallery. Thus the adventurer sees the map only after the bar is up: the east torch of the first room lights the lantern, 1.5 m from the door.
-- The stair is on the map only. No world has built it: the place behind the archway is still an undefined area.
+- In world 21, the stair was on the map only. World 22 built it: see [the camp of Orla Venn](/lore/the-camp.md).
 
 ## The shaft and the archway
 
 - In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it. It does not open in world 16.[^notes16]
-- In the middle of the east wall, an open archway goes 1.2 m to an undefined area: no change has built the place behind it. The run ends there with "You went into the dark."[^notes16]
+- In the middle of the east wall, an open archway goes 1.2 m east. In the worlds 16 to 21, an undefined area was there. Since world 22, a stair goes down from there to [the camp of Orla Venn](/lore/the-camp.md), and no text shows.[^notes16]
 
 # Where the text comes from
 
@@ -81,7 +81,7 @@ canon_since: world 16
 - What is in the deep shaft to the north, and what makes the draught?
 - Did Orla Venn break the seal? The plug is closed.
 - Why is the bar still on the service door? The sheet says that she will unbar it "tomorrow". The adventurer finds it barred (world 20).
-- What is behind the archway in the east wall? Her map shows a stair that goes down (world 21). No world has built it.
+- What is behind the archway in the east wall? Answered in world 22: a stair, and her camp at its foot.
 - Why did she go down the stair, and not out through the service door? Her map has no dashes that come back.
 - Why does coal glow in these rooms?
 
@@ -91,7 +91,7 @@ canon_since: world 16
 - No lit lantern can be in the gallery. A change that puts a light there must say why the draught does not blow it out.
 - The door of the Draught Room is in its east wall, and the gallery is to the east of it.
 - The service door is barred on the side of the passage at the start of each run. The first room has no use for it. The Listener cannot go into the service passage.
-- A change that builds the place behind the archway removes the undefined area there. Her map shows a stair that goes down at that place: a change that builds it must agree with the map, or must say why the map is wrong.
+- The stair behind the east archway agrees with her map: five steps that go down. A change must keep that.
 - The chalk map has no words. Only the lit lantern shows it. Its dashes go one way.
 
 [^notes16]: `worlds/16/notes.json`, features W45 to W53 and defaults D86 to D93.

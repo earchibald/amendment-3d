@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -1436,4 +1436,127 @@ test('world 21: only the lit lantern shows the chalk map, the sound comes one ti
   for (const [x, z] of [[4.6, 1.5], [3.4, 1.5], [0, 2.5], [0, 6]]) go(S, x, z);
   run(S, {}); run(S, { use: true });
   assert.equal(S.over, 'exit');
+});
+
+test('world 22: the map has a stair of five steps, the camp with its three things, the tally of 26 strokes and one undefined area', async () => {
+  const W = await import('../worlds/22/core.js'), O = await import('../worlds/21/core.js');
+  const floor = id => W.MAP.floors.find(f => f.id === id), solid = id => W.MAP.solids.find(s => s.id === id), R = W.PLAYER.radius;
+  // The way behind the archway is as before: 1.2 m wide, and 1.2 m east of the wall. Then five steps go down, each 0.3 m long and 0.2 m lower.
+  const way = floor('dark-gallery'), steps = [1, 2, 3, 4, 5].map(n => floor('stair-' + n));
+  assert.deepEqual(way, O.MAP.floors.find(f => f.id === 'dark-gallery'));
+  steps.forEach((f, n) => {
+    assert.deepEqual([+(f.x0 - way.x1).toFixed(2), +(f.x1 - f.x0).toFixed(2), f.z0, f.z1, f.level, f.height], [+(0.3 * n).toFixed(2), 0.3, way.z0, way.z1, +(-0.2 * (n + 1)).toFixed(2), 2.2]);
+    assert.equal(W.levelAt((f.x0 + f.x1) / 2, -9.8), f.level);
+  });
+  assert.equal(+(steps[4].x1 - steps[0].x0).toFixed(2), 1.5);
+  assert.equal(W.levelAt(steps[0].x0, -9.8), -0.2, 'on the line between two floors, the lower floor counts');
+  assert.equal(W.levelAt(0, 0), 0);
+  // The camp: 4 m by 3 m, 2.5 m high, 1 m below the gallery. The stair meets the middle of its west wall.
+  const camp = floor('camp');
+  assert.deepEqual([+(camp.x1 - camp.x0).toFixed(2), +(camp.z1 - camp.z0).toFixed(2), camp.level, camp.height - camp.level], [4, 3, -1, 2.5]);
+  assert.equal(+((camp.z0 + camp.z1) / 2).toFixed(2), +((way.z0 + way.z1) / 2).toFixed(2));
+  assert.equal(+(camp.x0 - steps[4].x1).toFixed(2), 0.3, 'the wall of the camp is 0.3 m thick');
+  assert.equal(W.MAP.lights.some(l => l.kind === 'torch' && l.x > 12), false, 'the camp has no torch');
+  // The dish with coal is in the middle of the room, on the floor. It is the same prop as on the survey table, and its light reaches 2.5 m.
+  const dish = W.MAP.props.find(p => p.id === 'camp-dish'), table = W.MAP.props.find(p => p.id === 'coal-dish'), glow = W.MAP.lights.find(l => l.id === 'coal-camp');
+  assert.deepEqual([dish.kind, dish.size, dish.x, dish.z, dish.y], [table.kind, table.size, (camp.x0 + camp.x1) / 2, +((camp.z0 + camp.z1) / 2).toFixed(2), camp.level]);
+  assert.deepEqual([glow.kind, glow.reach, glow.x, glow.z], ['coal', 2.5, dish.x, dish.z]);
+  // The bedroll is at the north wall: 1.8 m by 0.6 m and 0.08 m high, with a roll of 0.15 m at its west end. The satchel is at its east end.
+  const bed = solid('bedroll'), bag = solid('satchel');
+  assert.deepEqual([+(bed.x1 - bed.x0).toFixed(2), +(bed.z1 - bed.z0).toFixed(2), +(bed.y1 - bed.y0).toFixed(2), bed.z0, bed.y0, bed.roll, bed.end], [1.8, 0.6, 0.08, camp.z0, camp.level, 0.15, 'west']);
+  assert.deepEqual([+(bag.x1 - bag.x0).toFixed(2), +(bag.z1 - bag.z0).toFixed(2), +(bag.y1 - bag.y0).toFixed(2), bag.y0], [0.35, 0.15, 0.25, camp.level]);
+  assert.ok(bag.x0 >= bed.x1 && bag.x0 - bed.x1 < 0.2 && bag.z0 >= bed.z0 && bag.z1 <= bed.z1);
+  // Each of the three things is solid, and no thing of the camp has a text for F.
+  for (const [x, z] of [[dish.x, dish.z], [(bed.x0 + bed.x1) / 2, (bed.z0 + bed.z1) / 2], [(bag.x0 + bag.x1) / 2, (bag.z0 + bag.z1) / 2]]) assert.equal(W.blocked(x, z, R), true);
+  assert.equal(W.MAP.objects.some(o => o.x > 17.6), false);
+  // The tally: on the south wall, in its middle, 1.3 m above the floor of the camp. 26 strokes of 0.12 m: five groups of five and one more stroke.
+  const tally = W.MAP.texts.find(t => t.id === 'tally'), marks = W.tallyOf(tally);
+  assert.deepEqual([tally.x, tally.z, tally.face, +(tally.y - camp.level).toFixed(2), tally.tally.high, tally.lines], [(camp.x0 + camp.x1) / 2, camp.z1, 'north', 1.3, 0.12, undefined]);
+  assert.equal(marks.length, 26);
+  assert.deepEqual(marks.map(s => s.cross ? 'x' : 'i').join(''), 'iiiix'.repeat(5) + 'i');
+  const ups = marks.filter(s => !s.cross);
+  for (let n = 1; n < ups.length; n++) assert.equal(+(ups[n].x - ups[n - 1].x).toFixed(3), n % 4 === 0 ? 0.1 : 0.03);
+  assert.equal(+(ups[0].x + ups[ups.length - 1].x).toFixed(6), 0, 'the tally is in the middle');
+  for (const [n, s] of marks.entries()) if (s.cross) assert.ok(s.x0 < marks[n - 4].x && s.x1 > marks[n - 1].x, 'the fifth stroke goes across the four');
+  assert.ok(ups[ups.length - 1].x + 0.05 < tally.width / 2 && tally.tally.high < tally.height);
+  // The small lump of coal lies on the floor below the last stroke. The adventurer looks south, so the right is the west.
+  const bit = W.MAP.props.find(p => p.id === 'coal-bit');
+  assert.deepEqual([bit.size, bit.y, +(tally.x - bit.x).toFixed(3)], [0.05, camp.level, +ups[ups.length - 1].x.toFixed(3)]);
+  assert.ok(camp.z1 - bit.z > 0 && camp.z1 - bit.z < 0.2);
+  // The archway in the east wall of the camp is 1.2 m wide and 2.2 m high. Behind it, 1.2 m east, is the one undefined area of the world.
+  const out = floor('dark-camp'), lintel = solid('camp-east-lintel'), zone = W.MAP.zones.find(q => q.undefined);
+  assert.deepEqual([+(out.z1 - out.z0).toFixed(2), +(lintel.y0 - camp.level).toFixed(2), +(out.x1 - lintel.x1).toFixed(2), +((out.z0 + out.z1) / 2).toFixed(2)], [1.2, 2.2, 1.2, +((camp.z0 + camp.z1) / 2).toFixed(2)]);
+  assert.deepEqual(W.MAP.zones.map(q => q.id), ['exit', 'dark-camp']);
+  assert.deepEqual([zone.x0, zone.x1, W.zonePrompt(zone), W.endsOf(zone)], [lintel.x1, out.x1, 'F: Go into the dark', 'unknown']);
+  // The chalk map is as in world 21: the same lines.
+  const plan = M => M.planOf(M.MAP.texts.find(t => t.id === 'chalk-map'));
+  assert.deepEqual(plan(W), plan(O));
+});
+
+test('world 22: the adventurer walks down the stair to the camp with no text, and back up to the entrance', async () => {
+  const W = await import('../worlds/22/core.js');
+  const { run, face, go, take } = w5(W);
+  const R = W.PLAYER.radius;
+  // From the door of the Draught Room: across the gallery, around the table, and through the east archway. No text shows in the old way.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of [[13.4, -9.8], [14, -8.9], [16.2, -8.9], [17.2, -9.8]]) go(S, x, z);
+  assert.equal(S.lamp.lit, false, 'the gallery blew the lantern out');
+  face(S, 90);
+  let low = 0;
+  for (let i = 0; i < 200 && S.x < 20.7; i++) {
+    run(S, { f: 1 });
+    assert.deepEqual([S.leaving, S.near, S.over], [null, null, null], `no text at x ${S.x.toFixed(2)}`);
+    const level = W.levelAt(S.x, S.z);
+    assert.ok(level <= low + 1e-9 && level >= low - 0.2 - 1e-9, 'each step is 0.2 m at most');
+    low = level;
+  }
+  // At the foot of the stair, the floor is 1 m lower. The walls of the stair stop the adventurer at its sides.
+  assert.ok(S.x >= 20.7);
+  assert.equal(W.levelAt(S.x, S.z), -1);
+  assert.equal(W.blocked(19.8, -10.2, R, S), true);
+  assert.equal(W.blocked(19.8, -9.4, R, S), true);
+  assert.equal(W.blocked(19.8, -9.8, R, S), false);
+  run(S, { use: true }, 3);
+  assert.equal(S.over, null, 'F does nothing on the stair');
+  // In the camp: the dish is in the straight line, so the adventurer goes around it. At the walls, the adventurer stops.
+  face(S, 90); run(S, { f: 1 }, 120);
+  assert.ok(S.x < 22.75 - R + 1e-6, `the dish stops the adventurer at x ${S.x}`);
+  for (const [x, z] of [[21.5, -9.1], [24.3, -9.1]]) go(S, x, z);
+  assert.equal(S.near, null);
+  face(S, 180); run(S, { f: 1 }, 60);
+  assert.ok(S.z <= -8.3 - R + 1e-9 && S.z > -8.3 - R - 0.1, `the south wall stops the adventurer at z ${S.z}`);
+  assert.equal(S.lamp.lit, false);
+  assert.equal(S.dark, false, 'the camp is not the dark of the rules');
+  // Through the east archway: the lintel of 2.2 m above the low floor does not stop the adventurer. The text shows in the undefined area.
+  go(S, 24.5, -9.8);
+  assert.equal(S.leaving, null);
+  go(S, 25.8, -9.8);
+  assert.equal(S.leaving, 'dark-camp');
+  face(S, 90); run(S, { f: 1 }, 60);
+  assert.ok(S.x <= W.MAP.bounds.x1 - R + 1e-9);
+  assert.equal(S.over, null, 'no step ends the run');
+  const T = JSON.parse(JSON.stringify(S));
+  run(T, { use: true });
+  assert.equal(T.over, 'unknown');
+  assert.equal(W.ENDINGS.unknown.title, 'You went into the dark.');
+  // Back: out of the zone, around the dish, up the stair, and through the gallery to the service passage.
+  take('over');
+  for (const [x, z] of [[24.5, -9.8], [24.3, -9.1], [21.5, -9.1], [21.2, -9.8], [18.5, -9.8]]) go(S, x, z);
+  assert.equal(S.leaving, null);
+  assert.equal(W.levelAt(S.x, S.z), 0);
+  for (const [x, z] of [[17.2, -9.8], [16.2, -8.9], [13.8, -8.9], [13.8, 1.8], [5.5, 1.8], [5.2, 1.5]]) go(S, x, z);
+  assert.equal(S.near, 'service-bar');
+  run(S, { use: true }); run(S, {}, 50);
+  for (const [x, z] of [[3.4, 1.5], [0, 2.5], [0, 6]]) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  // A free Listener does not come to the camp: the adventurer stands there for 10 seconds with no look at it.
+  const B = W.create(13);
+  Object.assign(B, { x: 22, z: -9 });
+  B.carried = ['lantern']; B.flags.took = true; B.lamp.lit = false;
+  Object.assign(B.listener, { since: 2, awake: true, lit: 0.25, x: 0, z: -9 });
+  assert.equal(W.audit(B), '');
+  face(B, 90); run(B, {}, 300);
+  assert.equal(B.over, null);
+  assert.ok(B.listener.x < 3, `the Listener is at x ${B.listener.x}`);
 });

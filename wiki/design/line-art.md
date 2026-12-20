@@ -139,12 +139,15 @@ Rules for a new carving:
 - A **seam** is a straight line on the floor: 0.045 m wide on the rim of a pit (world 13), and 0.05 m wide along the edge of the floor of the Survey Gallery (world 16).
 - A **lump** is 0.15 m wide, in a brass dish, with a halo and a weak lamp (world 16).
 - The meaning comes from the chalk words: "only the dark shows the coal."
+- A **tally** is the one mark that a hand made with coal (`coalTally`, world 22). Orla Venn drew it with a lump of coal on the south wall of her camp: 26 strokes of 0.12 m, 0.03 m apart, in groups of five with the fifth across, and 0.1 m between the groups. The canvas is 1200 by 240 points, and each stroke is drawn 3 times with a width of 9 to 13 points. It glows at all times, as a lump does, with the opacity of a seam.
+- The tally is an exception to the rule of the hands: it is the hand of Orla Venn in the colour of the room. The reason is in the lore: her lamp dies in the gallery, so she works "by phosphor coal", and chalk has no light in the camp. The small lump below the last stroke shows what she drew with.
 
 Rules for new coal:
 
 1. Coal marks a thing that the adventurer must find or must not step into. It is a signal, not a decoration.
 2. Do not use blue-green for a thing that is not coal.
 3. Coal does not show in the light of the lantern. A design that needs coal needs the dark.
+4. A mark of her hand in coal is permitted only in a place where no lit lantern can be. It has no words. The tally of the camp is the one such mark (world 22).
 
 # The pages and the journal
 

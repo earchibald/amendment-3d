@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 470" font-family="Georgia, 'Times New Roman', serif">
-  <title>The floor plan of world 21</title>
-  <desc>A wireframe from the numbers of MAP in worlds/21/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
-  <rect width="520" height="470" fill="#1c1a18"/>
-  <text x="14" y="24" fill="#ece7dc" font-size="15">The floor plan of world 21 (1 square = 1 m, north is up)</text>
-  <!-- The group has metres: x from -4.3 to 19.1, z from -14.1 to 6.5. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 470" font-family="Georgia, 'Times New Roman', serif">
+  <title>The floor plan of world 22</title>
+  <desc>A wireframe from the numbers of MAP in worlds/22/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
+  <rect width="660" height="470" fill="#1c1a18"/>
+  <text x="14" y="24" fill="#ece7dc" font-size="15">The floor plan of world 22 (1 square = 1 m, north is up)</text>
+  <!-- The group has metres: x from -4.3 to 26.4, z from -14.1 to 6.5. -->
   <g transform="translate(110,330) scale(20)">
     <g stroke="#2e2b28" stroke-width="0.02">
-      <path d="M-5 -14 H20 M-5 -13 H20 M-5 -12 H20 M-5 -11 H20 M-5 -10 H20 M-5 -9 H20 M-5 -8 H20 M-5 -7 H20 M-5 -6 H20 M-5 -5 H20 M-5 -4 H20 M-5 -3 H20 M-5 -2 H20 M-5 -1 H20 M-5 0 H20 M-5 1 H20 M-5 2 H20 M-5 3 H20 M-5 4 H20 M-5 5 H20 M-5 6 H20"/>
-      <path d="M-4 -14.5 V6.8 M-3 -14.5 V6.8 M-2 -14.5 V6.8 M-1 -14.5 V6.8 M0 -14.5 V6.8 M1 -14.5 V6.8 M2 -14.5 V6.8 M3 -14.5 V6.8 M4 -14.5 V6.8 M5 -14.5 V6.8 M6 -14.5 V6.8 M7 -14.5 V6.8 M8 -14.5 V6.8 M9 -14.5 V6.8 M10 -14.5 V6.8 M11 -14.5 V6.8 M12 -14.5 V6.8 M13 -14.5 V6.8 M14 -14.5 V6.8 M15 -14.5 V6.8 M16 -14.5 V6.8 M17 -14.5 V6.8 M18 -14.5 V6.8 M19 -14.5 V6.8"/>
+      <path d="M-5 -14 H27 M-5 -13 H27 M-5 -12 H27 M-5 -11 H27 M-5 -10 H27 M-5 -9 H27 M-5 -8 H27 M-5 -7 H27 M-5 -6 H27 M-5 -5 H27 M-5 -4 H27 M-5 -3 H27 M-5 -2 H27 M-5 -1 H27 M-5 0 H27 M-5 1 H27 M-5 2 H27 M-5 3 H27 M-5 4 H27 M-5 5 H27 M-5 6 H27"/>
+      <path d="M-4 -14.5 V6.8 M-3 -14.5 V6.8 M-2 -14.5 V6.8 M-1 -14.5 V6.8 M0 -14.5 V6.8 M1 -14.5 V6.8 M2 -14.5 V6.8 M3 -14.5 V6.8 M4 -14.5 V6.8 M5 -14.5 V6.8 M6 -14.5 V6.8 M7 -14.5 V6.8 M8 -14.5 V6.8 M9 -14.5 V6.8 M10 -14.5 V6.8 M11 -14.5 V6.8 M12 -14.5 V6.8 M13 -14.5 V6.8 M14 -14.5 V6.8 M15 -14.5 V6.8 M16 -14.5 V6.8 M17 -14.5 V6.8 M18 -14.5 V6.8 M19 -14.5 V6.8 M20 -14.5 V6.8 M21 -14.5 V6.8 M22 -14.5 V6.8 M23 -14.5 V6.8 M24 -14.5 V6.8 M25 -14.5 V6.8 M26 -14.5 V6.8"/>
     </g>
     <!-- The floors. -->
     <g fill="#3a3733" stroke="#b3a892" stroke-width="0.05">
@@ -19,7 +19,11 @@
       <rect x="4.8" y="-12.3" width="6" height="5" fill="#26231f"/>
       <rect x="10.8" y="-10.4" width="1.8" height="1.2" fill="#26231f"/>
       <rect x="12.6" y="-13.8" width="5" height="8" fill="#26231f"/>
-      <rect x="17.6" y="-10.4" width="1.5" height="1.2" fill="#26231f" stroke-dasharray="0.15 0.1"/>
+      <rect x="17.6" y="-10.4" width="1.5" height="1.2" fill="#26231f"/>
+      <!-- The stair of world 22: five steps of 0.3 m, each 0.2 m lower. Then the camp, 1 m below the gallery, and the way to the undefined area. -->
+      <rect x="19.1" y="-10.4" width="0.3" height="1.2" fill="#24211d"/><rect x="19.4" y="-10.4" width="0.3" height="1.2" fill="#211e1b"/><rect x="19.7" y="-10.4" width="0.3" height="1.2" fill="#1f1c19"/><rect x="20" y="-10.4" width="0.3" height="1.2" fill="#1c1a17"/><rect x="20.3" y="-10.4" width="0.6" height="1.2" fill="#1a1815"/>
+      <rect x="20.9" y="-11.3" width="4" height="3" fill="#1a1815"/>
+      <rect x="24.9" y="-10.4" width="1.5" height="1.2" fill="#1a1815" stroke-dasharray="0.15 0.1"/>
       <!-- The service passage of world 20: 7.3 m south from the gallery, then 9.2 m west to the first room. -->
       <path d="M13.2 -5.8 H14.4 V2.1 H4 V0.9 H13.2 Z" fill="#26231f"/>
     </g>
@@ -28,6 +32,11 @@
     <!-- The chalk map of world 21 on the north wall of the passage (2.6 m wide), and the stool below it. -->
     <path d="M5.7 0.93 H8.3" stroke="#ece8dc" stroke-width="0.07" stroke-dasharray="0.2 0.1"/>
     <rect x="6.85" y="0.95" width="0.3" height="0.3" fill="#e6dcc4"/>
+    <!-- The things of the camp: the dish with coal, the bedroll, the satchel, and the tally on the south wall. -->
+    <circle cx="22.9" cy="-9.8" r="0.14" fill="#2fae90"/>
+    <rect x="22" y="-11.3" width="1.8" height="0.6" fill="#8b8882"/>
+    <rect x="23.9" y="-11.15" width="0.35" height="0.15" fill="#6b4a2b"/>
+    <path d="M22.425 -8.34 H23.375" stroke="#2fae90" stroke-width="0.07" stroke-dasharray="0.09 0.1"/>
     <!-- The doors and the gates. -->
     <g stroke="#f0a843" stroke-width="0.12">
       <path d="M-0.6 -3.15 H0.6"/><path d="M3.15 -10.4 V-9.2"/><path d="M10.95 -10.4 V-9.2"/>
@@ -55,7 +64,10 @@
       <text x="-2.8" y="-8">Listening Chamber</text><text x="-2.8" y="-8.5" fill="#b3a892">6 by 5</text>
       <text x="5" y="-12.6">Draught Room 6 by 5</text>
       <text x="12.7" y="-14.1">Survey Gallery 5 by 8</text>
-      <text x="17.7" y="-8.7" fill="#b3a892">dark</text>
+      <text x="18.6" y="-10.7" fill="#b3a892" font-size="0.36">stair, 1 m down</text>
+      <text x="20.9" y="-11.6">Camp 4 by 3</text>
+      <text x="21.9" y="-7.8" fill="#b3a892" font-size="0.36">tally</text>
+      <text x="25.3" y="-8.7" fill="#b3a892">dark</text>
       <text x="0.8" y="-5">Dark passage</text><text x="0.8" y="-4.5" fill="#b3a892">4 long</text>
       <text x="-3.3" y="1.2" fill="#b3a892" font-size="0.36">plate</text>
       <text x="0.45" y="0.2" fill="#b3a892" font-size="0.36">lectern</text>

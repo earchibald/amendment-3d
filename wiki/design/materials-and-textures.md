@@ -50,6 +50,8 @@ sources:
 | Wood | Standard | Roughness 0.9 |
 | Pale wood | Standard | The planks with the tint `#e6dcc4`, roughness 0.9. The stool of Orla Venn (world 21) |
 | Chalk | Standard | `#ece8dc`, roughness 1. The lump of chalk (world 21) |
+| Cloth | Standard | Grey, `#8b8882`, roughness 1, no texture. The bedroll (world 22) |
+| Leather | Standard | Brown, `#6b4a2b`, roughness 0.75, no texture. The satchel (world 22) |
 | Iron | Standard | `#1c1712`, roughness 0.7, metal 0.4 |
 | Brass | Standard | `#b08a3c`, roughness 0.4 to 0.45, metal 0.6 to 0.8 |
 | Glass | Standard, transparent | `#ffc98a`, opacity 0.25, roughness 0.2 |

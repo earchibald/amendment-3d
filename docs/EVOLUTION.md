@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.21.1**
-- Current world: **21**
+- Current version: **0.22.0**
+- Current world: **22**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 21)
+## The world in force (world 22)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -56,7 +56,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 20 has one undefined area: the way behind the archway in the east wall of the Survey Gallery. | Issue 1, change 12 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 22 has one undefined area: the way behind the archway in the east wall of the camp. | Issue 1, change 12, improvement 1 |
 | W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
 | W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 | W33 | A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it. | Change 12 |
@@ -79,7 +79,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W50 | A wooden survey table stands in the middle of the gallery: 1.4 m by 0.9 m, and 0.9 m high. A lump of coal in a brass dish glows blue-green on it, with a dim light of 2.5 m. A brass theodolite on a small tripod points at the north wall. | Change 16 |
 | W51 | Within 1.8 m of the table, the text "F: Read" shows. F opens the parchment panel "Orla’s survey sheet": "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V." | Change 16 |
 | W52 | In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it, from top to foot. It has no text for F, and it does not open. | Change 16 |
-| W53 | In the middle of the east wall, below the middle vent, an open dark archway of 1.2 m by 2.2 m goes 1.2 m to an undefined area. The text "F: Go into the dark" shows there, and F ends the run with "You went into the dark." This ending has no winner and no loser. | Change 16 |
+| W53 | In the middle of the east wall, below the middle vent, an open dark archway of 1.2 m by 2.2 m goes 1.2 m east to a stair. No text shows there. | Change 16, improvement 1 |
 | W54 | The torches, the lantern and the daylight make shadows. A wall stops the light of a lamp. The lectern, the pedestals, the table and the Listener each have a shadow. With the lantern in your hand, the shadow of the Listener is on the wall behind it. | Request of the owner |
 | W55 | The view adapts to the light as an eye does. In a dark place, the view gets brighter in about 4 seconds. In a bright place, it gets darker in about 1 second. No place is fully black: a dark place has a weak, cool light, and you see the form of its walls. | Request of the owner |
 | W56 | The lantern in your hand lights the room around you, to its walls. Its light is at your right hand, so you see the shadows that it makes. A lantern that stands lights the area around it. | Request of the owner |
@@ -95,10 +95,16 @@ A change can replace each part of the world, but not these three points. They ar
 | W66 | The map is a plan of the rooms, with north up, at 0.1 m for each metre, with no words and no letters. White lines of an unsteady hand show each room and each passage, with gaps for the doorways. Signs: a square at the plate, an open eye in the north-west corner of the chamber, two squares for the pits, three wavy lines at the plug, and a short line across the service door. | Change 19 |
 | W67 | A line of chalk dashes on the map goes from the entrance through the first room, the chamber, the Draught Room and the gallery, and out through the east archway. Behind the archway are five steps of a stair that goes down, and the dashes end on it. No dashes come back, and no dashes are in the service passage. | Change 19 |
 | W68 | The first time in a run that the map shows, a quiet sound of chalk on stone plays for 0.6 seconds. | Change 19 |
+| W69 | Behind the east archway of the gallery, five stone steps go down to the east. Each step is 0.3 m long and 0.2 m lower than the one before: the stair is 1.5 m long and ends 1 m below the floor of the gallery. The eye of the adventurer goes down with the floor. The adventurer walks up and down with no key. The roof of the stair is flat, 2.2 m above the floor of the gallery. The stair has no lamp, and the wind hum plays there. | Improvement 1 |
+| W70 | At the foot of the stair is the camp of Orla Venn: a room of 4 m from west to east, 3 m from north to south and 2.5 m high, of dark stone. Its floor is 1 m below the floor of the gallery. The stair meets the middle of its west wall. The room has no torch. | Improvement 1 |
+| W71 | Three things are in the camp. A brass dish with a lump of coal stands on the floor in the middle: it glows blue-green, and its dim light reaches 2.5 m. A grey bedroll of 1.8 m by 0.6 m lies at the north wall, with a rolled end at its west end. A brown leather satchel with an open flap stands at the east end of the bedroll. Each thing is solid, and none has a text. | Improvement 1 |
+| W72 | On the south wall of the camp, in the middle and 1.3 m above the floor, is a tally in coal. It glows blue-green, with a weak bloom, and it has no words. It has 26 strokes of an unsteady hand, each 0.12 m high: five groups of four strokes with a fifth across them, and one more stroke. A small lump of coal lies on the floor below the last stroke. | Improvement 1 |
+| W73 | In the middle of the east wall of the camp is an open dark archway, 1.2 m wide and 2.2 m high. It goes 1.2 m east to an undefined area: "F: Go into the dark" shows there, and F ends the run with "You went into the dark." It is the one undefined area of the world. | Improvement 1 |
+| W74 | The Listener cannot go onto the stair or into the camp. A carried lantern is not lit there, because the gallery blows it out. From the camp, the adventurer walks up the stair and back to the entrance. | Improvement 1 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 21)
+## Defaults (world 22)
 
 | No. | Default |
 |-----|---------|
@@ -132,7 +138,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 21 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 22 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -194,7 +200,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D90 | The long side of the survey table is from west to east. The table is in the line from the passage to the archway, so the adventurer walks around it. The coal dish is at its west end, and the theodolite is at its east end. |
 | D91 | The north and the south vent are 1.8 m high. The middle vent is 2.5 m high, because the archway of 2.2 m is below it. The dust is 180 pale points. It does not push the adventurer, and it has no effect on the rules. |
 | D92 | The arch in the north wall has straight sides in the wall. Its round top is only in the carving on the plug. The plug is a wall for the adventurer. |
-| D93 | The wind hum plays while the adventurer is in the gallery or in the way behind the archway. The hiss, the whoosh and the hum are made sounds. The Listener cannot come into the gallery. |
+| D93 | The wind hum plays while the adventurer is in the gallery, in the way behind the archway or on the stair. The hiss, the whoosh and the hum are made sounds. The Listener cannot come into the gallery. |
 | D94 | This world comes from a request of the owner in a terminal session, not from a change in the queue. The owner said that the light was not smooth and that the dark was "irritatingly dark". The request gave no numbers. Claude Code took pictures of 18 fixed views after each step and selected the numbers from them. |
 | D95 | The map and the rules are the same as in world 16: the places of all things, the 3 m of the dark, the draught, the Listener and the texts for F. Only the view changed. The dark does not hide the eye of the Listener (D39). |
 | D96 | The stone of the dark places has almost the same colour as the stone of the first room. Before, it gave back 7 % of the light, so the lantern showed almost nothing. The dark places are dark now because they have no lamp. |
@@ -233,9 +239,28 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D129 | The dashes are 0.5 m long on the scale of the map, with spaces of 0.4 m. The line goes around the lectern and around the survey table. The open eye is 1.1 m wide on that scale. The wavy lines are 0.9 m long, in the gallery at the plug. |
 | D130 | The stool leaves a way of 0.85 m to its south. The adventurer must go around it. The lump of chalk and the smear of dust have no effect on the rules. |
 | D131 | The map shows the three closed doors as gaps, as each other doorway. It does not change when a door opens or when the bar is lifted. |
-| D132 | Claude suggested the change text of world 21, and the player selected it. The stair behind the archway is on the map only: no world has built it, and the archway is still an undefined area. |
+| D132 | Claude suggested the change text of world 21, and the player selected it. The stair behind the archway is on the map only: no world has built it, and the archway is still an undefined area. World 22 built the stair. |
+| D133 | The source of world 22 is Improvement 1 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. |
+| D134 | The stair starts at the east end of the old way, 1.5 m behind the east wall of the gallery. The fifth step is at the level of the camp. Then the way goes 0.3 m below the west wall of the camp, as each other doorway. The side walls of the stair are 0.3 m thick. |
+| D135 | A step does not stop the adventurer and makes no sound of its own. The eye follows the floor in a short time, so a step is not a jump. On the line between two steps, the lower step counts. A floor has a `level`, and a solid stops the adventurer when its bottom is less than 1.8 m above the floor at that place. |
+| D136 | The way behind the gallery archway keeps its roof of 3 m. Stone closes it above the first step, from 2.2 m up. The roof of the camp is 2.5 m above the floor of the camp. Above the foot of the stair, stone closes the difference between the two roofs. |
+| D137 | The bedroll is in the middle of the north wall. The satchel is 0.1 m east of it, 0.15 m from the wall, with its long side along the wall. The dish is a solid of 0.3 m square, so the adventurer walks around it on the way from the stair to the east archway. |
+| D138 | The tally glows at all times, as the lump of coal in a dish does. It does not need "the dark" of the rules. The strokes are 0.03 m apart from middle to middle, and the whole tally is 0.95 m wide. The adventurer looks south at the wall, so the last stroke is at the west end, and the small lump of coal lies below it. The small lump is not solid. |
+| D139 | The camp is not "the dark" of the rules, and it has no seam of coal on its floor. The wind hum plays in the gallery, in the way behind its archway and on the stair. It does not play in the camp. |
+| D140 | The archway in the east wall of the camp is 2.2 m high above the floor of the camp. The way behind it has the roof of the camp. The view draws nothing at its open end. |
+| D141 | The chalk map does not change. It shows the floors of world 21 only (`plan.floors`): the stair on it is the sign that Orla Venn drew, and the camp is not on it. |
+| D142 | The Listener cannot come to the stair, because it cannot go into the gallery. For the look at the Listener, the eye of the adventurer has the level of the floor. |
 
-## Known properties (world 21)
+## Known properties (world 22)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the stair: the tests do.
+- A test checks the numbers of the text against the map: the five steps, the size and the level of the camp, the dish and its light, the bedroll, the satchel, the 26 strokes of the tally in groups of five, the small lump below the last stroke, the east archway and the one undefined area.
+- The same test checks that the lines of the chalk map are those of world 21.
+- A second test walks with inputs only from the door of the Draught Room through the east archway and down the stair. No text shows on the way, and the level goes down 0.2 m at most in one step of the simulation. The dish stops the adventurer. The lintel of the east archway does not. In the undefined area, the text shows, no step ends the run, and F ends it with "unknown". Then the test walks back up, through the service passage and out through the entrance.
+- A free Listener in the chamber does not come to an adventurer who stands in the camp for 10 seconds with no look at it.
+- No check looked at the picture of world 22: the fronts of the steps, the eye that goes down, the roofs, the bedroll, the satchel, the glow of the tally and its bloom.
+
+The properties below are from world 21.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the chalk map: the tests do.
 - A test checks the plan against the map: a line at each wall, a gap at each doorway, no line at the south end of the entrance, five steps behind the archway with smaller and smaller spaces, and a route that goes through each room in order, ends on the stair and does not touch the service passage.
@@ -348,6 +373,7 @@ The properties below are from world 17.
 | Request | - | earchibald | The source is three requests of the owner in a terminal session: "yes, add bloom"; the shadows from the lantern cage are much too harsh, wash them out; and the halo of the activated eyes in the first room has a cut-off segment that changes as the viewer moves. | 19 |
 | 18 | 27 | earchibald | Open the south service door of Orla Venn: a loop of 16 m from the Survey Gallery back to the first room. A dark doorway (1.2 m by 2.1 m) is in the south wall of the gallery, 0.6 m from the west wall, and dust drifts through it. A passage, 1.2 m wide and 2.5 m high, goes 7.3 m south and 9.2 m west. At its west end, in the east wall of the first room, 1.5 m north of the south wall, is a wooden door with two iron bands. A bar holds it on the side of the passage: "F: Lift bar" opens it until the run ends. The room side has no prompt. The Listener cannot enter the passage. Hermes suggested the text, and the player selected it. This row is a short form of the text. | 20 |
 | 19 | 29 | earchibald | Add a chalk map by Orla Venn on the north wall of the west part of the service passage, 3 m east of the service door: 2.6 m wide and 2 m high, a plan of the real map with north up, at 0.1 m for each metre, with no words. It shows the rooms, small signs, and a line of dashes that goes out through the east archway and ends on five steps of a stair that goes down. Only the lit lantern shows it, within 5 m, with a fade of 0.5 seconds and a quiet chalk sound the first time. A solid stool of pale wood with a lump of chalk stands below it, with a smear of chalk dust on the floor. No other rule changes. Claude suggested the text, and the player selected it. This row is a short form of the text. | 21 |
+| Improvement 1 | - | (no player) | The source is Improvement 1 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Build the stair behind the east archway of the Survey Gallery, and the camp of Orla Venn at its foot, in place of the undefined area. Five stone steps of 0.3 m go down 1 m to a room of 4 m by 3 m with a dish of coal, a bedroll and a satchel. A tally of 26 strokes of coal glows on the south wall, with a small lump of coal below the last stroke. An archway in the east wall goes to the one undefined area of the world. No other rule changes. This row is a short form of the text. | 22 |
 
 ## Technical changes
 
@@ -412,3 +438,4 @@ The properties below are from world 17.
 | 0.20.1 | 20 | 1.6.0 | 2026-12-19 | T15: the size of the advisor brief in Settings, a compaction by Claude Code from a button, and an automatic compaction after a job when the brief is large. |
 | 0.21.0 | 21 | 1.6.0 | 2026-12-19 | Change 19: the chalk map of Orla Venn on the north wall of the service passage. Only the lit lantern shows it. A stool with a lump of chalk stands below it. |
 | 0.21.1 | 21 | 1.7.0 | 2026-12-19 | T16: the autonomous improvement, a loop of ideas, a review with no names and a build, with a panel in the World tab and feedback of an administrator. T17: the network variables in `.env`, and access from the local network. |
+| 0.22.0 | 22 | 1.7.0 | 2026-12-19 | Improvement 1 of the autonomous improvement (an idea of Claude): the stair behind the east archway of the Survey Gallery, and the camp of Orla Venn at its foot, with a tally of 26 strokes of coal. A floor can have a level below the ground. |
