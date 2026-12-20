@@ -7,7 +7,7 @@ status: stable
 generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T04:20:00Z }
 sources:
   - { id: guide, resource: amendment-3d/CLAUDE.md }
-  - { id: core3, resource: amendment-3d/worlds/3/core.js }
+  - { id: core4, resource: amendment-3d/worlds/4/core.js }
 ---
 
 # Limits
@@ -20,26 +20,33 @@ sources:
 - One change is one thing. A list of five things is five changes.
 - The server stores no state of the world between runs. Each run starts new. A thing that must stay from run to run needs a change to the server.
 
-# Building blocks that exist (world 3)
+# Building blocks that exist (world 4)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
-| Floor | `floors` | A rectangle to walk on, with a kind of surface.[^core3] |
-| Solid | `solids` | A box that blocks the adventurer: a wall, a lintel, the lectern.[^core3] |
-| Object | `objects` | A thing to use with E inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound.[^core3] |
-| Zone | `zones` | A rectangle on the floor. A zone with `ends` ends the run.[^core3] |
-| Light | `lights` | A torch, daylight or a glow.[^core3] |
-| HUD instrument | `hud` | An instrument on the screen. The compass is the only one.[^core3] |
-| Start line | `intro` | One line of text at the start of a run.[^core3] |
+| Floor | `floors` | A rectangle to walk on, with a kind of surface and a kind of roof. The dark kinds have less light.[^core4] |
+| Solid | `solids` | A box that blocks the adventurer: a wall, a lintel, the lectern.[^core4] |
+| Door | `solids`, with `door: true` | A slab that sinks into the floor. It blocks the adventurer until it is fully down. One puzzle opens it.[^core4] |
+| Object | `objects` | A thing to use with E inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page.[^core4] |
+| Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core4] |
+| Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core4] |
+| Zone | `zones` | A rectangle on the floor. A zone with `ends` ends the run.[^core4] |
+| Light | `lights` | A torch, daylight or a glow.[^core4] |
+| HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core4] |
+| Start line | `intro` | One line of text at the start of a run.[^core4] |
 | Ending | `ENDINGS` | A title and a text for each way that a run can end. A new ending is permitted.[^guide] |
+
+The state of a run holds the state of the puzzle: the number of open eyes, the look that the adventurer holds, and the time of the slab. The view has sounds for a stone tone, a dull sound and a grinding sound, and a small shake of the view.
+
+The bot of the gate does not solve the puzzle. It leaves through the entrance, which is always open. A test in `test/world.test.js` solves the puzzle.
 
 # What is cheap and what is costly
 
 - Cheap: a new solid, object, light or zone of a kind that exists; a new text; a new sound; a changed number.
-- Medium: a new kind of object or use; a new HUD instrument; a door that opens; a second room; a new ending.
+- Medium: a new kind of object or use; a new HUD instrument; a second door or a second puzzle; a second room; a new ending.
 - Costly: a thing that moves by itself, a creature, state that stays between runs, more than one player.
 
-This list is a judgement of the session that wrote this page, from the code of world 3. It is not a measured result.
+This list is a judgement of the session that wrote this page, from the code of world 3 and world 4. It is not a measured result.
 
 # A good change text
 
@@ -49,4 +56,4 @@ This list is a judgement of the session that wrote this page, from the code of w
 - It adds to the lore or uses it. See [lore](/lore/).
 
 [^guide]: `CLAUDE.md` of the repository, sections "Contracts that you must keep" and "How to implement a change".
-[^core3]: `worlds/3/core.js`, `MAP`.
+[^core4]: `worlds/4/core.js`, `MAP`.

@@ -131,3 +131,110 @@ test('world 3: the compass heading follows the look direction', async () => {
   }
   assert.ok(Math.abs(W.heading(Math.PI / 2) - 270) < 1e-6);
 });
+
+// Helpers for world 4. They give inputs to step() only. They do not change the state directly.
+function w4(W) {
+  const all = [];
+  const run = (S, input, n = 1) => { for (let i = 0; i < n && !S.over; i++) all.push(...W.step(S, input, DT)); };
+  // Turns to a compass heading in small parts.
+  const face = (S, deg) => {
+    for (let i = 0; i < 20; i++) {
+      const d = ((deg - W.heading(S.yaw) + 540) % 360) - 180;
+      if (Math.abs(d) < 1e-9) break;
+      run(S, { dyaw: -Math.max(-0.9, Math.min(0.9, d * Math.PI / 180)) });
+    }
+  };
+  // Walks in a straight line to a point, with a look to the north.
+  const go = (S, x, z) => {
+    face(S, 0);
+    for (let i = 0; i < 400 && !S.over; i++) {
+      const dx = x - S.x, dz = z - S.z, d = Math.hypot(dx, dz);
+      if (d < 0.06) break;
+      const k = Math.min(1, d / (W.PLAYER.speed * DT));
+      run(S, { f: -dz / d * k, s: dx / d * k });
+    }
+  };
+  const take = () => all.splice(0).filter(e => ['eye', 'reset', 'door', 'over'].includes(e.t));
+  return { run, face, go, take };
+}
+
+test('world 4: the three sightings open the north wall, and the adventurer can walk in and leave', async () => {
+  const W = await import('../worlds/4/core.js');
+  const { run, face, go, take } = w4(W);
+  const S = W.create(3);
+  const hold = Math.ceil(1.5 / DT) + 1;
+  // The slab is up: the adventurer cannot go through the north wall.
+  go(S, 1.5, 1); go(S, 1.5, -2); go(S, 0, -2.6);
+  run(S, { f: 1 }, 60);
+  assert.ok(S.z > -2.71, `z is ${S.z}`);
+  // Far from the lectern, a look does nothing.
+  face(S, 90); run(S, {}, hold);
+  assert.deepEqual(take(), []);
+  // At the lectern: east, west, north.
+  go(S, 1.5, -2); go(S, 1.5, 1); go(S, 0, 0.6);
+  take();
+  face(S, 90); run(S, {}, hold - 3);
+  assert.deepEqual(take(), [], 'a look that is too short does nothing');
+  run(S, {}, 3);
+  assert.deepEqual(take(), [{ t: 'eye', dir: 'east', n: 1 }]);
+  run(S, {}, hold * 2);
+  assert.deepEqual(take(), [], 'a longer look at an open eye does nothing');
+  face(S, 180); run(S, {}, hold);
+  assert.deepEqual(take(), [], 'south does nothing');
+  face(S, 262); run(S, {}, hold);
+  assert.deepEqual(take(), [{ t: 'eye', dir: 'west', n: 2 }], '8 degrees from west is a sighting');
+  face(S, 349); run(S, {}, hold);
+  assert.deepEqual(take(), [], '11 degrees from north is no sighting');
+  face(S, 0); run(S, {}, hold);
+  assert.deepEqual(take(), [{ t: 'eye', dir: 'north', n: 3 }, { t: 'door', id: 'door-north' }]);
+  assert.equal(W.audit(S), '');
+  // The slab needs 3 seconds. Then the adventurer walks to the end of the passage.
+  run(S, {}, Math.ceil(3 / DT) + 1);
+  assert.equal(S.puzzle.door, W.MAP.puzzle.grind);
+  go(S, 1.5, 1); go(S, 1.5, -2); go(S, 0, -2.6);
+  run(S, { f: 1 }, 120);
+  assert.ok(S.z < -6.9 && S.z > -7.01, `z is ${S.z}`);
+  assert.equal(W.audit(S), '');
+  assert.deepEqual(take(), [], 'the eyes stay open away from the lectern');
+  assert.equal(S.puzzle.n, 3);
+  // The adventurer goes back and leaves through the entrance.
+  go(S, 0, -2.6); go(S, 1.5, -2); go(S, 1.5, 1); go(S, 0, 2.5);
+  run(S, { f: -1 }, 200);
+  assert.equal(S.over, 'exit');
+  // A new run starts with the eyes closed and the slab up.
+  const N = W.create(4);
+  assert.deepEqual(N.puzzle, { n: 0, dir: null, held: 0, fired: false, door: 0 });
+  assert.equal(W.blocked(0, -3.15), true);
+});
+
+test('world 4: a wrong direction or a walk away closes the eyes', async () => {
+  const W = await import('../worlds/4/core.js');
+  const { run, face, go, take } = w4(W);
+  const S = W.create(9);
+  const hold = Math.ceil(1.5 / DT) + 1;
+  go(S, 0, 0.6);
+  // With no open eye, a wrong direction does nothing.
+  face(S, 270); run(S, {}, hold);
+  assert.deepEqual(take(), []);
+  // East opens. Then north is wrong: the east eye closes.
+  face(S, 90); run(S, {}, hold);
+  face(S, 0); run(S, {}, hold);
+  assert.deepEqual(take(), [{ t: 'eye', dir: 'east', n: 1 }, { t: 'reset', why: 'wrong' }]);
+  assert.equal(S.puzzle.n, 0);
+  // East and west open. Then the adventurer walks more than 2 m from the lectern.
+  face(S, 90); run(S, {}, hold);
+  face(S, 270); run(S, {}, hold);
+  assert.equal(S.puzzle.n, 2);
+  take();
+  go(S, 0, 2.3);
+  assert.deepEqual(take(), [{ t: 'reset', why: 'far' }]);
+  assert.equal(S.puzzle.n, 0);
+  assert.equal(W.audit(S), '');
+  // The torn page is in the north-east corner, and E opens it.
+  go(S, 3.4, 1); go(S, 3.4, -1.5);
+  assert.equal(S.near, 'torn-page');
+  run(S, { use: true });
+  assert.equal(S.reading, 'torn-page');
+  const page = W.MAP.objects.find(o => o.id === 'torn-page');
+  assert.equal(page.text.join(' '), 'Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you.');
+});

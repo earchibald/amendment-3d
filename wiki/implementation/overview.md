@@ -43,6 +43,7 @@ sources:
 | 1 | 0.1.0 | The first room | The stone room, the entrance, two torches. |
 | 2 | 0.2.0 | The journal of Orla Venn | The lectern, the journal, the reading panel, the start line. |
 | 3 | 0.3.x | The compass | The first instrument of the head-up display. |
+| 4 | 0.4.0 | The three sightings | The first puzzle: a torn page, three stone eyes, a slab that sinks, and a dark passage behind the north wall. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

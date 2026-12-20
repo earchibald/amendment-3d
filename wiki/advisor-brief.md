@@ -14,16 +14,16 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T05:00:00Z }
 - Fixed point 1: first person, with W, A, S and D.
 - Fixed point 2: the world has an entrance. The run ends there, with no winner and no loser.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 3): one stone room of 8 m by 6 m, two torches, a lectern with a journal, a compass on the screen.
+- The world now (world 4): one stone room of 8 m by 6 m, two torches, a lectern with a journal, a torn page, three stone eyes, a compass on the screen, and one puzzle that opens a dark passage of 4 m in the north wall.
 
 # The canon in six lines
 
 - The adventurer is the apprentice of the mapmaker [Orla Venn](/lore/orla-venn.md).
 - She went into [the stone room](/lore/the-stone-room.md) one month ago to map it, and she did not come out.
-- Her journal says that the room was not empty, and that the north wall is a door.
-- The page stops at: "the door opens only when".
-- The north wall looks like a usual wall. No thing other than the adventurer is in the room.
-- Open: what was in the room, what opens the wall, and where she is.
+- Her journal says that the room was not empty, and that the north wall is a door. The page stops at: "the door opens only when".
+- A torn page gives the answer: "Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you."
+- The three looks open three stone eyes. Then a slab in the north wall sinks. Behind it is a dark passage of 4 m that ends at a plain wall.
+- Open: what was in the room, what hears, what is behind the plain wall, and where she is. No thing other than the adventurer is in the room or the passage.
 
 # Limits of a change
 
