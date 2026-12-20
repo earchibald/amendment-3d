@@ -29,6 +29,19 @@ export async function createApp(overrides = {}) {
   const telemetry = new Telemetry({ db, worlds });
   const chat = new Chat({ db, cfg, hub });
   const changes = new Changes({ db, worlds, agents, hub, chat, runs });
+  // A chat job that can change files can build a new world, as a change from the queue does. The server then runs the gate
+  // and activates the newest new world. A job of the queue (kind "implement") does this in changes.js.
+  chat.hooks.start = () => new Set(worlds.list().map(r => r.world));
+  chat.hooks.end = async job => {
+    const fresh = worlds.list().map(r => r.world).filter(n => !job.mark.has(n)).sort((x, y) => y - x)[0];
+    if (!fresh) return;
+    const act = await worlds.activate(fresh, job.userId, '');
+    if (act.ok) hub.all('world', { active: fresh, reload: false });
+    chat.post(job.userId, 'system', act.ok
+      ? `World ${fresh} passed the gate and is active now.`
+      : `World ${fresh} exists, but it is not active: ${act.error} ${(act.gate && act.gate.error) || ''}`.trim() + ` World ${worlds.active().world} stays active.`,
+      { job: job.id }, null, job.session);
+  };
   worlds.active();
 
   const PUBLIC = path.join(ROOT, 'public');

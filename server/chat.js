@@ -24,6 +24,9 @@ export class Chat {
     this.db = db; this.cfg = cfg; this.hub = hub;
     this.lock = cfg.lockFile || LOCK;
     this.queue = []; this.current = null;
+    // index.js sets these two functions. "start" runs before a chat job that can change files, and its result is the mark of the job.
+    // "end" runs after such a job ends with "done", before the next job starts. The server uses them to activate a new world.
+    this.hooks = { start: null, end: null };
     // Jobs that were in progress when the server stopped did not finish.
     // A lock of a process that is gone is old. A lock of a live process stays: another server can run a job in this copy.
     try { const old = JSON.parse(fs.readFileSync(this.lock, 'utf8')); try { process.kill(old.pid, 0); } catch { fs.rmSync(this.lock, { force: true }); } } catch { /* no lock */ }
@@ -183,13 +186,16 @@ export class Chat {
     // The lock file tells other sessions in this working copy that a job can change files now.
     // A second server in this working copy (a check on another port) must not replace or remove the lock of the first one.
     if (!this.foreign()) try { fs.writeFileSync(this.lock, JSON.stringify({ job: job.id, kind: job.kind, write: job.write, pid: process.pid, at: new Date().toISOString() }) + '\n'); } catch { /* the lock is a courtesy */ }
-    this.exec(job, true).then(result => {
-      this.current = null;
-      if (!this.foreign()) try { fs.rmSync(this.lock, { force: true }); } catch { /* gone */ }
+    if (job.kind === 'chat' && job.write && this.hooks.start) try { job.mark = this.hooks.start(job); } catch (e) { console.error('[chat] the start hook failed', e); }
+    this.exec(job, true).then(async result => {
       this.db.prepare('UPDATE jobs SET state = ?, output = ?, error = ?, ended_at = ? WHERE id = ?').run(result.state, result.text.slice(0, 200000), result.error || null, Date.now(), job.id);
       const meta = { job: job.id, kind: job.kind, state: result.state, tools: result.tools.slice(-40), cost: result.cost };
       if (result.text) this.post(job.userId, 'agent', result.text, meta, 'claude', job.session);
       if (result.state !== 'done') this.post(job.userId, 'system', result.state === 'stopped' ? 'The job was stopped.' : `Claude Code did not finish: ${result.error}`, { job: job.id }, null, job.session);
+      // The job stays the current one during the hook, so no other job changes files while the gate reads them.
+      if (result.state === 'done' && job.mark !== undefined && this.hooks.end) try { await this.hooks.end(job, result); } catch (e) { console.error('[chat] the end hook failed', e); }
+      this.current = null;
+      if (!this.foreign()) try { fs.rmSync(this.lock, { force: true }); } catch { /* gone */ }
       this.db.prepare('UPDATE agent_sessions SET last_at = ? WHERE id = ?').run(Date.now(), job.session.id);
       this.hub.send(job.userId, 'chat.status', this.status(job.userId));
       this.tell(job, result.state, { text: result.text.slice(0, 20000), ...(result.error ? { error: result.error } : {}), cost: result.cost });

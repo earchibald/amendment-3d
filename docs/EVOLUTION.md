@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.14.0**
+- Current version: **0.14.1**
 - Current world: **14**
 
 ## Version scheme
@@ -236,6 +236,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | T9 | Input telemetry: the shell records the input, the dt and the events of each step of a run, and sends them in parts to the server (migration 003, `public/telemetry.js`). Worlds 8 and 9 call `api.telemetry.step()`; an earlier world gives no record. `tools/replay.js` plays a run again in Node, compares it with the record and prints an analysis. Only an administrator reads the records, also with an API key. A record holds no data about the device. One record is 4 MB at most. Issue 5. | 0.9.2 |
 | T10 | Job events: the event stream (`GET /api/v1/events`) gives the event `job` for each state of a job of each session (queued, running, done, failed, stopped), and the event `job.tool` for each tool call. The first event, `hello`, has the state of the jobs. The stream works with an API key. `node tools/session.js watch [name] [--once] [--tools]` prints the events, and `--once` ends with the next job. | 0.12.1 |
 | T11 | A restart from the top bar: when the files of the server become newer than its process, the notice "Restart needed" shows in the top bar with no reload of the page. For an administrator, the notice is a button. One click gives a question, and the confirmation restarts the server. The event stream gives an administrator `stale` in `hello` and the event `system`. | 0.12.2 |
+| T12 | A new world from a chat job: when a job of the Chat tab or of an orchestrator session can change files and adds a world directory, the server runs the gate and activates the newest new world after the job, as it does for a change from the queue. A system message in the conversation gives the result. If the gate fails, the active world stays. | 0.14.1 |
 
 ## Version history
 
@@ -267,3 +268,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.12.2 | 12 | 1.5.1 | 2026-12-19 | T11: the notice "Restart needed" in the top bar is a button with a confirmation, and it shows with no reload. |
 | 0.13.0 | 13 | 1.5.1 | 2026-12-19 | Change 14: in the dark of the Draught Room, coal glows on the rims of the pits, and the latch glows more. A chalk drawing above the shelf shows where the lantern goes. |
 | 0.14.0 | 14 | 1.5.1 | 2026-12-19 | Owner request: the chalk drawing above the shelf has no arrow. It is a small lantern, 0.3 m wide, directly above the shelf. |
+| 0.14.1 | 14 | 1.5.2 | 2026-12-19 | T12: the server runs the gate and activates a new world after a chat job, as after a job of the queue. |

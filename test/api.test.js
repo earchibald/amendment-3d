@@ -578,3 +578,39 @@ test('the event stream tells an administrator when the server needs a restart', 
     try { assert.equal((await late.next('hello')).stale, true); } finally { await late.close(); }
   } finally { delete app.cfg.stale; delete app.cfg.restart; await admin.close(); }
 });
+
+test('a chat job that builds a new world gets the gate and the activation, as a job of the queue does', async () => {
+  const before = (await req('GET', '/api/v1/bootstrap')).active.world;
+  const list = app.worlds.list.bind(app.worlds), activate = app.worlds.activate;
+  let extra = false, gateOk = true;
+  const calls = [];
+  // A stand-in for a new world directory and for the gate. The tests must not write in worlds/.
+  app.worlds.list = () => (extra ? [...list(), { world: 9999, version: '9.9.9', title: 'A test world' }] : list());
+  app.worlds.activate = async n => { calls.push(n); return gateOk ? { ok: true, gate: { ok: true, report: {} }, before } : { ok: false, error: 'The gate failed.', gate: { ok: false, error: 'The bot did not get out.' } }; };
+  const chatJob = async (text, write) => {
+    const n = (await req('GET', '/api/v1/chat')).messages.length;
+    assert.equal((await req('POST', '/api/v1/chat', { text, write })).ok, true);
+    extra = true; // the "new world" appears during the job
+    await until(async () => (await req('GET', '/api/v1/chat')).status.busy === false);
+    extra = false;
+    return (await req('GET', '/api/v1/chat')).messages.slice(n).map(m => [m.role, m.text]);
+  };
+  try {
+    // A job that cannot change files gets no gate.
+    await chatJob('Only read.', false);
+    assert.deepEqual(calls, []);
+    // A job with file changes and a new world: the gate runs, and a message tells the result.
+    const good = await chatJob('Build a world.', true);
+    assert.deepEqual(calls, [9999]);
+    assert.deepEqual(good.pop(), ['system', 'World 9999 passed the gate and is active now.']);
+    // A gate that fails: the old world stays, and the message says so.
+    gateOk = false;
+    const bad = await chatJob('Build a bad world.', true);
+    assert.deepEqual(calls, [9999, 9999]);
+    assert.deepEqual(bad.pop(), ['system', `World 9999 exists, but it is not active: The gate failed. The bot did not get out. World ${before} stays active.`]);
+    // A job with file changes and no new world gets no gate.
+    app.worlds.list = list;
+    await chatJob('Change a text.', true);
+    assert.deepEqual(calls, [9999, 9999]);
+  } finally { app.worlds.list = list; app.worlds.activate = activate; }
+});

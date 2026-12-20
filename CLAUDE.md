@@ -86,7 +86,7 @@ A change can replace each part of the world, but not these points. If a change t
 8. Update the wiki when the change adds, answers or changes lore. Change the pages in `wiki/lore/` (a fact is canon only when a built world shows it; name the world), and the two parts "The canon in six lines" and "The game in six lines" of `wiki/advisor-brief.md`. The server puts that brief in the prompt of each advisor, so it must be true and short. Update `wiki/implementation/` when the building blocks change. Add a line to `wiki/log.md`, and run `python3 wiki/tools/reindex.py`. It must print `OK`. Do not change `wiki/experiments/`, `wiki/references/` or `wiki/topics/`.
 9. Run `node tools/check.js <n+1>`. It must print `ok: true`. Then run `npm test`.
 10. Commit with a message of the form `World <n+1> (<version>): <short title>`. Do not push.
-11. Do not activate the world yourself. The server runs the gate and activates the world after you end.
+11. Do not activate the world yourself. The server runs the gate and activates the world after you end. This is true for a change from the queue, and also for a message from the Chat tab or from an orchestrator session that permits file changes. A session in a terminal that the server did not start gets no activation: the administrator selects the world in the top bar.
 
 If the change text permits two readings, select the smaller change, implement it, and say which reading you used. If you cannot implement it without a decision from the player, change nothing and ask in your answer.
 
