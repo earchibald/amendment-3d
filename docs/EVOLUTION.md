@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.45.0**
-- Current world: **45**
+- Current version: **0.46.0**
+- Current world: **46**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 45)
+## The world in force (world 46)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -209,10 +209,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W180 | The shadow of a person passes one time across the glass of the theodolite. The conditions: in this run the lowered lantern is out of view, and the panel "A sheet by lamp-light" was open at least one time. 1.5 seconds after the look through the glass opens, a soft dark band enters at the right end of the strip, on the side of the lamp, and crosses to the left end in 2.5 seconds. It moves only while the look is open: if the look closes, the band holds its place and goes on at the next opening. It comes one time in a run. | Improvement 24 |
 | W181 | The band is a dark shape with soft edges, from the top of the strip to its foot. It is one fifth of the width of the picture at its foot, and a little narrower at its top. It lies on the strip, so it moves with the pan and not with the mouse. Each thing below it has 35 % of its brightness: the floor, the plinths, the bedroll, the lamp and its glow, the chalk eye, the shadows. When its middle passes the flame, the warm patch around the lamp is at its dimmest. The grey ring and the twelve dust points of the bore do not change. No figure moves, no eye opens, and the glass does not show Orla Venn. | Improvement 24 |
 | W182 | 0.3 seconds after the middle of the band is at the middle of the strip, one soft step of a person plays: the tap with one room echo of the steps at the bore, behind the filter at 700 Hz, at half the level of one step at the bore. No other sound plays. No other thing changes: the pan, the click, the creak, the two plinths, the Listener, the rope, the sheets, the plate, the torches and the end screen are as before. A run with no lowering, or with no read of the last sheet, has the glass of world 44. | Improvement 24 |
+| W183 | A small plate of the builders is under the lantern of Orla Venn in the Listening Chamber: a square of 0.4 m by 0.4 m, of the lighter stone of the plate in the first room. Its centre is directly below the lantern. While the lantern stands on it, its top is level with the floor, with a dark groove of 0.01 m around it. A closed eye of the builders is carved on it, 0.3 m wide. The base of the lantern hides its middle: the two corners of the eye and the groove show in the light of the lantern. The plate is not solid and makes no shadow. | Improvement 25 |
+| W184 | The take: at F, the plate starts to rise. It goes up 0.02 m in the 2 seconds before the Listener wakes. In the same time the lid of the carved eye lifts, as on a wall eye: an orange slit with a height of the progress times 60 % of the open eye, and a glow of the progress times 35 %. The progress is the time since the take divided by 2 seconds. The stone rasp of the wall eyes plays for these 2 seconds, from 300 Hz to 600 Hz, with no direction. | Improvement 25 |
+| W185 | At 2 seconds, the eye on the plate opens fully in 0.2 seconds and stays orange, with the glow of an open wall eye. This is the moment of the low tone and of the pale blue eye of the Listener. The plate stays up, and the eye stays open, to the end of the run. A step on it does nothing, and it has no text for F. No rule changes: the 2 seconds, the 0.25 seconds, the speed, the 0.8 m and the field of view are as before. The lantern still cannot go back. The slit and the open eye are not lamp-light for chalk. The world does not say in words who put the lantern there. | Improvement 25 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 45)
+## Defaults (world 46)
 
 | No. | Default |
 |-----|---------|
@@ -246,7 +249,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 45 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 46 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -515,8 +518,24 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D297 | If the look closes in the 1.5 seconds before the band starts, the wait starts again at the next opening. After the band started, it holds its place while the look is closed, and it goes on with no new wait. Each opening puts the pan to the middle, as before. |
 | D298 | The middle of the band goes from just outside the right end of the strip to just outside the left end, so the band is fully in and fully out. It is at the middle of the strip after 1.25 seconds, and the step plays at 1.55 seconds of the crossing. With the pan in the middle, the band is in the round picture from about 0.8 seconds to 1.7 seconds of the crossing. It passes the lamp about 0.5 seconds after it starts. To see it at the lamp, the player turns the glass to the right in the 1.5 seconds of the wait. |
 | D299 | The top of the band has 75 % of the width of its foot. The band is black at 65 % cover in its middle third, with soft edges to each side. The world does not say in words whose shadow it is. A reviewer saw that the event answers no open question, and that only a full run meets it. |
+| D300 | The source of world 46 is Improvement 25 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D301 | The plate has no state of its own. The function `restOf` of the simulation gives the progress, the height and the open eye from the state of the Listener: the time since the take, and the waking. Thus the state and the events of a run are the same as in world 45. |
+| D302 | The plate is a thin block of the lighter stone, with the weak cool light of a dark room, so it does not glow in the chamber. The groove is a black square below its edge. The eye on it has the three pictures of a wall eye. At the waking, the slit grows to the full height in 0.1 seconds, and then the open eye shows. The small lamp of the open eye has 60 % of the lamp of a wall eye, because the eye is 0.3 m wide and not 0.5 m. It makes no shadow. |
+| D303 | The reviewers saw three tensions. A light lantern holds this plate, but the adventurer is too light for the large plate of the first room: the world does not say why. A look down at the plate takes the eye of the Listener off the screen. And an orange eye is here the sign that the Listener is free, while the orange eye on the large plate is the sign that it is held. One reading, not canon: an orange eye on a plate means that the plate did its work. |
+| D304 | The plate stays up also while the large plate holds the Listener and after it let the Listener go. The rasp is the one rasp of the walls and the plates: the largest progress sets the filter. |
 
-## Known properties (world 45)
+## Known properties (world 46)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 45.
+- A test checks the place: the plate is at the place of the lantern, in the middle of the north wall of the chamber, 0.5 m from the wall. The eye (0.3 m) is wider than the base of the lantern (0.2 m) and narrower than the plate (0.4 m).
+- Before the take, `restOf` gives a progress of 0, a closed eye and a height of 0, also after a walk near the plate.
+- 30 moments of 1/30 second after the take, the progress is 0.5 more, and the height is 0.02 m times the progress.
+- In the moment of the event "wake", the progress is 1, the eye is open and the plate is 0.02 m up. Before that moment, the eye is not open.
+- The plate stays so while the Listener hunts, while the large plate holds it, and after the lowering. A new run starts with the plate down.
+- The function changes no value. The same inputs give the same state and the same events as in world 45: a take and a walk of 200 steps.
+- No check looked at the picture or heard the rasp: the groove, the two corners of the eye around the base of the lantern, the slit and the open eye. A test in Node has no canvas and no sound.
+
+The properties below are from world 45.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 44.
 - With the last sheet not read, a look of 200 moments after the lowering has no band, and the state has no shadow.
@@ -902,6 +921,7 @@ The properties below are from world 17.
 | Improvement 22 | - | (no player) | The source is Improvement 22 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the flame of the lantern lean and flutter in the draught before the Survey Gallery blows it out. The draught value is 1 minus the distance to the nearest opening of the gallery divided by 4 m, for an opening whose way or room the adventurer is in, with no closed door between. One function, `draughtOf`, gives the value and its direction, with no new state. With the lit lantern in the hand, the flame tilts away from the opening by the value times 35 degrees, the flicker grows by the value times 18 %, and a flutter plays at 500 Hz with 9 pulses each second, at the value times 30 % of the hiss. No rule changes: the lantern still goes out only on the gallery floor. This row is a short form of the text. | 43 |
 | Improvement 23 | - | (no player) | The source is Improvement 23 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the carved eye on the plate of the first room begin to open as the Listener comes near it. The progress is (2.5 m minus the distance) divided by 2 m, only while the Listener is awake and the plate can still lock, from the two places only, with no new state. A slit of orange shows between the lids, as on a wall eye, at 60 % of the height and 35 % of the glow, and it follows the progress up and down. The stone rasp plays while the Listener walks, and the soft tick plays when the progress falls back to 0. At the lock, the eye opens fully in 0.2 seconds and stays orange. After the release it is closed. The step of the adventurer gives the scrape only. No rule changes. This row is a short form of the text. | 44 |
 | Improvement 24 | - | (no player) | The source is Improvement 24 of the autonomous improvement: an idea of Hermes, which 3 advisors ranked first with no names. Let the shadow of Orla Venn pass one time across the theodolite glass after the read of her last sheet. She stays unseen. With the lantern below and the sheet read, 1.5 seconds after the look opens, a soft dark band enters at the right end of the strip and crosses to the left end in 2.5 seconds. It moves only while the look is open, and it comes one time in a run. It is one fifth of the picture wide, a little wider at the foot, and each thing below it has 35 % of its brightness. The ring and the dust do not change. 0.3 seconds after its middle is at the middle of the strip, one soft step plays, at half the level of a step at the bore. No other thing changes. This row is a short form of the text. | 45 |
+| Improvement 25 | - | (no player) | The source is Improvement 25 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Put a small plate of the builders under the lantern of Orla Venn in the Listening Chamber: 0.4 m square, level with the floor, with a groove of 0.01 m and a carved closed eye of 0.3 m. At the take, the plate rises 0.02 m in the 2 seconds before the Listener wakes, the lid of the eye lifts as on a wall eye, and the stone rasp plays. At 2 seconds the eye opens fully in 0.2 seconds and stays orange, and the plate stays up to the end of the run. It is not solid and has no text. No rule changes. The lantern was the weight that held the Listener asleep. This row is a short form of the text. | 46 |
 
 ## Technical changes
 
@@ -990,3 +1010,4 @@ The properties below are from world 17.
 | 0.43.0 | 43 | 1.7.0 | 2026-12-20 | Improvement 22 of the autonomous improvement (an idea of Claude): the flame of the carried lantern leans and flutters in the draught, within 4 m of an opening of the Survey Gallery, before the gallery blows it out. |
 | 0.44.0 | 44 | 1.7.0 | 2026-12-20 | Improvement 23 of the autonomous improvement (an idea of Claude): the carved eye on the plate begins to open as the Listener comes near, with the stone rasp, and it is fully open while the plate holds the Listener. |
 | 0.45.0 | 45 | 1.7.0 | 2026-12-20 | Improvement 24 of the autonomous improvement (an idea of Hermes): after the read of the last sheet, a soft dark band crosses the strip of the theodolite glass one time, with one soft step. The glass does not show her. |
+| 0.46.0 | 46 | 1.7.0 | 2026-12-20 | Improvement 25 of the autonomous improvement (an idea of Claude): a small plate of the builders under the lantern of Orla Venn. After the take it rises, and the lid of its carved eye lifts with a stone rasp, in the 2 seconds before the Listener wakes. |

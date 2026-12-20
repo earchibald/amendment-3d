@@ -128,6 +128,7 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 - Who cut the four straight strokes beside the open eye, and what do they count? What are the twelve eyes? Who are "them"?
 - What was in the room when she arrived?
 - Did she go through the door of the Draught Room, into the dark?
+- Since world 46 her lantern stands on a small plate of the builders, and the Listener wakes when the plate rises. Did she put the lantern on the plate, to hold the Listener asleep? The world does not say. Her drawing of the large plate shows that she knew plates.
 - Why did she leave her lantern? Her survey sheet says that her lamp dies at the threshold of the Survey Gallery, so it was of no use to her there (world 16). This is a reading, not a full answer.
 - Did she break the seal on the shaft, as her survey sheet says that she will? The plug is closed in world 16.
 - Who tore the page out, and why does it lie in the corner?

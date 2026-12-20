@@ -89,6 +89,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 43 | 0.43.0 | The flame leans | A draught with a value and a direction near each opening of a room (`draught.openings`, `draughtOf`), with no new state. The flame of the carried lantern tilts, its flicker grows, and a flutter plays. No rule changes. The source is Improvement 22 of the autonomous improvement. |
 | 44 | 0.44.0 | The eye on the plate | An eye on a plate that follows the distance of an actor (`eye` of the plate, `plateEyeOf`, the event `plate-lid`), with no new state: the slit, the rasp and the tick of the wall eyes, and an open eye while the plate holds the actor. No rule changes. The source is Improvement 23 of the autonomous improvement. |
 | 45 | 0.45.0 | A shadow in the glass | An event in a look that comes one time in a run and moves only while the look is open (`shadow` of the glass, `shadeOf`, the events `shade` and `shade-step`): a dark band on the strip, and one step from below. The source is Improvement 24 of the autonomous improvement, an idea of Hermes. |
+| 46 | 0.46.0 | The plate under the lantern | A rest plate under a thing (`rests`, `restOf`), with no state of its own: it rises and opens its carved eye in the time from the take to the waking of an actor. No rule changes. The source is Improvement 25 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

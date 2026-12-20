@@ -18,6 +18,7 @@ sources:
   - { id: notes38, resource: amendment-3d/worlds/38/notes.json }
   - { id: notes40, resource: amendment-3d/worlds/40/notes.json }
   - { id: notes41, resource: amendment-3d/worlds/41/notes.json }
+  - { id: notes46, resource: amendment-3d/worlds/46/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -43,6 +44,8 @@ canon_since: world 5
 
 - The Listener is a stone figure in the north-west corner: a box 1.7 m high with a stone ball as its head. One closed eye is carved on the head. It is the same eye as on the walls of [the stone room](/lore/the-stone-room.md).[^notes5]
 - It does not move while the lantern is in its place.[^notes5]
+- Since world 46, the lantern stands on a small plate of the builders: 0.4 m square, of the lighter stone of the plate in the stone room, level with the floor in a dark groove. A closed eye, 0.3 m wide, is carved on it. The base of the lantern hides its middle.[^notes46]
+- At the take, this plate rises 0.02 m in 2 seconds. In that time the lid of its carved eye lifts, as on a wall eye, and a stone rasp plays. Then the Listener wakes, and the eye on the plate is fully open and orange. The plate stays up, with its eye open, to the end of the run.[^notes46]
 - Two seconds after the adventurer takes the lantern, a low tone plays, and the eye opens and glows pale blue.[^notes5]
 - Since world 40, the open eye is a weak lamp. Its pale blue light reaches 3.5 m, it is steady, and a wall stops it. It lies on the floor and the walls in front of the figure, so the adventurer sees the light of a Listener that comes from behind, or around a corner, before the figure. While the plate holds the Listener, the light is dim amber and lies on the plate. A closed eye gives no light. The light is not lamp-light for chalk.[^notes40]
 - Since world 9, it does not hunt for 0.25 seconds after its eye opens: it does not walk, and it does not end the run.[^notes9]
@@ -102,11 +105,13 @@ A later change can replace the second part.
 - The clink after the lowering is brass: her lantern. She has it, and she moves it.
 - The improvement text of world 28 gives one reading for the bolts: the Listener does not move while the lantern is in its place, and after the lowering the lantern has left the rooms above. Then the plate did not hold the Listener by force: the lantern did, and the plate was only the place where it agreed to stand. The world does not say this.
 - After the plate lets it go, the Listener does not leave the stone room, and it does not go back to its corner. Possibly it now guards the way out and not the lantern: the one who carries her word must pass it.
+- Since world 46 the take has a cause that the player can see: a plate under the lantern rises, and then the Listener wakes. The reading of the improvement text: her lantern was the weight that held the Listener asleep. The world shows the plate and the order of the two events, and it does not say this in words. Her drawing in the stone room shows that she knew plates. Possibly she put the lantern there, to hold the Listener while she went on.
+- A lantern is light, and the adventurer is too light for the large plate of the stone room. The world does not say why the small plate needs so little. An orange eye on this plate comes when the Listener is free. An orange eye on the large plate comes when the Listener is held. One reading, not canon: an orange eye on a plate means that the plate did its work.
 - Her note says "you are no stone". The Listener is stone. Possibly the thing below and the Listener are of one kind, and the lowering told the one below that the lantern is there.
 
 # Open questions
 
-- Why does it wake when the lantern goes away? Does it guard the lantern, or does the light of the lantern hold it asleep?
+- Why does it wake when the lantern goes away? Since world 46 the world shows a plate under the lantern that rises at the take. Thus the weight of the lantern is a part of the answer. Who made a plate that a lantern can hold, and who put the lantern on it?
 - Why did Orla Venn leave her lantern? Where did she go from here without a light?
 - Who rubbed the eye into the soot of the lantern, and why? It is the same open eye as in her chalk sign beside the words (world 18).
 - Is the Listener the thing that was in the room when she arrived?
@@ -139,6 +144,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes46]: `worlds/46/notes.json`, features W183 to W185 and defaults D300 to D304. The source is Improvement 25 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes41]: `worlds/41/notes.json`, features W162 to W166 and defaults D270 to D276. The source is Improvement 20 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes40]: `worlds/40/notes.json`, features W158 to W161 and defaults D264 to D269. The source is Improvement 19 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes38]: `worlds/38/notes.json`, features W151 to W153 and defaults D253 to D257. The source is Improvement 17 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
