@@ -128,6 +128,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The rope answers a wrong number of pulls: a hold after one pull, a swing after three or more. | One pull got silence, and a new player went away. The chalk hint needs a lit lantern. Now the hand below answers each group, with a direction (more, or less) and not the number. | 52 |
 | The lantern goes back on its small plate, and the Listener walks home and sleeps. | A new player who woke the Listener had no retreat, and learned by the catch only. Now the plate is true in the two directions: the lantern is the weight. The way on still needs the large plate. | 53 |
 | The glass shows her coal before the lowering: a dish that glows, the end of her bedroll, and her sign in coal. | The first look through the glass was black and paid nothing. Coal glows in the dark, and she works by coal. A weak haze at the right edge tells the player to turn the glass. The plinths stay a reveal for the lantern. | 54 |
+| The sleeping Listener turns its head to a step that it does not see, and a look stops it. | A new player learned its rule only by the catch. Now the chamber shows the rule in small, before the danger: her chalk says "It walks when you do not look", and the stone shows it. | 55 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -225,6 +226,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A Listener that goes home also while the adventurer sees its eye. | The text says that it goes home by its own rule. It stands while the eye is on the screen. | Not built (53) |
 | A plinth or a sleeper in the coal light of the glass. | The text says that the lantern keeps this reveal. The coal shows only her things. | Not built (54) |
 | An arrow in the glass that points to the right. | The owner does not want an arrow. A haze that grows toward the right edge does the same work. | Not built (54) |
+| A sleeping Listener that is dead stone, with no motion. | W22 of worlds 5 to 54. A reviewer preferred it: a sleeper that moves stretches "closed is asleep". The body still does not move. | 5 to 54, changed in 55 |
+| A sleeping Listener that turns its body, or that opens its eye a little. | The text says: only the head, and the eye stays closed. | Not built (55) |
+| A final text of the journal in the voice of Orla Venn (the idea that lost the draw). | It fills default D9, and it is free for a later change. | Not built (55) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

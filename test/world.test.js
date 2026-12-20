@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4461,4 +4461,140 @@ test('world 54: before the lowering, the strip of the glass has her coal: a haze
   const a = look(W), b = look(O);
   assert.deepEqual(a, b);
   assert.ok(a[1].includes('"t":"open","id":"glass","picture":1') && a[1].includes('pan-stop'));
+});
+
+test('world 55: the sleeping Listener turns its head to the last footstep in its room while the adventurer does not see its eye', async () => {
+  const W = await import('../worlds/55/core.js'), O = await import('../worlds/54/core.js');
+  const actor = W.MAP.actors[0], H = actor.heed, room = W.MAP.floors.find(f => f.id === 'chamber');
+  assert.deepEqual(H, { floor: 'chamber', rate: 60, limit: 100, start: 5, grit: { band: 300, level: 0.15 }, dust: { points: 6, fall: 0.3, fade: 0.6, least: 10 } });
+  assert.deepEqual({ ...actor, heed: undefined }, { ...O.MAP.actors[0], heed: undefined });
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'objects', 'puzzle', 'pits', 'footsteps', 'dying', 'draught', 'plates', 'tallies', 'sheet', 'gates', 'rests']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  const KINDS = ['head-turn', 'head-stop', 'wake', 'take', 'caught', 'over', 'step'];
+  const run = (S, input, n = 1) => { const got = []; for (let i = 0; i < n && !S.over; i++) { for (const e of W.step(S, input, DT)) if (KINDS.includes(e.t)) got.push(e); assert.equal(W.audit(S), ''); } return got; };
+  const h = w5(W);
+  const stare = S => { const e = W.eyeOf(S.listener); S.yaw = Math.atan2(-(e.x - S.x), -(e.z - S.z)); S.pitch = Math.atan2(e.y - 1.6, Math.hypot(e.x - S.x, e.z - S.z)); };
+  // The direction of the face of the Listener on the floor plan, from the eye point: a unit vector.
+  const facing = S => { const e = W.eyeOf(S.listener), L = S.listener, d = Math.hypot(e.x - L.x, e.z - L.z); return [(e.x - L.x) / d, (e.z - L.z) / d]; };
+  const open = () => { const S = W.create(3); S.puzzle = { n: 3, dir: null, held: 0, fired: true, door: W.MAP.puzzle.grind }; return S; };
+  // At the start, the head has no turn, and the closed eye looks south.
+  const S = open();
+  assert.deepEqual([S.listener.head, S.listener.heard, S.listener.turn], [0, null, null]);
+  assert.ok(Math.abs(facing(S)[0]) < 1e-9 && facing(S)[1] > 0.999);
+  // Steps in the first room and in the dark passage do not count: the head does not turn, also with the back to the chamber.
+  Object.assign(S, { x: 0, z: -3.6, yaw: Math.PI });
+  h.go(S, 0, -6.8);
+  S.yaw = Math.PI;
+  assert.deepEqual([run(S, {}, 30), S.listener.head, S.listener.heard], [[], 0, null]);
+  // The adventurer walks into the chamber, to a place east of the figure, and looks north at the wall: the eye is not on the screen.
+  h.go(S, 0, -8); h.go(S, 0.5, -10.2);
+  assert.ok(S.listener.heard && Math.hypot(S.listener.heard.x - S.x, S.listener.heard.z - S.z) < 0.76, 'the last footstep is near the adventurer');
+  const heard = { ...S.listener.heard };
+  S.yaw = 0; S.pitch = 0;
+  const L = S.listener, want = (() => { let a = (Math.atan2(L.x - heard.x, L.z - heard.z) - L.yaw) * 180 / Math.PI; a -= Math.round(a / 360) * 360; return a; })();
+  assert.ok(want > 50 && want < 80, `the place is to the left of the figure: ${want.toFixed(1)}`);
+  // The turn can have started in the walk, while the adventurer did not see the eye. From now it goes on to the target, at 60 degrees each second.
+  const head0 = L.head;
+  const t0 = run(S, {}, 1);
+  if (L.turn !== null) assert.ok(Math.abs((L.head - head0) - 2) < 1e-6 || Math.abs(want - L.head) < 2, 'the head turns 2 degrees in 1/30 second');
+  let turns = [...t0, ...run(S, {}, 80)];
+  assert.ok(Math.abs(L.head - want) < 1e-6 && L.turn === null, `the head is at the target: ${L.head}`);
+  assert.ok(turns.every(e => e.t === 'head-turn' || e.t === 'head-stop'));
+  assert.ok(turns.filter(e => e.t === 'head-stop').every(e => e.dust === false), 'no dust when the head comes to its target');
+  // The face now points at the place of the footstep. The body did not turn, and the figure did not move.
+  const to = [heard.x - L.x, heard.z - L.z], d = Math.hypot(...to), f = facing(S);
+  assert.ok(Math.abs(f[0] - to[0] / d) < 1e-6 && Math.abs(f[1] - to[1] / d) < 1e-6);
+  assert.deepEqual([L.x, L.z, L.yaw, L.awake, L.since, S.over], [actor.x, actor.z, actor.yaw, false, null, null]);
+  assert.equal(W.lampOf(S).state, 'off');
+  // A look with no new footstep gives no new turn: the target is less than 5 degrees from the head.
+  assert.deepEqual(run(S, {}, 30), []);
+  // A new footstep, at the south wall of the chamber, west of the passage: the head turns back, with one event that has the pan of a step.
+  // The adventurer is east of the figure and looks north, so the figure is at the left: the pan is negative.
+  L.heard = { x: -2, z: -7.8 };
+  const start = run(S, {});
+  assert.deepEqual(start.map(e => e.t), ['head-turn']);
+  assert.ok(start[0].pan < -0.5 && start[0].pan >= -0.85, `the grit is at the left: ${start[0].pan}`);
+  run(S, {}, 6);
+  assert.ok(L.turn !== null && Math.abs(L.turn - 14) < 1e-6, 'the head turned 14 degrees in 7 moments');
+  const before = L.head;
+  // The adventurer looks at the eye: the head stands still at once, and it stays so while the look holds. The turn had more than 10 degrees: dust falls.
+  stare(S);
+  assert.ok(W.sees(S, W.eyeOf(L), 16 / 9), 'the eye is on the screen');
+  assert.deepEqual(run(S, {}), [{ t: 'head-stop', id: 'listener', dust: true }]);
+  assert.deepEqual([L.head, L.turn], [before, null]);
+  for (let i = 0; i < 20; i++) { stare(S); assert.deepEqual(run(S, {}), []); }
+  assert.equal(L.head, before);
+  // The adventurer looks away: the head follows again, to the same target.
+  S.yaw = 0; S.pitch = 0;
+  assert.deepEqual(run(S, {}).map(e => e.t), ['head-turn']);
+  // A turn of 16 degrees that stops because of the look gives the dust.
+  const D = open();
+  Object.assign(D, { x: 0.5, z: -10.2, yaw: 0 });
+  D.listener.heard = { x: 0.5, z: -10.2 };
+  assert.deepEqual(run(D, {}).map(e => e.t), ['head-turn']);
+  run(D, {}, 7);
+  assert.ok(Math.abs(D.listener.turn - 16) < 1e-6);
+  stare(D);
+  assert.deepEqual(run(D, {}), [{ t: 'head-stop', id: 'listener', dust: true }]);
+  // A turn of 6 degrees that stops because of the look gives no dust.
+  const E = open();
+  Object.assign(E, { x: 0.5, z: -10.2, yaw: 0 });
+  E.listener.heard = { x: 0.5, z: -10.2 };
+  run(E, {}, 3);
+  stare(E);
+  assert.deepEqual(run(E, {}), [{ t: 'head-stop', id: 'listener', dust: false }]);
+  // The limit: a footstep behind the figure turns the head to 100 degrees and not more.
+  const B = open();
+  Object.assign(B, { x: -2.2, z: -12, yaw: Math.PI / 2 });
+  B.listener.heard = { x: -2.6, z: -12 };
+  Object.assign(B, { x: 2, z: -8, yaw: -Math.PI / 2 });
+  run(B, {}, 120);
+  assert.equal(Math.abs(B.listener.head), 100);
+  // When the adventurer leaves the chamber, the head stops, and it keeps its turn.
+  const G = open();
+  Object.assign(G, { x: 0.5, z: -10.2, yaw: 0 });
+  G.listener.heard = { x: 0.5, z: -10.2 };
+  run(G, {}, 5);
+  Object.assign(G, { x: 0, z: -6, yaw: Math.PI });
+  assert.deepEqual(run(G, {}), [{ t: 'head-stop', id: 'listener', dust: false }]);
+  const kept = G.listener.head;
+  assert.ok(kept > 9 && run(G, {}, 30).length === 0 && G.listener.head === kept);
+  // The take: in the 2 seconds before the waking the head can still turn. At the waking, the head goes to the front of the body in the 0.25 seconds.
+  Object.assign(S, { x: 0.3, z: -10.7, yaw: 0, pitch: 0 });
+  run(S, {});
+  assert.equal(S.near, 'lantern');
+  assert.deepEqual(run(S, { use: true }).filter(e => e.t === 'take').length, 1);
+  let woke = [];
+  for (let i = 0; i < 70 && !woke.some(e => e.t === 'wake'); i++) { stare(S); woke = run(S, {}); }
+  assert.ok(L.awake && Math.abs(L.head) > 0 && Math.abs(L.head) <= 100);
+  const atWake = Math.abs(L.head);
+  for (let i = 0; i < 4; i++) { stare(S); run(S, {}); }
+  assert.ok(Math.abs(L.head) < atWake && Math.abs(L.head) > 0, 'the head goes back');
+  for (let i = 0; i < 5; i++) { stare(S); run(S, {}); }
+  assert.deepEqual([L.head, L.turn, L.lit], [0, null, 0.25]);
+  // A sleeping Listener with a turned head cannot end the run: the adventurer stands beside it with the back to it.
+  const N = open();
+  Object.assign(N, { x: -1.45, z: -11.5, yaw: -Math.PI / 2 });
+  N.listener.heard = { x: -1.45, z: -11.5 };
+  run(N, {}, 120);
+  assert.deepEqual([N.over, N.caught, N.listener.awake], [null, undefined, false]);
+  // No rule changes: the same inputs give the same state as in world 54, apart from the three values of the head, and the same events apart from the two new ones.
+  const same = T => { const U = JSON.parse(JSON.stringify({ ...T, world: 0 })); delete U.listener.head; delete U.listener.heard; delete U.listener.turn; return JSON.stringify(U); };
+  const bare = list => JSON.stringify(list.filter(e => e.t !== 'head-turn' && e.t !== 'head-stop'));
+  const visit = C => {
+    const T = C.create(3), list = [];
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    Object.assign(T, { x: 0, z: -7.5, yaw: 0 });
+    for (let i = 0; i < 500 && !T.over; i++) list.push(...C.step(T, { f: i < 90 ? 1 : Math.sin(i / 30), turn: Math.sin(i / 45) * 0.8, s: Math.cos(i / 70) * 0.5, use: i === 300 }, DT));
+    return [same(T), bare(list), list.filter(e => e.t === 'head-turn').length];
+  };
+  const a = visit(W), b = visit(O);
+  assert.deepEqual([a[0], a[1], b[2]], [b[0], b[1], 0]);
+  assert.ok(a[2] >= 1, 'the head turned in the visit');
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand'), list = [];
+    for (let i = 0; i < 900; i++) list.push(...C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0 }, DT));
+    return [same(T), bare(list)];
+  };
+  assert.deepEqual(tour(W), tour(O));
+  assert.ok(room.x0 < actor.x && actor.x < room.x1);
 });

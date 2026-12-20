@@ -100,6 +100,7 @@ sources:
 | Tally in the shaft | Strokes of 0.08 m, 0.03 m apart, in groups of five; 7 groups in a row with a pitch of 0.2 m; 32 rows, 0.15 m apart, from 1.2 m to 6 m below the floor (world 27) |
 | Mark on the back of the Listener | Twelve strokes of 0.05 m, 0.015 m apart, in groups with a pitch of 0.1 m: a row of about 0.23 m, with its centre 1.2 m above the floor (world 30) |
 | Chalk drawing of the plate | 1.2 m by 0.6 m on the north wall of the first room, with its centre 1.4 m above the floor and 2 m from the west wall (world 31) |
+| Head of the Listener | The head ball and its face turn as one part about the upright axis of the figure, to 100 degrees to each side, at 60 degrees each second. The body does not turn. Six dust points fall 0.3 m from the neck, at 1.7 m, on a ring of 0.12 m (world 55) |
 | Rope, hold and swing | The hold takes the rope 0.05 m down, with a tremble of 0.004 m. The swing turns the hanging part about its top end, at the lip of the curb: 0.04 m to each side at 1 m below the lip, and then 0.02 m (world 52) |
 | Tally of the threshold | Upright cuts of 0.08 m, 0.03 m apart, on the west wall of the entrance passage, 1.2 m from the doorway and 1.4 m above the floor. Six chips drop 0.2 m at the cut (world 37) |
 | Listening bore | A flat square of 0.5 m on the floor of the Listening Chamber, with a hole of 0.06 m and twelve cuts of 0.04 m on a ring of 0.3 m. Six points of dust rise 0.3 m above it (world 36) |

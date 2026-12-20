@@ -22,6 +22,7 @@ sources:
   - { id: notes50, resource: amendment-3d/worlds/50/notes.json }
   - { id: notes51, resource: amendment-3d/worlds/51/notes.json }
   - { id: notes53, resource: amendment-3d/worlds/53/notes.json }
+  - { id: notes55, resource: amendment-3d/worlds/55/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -46,7 +47,8 @@ canon_since: world 5
 ## The Listener
 
 - The Listener is a stone figure in the north-west corner: a box 1.7 m high with a stone ball as its head. One closed eye is carved on the head. It is the same eye as on the walls of [the stone room](/lore/the-stone-room.md).[^notes5]
-- It does not move while the lantern is in its place.[^notes5]
+- Its body does not move while the lantern is in its place.[^notes5]
+- Since world 55, the sleeping Listener turns its head to the steps of the adventurer in the chamber, while the adventurer does not see its eye. Only the head turns, to 100 degrees to each side at most, with a quiet grit of stone. Its target is the place of the last footstep: it listens. While the adventurer sees the eye, the head stands still, and after a larger turn dust falls from its neck. Its eye stays closed, and it cannot walk or end the run. At the waking, the head goes back to the front of the body.[^notes55]
 - Since world 51 the grind of the slab in the east wall, which rises 1 second after the plate locks the Listener, has a direction. It plays in the ear of its side, it is dull behind the adventurer and clear in front, and it is louder near the slab. It follows the look for its 2.5 seconds, so the ear can find the slab from the stone room.[^notes51]
 - Since world 50 the catch has a moment of 1.2 seconds before the run ends. The adventurer cannot move. The look turns by itself to the eye of the Listener, on the shortest way, so the adventurer sees where the Listener was. One heavy step plays, and each other sound goes quiet. A lit lantern in the hand dies with a soft hiss, and the pale blue eye is the last light. Then the picture goes black. No key saves the run.[^notes50]
 - Since world 46, the lantern stands on a small plate of the builders: 0.4 m square, of the lighter stone of the plate in the stone room, level with the floor in a dark groove. A closed eye, 0.3 m wide, is carved on it. The base of the lantern hides its middle.[^notes46]
@@ -113,6 +115,7 @@ A later change can replace the second part.
 - After the plate lets it go, the Listener does not leave the stone room, and it does not go back to its corner. Possibly it now guards the way out and not the lantern: the one who carries her word must pass it.
 - Since world 46 the take has a cause that the player can see: a plate under the lantern rises, and then the Listener wakes. The reading of the improvement text: her lantern was the weight that held the Listener asleep. The world shows the plate and the order of the two events, and it does not say this in words. Her drawing in the stone room shows that she knew plates. Possibly she put the lantern there, to hold the Listener while she went on.
 - A lantern is light, and the adventurer is too light for the large plate of the stone room. The world does not say why the small plate needs so little. An orange eye on this plate comes when the Listener is free. An orange eye on the large plate comes when the Listener is held. One reading, not canon: an orange eye on a plate means that the plate did its work.
+- Since world 55 the name of the figure has a picture: asleep, it listens, and its head follows a step. Its rule of the look is the same asleep and awake: it moves only while its eye is not seen. Asleep it moves its head, and awake it walks. A reviewer saw a tension: a closed eye was "asleep", and the figure did not move. Now "asleep" is not "still".
 - Since world 53 the world shows that the Listener sleeps while the lantern is on its small plate, and wakes when the plate is free. Possibly Orla Venn put her lantern there for this reason, and went on with no lamp. The world does not say it. The Listener goes home also from the first room, so it knows its place.
 - Since world 50 the flame of the lantern dies in the catch. The world does not say why. The end text of world 5 says: "Its stone hand closed on the lantern." Possibly the hand puts the flame out. A reviewer saw that the flame has no cause that the player can see.
 - Her note says "you are no stone". The Listener is stone. Possibly the thing below and the Listener are of one kind, and the lowering told the one below that the lantern is there.
@@ -152,6 +155,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes55]: `worlds/55/notes.json`, features W212 to W214 and defaults D346 to D350. The source is Improvement 34 of the autonomous improvement: Claude gave the idea, and it got the best rank after a draw.
 [^notes53]: `worlds/53/notes.json`, features W206 to W208 and defaults D336 to D341. The source is Improvement 32 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes51]: `worlds/51/notes.json`, features W200 to W202 and defaults D326 to D330. The source is Improvement 30 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes50]: `worlds/50/notes.json`, features W197 to W199 and defaults D321 to D325. The source is Improvement 29 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
