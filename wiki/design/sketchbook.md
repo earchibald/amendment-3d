@@ -107,6 +107,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A new sense: the adventurer listens at a bore in the floor, and the other sounds go quiet. | The Listening Chamber gets the reason for its name, and the player hears a person below before a world shows her. The sounds need no word and no picture. | 36 |
 | The bore is under the first place of the Listener. | The figure hides it at the start, so the player finds it only after the lock. The ring of twelve cuts has the number of the plinths. | 36 |
 | A clink of brass after the scratch, only after the lowering. | The gift of the lantern gets an answer that the player can hear. | 36 |
+| A tally at the threshold that counts the player, behind the back, in the first 2 seconds. | Each run meets it, at the one place that each run passes two times. It tells with no word what a stroke counts, and the player knows the tap before the shaft. | 37 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -165,6 +166,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A voice or a word from below at the bore. | The text asks for steps and a scratch only. She speaks in chalk and coal, and no world has a voice. | Not built (36) |
 | A sound from below that has a direction. | The adventurer stands on the bore, so the sound comes from each side equally. | Not built (36) |
 | Listening while the adventurer walks. | A step ends the listening. The player must select: to listen, or to move. | Not built (36) |
+| A cue that turns the player to the cut at the threshold. | The text asks for no text and no shake. Two reviewers saw that a player can miss the cut until the walk out. The tap is the one cue. | Not built (37) |
+| A tap at the threshold that has a direction. | No sound of the world has a direction. The tap is only more quiet. The idea is free for a later change. | Not built (37) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -182,6 +185,7 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | The round room itself, with its plinths, and what comes when a second figure wakes. | The last sheet (world 29) |
 | The one who cuts the tally, and the next stroke of the top row. | The tally in the shaft (world 27) |
 | What she writes below with coal, again and again, and a sound at the bore that changes with more states. | The listening bore (world 36) |
+| Whom the first stroke at the threshold counts, and a tally there that remembers earlier runs (this needs a change to the server). | The tally of the threshold (world 37) |
 | The place above the hole in the roof of the Shaft Head. | The Shaft Head (world 24) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |

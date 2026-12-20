@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3022,4 +3022,71 @@ test('world 36: the listening bore is at the first place of the Listener, and th
     return same(T);
   };
   assert.equal(hunt(W), hunt(O));
+});
+
+test('world 37: the tally of the threshold has one stroke at the start, and a second stroke is cut 2 seconds after the start of each run', async () => {
+  const W = await import('../worlds/37/core.js'), O = await import('../worlds/36/core.js');
+  const { run, take, go } = w5(W);
+  const k = W.MAP.tallies.find(q => q.id === 'threshold-tally'), wall = W.MAP.solids.find(s => s.id === k.on), day = W.MAP.lights.find(l => l.id === 'daylight');
+  // The place: flat on the east face of the west wall of the entrance passage, 1.2 m south of the doorway of the first room and 1.4 m above the floor.
+  assert.equal(W.MAP.tallies.length, 1);
+  assert.deepEqual([k.face, k.x, k.y, +(k.z - wall.z0).toFixed(2)], ['east', wall.x1, 1.4, 1.2]);
+  assert.ok(Math.hypot(day.x - k.x, day.y - k.y, day.z - k.z) < day.reach, 'the daylight lamp lights it');
+  // The numbers: one stroke of 0.08 m at the start. The cut comes after 2 seconds, 0.03 m to the north, in 0.2 seconds, with six chips, at 60 % of the level.
+  assert.deepEqual([k.high, k.gap, k.strokes], [0.08, 0.03, 1]);
+  assert.deepEqual(k.count, { after: 2, side: 'north', time: 0.2, chips: 6, drop: 0.2, fade: 0.4, level: 0.6 });
+  const shaft = W.MAP.shafts[0].cuts;
+  assert.deepEqual([k.high, k.gap, k.count.time, k.count.chips, k.count.drop, k.count.fade], [shaft.high, shaft.gap, shaft.count.time, shaft.count.chips, shaft.count.drop, shaft.count.fade]);
+  // It is not solid, it has no text for F, and no ending has a line for it.
+  assert.equal(W.MAP.solids.some(s => s.id === k.id), false);
+  assert.equal(W.MAP.objects.some(o => o.id === k.id), false);
+  assert.deepEqual(W.ENDINGS, O.ENDINGS);
+  // The map is that of world 36, with the tally as one more thing.
+  for (const n of ['floors', 'solids', 'texts', 'props', 'plates', 'zones', 'shafts', 'actors', 'lights', 'objects']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  // A run starts with one stroke. The adventurer stands still and looks north: the tally is behind.
+  const S = W.create(5);
+  assert.deepEqual([W.strokesOf(S, k), S.tallied], [1, {}]);
+  assert.ok(S.z < k.z && Math.abs(S.yaw) < 1e-9, 'the adventurer looks north, and the tally is to the south');
+  run(S, {}, 59);
+  assert.deepEqual([W.strokesOf(S, k), take('count')], [1, []]);
+  run(S, {});
+  assert.deepEqual([W.strokesOf(S, k), take('count')], [2, [{ t: 'count', id: 'threshold-tally' }]]);
+  assert.ok(Math.abs(S.t - 2) < 1e-9);
+  // The second stroke stays, and no third stroke comes.
+  run(S, {}, 300);
+  assert.deepEqual([W.strokesOf(S, k), take('count')], [2, []]);
+  // The adventurer walks to the tally and to the exit, and F ends the run as before.
+  go(S, 0, 4.5);
+  assert.ok(Math.abs(S.x - k.x) < 0.7 && Math.abs(S.z - k.z) < 0.1);
+  assert.equal(S.near, null, 'the tally has no text');
+  go(S, 0, 5.9);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.deepEqual(W.endingOf(S, 'exit'), O.endingOf(S, 'exit'));
+  // A new run starts again with one stroke.
+  assert.equal(W.strokesOf(W.create(5), k), 1);
+  // The cut also comes while the adventurer moves and while a panel is open, at the same time.
+  const M = W.create(6);
+  for (let i = 0; i < 60; i++) W.step(M, { f: 1 }, DT);
+  assert.equal(W.strokesOf(M, k), 2);
+  const P = W.create(7), book = W.MAP.objects.find(o => o.use === 'read');
+  Object.assign(P, { x: book.x, z: book.z + 1 });
+  W.step(P, {}, DT); W.step(P, { use: true }, DT);
+  assert.equal(P.reading, book.id);
+  for (let i = 0; i < 58; i++) W.step(P, {}, DT);
+  assert.deepEqual([P.reading, W.strokesOf(P, k), W.audit(P)], [book.id, 2, '']);
+  // No other rule changes: the same inputs give the same state as in world 36, apart from the new value.
+  const same = T => { const U = { ...T, world: 0 }; delete U.tallied; return JSON.stringify(U); };
+  const walk = C => {
+    const T = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return same(T);
+  };
+  assert.equal(walk(W), walk(O));
+  const first = C => {
+    const T = C.create(43);
+    for (let i = 0; i < 600 && !T.over; i++) C.step(T, { f: Math.sin(i / 50), s: Math.cos(i / 37), turn: Math.sin(i / 20) * 0.6, use: i % 45 === 0 }, DT);
+    return same(T);
+  };
+  assert.equal(first(W), first(O));
 });

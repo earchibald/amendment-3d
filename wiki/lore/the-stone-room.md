@@ -13,6 +13,7 @@ sources:
   - { id: notes15, resource: amendment-3d/worlds/15/notes.json }
   - { id: notes20, resource: amendment-3d/worlds/20/notes.json }
   - { id: notes31, resource: amendment-3d/worlds/31/notes.json }
+  - { id: notes37, resource: amendment-3d/worlds/37/notes.json }
 canon_since: world 1
 ---
 
@@ -42,6 +43,8 @@ canon_since: world 1
 | The lock of the plate opens a slab in the Listening Chamber, on the way to [the Draught Room](/lore/the-draught-room.md).[^notes12] | world 12 |
 | A chalk drawing by [Orla Venn](/lore/orla-venn.md) is on the north wall, directly north of the plate and west of the slab: 1.2 m by 0.6 m, 1.4 m above the floor. Only the lit lantern on the floor of this room shows it, within 5 m. It has no words and no arrow. It has two small plans. In the first: an open eye, five heavy steps, a square with a closed eye, and a lantern below. In the second: the same steps, the open eye in the square with a tick at each corner, and the lantern. It shows how the plate holds the Listener.[^notes31] | world 31 |
 | After the adventurer lowers the lantern down the shaft, the plate lets the Listener go: the bolts draw back, the plate comes up, and it does not lock again in that run. The Listener then hunts in this room only, and it does not go through a doorway. [The Listening Chamber](/lore/the-listening-chamber.md) has the rule. | world 28 |
+| A tally of the builders is cut into the west wall of the entrance passage, 1.2 m south of the doorway and 1.4 m above the floor. At the start of a run it has one upright stroke of 0.08 m: a dark cut with a light edge. The daylight lights it.[^notes37] | world 37 |
+| 2 seconds after each start, a second stroke is cut 0.03 m north of the first one, with a quiet chisel tap and six stone chips. The adventurer looks north then, so the cut is behind. No hand and no tool is at the wall. The stroke stays for the run. A new run starts with one stroke.[^notes37] | world 37 |
 | A wooden door with two iron bands is in the east wall, 1.5 m north of the south wall, south of the eye and the torch. From the room, it is closed, and it has no text and no use.[^notes20] | world 20 |
 | The door is the south service door of the survey sheet. A bar holds it on the other side. The adventurer opens it from the service passage, which comes from [the Survey Gallery](/lore/the-survey-gallery.md). Then it stays open until the run ends.[^notes20] | world 20 |
 
@@ -53,6 +56,9 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - Who put the torches there, and who keeps them alight?
 - What is outside the entrance, other than daylight? Since world 15, the adventurer hears wind in leaves there: trees are near.
 - Who made the plate, and why does it hold the Listener? The same closed eye is on the plate, on the walls and on the Listener.
+- Whom does the first stroke of the tally in the entrance passage count? One reading, not canon: Orla Venn, and the second stroke is the adventurer. Then only one person came in before the adventurer. Who are "them" of her note, and did no one come with her?
+- The tally of the threshold counts a person. The strokes on the plinths and on the back of the Listener are numbers of figures. Do the builders count one thing, or more than one? One reading, not canon: they count what passes a threshold.
+- Who cuts the stroke, 2 seconds after the start, with no hand at the wall? The same tap sounds at the shaft when the lantern passes the top row.
 - Orla Venn knew how the plate holds the Listener: her drawing shows it (world 31). Her survey sheet says that she wants a way "so I need not pass that stone thing again". When did she draw the method, and why was the Listener free again? One reading, not canon: the plate holds it for one visit only, and a new run starts with the plate up.
 
 # Answered questions
@@ -71,9 +77,11 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - The dark passage is darker than the room and has no light of its own. A change that puts a light there must say where the light comes from.
 - Each run starts with the three eyes closed, the slab up and the plate up. The room does not remember a run.
 - The adventurer cannot lock the plate. Only the Listener is heavy enough.
+- The tally of the threshold starts each run with one stroke, and the count of the adventurer is the second. The world does not show who cuts. A change that gives the tally more strokes at the start must say who came in.
 
 [^notes12]: `worlds/12/notes.json`, features W33 to W36 and defaults D58 to D60.
 [^notes31]: `worlds/31/notes.json`, features W126 to W128 and defaults D211 to D215.
+[^notes37]: `worlds/37/notes.json`, features W148 to W150 and defaults D247 to D252. The source is Improvement 16 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes15]: `worlds/15/notes.json`, feature W2 and defaults D3 and D79 to D85.
 [^notes20]: `worlds/20/notes.json`, features W61 to W63 and defaults D118, D119 and D123.
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.
