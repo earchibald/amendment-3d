@@ -1,0 +1,1431 @@
+// World 16: the view in the browser. It draws the map of core.js with three.js and reads the keyboard and the mouse.
+// The view decides nothing about the world. Each movement and each ending comes from step() in core.js.
+import * as THREE from '/vendor/three.module.min.js';
+import * as C from './core.js';
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+/* ---------- Textures: drawn on a canvas, so the world needs no image files ---------- */
+function canvasTexture(size, draw, repeat = true) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  draw(cv.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+// A small random generator for the textures. It is not part of the simulation.
+function noise(seed) { let s = seed; return () => { s = (Math.imul(s, 1664525) + 1013904223) | 0; return (s >>> 0) / 4294967296; }; }
+function speckle(g, size, r, n, alpha) {
+  for (let i = 0; i < n; i++) {
+    const v = Math.floor(r() * 255);
+    g.fillStyle = `rgba(${v},${v},${v},${alpha})`;
+    g.fillRect(r() * size, r() * size, 1 + r() * 3, 1 + r() * 3);
+  }
+}
+// Stone blocks in courses. One texture covers 2 m by 2 m.
+function stoneWall(g, size) {
+  const r = noise(11), rows = 5, h = size / rows;
+  g.fillStyle = '#3a3733'; g.fillRect(0, 0, size, size);
+  for (let j = 0; j < rows; j++) {
+    const cols = 3, w = size / cols, shift = (j % 2) * w / 2;
+    for (let i = -1; i <= cols; i++) {
+      const tone = 96 + Math.floor(r() * 44), warm = Math.floor(r() * 12);
+      g.fillStyle = `rgb(${tone + warm},${tone + 2},${tone - 8})`;
+      g.fillRect(i * w + shift + 4, j * h + 4, w - 8, h - 8);
+    }
+  }
+  speckle(g, size, r, 9000, 0.07);
+}
+// Flagstones. One texture covers 2 m by 2 m.
+function flagstone(g, size) {
+  const r = noise(23), n = 4, w = size / n;
+  g.fillStyle = '#2b2926'; g.fillRect(0, 0, size, size);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const tone = 78 + Math.floor(r() * 36);
+    g.fillStyle = `rgb(${tone + 6},${tone + 2},${tone - 4})`;
+    g.fillRect(i * w + 3, j * w + 3, w - 6, w - 6);
+  }
+  speckle(g, size, r, 9000, 0.08);
+}
+function ceilingStone(g, size) {
+  const r = noise(37);
+  g.fillStyle = '#4a4640'; g.fillRect(0, 0, size, size);
+  speckle(g, size, r, 14000, 0.06);
+}
+// The stone of the things that a mason cut: the lectern, the plate, the pedestals, the shelf and the Listener. It is lighter than the walls,
+// so the adventurer sees these things in front of a wall.
+function carvedStone(g, size) {
+  const r = noise(53);
+  g.fillStyle = '#8f897e'; g.fillRect(0, 0, size, size);
+  speckle(g, size, r, 14000, 0.07);
+}
+function flameSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c * 1.15, 2, c, c, c);
+  grad.addColorStop(0, 'rgba(255,244,200,1)'); grad.addColorStop(0.25, 'rgba(255,190,80,0.95)');
+  grad.addColorStop(0.6, 'rgba(255,110,20,0.35)'); grad.addColorStop(1, 'rgba(255,80,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+// A soft round glow for the light over the book.
+function glowSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c, 1, c, c, c);
+  grad.addColorStop(0, 'rgba(255,236,190,0.95)'); grad.addColorStop(0.3, 'rgba(255,200,120,0.45)'); grad.addColorStop(1, 'rgba(255,170,80,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+// The two open pages of the book, with lines of writing. The spine is in the middle.
+function bookPages(g, size) {
+  const r = noise(51);
+  g.fillStyle = '#e6d6ad'; g.fillRect(0, 0, size, size);
+  speckle(g, size, r, 2500, 0.05);
+  g.fillStyle = 'rgba(70,45,20,0.55)'; g.fillRect(size / 2 - 3, 0, 6, size);
+  g.fillStyle = 'rgba(40,26,14,0.8)';
+  for (const x0 of [size * 0.07, size * 0.56]) for (let j = 0; j < 12; j++) {
+    // The last lines of the right page are empty: the writing stops.
+    if (x0 > size / 2 && j > 7) break;
+    const w = size * (0.28 + r() * 0.09) * (x0 > size / 2 && j === 7 ? 0.5 : 1);
+    g.fillRect(x0, size * (0.1 + j * 0.07), w, 3);
+  }
+}
+// A torn page: parchment with a rough top edge and some lines of writing. The area above the tear is transparent.
+function tornPage(g, size) {
+  const r = noise(67);
+  g.clearRect(0, 0, size, size);
+  g.beginPath();
+  g.moveTo(0, size);
+  g.lineTo(0, size * 0.2);
+  for (let i = 1; i <= 12; i++) g.lineTo(size * i / 12, size * (0.08 + r() * 0.2));
+  g.lineTo(size, size);
+  g.closePath();
+  g.fillStyle = '#e2d2a8'; g.fill();
+  g.fillStyle = 'rgba(40,26,14,0.8)';
+  for (let j = 0; j < 4; j++) g.fillRect(size * 0.12, size * (0.42 + j * 0.13), size * (0.5 + r() * 0.25), 5);
+}
+// The outline of an eye, as a path. The eye is as wide as the canvas and half as high.
+function eyePath(g, size) {
+  const c = size / 2, w = size * 0.46, h = size * 0.22;
+  g.beginPath();
+  g.moveTo(c - w, c);
+  g.quadraticCurveTo(c, c - h * 2, c + w, c);
+  g.quadraticCurveTo(c, c + h * 2, c - w, c);
+  g.closePath();
+}
+// A closed eye, carved in stone: the outline, the line of the lid and short lashes. The dark line has a light edge below it.
+function eyeClosed(g, size) {
+  const c = size / 2, w = size * 0.46, h = size * 0.22;
+  g.clearRect(0, 0, size, size);
+  g.lineCap = 'round';
+  for (const [dy, style, lw] of [[3, 'rgba(190,180,165,0.55)', 5], [0, 'rgba(18,15,12,0.9)', 7]]) {
+    g.save(); g.translate(0, dy);
+    g.strokeStyle = style; g.lineWidth = lw;
+    eyePath(g, size); g.stroke();
+    g.beginPath(); g.moveTo(c - w, c); g.quadraticCurveTo(c, c + h * 1.1, c + w, c); g.stroke();
+    for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(c + i * w * 0.3, c + h * 0.62 - Math.abs(i) * h * 0.14); g.lineTo(c + i * w * 0.34, c + h * 1.0 - Math.abs(i) * h * 0.14); g.stroke(); }
+    g.restore();
+  }
+}
+// An open eye: the same outline, with an orange iris that glows and a dark pupil.
+function eyeOpen(g, size) {
+  const c = size / 2, h = size * 0.22;
+  g.clearRect(0, 0, size, size);
+  g.save();
+  eyePath(g, size); g.clip();
+  g.fillStyle = '#1a0d05'; g.fillRect(0, 0, size, size);
+  const grad = g.createRadialGradient(c, c, 2, c, c, h * 1.15);
+  grad.addColorStop(0, '#fff0b0'); grad.addColorStop(0.35, '#ff9a2a'); grad.addColorStop(1, '#b53c00');
+  g.fillStyle = grad; g.beginPath(); g.arc(c, c, h * 1.15, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#120803'; g.beginPath(); g.ellipse(c, c, h * 0.22, h * 0.7, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  g.strokeStyle = '#ff8a2a'; g.lineWidth = 6; eyePath(g, size); g.stroke();
+}
+// The open eye of the Listener: the same shape, in pale blue.
+function eyeBlue(g, size) {
+  const c = size / 2, h = size * 0.22;
+  g.clearRect(0, 0, size, size);
+  g.save();
+  eyePath(g, size); g.clip();
+  g.fillStyle = '#050a12'; g.fillRect(0, 0, size, size);
+  const grad = g.createRadialGradient(c, c, 2, c, c, h * 1.15);
+  grad.addColorStop(0, '#f2fbff'); grad.addColorStop(0.35, '#9fd0ff'); grad.addColorStop(1, '#2f6fb0');
+  g.fillStyle = grad; g.beginPath(); g.arc(c, c, h * 1.15, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#03060c'; g.beginPath(); g.ellipse(c, c, h * 0.22, h * 0.7, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  g.strokeStyle = '#a9d6ff'; g.lineWidth = 6; eyePath(g, size); g.stroke();
+}
+function frostSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c, 1, c, c, c);
+  grad.addColorStop(0, 'rgba(190,225,255,0.75)'); grad.addColorStop(0.4, 'rgba(120,180,255,0.28)'); grad.addColorStop(1, 'rgba(80,140,255,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+// Chalk words on a wall. The canvas is 4 times as wide as it is high. Each line is in the middle, and the strokes are a little rough.
+function chalkWords(lines) {
+  const cv = document.createElement('canvas');
+  cv.width = 1024; cv.height = 256;
+  const g = cv.getContext('2d'), r = noise(83);
+  g.clearRect(0, 0, 1024, 256);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const rows = lines.length, px = Math.min(64, Math.floor(230 / rows));
+  g.font = `italic ${px}px Georgia, "Times New Roman", serif`;
+  lines.forEach((text, j) => {
+    const y = 256 * (j + 0.5) / rows;
+    for (let k = 0; k < 3; k++) { g.fillStyle = `rgba(236,232,220,${0.5 + r() * 0.2})`; g.fillText(text, 512 + (r() - 0.5) * 2.4, y + (r() - 0.5) * 2.4); }
+  });
+  // Small gaps, as on chalk on rough stone.
+  g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(0,0,0,${0.5 + r() * 0.5})`; g.fillRect(r() * 1024, r() * 256, 1 + r() * 2, 1 + r() * 2); }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+// Chalk drawings on a wall, with no words. The canvas is 4 times as wide as it is high. The left of the canvas is the west for a wall that faces south.
+// "arrow-west" is an arrow that points to the left. "eye" is an open eye whose pupil looks to the left.
+// "lamp" is a lantern with a flame, and "arrow-down" is an arrow that points down. These two share the width in equal parts.
+// "aspect" is the width of the drawing divided by its height. The canvas has the same shape. A lantern alone needs an aspect of 0.6 or more.
+function chalkSigns(signs, aspect = 4) {
+  const W = Math.round(256 * aspect);
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = 256;
+  const g = cv.getContext('2d'), r = noise(97);
+  g.clearRect(0, 0, W, 256);
+  g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 11;
+  // Each stroke is drawn 3 times with a small shift, as a hand does with chalk.
+  const rough = draw => { for (let k = 0; k < 3; k++) { g.save(); g.translate((r() - 0.5) * 5, (r() - 0.5) * 5); g.strokeStyle = `rgba(236,232,220,${0.5 + r() * 0.2})`; g.beginPath(); draw(); g.stroke(); g.restore(); } };
+  // The signs share the width. With two signs, the arrow has the left 60 % and the eye has the right 40 %.
+  const hasArrow = signs.includes('arrow-west'), hasEye = signs.includes('eye');
+  const split = hasArrow && hasEye ? 640 : hasArrow ? W : 0;
+  if (hasArrow) {
+    const x0 = 50, x1 = split - 40;
+    rough(() => { g.moveTo(x1, 128); g.lineTo(x0, 128); });
+    rough(() => { g.moveTo(x0 + 110, 50); g.lineTo(x0, 128); g.lineTo(x0 + 110, 206); });
+  }
+  if (hasEye) {
+    const c = (split + W) / 2, w = Math.min(150, (W - split) / 2 - 30), h = 78;
+    rough(() => { g.moveTo(c - w, 128); g.quadraticCurveTo(c, 128 - h * 2, c + w, 128); g.quadraticCurveTo(c, 128 + h * 2, c - w, 128); });
+    // The iris is a circle, and the pupil is a small filled circle. The two are to the left of the middle: the eye looks along the arrow.
+    rough(() => { g.arc(c - w * 0.3, 128, 46, 0, Math.PI * 2); });
+    g.fillStyle = 'rgba(236,232,220,0.75)'; g.beginPath(); g.arc(c - w * 0.38, 128, 17, 0, Math.PI * 2); g.fill();
+  }
+  // The other signs, each in its own part of the width, in the order of the list.
+  const others = signs.filter(s => s === 'lamp' || s === 'arrow-down');
+  others.forEach((sign, n) => {
+    const c = W * (n + 0.5) / others.length;
+    if (sign === 'lamp') {
+      // A lantern: a ring, a roof, a box with a bar across it, a foot, and a flame in the box.
+      rough(() => { g.arc(c, 30, 14, 0, Math.PI * 2); });
+      rough(() => { g.moveTo(c - 62, 84); g.lineTo(c, 46); g.lineTo(c + 62, 84); });
+      rough(() => { g.rect(c - 48, 84, 96, 122); });
+      rough(() => { g.moveTo(c - 66, 212); g.lineTo(c + 66, 212); });
+      rough(() => { g.moveTo(c, 178); g.quadraticCurveTo(c - 26, 150, c, 112); g.quadraticCurveTo(c + 26, 150, c, 178); });
+    } else {
+      // An arrow that points down.
+      rough(() => { g.moveTo(c, 36); g.lineTo(c, 214); });
+      rough(() => { g.moveTo(c - 58, 150); g.lineTo(c, 214); g.lineTo(c + 58, 150); });
+    }
+  });
+  // Small gaps, as on chalk on rough stone.
+  g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 2600 * aspect / 4; i++) { g.fillStyle = `rgba(0,0,0,${0.5 + r() * 0.5})`; g.fillRect(r() * W, r() * 256, 1 + r() * 2, 1 + r() * 2); }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+// An orange glow for an open eye.
+function emberSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c, 1, c, c, c);
+  grad.addColorStop(0, 'rgba(255,170,70,0.7)'); grad.addColorStop(0.4, 'rgba(255,110,20,0.28)'); grad.addColorStop(1, 'rgba(255,80,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+
+// Wooden planks, for the floor and the steps of a pit.
+function woodPlanks(g, size) {
+  const r = noise(113), n = 5, w = size / n;
+  g.fillStyle = '#2a1c10'; g.fillRect(0, 0, size, size);
+  for (let i = 0; i < n; i++) {
+    const tone = 70 + Math.floor(r() * 30);
+    g.fillStyle = `rgb(${tone + 28},${tone + 4},${tone - 26})`;
+    g.fillRect(i * w + 2, 0, w - 4, size);
+    g.fillStyle = 'rgba(30,18,8,0.35)';
+    for (let k = 0; k < 6; k++) g.fillRect(i * w + 4 + r() * (w - 10), r() * size, 2, 20 + r() * 60);
+  }
+  speckle(g, size, r, 3000, 0.05);
+}
+// A stone door with three iron bands and rivets. One texture covers the door.
+function ironDoor(g, size) {
+  const r = noise(127);
+  g.fillStyle = '#5d5a55'; g.fillRect(0, 0, size, size);
+  speckle(g, size, r, 9000, 0.07);
+  for (const y of [0.14, 0.5, 0.86]) {
+    g.fillStyle = '#1b1713'; g.fillRect(0, size * y - size * 0.045, size, size * 0.09);
+    g.fillStyle = '#3a342c';
+    for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(size * (0.08 + i * 0.168), size * y, size * 0.016, 0, Math.PI * 2); g.fill(); }
+  }
+}
+// Veins of coal that glow blue-green: thin lines that branch. The area between the lines is transparent.
+function coalVeins(g, size) {
+  const r = noise(139);
+  g.clearRect(0, 0, size, size);
+  g.lineCap = 'round';
+  for (let v = 0; v < 5; v++) {
+    let x = size * (0.15 + r() * 0.7), y = size * 0.02;
+    while (y < size * 0.98) {
+      const nx = x + (r() - 0.5) * size * 0.16, ny = y + size * (0.05 + r() * 0.08);
+      // The lines are thick, so that the adventurer sees them from the other side of the room.
+      for (const [lw, style] of [[26, 'rgba(60,230,190,0.22)'], [9, 'rgba(150,255,225,0.95)']]) { g.lineWidth = lw; g.strokeStyle = style; g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke(); }
+      if (r() < 0.3) { g.lineWidth = 5; g.strokeStyle = 'rgba(120,250,215,0.85)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * size * 0.3, y + size * 0.07); g.stroke(); }
+      x = Math.max(size * 0.05, Math.min(size * 0.95, nx)); y = ny;
+    }
+  }
+}
+
+// The carving on the stone plug of the shaft: the edge of an arch, and three wavy lines from the top to the foot, for a draught.
+// Each dark line has a light edge beside it, as a cut in stone has. The area between the lines is transparent.
+function draughtLines(g, size) {
+  g.clearRect(0, 0, size, size);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const [shift, style, lw] of [[3, 'rgba(190,180,165,0.5)', 5], [0, 'rgba(14,12,10,0.92)', 7]]) {
+    g.save(); g.translate(shift, shift);
+    g.strokeStyle = style; g.lineWidth = lw;
+    // The edge of the arch: two sides and a round top.
+    g.beginPath(); g.moveTo(10, size); g.lineTo(10, size * 0.28); g.quadraticCurveTo(size / 2, -size * 0.12, size - 10, size * 0.28); g.lineTo(size - 10, size); g.stroke();
+    for (const x of [0.3, 0.5, 0.7]) {
+      g.beginPath();
+      for (let k = 0; k <= 40; k++) { const y = size * (0.24 + 0.68 * k / 40), px = size * x + Math.sin(k / 40 * Math.PI * 5) * size * 0.035; if (k) g.lineTo(px, y); else g.moveTo(px, y); }
+      g.stroke();
+    }
+    g.restore();
+  }
+}
+// Daylight in a door frame: warm white-gold light, brighter in the middle and softer at the edges. It has no sky and no other detail.
+function daylight(g, size) {
+  g.fillStyle = '#f3d9a0'; g.fillRect(0, 0, size, size);
+  const c = size / 2, grad = g.createRadialGradient(c, c * 0.95, size * 0.05, c, c, size * 0.75);
+  grad.addColorStop(0, 'rgba(255,253,240,1)'); grad.addColorStop(0.45, 'rgba(255,241,205,0.95)'); grad.addColorStop(1, 'rgba(240,205,140,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+
+// A box whose texture has the same scale on each face: "tile" metres for one texture.
+function boxGeometry(w, h, d, tile) {
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const uv = geo.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile); }
+  return geo;
+}
+function planeGeometry(w, d, tile) {
+  const geo = new THREE.PlaneGeometry(w, d);
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / tile, uv.getY(i) * d / tile);
+  return geo;
+}
+
+
+/* ---------- The numbers of the light ---------- */
+// One table holds each number that sets how bright the world is. "power" is how bright a lamp is, and "fall" is how fast its light gets weak with the distance: 2 is the law of nature.
+// The rooms are small, so a smaller number is in use. With 2, the wall near a lamp gets all its light, and the rest of the room stays black.
+const LIGHT = {
+  tone: THREE.ACESFilmicToneMapping,
+  // The exposure: "base" is its value where the light is "level". "power" says how much the eye adapts: 0 is not at all, and 1 is fully.
+  exposure: { base: 1.5, level: 3, power: 0.35, min: 0.7, max: 2.4, fill: 4, toLight: 2.2, toDark: 0.55 },
+  // The fill light: the colour and the part of its own colour that a material gives back, in a place with lamps and in a dark place.
+  // "less" is the part that goes away in the dark of MAP.dark.
+  fill: { warm: 0xffe2c4, cool: 0x9db4dc, lit: 0.2, dark: 0.11, less: 0.3 },
+  hemi: 0.08,
+  darkStone: 0xc8c8c8,
+  torch: { color: 0xffa85c, power: 12, fall: 1.4, reach: 18, flicker: 0.14, halo: 0.3 },
+  lamp: { color: 0xffc27a, carried: 9, standing: 4.5, fall: 1.2, reach: 1.6, weight: 0.6, flicker: 0.07 },
+  day: { power: 2.2, fall: 1.5, reach: 1.4, weight: 4 },
+  glow: { power: 1.2 },
+  veins: 2,
+  // The lump of coal on a table: a lamp of its own. It is weak, but it is the only lamp in its room.
+  lump: { power: 2.4, fall: 1.3, reach: 2 },
+  // The coal: its colour, and how much of it shows. The exposure is high in the dark, so the coal has less than its full colour.
+  coal: { color: 0x2fae90, seam: 0.8, vein: 0.8 },
+  shadow: { bias: -0.003, normalBias: 0.03 },
+};
+
+export function mount(root, api) {
+  const stage = el('div', 'stage');
+  const hint = el('p', 'hud hint');
+  const line = el('p', 'hud version');
+  // The shell gives the style of "hud hint". The view sets the other styles through the style object, which the content security policy permits.
+  const intro = el('p', 'hud hint', C.MAP.intro || '');
+  Object.assign(intro.style, { bottom: 'auto', top: '64px' });
+  // The compass: a strip at the top of the view. The marks move across it when the adventurer turns. The pointer in the middle is the direction of the look.
+  const compassDef = (C.MAP.hud || []).find(h => h.kind === 'compass');
+  const COMPASS_W = 260, POINTS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const compass = el('div', 'hud');
+  Object.assign(compass.style, {
+    left: '50%', top: '12px', transform: 'translateX(-50%)', width: COMPASS_W + 'px', maxWidth: 'calc(100% - 24px)', height: '38px', overflow: 'hidden',
+    background: 'rgba(10,8,6,.55)', border: '1px solid rgba(214,190,140,.45)', borderRadius: '6px', fontSize: '14px', color: '#e9dfc8',
+  });
+  compass.setAttribute('aria-hidden', 'true');
+  compass.hidden = true;
+  const compassMarks = [];
+  if (compassDef) {
+    const stepDeg = Math.max(5, compassDef.step || 15);
+    for (let a = 0; a < 360; a += stepDeg) {
+      const name = a % 45 === 0 ? POINTS[a / 45] : '', main = a % 90 === 0;
+      const mark = el('span');
+      Object.assign(mark.style, { position: 'absolute', left: '0', top: '0', width: '0', height: '100%' });
+      const tick = el('span');
+      Object.assign(tick.style, { position: 'absolute', left: '-1px', bottom: '0', width: '2px', height: main ? '11px' : name ? '8px' : '5px', background: 'rgba(233,223,200,.75)' });
+      mark.append(tick);
+      let label = null;
+      if (name) {
+        label = el('span', '', name);
+        Object.assign(label.style, { position: 'absolute', left: '-20px', top: '3px', width: '40px', textAlign: 'center', fontWeight: main ? '700' : '400', fontSize: main ? '15px' : '11px', lineHeight: '18px', color: main ? '#f3ead6' : 'rgba(233,223,200,.75)' });
+        mark.append(label);
+      }
+      compass.append(mark);
+      compassMarks.push({ a, mark, tick, label, lit: null });
+    }
+    const pointer = el('span');
+    Object.assign(pointer.style, { position: 'absolute', left: '50%', top: '0', width: '2px', height: '6px', marginLeft: '-1px', background: '#ffffff' });
+    compass.append(pointer);
+  }
+  function showCompass() {
+    compass.hidden = !(compassDef && running);
+    if (compass.hidden) return;
+    const w = compass.clientWidth || COMPASS_W, perDeg = w / (compassDef.span || 120), h = C.heading(S.yaw);
+    // The mark of an open eye is orange. The mark for north is white, and the other marks are pale.
+    const open = (C.MAP.puzzle ? C.MAP.puzzle.order.slice(0, S.puzzle ? S.puzzle.n : 0) : []).map(d => (C.MAP.eyes.find(e => e.dir === d) || {}).heading);
+    for (const k of compassMarks) {
+      const lit = open.includes(k.a);
+      if (k.label && k.a % 90 === 0 && lit !== k.lit) {
+        k.lit = lit;
+        k.label.style.color = lit ? '#ff8a2a' : k.a === 0 ? '#ffffff' : '#f3ead6';
+        k.label.style.textShadow = lit ? '0 0 8px #ff6a00, 0 1px 3px #000' : '';
+        k.tick.style.background = lit ? '#ff8a2a' : k.a === 0 ? '#ffffff' : 'rgba(233,223,200,.75)';
+      }
+      // The angle from the look direction to the mark, from -180 to 180. A positive angle is to the right.
+      const d = ((k.a - h + 540) % 360) - 180, x = w / 2 + d * perDeg;
+      const on = x > -20 && x < w + 20;
+      k.mark.style.display = on ? '' : 'none';
+      if (on) k.mark.style.transform = `translateX(${x.toFixed(1)}px)`;
+    }
+  }
+  const prompt = el('p', 'hud hint');
+  Object.assign(prompt.style, { bottom: '96px', fontWeight: '600' });
+  const panel = el('div', 'hud');
+  Object.assign(panel.style, {
+    left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 'min(560px, 82%)', maxHeight: '82%', overflow: 'hidden', boxSizing: 'border-box',
+    padding: '26px 34px 20px', background: 'linear-gradient(160deg, #ecdcb2, #d9c391 70%, #c9b07c)', color: '#2e2013',
+    border: '1px solid #7a6238', borderRadius: '4px', boxShadow: '0 12px 48px rgba(0,0,0,.75), inset 0 0 46px rgba(110,78,30,.38)',
+    textShadow: 'none', fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '18px', lineHeight: '1.5',
+  });
+  intro.hidden = prompt.hidden = panel.hidden = true;
+  root.replaceChildren(stage);
+  stage.append(hint, line, compass, intro, prompt, panel);
+  // Fills the panel with the title and the text of an object.
+  let panelFor = null;
+  function fillPanel(o) {
+    if (panelFor === o.id) return;
+    panelFor = o.id;
+    const title = el('p', '', o.title || '');
+    Object.assign(title.style, { margin: '0 0 12px', fontSize: '15px', fontStyle: 'italic', textAlign: 'center', borderBottom: '1px solid rgba(90,64,28,.5)', paddingBottom: '8px' });
+    const parts = (o.text || []).map(t => { const p = el('p', '', t); p.style.margin = '0 0 8px'; return p; });
+    const foot = el('p', '', 'F: Close');
+    Object.assign(foot.style, { margin: '14px 0 0', fontSize: '13px', textAlign: 'center', opacity: '0.7', fontFamily: 'system-ui, sans-serif' });
+    panel.replaceChildren(title, ...parts, foot);
+  }
+  line.textContent = `World ${C.WORLD} · version ${C.VERSION}${api.build ? ' · build ' + api.build : ''}`;
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+  catch { stage.append(el('p', 'hud fault', 'This browser cannot start WebGL. The world needs WebGL to draw.')); return { start() {}, stop() {}, prefs() {}, snapshot: () => null }; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.toneMapping = LIGHT.tone;
+  renderer.toneMappingExposure = LIGHT.exposure.base;
+  // The lamps make shadows. Thus a wall stops the light, and each thing in the light of a lamp has a shadow.
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', 'The view of the adventurer. Click to look around with the mouse.');
+  stage.prepend(canvas);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x07080a);
+  scene.fog = new THREE.Fog(0x07080a, 9, 30);
+  // The camera has the field of view of the map. The simulation uses the same numbers to know what the adventurer sees.
+  const camera = new THREE.PerspectiveCamera(C.MAP.view.fov, C.MAP.view.aspect, 0.05, 60);
+  camera.rotation.order = 'YXZ';
+
+  /* ---------- The light ---------- */
+  // A slow random number from 0 to 1 that changes with no jump. A flame uses it: a sine wave gives a pulse that the eye reads as a machine.
+  const grain = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const drift = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return grain(i) * (1 - u) + grain(i + 1) * u; };
+  const flicker = (t, phase, part) => 1 + part * ((drift(t * 5.3 + phase * 11) - 0.5) * 1.3 + (drift(t * 13.7 + phase * 29) - 0.5) * 0.7);
+  // The exposure for the place of the adventurer. It adds the light of each lamp that the adventurer can see, and the fill of the floor below.
+  // Each lamp counts as 2 m away or more, because the adventurer looks at the things around and not at the lamp.
+  function exposureFor(S) {
+    const X = LIGHT.exposure, ground = M.floors.find(f => S.x >= f.x0 && S.x <= f.x1 && S.z >= f.z0 && S.z <= f.z1);
+    let sum = (ground && ground.kind.endsWith('-dark') ? LIGHT.fill.dark : LIGHT.fill.lit) * X.fill;
+    const p = new THREE.Vector3();
+    for (const k of meters) {
+      if (!(k.light.intensity > 0)) continue;
+      k.light.getWorldPosition(p);
+      const d = Math.max(2, Math.hypot(p.x - S.x, p.z - S.z)), reach = k.light.distance || Infinity;
+      if (d >= reach) continue;
+      // The lamp in the hand always counts. For each other lamp, a wall between it and the adventurer hides it.
+      if (d > 2 && !C.lineOfSight(S, { x: p.x, y: p.y, z: p.z })) continue;
+      sum += k.weight * k.light.intensity * (1 - (d / reach) ** 4) ** 2 / d ** k.light.decay;
+    }
+    return Math.max(X.min, Math.min(X.max, X.base * (X.level / Math.max(sum, 1e-3)) ** X.power));
+  }
+
+  /* ---------- The map ---------- */
+  const M = C.MAP;
+  const mats = {
+    stone: new THREE.MeshStandardMaterial({ map: canvasTexture(512, stoneWall), roughness: 0.95, metalness: 0 }),
+    flagstone: new THREE.MeshStandardMaterial({ map: canvasTexture(512, flagstone), roughness: 0.9, metalness: 0 }),
+    ceiling: new THREE.MeshStandardMaterial({ map: canvasTexture(256, ceilingStone), roughness: 1, metalness: 0 }),
+    lectern: new THREE.MeshStandardMaterial({ map: canvasTexture(256, carvedStone), color: 0xb9b2a6, roughness: 0.85, metalness: 0 }),
+  };
+  // The dark kinds have the same texture and almost the same colour. They are dark because no lamp is there: see fill().
+  for (const k of ['stone', 'flagstone', 'ceiling']) { mats[k + '-dark'] = mats[k].clone(); mats[k + '-dark'].color.set(LIGHT.darkStone); }
+  // The pedestals and the shelf are plain grey stone. The door of the Draught Room is stone with iron bands. The pits have wood.
+  mats.pedestal = mats.lectern.clone(); mats.pedestal.color.set(0x9a968f);
+  mats.shelf = mats.pedestal;
+  mats['iron-door'] = new THREE.MeshStandardMaterial({ map: canvasTexture(256, ironDoor, false), roughness: 0.85, metalness: 0.1 });
+  mats.wood = new THREE.MeshStandardMaterial({ map: canvasTexture(256, woodPlanks), color: 0x9a9a9a, roughness: 0.9, metalness: 0 });
+  // The plug of the shaft is a stone of a different grey than the dark wall around it. Brass is for the instruments of the mapmaker.
+  mats.plug = mats.stone.clone(); mats.plug.color.set(0x6f6c68);
+  mats.brass = new THREE.MeshStandardMaterial({ color: 0xb08a3c, roughness: 0.4, metalness: 0.8 });
+  mats.iron = new THREE.MeshStandardMaterial({ color: 0x1c1712, roughness: 0.7, metalness: 0.4 });
+  // The fill light: the light that comes from no lamp. Each material gives back a small part of its own colour, so no place is fully black.
+  // A place with lamps has a warm fill. A dark place has a weaker, cool fill: the eye then reads the forms, and the place still looks dark.
+  // The fill is a property of the material and not a light of the scene, so one room can be dark while the next room is not.
+  const fills = { lit: [], dark: [] };
+  function fill(mat, dark) {
+    mat.emissive.copy(mat.color).multiply(new THREE.Color(dark ? LIGHT.fill.cool : LIGHT.fill.warm));
+    mat.emissiveMap = mat.map || null;
+    mat.dithering = true;
+    fills[dark ? 'dark' : 'lit'].push(mat);
+    return mat;
+  }
+  for (const k of Object.keys(mats)) if (k !== 'shelf') fill(mats[k], k.endsWith('-dark') || ['pedestal', 'iron-door', 'wood', 'plug', 'brass', 'iron'].includes(k));
+  // The meshes of the solids, by id. A door mesh moves, and an eye can be a part of a mesh.
+  // A gate mesh moves too: "up" into the roof, or "north" into the wall beside it.
+  const solidMesh = {}, doors = [], gateMeshes = [];
+  for (const s of M.solids) {
+    const w = s.x1 - s.x0, h = s.y1 - s.y0, d = s.z1 - s.z0;
+    // The body of an actor moves. The view draws it from MAP.actors.
+    if (s.actor) continue;
+    if (s.kind === 'table') {
+      // A wooden table: a top of 6 cm and four legs of 8 cm, 8 cm from the edges.
+      const top = new THREE.Mesh(boxGeometry(w, 0.06, d, 1), mats.wood);
+      top.position.set((s.x0 + s.x1) / 2, s.y1 - 0.03, (s.z0 + s.z1) / 2);
+      scene.add(top);
+      for (const [lx, lz] of [[s.x0 + 0.12, s.z0 + 0.12], [s.x1 - 0.12, s.z0 + 0.12], [s.x0 + 0.12, s.z1 - 0.12], [s.x1 - 0.12, s.z1 - 0.12]]) {
+        const leg = new THREE.Mesh(boxGeometry(0.08, h - 0.06, 0.08, 1), mats.wood);
+        leg.position.set(lx, s.y0 + (h - 0.06) / 2, lz);
+        scene.add(leg);
+      }
+      continue;
+    }
+    if (s.kind === 'daylight') {
+      // The daylight is a flat plane of light in the opening of its frame, at the face of the solid. It has no box: no thing is behind it.
+      const o = s.opening || { x0: s.x0, x1: s.x1, y0: s.y0, y1: s.y1 };
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(o.x1 - o.x0, o.y1 - o.y0), new THREE.MeshBasicMaterial({ map: canvasTexture(256, daylight, false), fog: false }));
+      const [fx, fz] = s.face === 'south' ? [0, 1] : [0, -1];
+      glow.position.set((o.x0 + o.x1) / 2, (o.y0 + o.y1) / 2, (fz < 0 ? s.z0 : s.z1) + fz * 0.003);
+      glow.rotation.y = Math.atan2(fx, fz);
+      scene.add(glow);
+      continue;
+    }
+    if (s.kind === 'lectern') {
+      // A lectern has a foot, a column and a top slab. The three parts fill the height of the solid, and the foot fills its area.
+      const cx = (s.x0 + s.x1) / 2, cz = (s.z0 + s.z1) / 2, foot = 0.12, slab = 0.1;
+      for (const [pw, ph, pd, py] of [[w, foot, d, s.y0 + foot / 2], [w * 0.55, h - foot - slab, d * 0.55, s.y0 + foot + (h - foot - slab) / 2], [w, slab, d, s.y1 - slab / 2]]) {
+        const part = new THREE.Mesh(boxGeometry(pw, ph, pd, 1), mats.lectern);
+        part.position.set(cx, py, cz);
+        scene.add(part);
+      }
+      continue;
+    }
+    // The iron door has one texture for each face. Each other solid has a texture of 2 m, or 1 m for a small thing.
+    const geo = s.kind === 'iron-door' ? new THREE.BoxGeometry(w, h, d) : boxGeometry(w, h, d, s.kind === 'pedestal' || s.kind === 'shelf' ? 1 : 2);
+    const mesh = new THREE.Mesh(geo, mats[s.kind] || mats.stone);
+    mesh.position.set((s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2, (s.z0 + s.z1) / 2);
+    // The shelf makes no shadow: the lantern stands on it, and its shadow would be a black cone on the floor around it.
+    if (s.kind === 'shelf') mesh.userData.noCast = true;
+    scene.add(mesh);
+    solidMesh[s.id] = mesh;
+    if (s.gate) {
+      const g = (M.gates || []).find(q => q.id === s.gate);
+      // The mesh is a little thinner than its wall, so that it goes into the wall with no flicker.
+      if (w < d) mesh.scale.x = 0.9; else mesh.scale.z = 0.9;
+      if (g) gateMeshes.push({ id: g.id, mesh, y: mesh.position.y, z: mesh.position.z, move: g.move, h, d });
+    }
+    // A door sinks by its height, and 3 cm more, so that its top is below the floor.
+    if (s.door) doors.push({ mesh, y: mesh.position.y, drop: h + 0.03 });
+  }
+  // The holes in the floors: one for each pit, and one for each plate. A hole is a rectangle with a depth.
+  const holes = [
+    ...(M.pits || []).map(p => ({ x0: p.x0, z0: p.z0, x1: p.x1, z1: p.z1, depth: p.drop, pit: p })),
+    ...(M.plates || []).map(p => ({ x0: p.x - p.size / 2, z0: p.z - p.size / 2, x1: p.x + p.size / 2, z1: p.z + p.size / 2, depth: p.drop + 0.02, plate: p })),
+  ];
+  for (const f of M.floors) {
+    const w = f.x1 - f.x0, d = f.z1 - f.z0, cx = (f.x0 + f.x1) / 2, cz = (f.z0 + f.z1) / 2;
+    const mine = holes.filter(h => (h.x0 + h.x1) / 2 > f.x0 && (h.x0 + h.x1) / 2 < f.x1 && (h.z0 + h.z1) / 2 > f.z0 && (h.z0 + h.z1) / 2 < f.z1);
+    let floor;
+    if (mine.length) {
+      // A floor with holes is a shape in the plane (x, -z). The turn of -90 degrees about x puts it on the ground.
+      const shape = new THREE.Shape();
+      shape.moveTo(f.x0, -f.z0); shape.lineTo(f.x1, -f.z0); shape.lineTo(f.x1, -f.z1); shape.lineTo(f.x0, -f.z1); shape.closePath();
+      for (const h of mine) {
+        const path = new THREE.Path();
+        path.moveTo(h.x0, -h.z0); path.lineTo(h.x0, -h.z1); path.lineTo(h.x1, -h.z1); path.lineTo(h.x1, -h.z0); path.closePath();
+        shape.holes.push(path);
+      }
+      const geo = new THREE.ShapeGeometry(shape), pos = geo.attributes.position, uv = geo.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 2, pos.getY(i) / 2);
+      floor = new THREE.Mesh(geo, mats[f.kind] || mats.flagstone);
+      floor.rotation.x = -Math.PI / 2;
+    } else {
+      floor = new THREE.Mesh(planeGeometry(w, d, 2), mats[f.kind] || mats.flagstone);
+      floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0, cz);
+    }
+    const roof = new THREE.Mesh(planeGeometry(w, d, 2), mats[f.roof] || mats.ceiling);
+    roof.rotation.x = Math.PI / 2; roof.position.set(cx, M.height, cz);
+    floor.userData.noCast = roof.userData.noCast = true;
+    scene.add(floor, roof);
+  }
+  // The inside of each hole: a box that shows its inner faces. The sides are dark stone. The bottom of a pit is wood, at the depth where the adventurer stands.
+  const inner = fill(mats['stone-dark'].clone(), true); inner.side = THREE.BackSide;
+  const innerWood = fill(mats.wood.clone(), true); innerWood.side = THREE.BackSide;
+  for (const h of holes) {
+    const w = h.x1 - h.x0, d = h.z1 - h.z0, cx = (h.x0 + h.x1) / 2, cz = (h.z0 + h.z1) / 2;
+    const box = new THREE.Mesh(boxGeometry(w, h.depth, d, 2), [inner, inner, inner, h.pit ? innerWood : inner, inner, inner]);
+    box.position.set(cx, -h.depth / 2, cz);
+    // The box makes no shadow: its top would close the hole for the light.
+    box.userData.noCast = true;
+    scene.add(box);
+    if (!h.pit) continue;
+    // Wooden steps at the edge where the adventurer climbs out: three steps of 0.3 m, 0.8 m wide.
+    const n = 3, rise = h.depth / (n + 1);
+    for (let k = 1; k <= n; k++) {
+      const top = -rise * k, sh = h.depth + top;
+      const stepMesh = new THREE.Mesh(boxGeometry(0.3, sh, 0.8, 1), mats.wood);
+      stepMesh.position.set(h.x0 + 0.3 * (k - 0.5), -h.depth + sh / 2, cz);
+      scene.add(stepMesh);
+    }
+  }
+  // The plates: a square stone in its hole. The top has a carved closed eye. Four iron bolts show when the plate is locked.
+  const plates = [];
+  for (const p of M.plates || []) {
+    const hgt = p.rise + p.drop + 0.02;
+    const mesh = new THREE.Mesh(boxGeometry(p.size - 0.02, hgt, p.size - 0.02, 1), mats.lectern);
+    mesh.position.set(p.x, p.rise - hgt / 2, p.z);
+    const iron = fill(new THREE.MeshStandardMaterial({ color: 0x1c1712, roughness: 0.6, metalness: 0.5 }), false);
+    const bolts = new THREE.Group();
+    for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.04, 10), iron);
+      bolt.position.set(sx * (p.size / 2 - 0.1), hgt / 2 + 0.02, sz * (p.size / 2 - 0.1));
+      bolts.add(bolt);
+    }
+    bolts.visible = false;
+    mesh.add(bolts);
+    scene.add(mesh);
+    plates.push({ def: p, mesh, bolts, hgt, top: p.rise });
+  }
+  // A weak light from above and below in each place. It gives a form to a thing that no lamp lights.
+  const hemi = new THREE.HemisphereLight(0x93a0b8, 0x2a2622, LIGHT.hemi);
+  scene.add(hemi);
+  const torches = [], glows = [];
+  // The lamps for the exposure: each entry has a light and a weight. See exposureFor().
+  const meters = [];
+  // The lamps that do not move. Their shadows get a new picture only when a door, a gate or a plate moves.
+  const fixed = [];
+  function shadow(light, far, size, still) {
+    light.castShadow = true;
+    light.shadow.mapSize.set(size, size);
+    light.shadow.camera.near = 0.05; light.shadow.camera.far = far;
+    light.shadow.bias = LIGHT.shadow.bias; light.shadow.normalBias = LIGHT.shadow.normalBias;
+    if (still) { light.shadow.autoUpdate = false; light.shadow.needsUpdate = true; fixed.push(light); }
+  }
+  const flameTex = canvasTexture(128, flameSprite, false);
+  const glowTex = canvasTexture(128, glowSprite, false);
+  const pageTex = canvasTexture(256, bookPages, false);
+  const DIR = { east: [1, 0], west: [-1, 0], north: [0, -1], south: [0, 1] };
+  for (const l of M.lights) {
+    const [fx, fz] = DIR[l.face] || [0, 0];
+    if (l.kind === 'torch') {
+      const bracket = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 0.5, 8), fill(new THREE.MeshStandardMaterial({ color: 0x2c2118, roughness: 0.8 }), false));
+      bracket.position.set(l.x + fx * 0.08, l.y - 0.25, l.z + fz * 0.08);
+      bracket.rotation.z = -fx * 0.35; bracket.rotation.x = fz * 0.35;
+      const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      flame.position.set(l.x + fx * 0.17, l.y + 0.13, l.z + fz * 0.17);
+      flame.scale.set(0.42, 0.6, 1);
+      // A soft halo around the flame: the air near a torch is bright.
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a4a, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: LIGHT.torch.halo }));
+      halo.position.copy(flame.position); halo.scale.set(1.7, 1.7, 1);
+      const light = new THREE.PointLight(LIGHT.torch.color, LIGHT.torch.power, LIGHT.torch.reach, LIGHT.torch.fall);
+      light.position.set(l.x + fx * 0.35, l.y + 0.2, l.z + fz * 0.35);
+      shadow(light, LIGHT.torch.reach, 1024, true);
+      bracket.userData.noCast = true;
+      scene.add(bracket, flame, halo, light);
+      torches.push({ light, flame, phase: torches.length * 2.3 });
+      meters.push({ light, weight: 1 });
+    } else if (l.kind === 'daylight') {
+      // The light of the daylight: soft and warm white, at its place in the map. It lights the end of the passage.
+      // The range is a little more than the distance that the map gives, because the light is weak at its edge.
+      const sun = new THREE.PointLight(0xfff1d6, LIGHT.day.power, (l.reach || 2.5) * LIGHT.day.reach, LIGHT.day.fall);
+      sun.position.set(l.x, l.y, l.z);
+      shadow(sun, (l.reach || 2.5) * LIGHT.day.reach, 512, true);
+      scene.add(sun);
+      // The plane of daylight is bright in the view, so it has more weight for the exposure than its lamp alone.
+      meters.push({ light: sun, weight: LIGHT.day.weight });
+    } else if (l.kind === 'coal') {
+      // The light of a lump of coal: blue-green and dim. The lump itself is a prop of the map.
+      const light = new THREE.PointLight(0x58e8c4, LIGHT.lump.power, (l.reach || 2.5) * LIGHT.lump.reach, LIGHT.lump.fall);
+      light.position.set(l.x, l.y + 0.15, l.z);
+      scene.add(light);
+      meters.push({ light, weight: 1 });
+    } else if (l.kind === 'glow') {
+      // A small warm light with no source that the adventurer can touch.
+      const orb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      orb.position.set(l.x, l.y, l.z);
+      orb.scale.set(0.3, 0.3, 1);
+      const light = new THREE.PointLight(0xffd29a, LIGHT.glow.power, 4.5, 2);
+      light.position.set(l.x, l.y, l.z);
+      scene.add(orb, light);
+      glows.push({ light, orb, phase: glows.length * 1.9 });
+    }
+  }
+  // A lantern: a small box with a dark frame, four warm panes, a cap and a ring. Its foot is at the origin of the group.
+  function makeLantern(o) {
+    const z = o.size || 0.2, group = new THREE.Group();
+    const iron = fill(new THREE.MeshStandardMaterial({ color: 0x1c1712, roughness: 0.7, metalness: 0.4 }), true);
+    const pane = new THREE.MeshBasicMaterial({ color: 0xffc46a, fog: false });
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(z * 0.8, z * 0.7, z * 0.8), pane);
+    glass.position.y = z * 0.5;
+    group.add(glass);
+    for (const y of [z * 0.075, z * 0.925]) { const plate = new THREE.Mesh(new THREE.BoxGeometry(z, z * 0.15, z), iron); plate.position.y = y; group.add(plate); }
+    for (const [px, pz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const post = new THREE.Mesh(new THREE.BoxGeometry(z * 0.1, z * 0.7, z * 0.1), iron); post.position.set(px * z * 0.45, z * 0.5, pz * z * 0.45); group.add(post); }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(z * 0.22, z * 0.03, 6, 14), iron);
+    ring.position.y = z * 1.18;
+    group.add(ring);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    halo.position.y = z * 0.5; halo.scale.set(z * 3.2, z * 3.2, 1);
+    group.add(halo);
+    // The lantern is the source of its light, so it makes no shadow.
+    group.traverse(o => { o.userData.noCast = true; });
+    return { group, halo, pane };
+  }
+  let lantern = null;
+  for (const o of M.objects || []) {
+    if (o.kind === 'page') {
+      // One page that lies flat on the floor, at a small angle to the walls.
+      const page = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.3), fill(new THREE.MeshStandardMaterial({ map: canvasTexture(128, tornPage, false), transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }), false));
+      page.rotation.order = 'YXZ';
+      page.rotation.set(-Math.PI / 2, 0.5, 0);
+      page.position.set(o.x, o.y + 0.012, o.z);
+      scene.add(page);
+      continue;
+    }
+    if (o.kind === 'lantern') { lantern = makeLantern(o); lantern.def = o; lantern.group.position.set(o.x, o.y, o.z); scene.add(lantern.group); continue; }
+    if (o.kind !== 'book') continue;
+    // An open book that lies flat. The adventurer comes from the south, so the bottom of the pages is to the south.
+    const cover = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.02, 0.32), fill(new THREE.MeshStandardMaterial({ color: 0x4a2c1a, roughness: 0.8 }), false));
+    cover.position.set(o.x, o.y + 0.01, o.z);
+    const pages = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.29), [0, 1, 2, 3, 4, 5].map(f => fill(new THREE.MeshStandardMaterial(f === 2 ? { map: pageTex, roughness: 0.9 } : { color: 0xd8c79c, roughness: 0.9 }), false)));
+    pages.position.set(o.x, o.y + 0.035, o.z);
+    scene.add(cover, pages);
+  }
+  // The eyes. Each eye is a flat carving, 0.5 m wide, 6 mm in front of its wall. It has a closed face and an open face.
+  const eyes = [];
+  const closedMat = fill(new THREE.MeshStandardMaterial({ map: canvasTexture(256, eyeClosed, false), transparent: true, depthWrite: false, roughness: 1 }), false);
+  const openMat = new THREE.MeshBasicMaterial({ map: canvasTexture(256, eyeOpen, false), transparent: true, depthWrite: false, fog: false });
+  const emberTex = canvasTexture(128, emberSprite, false);
+  for (const e of M.eyes || []) {
+    const [fx, fz] = DIR[e.face] || [0, 1];
+    const group = new THREE.Group();
+    group.position.set(e.x + fx * 0.006, e.y, e.z + fz * 0.006);
+    group.rotation.y = Math.atan2(fx, fz);
+    const closed = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), closedMat);
+    const open = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), openMat);
+    const ember = new THREE.Sprite(new THREE.SpriteMaterial({ map: emberTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    ember.position.set(0, 0, 0.03); ember.scale.set(0.9, 0.9, 1);
+    const light = new THREE.PointLight(0xff7a20, 0, 4, 1.6);
+    light.position.set(0, 0, 0.3);
+    open.visible = ember.visible = false;
+    group.add(closed, open, ember, light);
+    // An eye on a door is a part of the door mesh, so that it sinks with the door.
+    const host = doors.find(d => d.mesh === solidMesh[e.on]);
+    if (host) { group.position.sub(host.mesh.position); host.mesh.add(group); } else scene.add(group);
+    eyes.push({ dir: e.dir, closed, open, ember, light, level: 0 });
+  }
+
+  // The writings on the walls: a flat texture, 6 mm in front of the wall. The light of the lantern shows it.
+  for (const w of M.texts || []) {
+    const [fx, fz] = DIR[w.face] || [0, 1];
+    const words = new THREE.Mesh(new THREE.PlaneGeometry(w.width, w.height || w.width / 4), fill(new THREE.MeshStandardMaterial({ map: Array.isArray(w.signs) ? chalkSigns(w.signs, w.height ? w.width / w.height : 4) : chalkWords(w.lines || []), transparent: true, depthWrite: false, roughness: 1 }), true));
+    words.position.set(w.x + fx * 0.006, w.y, w.z + fz * 0.006);
+    words.rotation.y = Math.atan2(fx, fz);
+    scene.add(words);
+  }
+  // The closed eye on each plate: the same carving as on the walls, flat on the top of the plate.
+  for (const k of plates) {
+    const eye = new THREE.Mesh(new THREE.PlaneGeometry(k.def.size * 0.6, k.def.size * 0.6), closedMat);
+    eye.rotation.x = -Math.PI / 2;
+    eye.position.y = k.hgt / 2 + 0.003;
+    k.mesh.add(eye);
+  }
+  // The veins of coal on a pedestal: a texture that glows on its four sides and on its top, and a weak blue-green light. They show only in the dark.
+  const veins = [];
+  for (const o of M.objects || []) {
+    const s = o.veins ? M.solids.find(q => q.id === o.id) : null;
+    if (!s) continue;
+    const mat = new THREE.MeshBasicMaterial({ map: canvasTexture(256, coalVeins, false), transparent: true, opacity: 0, depthWrite: false, fog: false });
+    const w = s.x1 - s.x0, d = s.z1 - s.z0, cx = (s.x0 + s.x1) / 2, cz = (s.z0 + s.z1) / 2, top = s.y1, hgt = s.y1 - Math.max(0, s.y0);
+    const group = new THREE.Group();
+    for (const [fx, fz, wide] of [[1, 0, d], [-1, 0, d], [0, 1, w], [0, -1, w]]) {
+      const side = new THREE.Mesh(new THREE.PlaneGeometry(wide, hgt), mat);
+      side.position.set(cx + fx * (w / 2 + 0.004), top - hgt / 2, cz + fz * (d / 2 + 0.004));
+      side.rotation.y = Math.atan2(fx, fz);
+      group.add(side);
+    }
+    const cap = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+    cap.rotation.x = -Math.PI / 2; cap.position.set(cx, top + 0.004, cz);
+    // The light of the veins reaches 4.5 m, so it also shows the floor and the rim of a pit near the pedestal.
+    const light = new THREE.PointLight(0x58e8c4, 0, 4.5, 1.5);
+    light.position.set(cx, top + 0.35, cz);
+    // A soft halo over the pedestal. The adventurer sees it from each place in the room.
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x58e8c4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0 }));
+    halo.position.set(cx, top + 0.15, cz); halo.scale.set(1.5, 1.5, 1);
+    group.add(cap, light, halo);
+    group.visible = false;
+    scene.add(group);
+    veins.push({ group, mat, light, halo, level: 0 });
+  }
+  // The seams of coal on the rims of the pits: a thin line on the floor along each edge. As the veins, they glow only in the dark.
+  const seamMat = new THREE.MeshBasicMaterial({ color: LIGHT.coal.color, transparent: true, opacity: 0, depthWrite: false, fog: false });
+  const seams = new THREE.Group();
+  for (const p of M.pits || []) {
+    if (!p.coal) continue;
+    const w = p.x1 - p.x0, d = p.z1 - p.z0, cx = (p.x0 + p.x1) / 2, cz = (p.z0 + p.z1) / 2, wide = 0.045;
+    // Each line is on the floor, directly outside the edge of the hole. The lines of the north and south edges also cover the corners.
+    for (const [x, z, lw, ld] of [[cx, p.z0 - wide / 2, w + 2 * wide, wide], [cx, p.z1 + wide / 2, w + 2 * wide, wide], [p.x0 - wide / 2, cz, wide, d], [p.x1 + wide / 2, cz, wide, d]]) {
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(lw, ld), seamMat);
+      line.rotation.x = -Math.PI / 2; line.position.set(x, 0.007, z);
+      seams.add(line);
+    }
+    // A second line is on each inner wall of the pit, 0.1 m below the rim. The adventurer in the pit sees it.
+    for (const [x, z, lw, ry] of [[cx, p.z0 + 0.004, w, 0], [cx, p.z1 - 0.004, w, Math.PI], [p.x0 + 0.004, cz, d, Math.PI / 2], [p.x1 - 0.004, cz, d, -Math.PI / 2]]) {
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(lw, 0.05), seamMat);
+      line.rotation.y = ry; line.position.set(x, -0.1, z);
+      seams.add(line);
+    }
+  }
+  // A floor with coal has a seam along each of its edges, 5 cm wide and 4 cm from the wall. In the Survey Gallery, it shows where the walls are.
+  for (const f of M.floors) {
+    if (!f.coal) continue;
+    const w = f.x1 - f.x0, d = f.z1 - f.z0, cx = (f.x0 + f.x1) / 2, cz = (f.z0 + f.z1) / 2, wide = 0.05, gap = 0.04 + wide / 2;
+    for (const [x, z, lw, ld] of [[cx, f.z0 + gap, w, wide], [cx, f.z1 - gap, w, wide], [f.x0 + gap, cz, wide, d], [f.x1 - gap, cz, wide, d]]) {
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(lw, ld), seamMat);
+      line.rotation.x = -Math.PI / 2; line.position.set(x, 0.007, z);
+      seams.add(line);
+    }
+  }
+  seams.visible = false;
+  scene.add(seams);
+  // The carving on a stone plug: a flat texture on the face of the plug.
+  for (const s of M.solids) {
+    if (s.kind !== 'plug') continue;
+    const [fx, fz] = DIR[s.face] || [0, 1];
+    const carving = new THREE.Mesh(new THREE.PlaneGeometry(s.x1 - s.x0, s.y1 - s.y0), fill(new THREE.MeshStandardMaterial({ map: canvasTexture(256, draughtLines, false), transparent: true, depthWrite: false, roughness: 1 }), true));
+    carving.position.set((s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2, (fz > 0 ? s.z1 : s.z0) + fz * 0.006);
+    carving.rotation.y = Math.atan2(fx, fz);
+    scene.add(carving);
+  }
+  // The iron vents: a dark plate on the wall with three bars.
+  for (const v of M.vents || []) {
+    const [fx] = DIR[v.face] || [-1, 0];
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.03, v.h, v.w), mats.iron);
+    plate.position.set(v.x + fx * 0.015, v.y, v.z);
+    scene.add(plate);
+    for (const dy of [-0.06, 0, 0.06]) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.018, v.w + 0.04), fill(new THREE.MeshStandardMaterial({ color: 0x4a4138, roughness: 0.6, metalness: 0.5 }), true));
+      bar.position.set(v.x + fx * 0.04, v.y + dy, v.z);
+      scene.add(bar);
+    }
+  }
+  // The dust of the draught: pale grey points that come out of the vents and go across the room of the draught, away from the vents.
+  let dust = null;
+  const windFloor = M.draught ? M.floors.find(f => f.id === M.draught.floor) : null;
+  if (windFloor && (M.vents || []).length) {
+    const n = 180, pos = new Float32Array(n * 3), speed = new Float32Array(n), r = noise(151);
+    for (let i = 0; i < n; i++) {
+      pos[i * 3] = windFloor.x0 + r() * (windFloor.x1 - windFloor.x0);
+      pos[i * 3 + 1] = 0.3 + r() * 2.4;
+      pos[i * 3 + 2] = windFloor.z0 + r() * (windFloor.z1 - windFloor.z0);
+      speed[i] = 0.9 + r() * 1.1;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const points = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xb9b9b1, size: 0.035, transparent: true, opacity: 0.45, depthWrite: false, fog: false }));
+    points.frustumCulled = false;
+    scene.add(points);
+    dust = { geo, pos, speed, n, r, mat: points.material };
+  }
+  // The things on the survey table.
+  for (const p of M.props || []) {
+    if (p.kind === 'coal-dish') {
+      // A brass dish with a lump of coal that glows blue-green, and a soft halo.
+      const dish = new THREE.Mesh(new THREE.CylinderGeometry(p.size * 0.95, p.size * 0.6, 0.035, 16), mats.brass);
+      dish.position.set(p.x, p.y + 0.018, p.z);
+      const lump = new THREE.Mesh(new THREE.IcosahedronGeometry(p.size / 2, 0), new THREE.MeshBasicMaterial({ color: 0x58e8c4, fog: false }));
+      lump.position.set(p.x, p.y + 0.035 + p.size * 0.4, p.z);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x58e8c4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0.6 }));
+      halo.position.copy(lump.position); halo.scale.set(0.7, 0.7, 1);
+      scene.add(dish, lump, halo);
+    } else if (p.kind === 'theodolite') {
+      // A brass tube on a tripod. The tube is level, and it points to the wall that "face" names.
+      const top = new THREE.Vector3(p.x, p.y + p.tripod, p.z), up = new THREE.Vector3(0, 1, 0);
+      for (let k = 0; k < 3; k++) {
+        const a = k * Math.PI * 2 / 3 + 0.5, foot = new THREE.Vector3(p.x + Math.cos(a) * 0.13, p.y, p.z + Math.sin(a) * 0.13);
+        const dir = new THREE.Vector3().subVectors(top, foot), leg = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.012, dir.length(), 6), mats.brass);
+        leg.position.copy(foot).addScaledVector(dir, 0.5);
+        leg.quaternion.setFromUnitVectors(up, dir.clone().normalize());
+        scene.add(leg);
+      }
+      const [fx, fz] = DIR[p.face] || [0, -1];
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, p.tube, 12), mats.brass);
+      tube.position.set(p.x, p.y + p.tripod + 0.04, p.z);
+      tube.quaternion.setFromUnitVectors(up, new THREE.Vector3(fx, 0, fz).normalize());
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 12), mats.brass);
+      lens.position.copy(tube.position).add(new THREE.Vector3(fx, 0, fz).multiplyScalar(p.tube / 2));
+      lens.quaternion.copy(tube.quaternion);
+      scene.add(tube, lens);
+    }
+  }
+  // A sheet of parchment that lies on a table, at a small angle.
+  for (const o of M.objects || []) {
+    if (o.kind !== 'sheet') continue;
+    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.36), fill(new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.9 }), true));
+    sheet.rotation.order = 'YXZ';
+    sheet.rotation.set(-Math.PI / 2, 0.12, 0);
+    sheet.position.set(o.x, o.y + 0.004, o.z);
+    scene.add(sheet);
+  }
+  // The chalk marks on the floor: short lines along each trail, 0.4 m apart. Each mark has its own material, because the light of the lantern shows each mark alone.
+  const marks = [];
+  for (const tr of M.trails || []) {
+    for (let n = 0; n + 1 < tr.points.length; n++) {
+      const [ax, az] = tr.points[n], [bx, bz] = tr.points[n + 1], len = Math.hypot(bx - ax, bz - az);
+      for (let at = 0.2; at < len; at += 0.4) {
+        const mat = new THREE.MeshBasicMaterial({ color: 0xece8dc, transparent: true, opacity: 0, depthWrite: false });
+        const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.05), mat);
+        mark.rotation.order = 'YXZ';
+        mark.rotation.set(-Math.PI / 2, Math.atan2(-(bz - az), bx - ax), 0);
+        mark.position.set(ax + (bx - ax) * at / len, 0.006, az + (bz - az) * at / len);
+        mark.visible = false;
+        scene.add(mark);
+        marks.push({ mark, mat, x: mark.position.x, z: mark.position.z });
+      }
+    }
+  }
+  // The actors. The Listener is a stone box with a stone ball as its head. One eye is carved on the front of the head.
+  // The front of the group is to -z, as for the camera, so the yaw of the state turns it.
+  const actors = [];
+  for (const a of M.actors || []) {
+    const group = new THREE.Group(), b = a.body, hr = a.head / 2;
+    const stone = fill(new THREE.MeshStandardMaterial({ map: mats.lectern.map, color: 0x9d9a96, roughness: 0.95, metalness: 0 }), true);
+    const body = new THREE.Mesh(boxGeometry(b.w, b.h, b.d, 1), stone);
+    body.position.y = b.h / 2;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(hr, 20, 14), stone);
+    head.position.y = b.h + hr;
+    const face = new THREE.Group();
+    face.position.set(0, b.h + hr, -(hr + 0.004));
+    face.rotation.y = Math.PI;
+    const closed = new THREE.Mesh(new THREE.PlaneGeometry(hr * 1.5, hr * 1.5), closedMat);
+    const open = new THREE.Mesh(new THREE.PlaneGeometry(hr * 1.5, hr * 1.5), new THREE.MeshBasicMaterial({ map: canvasTexture(256, eyeBlue, false), transparent: true, depthWrite: false, fog: false }));
+    const frost = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTexture(128, frostSprite, false), blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    frost.position.set(0, 0, 0.03);
+    const light = new THREE.PointLight(0x9fd0ff, 0, 5, 1.6);
+    light.position.set(0, 0, 0.35);
+    // The eye of a locked Listener: the open eye of the walls, in a dim amber.
+    const amber = new THREE.Mesh(new THREE.PlaneGeometry(hr * 1.5, hr * 1.5), new THREE.MeshBasicMaterial({ map: openMat.map, color: 0x8f6a35, transparent: true, depthWrite: false, fog: false }));
+    open.visible = frost.visible = amber.visible = false;
+    face.add(closed, open, amber, frost, light);
+    group.add(body, head, face);
+    group.position.set(a.x, 0, a.z);
+    group.rotation.y = a.yaw;
+    scene.add(group);
+    actors.push({ def: a, group, closed, open, amber, frost, light, level: 0 });
+  }
+  // The light of the lantern. It is at the lantern on the floor, and at the adventurer after the take.
+  // The range of the light is a little more than the distance that the map gives, because the light is weak at its edge.
+  const lampLight = new THREE.PointLight(LIGHT.lamp.color, 0, 4, LIGHT.lamp.fall);
+  if (lantern) { shadow(lampLight, 12, 1024, false); meters.push({ light: lampLight, weight: LIGHT.lamp.weight }); }
+  scene.add(lampLight);
+  // The carried lantern shows at the lower right of the view. It is a part of the camera.
+  scene.add(camera);
+  let held = null;
+  if (lantern) {
+    held = makeLantern(lantern.def);
+    held.group.position.set(0.46, -0.33, -0.62);
+    held.group.scale.setScalar(0.5);
+    held.group.rotation.y = 0.5;
+    held.group.visible = false;
+    held.halo.visible = false;
+    camera.add(held.group);
+  }
+
+  /* ---------- State ---------- */
+  let S = C.create(1), running = false, prefs = { sound: true, invertY: false, ...api.prefs };
+  const keys = new Set();
+  let dyaw = 0, dpitch = 0, usePressed = false, quarterLeft = false, quarterRight = false, moved = false, bob = 0, lastStep = 0, pitDrop = 0, darkLevel = 0, shadowSign = NaN, exposure = LIGHT.exposure.base;
+  const locked = () => document.pointerLockElement === canvas;
+  const showHint = () => {
+    if (!running) hint.textContent = '';
+    else if (!locked()) hint.textContent = 'Click the view to look around with the mouse.';
+    else if (!moved) hint.textContent = 'W A S D: move. Mouse: look. Q, E: quarter turn. F: use. Shift: run. The entrance is behind you.';
+    else hint.textContent = '';
+    hint.hidden = !hint.textContent;
+  };
+  // The start line shows for the first seconds of a run. The prompt and the panel follow the state.
+  const INTRO_SECONDS = 8;
+  // An object in range wins over an exit zone, as in step().
+  const showObject = () => {
+    const o = running && S.near ? (M.objects || []).find(q => q.id === S.near) : null;
+    const zone = running && !o && S.leaving ? (M.zones || []).find(q => q.id === S.leaving) : null;
+    intro.hidden = !(running && intro.textContent && S.t < INTRO_SECONDS && !S.reading);
+    prompt.hidden = !((o || zone) && !S.reading);
+    if (o && !S.reading) prompt.textContent = o.prompt || 'F: Use';
+    else if (zone && !S.reading) prompt.textContent = C.zonePrompt(zone);
+    panel.hidden = !(o && S.reading === o.id);
+    if (o && S.reading === o.id) fillPanel(o);
+  };
+
+  showHint();
+
+  /* ---------- Sound: footsteps. A browser keeps sound off until the first click or key. ---------- */
+  let audio = null;
+  function footstep() {
+    if (!prefs.sound) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const n = Math.floor(audio.sampleRate * 0.09), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+      const src = audio.createBufferSource(), lp = audio.createBiquadFilter(), g = audio.createGain();
+      src.buffer = buf; lp.type = 'lowpass'; lp.frequency.value = 520 + Math.random() * 160; g.gain.value = 0.22;
+      src.connect(lp).connect(g).connect(audio.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+  // A soft paper sound: two short swishes of filtered noise, as when a page moves.
+  function paper() {
+    if (!prefs.sound) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const len = 0.55, n = Math.floor(audio.sampleRate * len), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) {
+        const t = i / n;
+        // The envelope has two bumps, at 25 % and at 70 % of the sound.
+        const env = Math.exp(-(((t - 0.25) / 0.12) ** 2)) + 0.7 * Math.exp(-(((t - 0.7) / 0.1) ** 2));
+        d[i] = (Math.random() * 2 - 1) * env * (0.6 + 0.4 * Math.random());
+      }
+      const src = audio.createBufferSource(), bp = audio.createBiquadFilter(), g = audio.createGain();
+      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 3400; bp.Q.value = 0.7; g.gain.value = 0.11;
+      src.connect(bp).connect(g).connect(audio.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+  // The sound context, or null when the sound is off or the device has none.
+  function ctx() {
+    if (!prefs.sound) return null;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      return audio;
+    } catch { return null; }
+  }
+  // A low stone tone for an eye that opens. The tone number n is 1, 2 or 3. Each tone is higher than the one before.
+  function stoneTone(n) {
+    const a = ctx(); if (!a) return;
+    try {
+      const f = [65.4, 87.3, 116.5][Math.max(0, Math.min(2, n - 1))], t = a.currentTime;
+      const g = a.createGain(), lp = a.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 420;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.42, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+      for (const [mult, type, vol] of [[1, 'sine', 1], [2, 'triangle', 0.35], [3.01, 'sine', 0.12]]) {
+        const o = a.createOscillator(), og = a.createGain();
+        o.type = type; o.frequency.value = f * mult; og.gain.value = vol;
+        o.connect(og).connect(lp); o.start(t); o.stop(t + 1.9);
+      }
+      lp.connect(g).connect(a.destination);
+    } catch { /* no sound on this device */ }
+  }
+  // Filtered noise with an envelope. "shape(t)" gives the level for t from 0 to 1.
+  function noiseSound(seconds, cutoff, gain, shape) {
+    const a = ctx(); if (!a) return;
+    try {
+      const n = Math.floor(a.sampleRate * seconds), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      let brown = 0;
+      for (let i = 0; i < n; i++) { brown = (brown + (Math.random() * 2 - 1) * 0.08) * 0.985; d[i] = brown * 6 * shape(i / n); }
+      const src = a.createBufferSource(), lp = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = buf; lp.type = 'lowpass'; lp.frequency.value = cutoff; g.gain.value = gain;
+      src.connect(lp).connect(g).connect(a.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+  // A dull sound for the eyes that close.
+  const dullSound = () => noiseSound(0.35, 150, 0.6, t => (1 - t) ** 3);
+  // Stone that grinds on stone, for the slab that sinks. The level goes up and down a little, many times each second. It stays below the stone tones.
+  const grindSound = seconds => noiseSound(seconds, 340, 0.1, t => Math.min(1, t * 12, (1 - t) * 6) * (0.6 + 0.12 * Math.sin(t * seconds * 57) + 0.06 * Math.sin(t * seconds * 131)));
+
+  // A short metal sound for the take of the lantern: two high tones that go away fast.
+  function clink() {
+    const a = ctx(); if (!a) return;
+    try {
+      const t = a.currentTime;
+      for (const [f, at, vol] of [[1480, 0, 0.16], [2210, 0.05, 0.1]]) {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + at); g.gain.exponentialRampToValueAtTime(vol, t + at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.4);
+        o.connect(g).connect(a.destination); o.start(t + at); o.stop(t + at + 0.45);
+      }
+    } catch { /* no sound on this device */ }
+  }
+  // The low tone when the Listener wakes: a deep tone for 2.5 seconds, with a slow beat.
+  function wakeTone() {
+    const a = ctx(); if (!a) return;
+    try {
+      const t = a.currentTime, g = a.createGain(), lp = a.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 300;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+      for (const [f, type, vol] of [[46.2, 'sine', 1], [47.4, 'sine', 0.8], [92.4, 'triangle', 0.3]]) {
+        const o = a.createOscillator(), og = a.createGain();
+        o.type = type; o.frequency.value = f; og.gain.value = vol;
+        o.connect(og).connect(lp); o.start(t); o.stop(t + 2.7);
+      }
+      lp.connect(g).connect(a.destination);
+    } catch { /* no sound on this device */ }
+  }
+  // One step of the Listener: a short, heavy stone sound. It is louder when the Listener is nearer.
+  const stoneStep = d => noiseSound(0.16, 240, Math.max(0.12, Math.min(0.9, 2.2 / Math.max(1, d))), t => (1 - t) ** 2.5);
+  // The sound when the Listener reaches the adventurer.
+  const caughtSound = () => noiseSound(0.9, 120, 1, t => (1 - t) ** 2);
+  // The sounds of world 12. Each one is filtered noise.
+  // A brief stone scrape, for the plate below the adventurer.
+  const scrapeSound = () => noiseSound(0.22, 1100, 0.1, t => Math.sin(Math.PI * t));
+  // A heavy stone clunk for the plate that locks, and then the iron bolts.
+  const clunkSound = () => { noiseSound(0.55, 110, 1, t => (1 - t) ** 3); setTimeout(() => noiseSound(0.09, 2600, 0.22, t => (1 - t) ** 2), 160); setTimeout(() => noiseSound(0.09, 2400, 0.2, t => (1 - t) ** 2), 290); };
+  // A stone grind that is far away: low and quiet.
+  const farGrind = seconds => noiseSound(seconds, 170, 0.07, t => Math.min(1, t * 8, (1 - t) * 5) * (0.7 + 0.1 * Math.sin(t * seconds * 43)));
+  // The click of a latch, and the hollow clack of a pedestal with no latch.
+  const latchSound = () => { noiseSound(0.05, 3200, 0.3, t => 1 - t); setTimeout(() => noiseSound(0.07, 1500, 0.3, t => (1 - t) ** 2), 90); };
+  const clackSound = () => noiseSound(0.14, 420, 0.4, t => (1 - t) ** 2);
+  // The adventurer lands on the wood of a pit.
+  const fallSound = () => noiseSound(0.32, 190, 0.8, t => (1 - t) ** 2);
+  // Wind in leaves, quiet: noise with high parts only, whose level goes up and down in slow and fast waves.
+  // The sharp hiss of a flame that the wind blows out: a short sound of high noise.
+  function hissSound() {
+    const a = ctx(); if (!a) return;
+    try {
+      const n = Math.floor(a.sampleRate * 0.4), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2.2;
+      const src = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 3200; g.gain.value = 0.28;
+      src.connect(hp).connect(g).connect(a.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+  // The soft whoosh of a flame that starts.
+  const whooshSound = () => noiseSound(0.7, 650, 0.4, t => Math.sin(Math.PI * t) ** 1.5);
+  // The hum of the wind in the room of the draught: a low noise that plays without end while the adventurer is there.
+  // The noise is 4 seconds long and plays in a loop. Its end has the same level as its start, so the loop has no click.
+  let hum = null, humOn = false;
+  function setHum(on) {
+    if (on === humOn) return;
+    humOn = on;
+    try {
+      if (!hum) {
+        const a = on ? ctx() : null; if (!a) { humOn = false; return; }
+        const n = a.sampleRate * 4, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+        let brown = 0;
+        for (let i = 0; i < n; i++) { brown = (brown + (Math.random() * 2 - 1) * 0.08) * 0.985; d[i] = brown * 6 * (0.8 + 0.2 * Math.sin(i / n * Math.PI * 6)); }
+        const step = d[n - 1] - d[0];
+        for (let i = 0; i < n; i++) d[i] -= step * i / n;
+        const src = a.createBufferSource(), lp = a.createBiquadFilter(), g = a.createGain();
+        src.buffer = buf; src.loop = true; lp.type = 'lowpass'; lp.frequency.value = 150; g.gain.value = 0;
+        src.connect(lp).connect(g).connect(a.destination); src.start();
+        hum = { a, g };
+      }
+      hum.g.gain.setTargetAtTime(on ? 0.16 : 0, hum.a.currentTime, 0.5);
+    } catch { /* no sound on this device */ }
+  }
+  function windSound(seconds) {
+    const a = ctx(); if (!a) return;
+    try {
+      const n = Math.floor(a.sampleRate * seconds), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) {
+        const t = i / n, env = Math.sin(Math.PI * t) ** 0.7;
+        const rustle = 0.55 + 0.25 * Math.sin(t * seconds * 7.3) + 0.2 * Math.sin(t * seconds * 23.1 + 1.3);
+        d[i] = (Math.random() * 2 - 1) * env * rustle;
+      }
+      const src = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.5; g.gain.value = 0.05;
+      src.connect(bp).connect(g).connect(a.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+
+  /* ---------- Input ---------- */
+  const typing = e => e.target instanceof HTMLElement && e.target.matches('input, textarea, select, [contenteditable]');
+  const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'KeyQ', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
+  const visible = () => !!stage.offsetParent;
+  addEventListener('keydown', e => {
+    if (!running || !visible() || typing(e) || e.metaKey || e.ctrlKey || e.altKey || !GAME_KEYS.has(e.code)) return;
+    // A button or a tab that has the focus keeps its arrow keys.
+    if (e.code.startsWith('Arrow') && e.target !== canvas && e.target !== document.body) return;
+    // F is "use". Q is a quarter turn to the left, and E is a quarter turn to the right.
+    if (e.code === 'KeyF' && !e.repeat) usePressed = true;
+    if (e.code === 'KeyQ' && !e.repeat) quarterLeft = true;
+    if (e.code === 'KeyE' && !e.repeat) quarterRight = true;
+    keys.add(e.code);
+    e.preventDefault();
+  });
+  addEventListener('keyup', e => keys.delete(e.code));
+  addEventListener('blur', () => keys.clear());
+  canvas.addEventListener('click', () => { if (running && !locked() && canvas.requestPointerLock) { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } canvas.focus({ preventScroll: true }); });
+  document.addEventListener('pointerlockchange', showHint);
+  let drag = false;
+  canvas.addEventListener('pointerdown', () => { drag = true; });
+  addEventListener('pointerup', () => { drag = false; });
+  addEventListener('mousemove', e => {
+    if (!running || !(locked() || drag)) return;
+    const k = 0.0023;
+    dyaw -= e.movementX * k;
+    dpitch -= e.movementY * k * (prefs.invertY ? -1 : 1);
+  });
+
+  /* ---------- Size ---------- */
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  /* ---------- The loop ---------- */
+  let last = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    // In another tab of the shell, the view does not draw, and the hum of the wind stops.
+    if (!visible()) { setHum(false); return; }
+    if (running) {
+      const has = (...c) => c.some(k => keys.has(k));
+      const input = {
+        f: (has('KeyW', 'ArrowUp') ? 1 : 0) - (has('KeyS', 'ArrowDown') ? 1 : 0),
+        s: (has('KeyD') ? 1 : 0) - (has('KeyA') ? 1 : 0),
+        turn: (has('ArrowLeft') ? 1 : 0) - (has('ArrowRight') ? 1 : 0),
+        dyaw, dpitch, run: has('ShiftLeft', 'ShiftRight'), use: usePressed, quarter: (quarterLeft ? 1 : 0) - (quarterRight ? 1 : 0),
+        // The shape of the view. The simulation needs it for the left and right edges of the field of view.
+        aspect: camera.aspect,
+      };
+      dyaw = dpitch = 0; usePressed = false; quarterLeft = quarterRight = false;
+      const before = S.dist;
+      const events = C.step(S, input, dt);
+      // The shell records the same input, dt and events, so that a tool can play the run again (tools/replay.js).
+      if (api.telemetry) api.telemetry.step(input, dt, events);
+      if (S.dist > before) {
+        if (!moved) { moved = true; showHint(); }
+        bob += S.dist - before;
+        if (S.dist - lastStep > 0.8) { lastStep = S.dist; footstep(); }
+      }
+      for (const e of events) if (e.t === 'near') {
+        const o = (M.objects || []).find(q => q.id === e.id);
+        if (o && o.sound === 'paper') paper();
+      } else if (e.t === 'eye') stoneTone(e.n);
+      else if (e.t === 'reset') dullSound();
+      else if (e.t === 'door') grindSound(M.puzzle.grind);
+      else if (e.t === 'take' || e.t === 'set') clink();
+      else if (e.t === 'plate-down') scrapeSound();
+      else if (e.t === 'lock') clunkSound();
+      // The slab in the chamber is far from the plate, so its grind is far away. The door of the Draught Room is near.
+      else if (e.t === 'gate-move') { const g = (M.gates || []).find(q => q.id === e.id); if (g) (g.move === 'up' ? farGrind : grindSound)(g.time); }
+      else if (e.t === 'latch') latchSound();
+      else if (e.t === 'clack') clackSound();
+      else if (e.t === 'fall') fallSound();
+      else if (e.t === 'wind') windSound(e.seconds || 2);
+      else if (e.t === 'blow-out') hissSound();
+      else if (e.t === 'relight') whooshSound();
+      else if (e.t === 'climb') { footstep(); setTimeout(footstep, 180); }
+      else if (e.t === 'wake') wakeTone();
+      else if (e.t === 'step') stoneStep(e.d);
+      else if (e.t === 'over' && e.reason === 'caught') caughtSound();
+      for (const e of events) if (e.t === 'over') {
+        running = false; keys.clear();
+        if (locked()) document.exitPointerLock();
+        showHint();
+        api.end({ reason: e.reason, seconds: +S.t.toFixed(2), metres: +S.dist.toFixed(2), ending: C.ENDINGS[e.reason] || null });
+      }
+    }
+    // In a pit, the eye is lower. The change needs a short time, so the fall and the climb are not a jump.
+    const pit = S.pit ? (M.pits || []).find(p => p.id === S.pit) : null;
+    pitDrop += ((pit ? pit.drop : 0) - pitDrop) * Math.min(1, dt * 9);
+    camera.position.set(S.x, C.PLAYER.eye - pitDrop + Math.sin(bob * 3.6) * 0.035, S.z);
+    camera.rotation.set(S.pitch, S.yaw, 0);
+    const t = now / 1000;
+    // The gates: a slab goes up into the roof, and a door goes north into the wall.
+    for (const k of gateMeshes) {
+      const p = C.gateMoved(S, k.id);
+      if (k.move === 'up') k.mesh.position.y = k.y + (k.h + 0.02) * p; else k.mesh.position.z = k.z - (k.d + 0.02) * p;
+    }
+    // The plates: 0.04 m above the floor, 0.01 m lower below the adventurer, and 0.08 m below the floor when locked, with its bolts.
+    for (const k of plates) {
+      const st = S.plate || {}, target = st.locked ? -k.def.drop : k.def.rise - (st.pressed ? k.def.press : 0);
+      k.top += (target - k.top) * Math.min(1, dt * 14);
+      k.mesh.position.y = k.top - k.hgt / 2;
+      k.bolts.visible = !!st.locked;
+    }
+    // The dark: with the lantern far away on its shelf, the room has almost no light, and the veins of coal show.
+    for (const m of fills.lit) m.emissiveIntensity = LIGHT.fill.lit;
+    for (const m of fills.dark) m.emissiveIntensity = LIGHT.fill.dark * (1 - LIGHT.fill.less * darkLevel);
+    // The seams of coal on the rims of the pits come and go with the dark, as the veins do.
+    darkLevel += ((S.dark ? 1 : 0) - darkLevel) * Math.min(1, dt * 1.8);
+    seams.visible = darkLevel > 0.01;
+    seamMat.opacity = LIGHT.coal.seam * darkLevel * (0.9 + 0.1 * Math.sin(t * 1.1)) / Math.max(1, exposure);
+    for (const k of veins) {
+      k.level += ((S.dark ? 1 : 0) - k.level) * Math.min(1, dt * 1.8);
+      k.group.visible = k.level > 0.01;
+      k.mat.opacity = LIGHT.coal.vein * k.level * (0.85 + 0.15 * Math.sin(t * 1.3));
+      k.light.intensity = LIGHT.veins * k.level;
+      k.halo.material.opacity = 0.55 * k.level;
+    }
+    // The puzzle. The view reads the state: the number of open eyes and the time of the slab.
+    const P = S.puzzle || { n: 0, door: 0 }, Q = M.puzzle;
+    const sink = Q ? Math.min(1, P.door / Q.grind) : 0;
+    for (const d of doors) d.mesh.position.y = d.y - d.drop * sink;
+    for (const k of eyes) {
+      const open = !!Q && Q.order.indexOf(k.dir) < P.n;
+      k.level += ((open ? 1 : 0) - k.level) * Math.min(1, dt * 6);
+      k.closed.visible = !open; k.open.visible = open; k.ember.visible = k.level > 0.02;
+      k.light.intensity = 1.6 * k.level * (0.92 + 0.08 * Math.sin(t * 2.3));
+      k.ember.scale.set(0.9 * k.level, 0.9 * k.level, 1);
+    }
+    // While the slab sinks, the view shakes a little: 8 mm at most. The shake starts small, grows and goes away.
+    if (running && sink > 0 && sink < 1) {
+      const amp = 0.008 * Math.sin(Math.PI * sink);
+      camera.position.x += (Math.random() - 0.5) * 2 * amp;
+      camera.position.y += (Math.random() - 0.5) * 2 * amp;
+      camera.rotation.z = (Math.random() - 0.5) * amp * 0.6;
+    }
+    // The lantern and its light. A taken lantern is not on the floor: it is at the lower right of the view, and its light is at the adventurer.
+    if (lantern) {
+      const carried = !!(S.carried && S.carried.includes(lantern.def.id)), f = flicker(t, 5.1, LIGHT.lamp.flicker);
+      // A lantern that is not in the hand stands at its first place, or on the shelf.
+      const at = C.placeOf(S, lantern.def);
+      // A lantern that the draught blew out gives no light. Its panes are dark, in the world and at the lower right of the view.
+      const lit = !S.lamp || S.lamp.lit !== false;
+      lantern.group.visible = !carried;
+      lantern.group.position.set(at.x, at.y, at.z);
+      lantern.halo.visible = lit;
+      lantern.pane.color.set(lit ? 0xffc46a : 0x241c14);
+      held.pane.color.set(lit ? 0xffc46a : 0x241c14);
+      held.group.visible = carried && running;
+      held.group.position.y = -0.33 + Math.sin(bob * 3.6) * 0.012;
+      if (carried) {
+        // The light is at the hand: a little to the right and to the front of the eye, and in the circle of the adventurer, so it is never in a wall.
+        // A light that is not at the eye gives shadows that the adventurer can see.
+        const sy = Math.sin(S.yaw), cy = Math.cos(S.yaw);
+        lampLight.position.set(S.x + cy * 0.2 - sy * 0.12, 1.2 - pitDrop + Math.sin(bob * 3.6) * 0.012, S.z - sy * 0.2 - cy * 0.12);
+        lampLight.distance = lantern.def.carry * LIGHT.lamp.reach; lampLight.intensity = lit ? LIGHT.lamp.carried * f : 0;
+      } else { lampLight.position.set(at.x, at.y + lantern.def.size * 1.6, at.z); lampLight.distance = lantern.def.reach * LIGHT.lamp.reach; lampLight.intensity = lit ? LIGHT.lamp.standing * f : 0; }
+      // The chalk marks on the floor show only in the light of the lantern: 5 m around the adventurer, or 3 m around the lantern that stands.
+      const lx = carried ? S.x : at.x, lz = carried ? S.z : at.z, reach = !lit ? 0 : carried ? lantern.def.carry : lantern.def.reach;
+      for (const k of marks) {
+        const o = Math.max(0, Math.min(1, reach - Math.hypot(k.x - lx, k.z - lz))) * 0.85;
+        k.mark.visible = o > 0.01; k.mat.opacity = o;
+      }
+    }
+    // The actors. The view reads the place, the direction and the state of the eye.
+    for (const k of actors) {
+      const L = S.listener || {}, awake = !!L.awake;
+      k.group.position.set(Number.isFinite(L.x) ? L.x : k.def.x, 0, Number.isFinite(L.z) ? L.z : k.def.z);
+      k.group.rotation.y = Number.isFinite(L.yaw) ? L.yaw : k.def.yaw;
+      // A locked Listener has a dim amber eye in place of the pale blue eye.
+      const lockedEye = L.locked === true;
+      k.level += ((awake ? 1 : 0) - k.level) * Math.min(1, dt * 5);
+      k.closed.visible = !awake; k.open.visible = awake && !lockedEye; k.amber.visible = awake && lockedEye;
+      k.frost.visible = k.level > 0.02 && !lockedEye;
+      k.light.color.set(lockedEye ? 0xc98a3a : 0x9fd0ff);
+      k.light.intensity = (lockedEye ? 0.35 : 1.8) * k.level * (0.9 + 0.1 * Math.sin(t * 3.1));
+      k.frost.scale.set(0.7 * k.level, 0.7 * k.level, 1);
+    }
+    for (const k of torches) {
+      const f = flicker(t, k.phase, LIGHT.torch.flicker);
+      k.light.intensity = LIGHT.torch.power * f;
+      // The flame moves more than its light does.
+      const g = flicker(t * 1.6, k.phase + 9, 0.3);
+      k.flame.scale.set(0.42 * (0.9 + 0.2 * g), 0.6 * g + 0.08, 1);
+    }
+    // The draught: the hum plays while the adventurer is in the room of the draught, and the dust goes from the vents across the room.
+    const inWind = !!windFloor && running && prefs.sound && S.x >= windFloor.x0 && S.x <= windFloor.x1 + 1.5 && S.z >= windFloor.z0 && S.z <= windFloor.z1;
+    setHum(inWind);
+    if (dust) {
+      const vents = M.vents, away = (DIR[vents[0].face] || [-1, 0])[0];
+      for (let i = 0; i < dust.n; i++) {
+        dust.pos[i * 3] += away * dust.speed[i] * dt;
+        dust.pos[i * 3 + 1] += Math.sin(t * 1.3 + i) * 0.02 * dt;
+        // A point that is at the far wall starts again at a vent.
+        if (dust.pos[i * 3] < windFloor.x0 || dust.pos[i * 3] > windFloor.x1) {
+          const v = vents[Math.floor(dust.r() * vents.length) % vents.length];
+          dust.pos[i * 3] = v.x; dust.pos[i * 3 + 1] = v.y + (dust.r() - 0.5) * 0.3; dust.pos[i * 3 + 2] = v.z + (dust.r() - 0.5) * 0.9;
+        }
+      }
+      dust.geo.attributes.position.needsUpdate = true;
+    }
+    for (const k of glows) {
+      const f = 0.9 + 0.1 * Math.sin(t * 1.7 + k.phase);
+      k.light.intensity = LIGHT.glow.power * f;
+      k.orb.scale.set(0.3 * f, 0.3 * f, 1);
+    }
+    // The shadows of the lamps that do not move: a new picture when a door, a gate or a plate moved.
+    let sign = sink;
+    for (const k of gateMeshes) sign += k.mesh.position.y * 3.1 + k.mesh.position.z * 5.3;
+    for (const k of plates) sign += k.top * 7.7;
+    if (sign !== shadowSign) { shadowSign = sign; for (const l of fixed) l.shadow.needsUpdate = true; }
+    // The exposure follows the light at the adventurer, as an eye does: fast into the light, and slowly into the dark.
+    const want = exposureFor(S), rate = want < exposure ? LIGHT.exposure.toLight : LIGHT.exposure.toDark;
+    exposure += (want - exposure) * Math.min(1, dt * rate);
+    renderer.toneMappingExposure = exposure;
+    // The dust has its own pale colour and no light. The exposure is high in a dark room, so the dust shows less there.
+    if (dust) dust.mat.opacity = 0.45 / Math.max(1, exposure);
+    showObject();
+    showCompass();
+    renderer.render(scene, camera);
+  }
+  // Each solid thing makes a shadow and gets shadows. A flat sign on a wall, a floor and a roof get shadows only.
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (!m || !m.isMeshStandardMaterial) return;
+    o.receiveShadow = true;
+    o.castShadow = !m.transparent && !o.userData.noCast;
+  });
+  requestAnimationFrame(frame);
+
+  return {
+    // Starts a run. The run has the seed that the server gave.
+    start(run) {
+      S = C.create(run.seed);
+      running = true; moved = false; bob = 0; lastStep = 0; dyaw = dpitch = 0; usePressed = quarterLeft = quarterRight = false; keys.clear();
+      showHint();
+      canvas.focus({ preventScroll: true });
+      if (canvas.requestPointerLock) { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch { /* the browser wants a click first */ } }
+    },
+    // Stops the run with no ending. The view shows the start again.
+    stop() { running = false; keys.clear(); if (locked()) document.exitPointerLock(); S = C.create(1); showHint(); showObject(); showCompass(); },
+    prefs(p) { prefs = { ...prefs, ...p }; },
+    // For checks in a browser: the state of the run now.
+    snapshot: () => ({ running, ...S }),
+    // For checks in a browser: one step with a given input.
+    debugStep(input, dt) { return C.step(S, input, dt); },
+  };
+}

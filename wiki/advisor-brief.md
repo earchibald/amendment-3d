@@ -14,7 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 - Fixed point 1: first person, with W, A, S and D. Q turns 90 degrees to the left, and E turns 90 degrees to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 16): an entrance passage that ends at a door frame with daylight; a stone room with a journal, a torn page, three stone eyes that open a slab, and a pressure plate; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; the Draught Room with two pits, a shelf, three pedestals and a door in its east wall; the Survey Gallery behind that door, with a draught, a survey table, a sealed shaft to the north and an archway to an undefined area in the east; a compass on the screen. Three endings exist: the entrance, the Listener reaches the adventurer, and the adventurer goes into the dark.
+- The world now (world 17): an entrance passage that ends at a door frame with daylight; a stone room with a journal, a torn page, three stone eyes that open a slab, and a pressure plate; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; the Draught Room with two pits, a shelf, three pedestals and a door in its east wall; the Survey Gallery behind that door, with a draught, a survey table, a sealed shaft to the north and an archway to an undefined area in the east; a compass on the screen. Three endings exist: the entrance, the Listener reaches the adventurer, and the adventurer goes into the dark.
 
 # The canon in six lines
 
@@ -33,6 +33,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 
 - One change is one thing. Give sizes and positions in metres.
 - No image, sound or model files. Canvas textures, made sounds, three.js only.
+- Since world 17, a lamp makes shadows, a dark place is dim and not black, and the view adapts to the dark. A change can use a shadow or a lamp as a signal.
 - The implementor cannot see the view. Simple geometry has the best result.
 - A bot must still be able to leave through the entrance.
 - No state stays between runs unless the change also asks for a change to the server.

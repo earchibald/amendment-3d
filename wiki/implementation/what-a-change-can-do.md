@@ -33,11 +33,11 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 16)
+# Building blocks that exist (world 17)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
-| Floor | `floors` | A rectangle to walk on, with a kind of surface and a kind of roof. The dark kinds have less light.[^core5] |
+| Floor | `floors` | A rectangle to walk on, with a kind of surface and a kind of roof. The dark kinds have no warm fill light: they have a weak, cool one (world 17).[^core5] |
 | Solid | `solids` | A box that blocks the adventurer: a wall, a lintel, the lectern.[^core5] |
 | Door | `solids`, with `door: true` | A slab that sinks into the floor. It blocks the adventurer until it is fully down. One puzzle opens it.[^core5] |
 | Object | `objects` | A thing to use with F inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page. The use `take` puts the object in the list of carried things (`S.carried`). The lantern is the only one, and the view shows it at the lower right.[^core5] |
@@ -61,7 +61,7 @@ sources:
 | Draught | `draught` | A floor where the wind blows a carried object out, and the kind of light that lights it again within a distance. The state has `lamp.lit`. An unlit lantern gives no light (world 16). |
 | Vent and dust | `vents` | An iron vent on a wall. The view sends pale points from the vents across the room of the draught. They have no effect on the rules (world 16). |
 | Prop | `props` | A thing that the view draws and that has no rule: a coal lump in a dish, a theodolite (world 16). A table is a solid of the kind `table`. |
-| Light | `lights` | A torch, daylight or a glow. Since world 15, the daylight is a soft light with a reach, and it names a solid as its plane. The first time that the adventurer is near that plane, the event `wind` comes one time.[^core5] |
+| Light | `lights` | A torch, daylight, a glow or a lump of coal. Since world 17, a torch, the daylight and the lantern make shadows, and a wall stops their light. The view has one table, `LIGHT`, with each number of the light: the power and the falloff of each lamp, the fill light and the exposure. A new kind of lamp needs a row there. Since world 15, the daylight is a soft light with a reach, and it names a solid as its plane. The first time that the adventurer is near that plane, the event `wind` comes one time.[^core5] |
 | Plane of light | `solids`, with the kind `daylight` | A solid that the view draws as a flat plane of warm light in an opening, with no box. It stops the adventurer as a wall does. It is the end of the entrance passage (world 15). |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |

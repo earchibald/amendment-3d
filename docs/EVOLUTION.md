@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.16.0**
-- Current world: **16**
+- Current version: **0.17.0**
+- Current world: **17**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 16)
+## The world in force (world 17)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -80,10 +80,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W51 | Within 1.8 m of the table, the text "F: Read" shows. F opens the parchment panel "Orla’s survey sheet": "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V." | Change 16 |
 | W52 | In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it, from top to foot. It has no text for F, and it does not open. | Change 16 |
 | W53 | In the middle of the east wall, below the middle vent, an open dark archway of 1.2 m by 2.2 m goes 1.2 m to an undefined area. The text "F: Go into the dark" shows there, and F ends the run with "You went into the dark." This ending has no winner and no loser. | Change 16 |
+| W54 | The torches, the lantern and the daylight make shadows. A wall stops the light of a lamp. The lectern, the pedestals, the table and the Listener each have a shadow. With the lantern in your hand, the shadow of the Listener is on the wall behind it. | Request of the owner |
+| W55 | The view adapts to the light as an eye does. In a dark place, the view gets brighter in about 4 seconds. In a bright place, it gets darker in about 1 second. No place is fully black: a dark place has a weak, cool light, and you see the form of its walls. | Request of the owner |
+| W56 | The lantern in your hand lights the room around you, to its walls. Its light is at your right hand, so you see the shadows that it makes. A lantern that stands lights the area around it. | Request of the owner |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 16)
+## Defaults (world 17)
 
 | No. | Default |
 |-----|---------|
@@ -159,7 +162,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D70 | The change text says "or F if use is bound to F". In this world, F is the key for "use" (world 11), so each new text starts with "F:". |
 | D71 | The sounds of world 12 are made sounds: the scrape, the clunk with two bolt sounds, the far grind, the latch click, the hollow clack, the landing in a pit, and a metal sound when the lantern goes on the shelf. |
 | D72 | The player asked for a way to see the pits, and for more guidance to the latch. The text gave no method. Claude Code selected three things that agree with the chalk words "only the dark shows the coal": coal on the rims of the pits, a stronger glow on the latch, and a drawing above the shelf. |
-| D73 | The seam of coal is a line of 0.07 m on the floor around each pit, and a second line on each inner wall of the pit, 0.1 m below the rim. The seams show only in the dark, as the veins do. With the lantern in the hand, the adventurer sees the pits by its light and by the chalk marks. |
+| D73 | The seam of coal is a line of 0.045 m on the floor around each pit, and a second line on each inner wall of the pit, 0.1 m below the rim. The seams show only in the dark, as the veins do. With the lantern in the hand, the adventurer sees the pits by its light and by the chalk marks. |
 | D74 | The veins on the south pedestal are 3 times as thick as in world 12. Their light reaches 4.5 m and also shows the floor near the south pit. The north and the middle pedestal have no coal. In the light, the three pedestals look the same, as before. |
 | D75 | The drawing above the shelf is a chalk drawing of Orla Venn, with no words. Her words on the walls are final, so Claude Code added a drawing and not a sentence. Since world 14, it is only a lantern, with no arrow: the owner wants a visual hint, not an instruction. |
 | D76 | The dark is a little less dark than in world 12. The rules did not change: the places of the pits, the latch, the texts for F and the 3 m of the dark are the same. |
@@ -180,9 +183,19 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D91 | The north and the south vent are 1.8 m high. The middle vent is 2.5 m high, because the archway of 2.2 m is below it. The dust is 180 pale points. It does not push the adventurer, and it has no effect on the rules. |
 | D92 | The arch in the north wall has straight sides in the wall. Its round top is only in the carving on the plug. The plug is a wall for the adventurer. |
 | D93 | The wind hum plays while the adventurer is in the gallery or in the way behind the archway. The hiss, the whoosh and the hum are made sounds. The Listener cannot come into the gallery. |
+| D94 | This world comes from a request of the owner in a terminal session, not from a change in the queue. The owner said that the light was not smooth and that the dark was "irritatingly dark". The request gave no numbers. Claude Code took pictures of 18 fixed views after each step and selected the numbers from them. |
+| D95 | The map and the rules are the same as in world 16: the places of all things, the 3 m of the dark, the draught, the Listener and the texts for F. Only the view changed. The dark does not hide the eye of the Listener (D39). |
+| D96 | The stone of the dark places has almost the same colour as the stone of the first room. Before, it gave back 7 % of the light, so the lantern showed almost nothing. The dark places are dark now because they have no lamp. |
+| D97 | The light of a lamp gets weak with the distance more slowly than in nature. The rooms are small: with the law of nature, the wall near the lamp gets all the light. |
+| D98 | The lectern, the plate, the pedestals, the shelf and the Listener have a lighter stone than before, so that you see them in front of a wall. The shelf and the lantern make no shadow. |
+| D99 | The flames change with a slow random motion, not with a regular pulse: 14 % for a torch and 7 % for the lantern. The seams of coal are 0.045 m wide (0.07 m before) and less bright. The dust of the gallery shows less in the dark. |
+| D100 | The tone mapping is ACES, as before. Claude Code also tried AgX: the picture was pale and flat. No file came into the repository: the shadows and the exposure are parts of three.js r170. |
 
-## Known properties (world 16)
+## Known properties (world 17)
 
+- World 17 comes from a request of the owner in a terminal session, not from a change in the queue. It changes only the view: `core.js` differs from world 16 in its number, its version and its first comment.
+- A check in a headless browser took pictures of 18 fixed views of world 15 and of world 17. With the lantern in the hand in the Listening Chamber, 97 % of the picture of world 15 was almost black (a luma below 10 of 255). In world 17, it is 4 %. In the first room, the median luma went from 41 to 78.
+- The time of a frame did not change in a measurement on one computer with a fast graphics card: 2.2 ms for world 17 and 2.1 ms for world 15. No slow computer was in the check.
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the gallery: the tests do.
 - A test checks the gallery of world 16: the sizes of the passage, the room, the table, the plug and the vents; a walk to the table and the survey sheet; the plug as a wall; and the archway with the undefined area, where only F ends the run with "unknown".
 - A second test checks the lantern: it burns in the passage, the draught blows it out at the first step on the floor of the gallery, it stays unlit on the shelf, and each of the two torches in the first room lights it again within 1.5 m.
@@ -258,6 +271,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 14 | 20 | earchibald | Clean up the experience of the Draught Room. It is still a bit too much bouncing around in the dark to be entertaining. There needs to be some way beyond muscle memory and luck to get a glimpse of the pits. The player pressed the pillar by luck, after the option to press showed: there was not enough guidance. | 13 |
 | 15 | 22 | earchibald | Close the entrance with a daylight door, so that the end of a run is a place and not the end of the world. A stone door frame closes the south end of the entrance passage, 3 m from the doorway, with jambs of 0.2 m, a lintel of 0.2 m and an opening of 0.8 m by 2.2 m. A solid plane of warm white-gold light fills it and stops the adventurer. A soft light at 2.6 m, 2 m high, reaches 2.5 m. The exit starts at 2.3 m and is 0.7 m long, and "F: Leave the dungeon" shows in all of it. No step ends the run. The first time within 0.5 m of the plane, wind in leaves sounds for 2 seconds. This row is a short form of the text. | 15 |
 | 16 | 24 | earchibald | Add the fourth room behind the door of the Draught Room: the Survey Gallery (5 m by 8 m, dark), at the end of a passage of 1.5 m. A wind hum plays, and three iron vents in the east wall blow pale dust west. The wind blows a carried lantern out at once, and a wall torch in the first room lights it again within 1.5 m. A wooden survey table has a coal lump in a brass dish, a brass theodolite, and the survey sheet of Orla Venn ("F: Read"). A stone plug with three wavy lines seals an arch in the north wall. An open archway in the east wall goes to an undefined exit. The text asked for an adaptation to a north door and for a passage with a barred door to the first room. The owner decided in the chat: the door stays in the east wall, and the passage is not in this change. This row is a short form of the text. | 16 |
+| Request | - | earchibald | The source is a request of the owner in a terminal session, not a change of the queue: tune the lighting, which was not smooth and was "irritatingly dark" when it was dark, and give more attention to the rendering. | 17 |
 
 ## Technical changes
 
@@ -311,3 +325,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.15.0 | 15 | 1.5.2 | 2026-12-19 | Change 15: a stone door frame with a plane of daylight closes the entrance passage. The exit goes to the frame. Wind in leaves sounds one time near the light. |
 | 0.15.1 | 15 | 1.5.2 | 2026-12-19 | T13: Enter enters the world, and the digits 1 to 4 select the tabs. The rule for keyboard operation of the shell. |
 | 0.16.0 | 16 | 1.5.2 | 2026-12-19 | Change 16: the Survey Gallery behind the east door of the Draught Room, with the draught that blows the lantern out, the survey table and sheet of Orla Venn, the sealed shaft and a new way into the dark. |
+| 0.17.0 | 17 | 1.5.2 | 2026-12-19 | Request of the owner: a new light. Shadows from the torches, the lantern and the daylight; a weak, cool fill light in the dark places; an exposure that adapts; a softer falloff; a lighter stone for the carved things. The map and the rules are those of world 16. |
