@@ -686,7 +686,7 @@ let chatLoaded = false, liveEl = null, liveText = '', liveTools = [];
 const bottom = () => { const l = $('chat-list'); l.scrollTop = l.scrollHeight; };
 function chatItem(m) {
   const li = h('li', { class: m.role });
-  li.append(h('span', { class: 'by' }, m.role === 'user' ? 'You' : m.role === 'agent' ? 'Claude Code' : 'System'));
+  li.append(h('span', { class: 'by' }, m.role === 'user' ? (m.meta && m.meta.via ? `Orchestrator (API key "${m.meta.via}")` : 'You') : m.role === 'agent' ? 'Claude Code' : 'System'));
   li.append(h('div', { html: m.role === 'agent' ? markdown(m.text) : `<p>${esc(m.text).replace(/\n/g, '<br>')}</p>` }));
   if (m.meta && m.meta.tools && m.meta.tools.length) li.append(h('ul', { class: 'tools' }, m.meta.tools.slice(-12).map(t => h('li', {}, t))));
   return li;

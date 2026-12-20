@@ -15,7 +15,7 @@ const imp = path.join(dir, 'fake-claude.js');
 // When the file FAKE_ASK_FILE exists, it first asks the advisor in that file through tools/ask.js, as a real job does.
 fs.writeFileSync(imp, `#!/usr/bin/env node
 const fs = require('fs'), cp = require('child_process');
-if (process.argv.includes('--help')) { console.log('--strict-mcp-config'); process.exit(0); }
+if (process.argv.includes('--help')) { console.log('--strict-mcp-config\\n  -n, --name <name>'); process.exit(0); }
 let s = '';
 process.stdin.on('data', d => s += d).on('end', () => {
   const E = process.env;
@@ -321,4 +321,63 @@ test('the gate refuses a world that is not installed', async () => {
   const ok = await req('POST', '/api/v1/admin/worlds/1/activate');
   assert.equal(ok.status, 200);
   assert.equal(ok.gate.report.walk.solver, 'path search');
+});
+
+test('an orchestrator with an API key talks to named implementor sessions', async () => {
+  const k = await req('POST', '/api/v1/admin/keys', { name: 'orchestrator' });
+  const auth = { Authorization: `Bearer ${k.key}`, 'Content-Type': 'application/json' };
+  const api = async (method, p, body) => { const r = await fetch(base + p, { method, headers: auth, body: method === 'GET' ? undefined : JSON.stringify(body || {}) }); return { ...(await r.json()), status: r.status }; };
+  const lastJob = () => JSON.parse(fs.readFileSync(jobsFile, 'utf8').trim().split('\n').pop());
+  const wait = id => until(async () => { const j = (await api('GET', `/api/v1/jobs/${id}`)).job; return j.state === 'done' ? j : null; });
+  // The register has the main session of the user, with a fixed name.
+  const list = await api('GET', '/api/v1/agent-sessions');
+  assert.equal(list.status, 200);
+  assert.deepEqual(list.sessions.map(s => [s.name, s.main, s.claudeName]), [['implementor-tester', true, 'a3d-implementor-tester']]);
+  // A new session gets the name of the main session and the label.
+  const made = await api('POST', '/api/v1/agent-sessions', { label: 'Sound fix!' });
+  assert.equal(made.session.name, 'implementor-tester-sound-fix');
+  assert.equal(made.session.claudeSession, null);
+  assert.equal((await api('POST', '/api/v1/agent-sessions', { label: 'sound fix' })).status, 400);
+  assert.equal((await api('POST', '/api/v1/agent-sessions', { label: '!!' })).status, 400);
+  // A message to the new session starts a new conversation of Claude Code with the name of the session.
+  const one = '/api/v1/agent-sessions/implementor-tester-sound-fix';
+  const a = await api('POST', `${one}/messages`, { text: 'Read the sound code.' });
+  assert.equal(a.status, 200);
+  assert.equal((await wait(a.job)).text, 'Done. No file changed.');
+  let j = lastJob();
+  assert.ok(!j.args.includes('--resume'));
+  assert.equal(j.args[j.args.indexOf('--name') + 1], 'a3d-implementor-tester-sound-fix');
+  assert.equal(j.args[j.args.indexOf('--tools') + 1], 'Read');
+  assert.match(j.prompt, /^\[This message comes from an orchestrator session.*API key "orchestrator".*tester\.\]\n\nRead the sound code\.$/s);
+  // The second message continues the same conversation, and it can permit file changes.
+  const b = await api('POST', `${one}/messages`, { text: 'Now change it.', write: true });
+  await wait(b.job);
+  j = lastJob();
+  assert.equal(j.args[j.args.indexOf('--resume') + 1], 's1');
+  assert.equal(j.args[j.args.indexOf('--tools') + 1], 'Read,Edit');
+  // The messages are in the log of the session, and not in the Chat tab.
+  const log = await api('GET', `${one}?limit=10`);
+  assert.deepEqual(log.messages.map(m => [m.role, m.text]), [['user', 'Read the sound code.'], ['agent', 'Done. No file changed.'], ['user', 'Now change it.'], ['agent', 'Done. No file changed.']]);
+  assert.equal(log.messages[0].meta.via, 'orchestrator');
+  assert.equal(log.session.claudeSession, 's1');
+  assert.equal(log.session.jobs, 2);
+  const chatText = () => req('GET', '/api/v1/chat').then(r => r.messages.map(m => m.text));
+  assert.ok(!(await chatText()).includes('Read the sound code.'));
+  // A message to the main session shows in the Chat tab, with the name of the key.
+  const c = await api('POST', '/api/v1/agent-sessions/implementor-tester/messages', { text: 'A word from the orchestrator.' });
+  await wait(c.job);
+  const shown = (await req('GET', '/api/v1/chat')).messages.find(m => m.text === 'A word from the orchestrator.');
+  assert.equal(shown.meta.via, 'orchestrator');
+  // A new conversation, a removal, and the limits.
+  assert.equal((await api('POST', `${one}/reset`)).ok, true);
+  const d = await api('POST', `${one}/messages`, { text: 'A new start.' });
+  await wait(d.job);
+  assert.ok(!lastJob().args.includes('--resume'));
+  assert.equal((await api('POST', '/api/v1/agent-sessions/unknown/messages', { text: 'x' })).status, 404);
+  assert.equal((await api('POST', `${one}/messages`, { text: ' ' })).status, 400);
+  assert.equal((await api('DELETE', '/api/v1/agent-sessions/implementor-tester')).status, 400);
+  assert.equal((await api('DELETE', one)).ok, true);
+  { const g = await api("GET", one); assert.equal(g.status, 404, JSON.stringify(g).slice(0, 300)); }
+  assert.equal((await api('GET', '/api/v1/jobs/999999')).status, 404);
+  assert.equal((await fetch(base + '/api/v1/agent-sessions')).status, 401);
 });

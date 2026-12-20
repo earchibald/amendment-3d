@@ -4,7 +4,7 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.8.0**
+- Current version: **0.8.1**
 - Current world: **8**
 
 ## Version scheme
@@ -150,6 +150,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | T4 | An administrator restarts the server in the browser: Settings, section System, or the strip when the files of the server changed. `npm start` runs a supervisor (`server/start.js`) that starts the server again. The page continues by itself and says which version runs. The header shows the server version and the build. | 0.4.2 |
 | T5 | A crosshair in the middle of the view shows the exact point that the adventurer looks at. The shell draws it, so each world has it. The preference "Crosshair" in Settings turns it off. A panel of the world covers it. | 0.4.3 |
 | T6 | The grinding sound of the slab is quieter (GitHub issue 2). Its gain is 0.1 (before: 0.5), and its level changes less. Before, the sound clipped. Now its level is below the stone tones of the eyes. This is a fix in world 5, with no new world. | 0.5.1, 0.6.1 |
+| T7 | The sessions of the implementor have fixed names and a register on the server. The conversation of the Chat tab is `implementor-<user>`. An orchestrator session (Claude Code in a terminal, with an API key) makes more sessions, sends a message to a session by its name and reads the answer: `tools/session.js`. Claude Code gets the same name with the prefix `a3d-`. A message from an orchestrator to the main session shows in the Chat tab with a mark. | 0.8.1 |
 
 ## Version history
 
@@ -170,3 +171,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.6.1 | 6 | 1.2.1 | 2026-12-19 | T6 in world 6: the quieter sound for the slab. |
 | 0.7.0 | 7 | 1.2.1 | 2026-12-19 | Change 8: the Listener stands still only while its eye is in the field of view of the adventurer. The rule of 30 degrees on the compass is removed. |
 | 0.8.0 | 8 | 1.2.1 | 2026-12-19 | Change 9: a chalk sign beside the words of Orla Venn, an eye and an arrow, points to the Listener. |
+| 0.8.1 | 8 | 1.3.0 | 2026-12-19 | T7: named sessions of the implementor, and the tool for an orchestrator session. |

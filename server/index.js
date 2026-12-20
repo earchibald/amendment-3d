@@ -148,6 +148,35 @@ export async function createApp(overrides = {}) {
   on('POST', '/api/v1/chat/stop', admin, c => ({ ok: chat.stop(c.s.user.id) }));
   on('POST', '/api/v1/chat/new', admin, c => { chat.newConversation(c.s.user.id); return { ok: true }; });
 
+  /* ---------- The sessions of the implementor (administrator, also with an API key) ---------- */
+  // An orchestrator session (Claude Code in a terminal) lists the sessions, sends a message to one by its name, and reads the answer.
+  // Each session is a conversation of Claude Code that the server starts and continues. One job runs at a time, for all sessions.
+  const sessionOf = c => chat.session(c.s.user.id, decodeURIComponent(c.params.name));
+  const noSession = () => ({ code: 404, error: 'There is no session with this name. The command "list" shows the names.' });
+  on('GET', '/api/v1/agent-sessions', admin, c => ({ sessions: chat.sessions(c.s.user.id), status: chat.status(c.s.user.id) }));
+  const fine = r => (r.error && !r.code ? { code: 400, ...r } : r);
+  on('POST', '/api/v1/agent-sessions', admin, c => fine(chat.create(c.s.user.id, c.body.label)));
+  on('GET', '/api/v1/agent-sessions/:name', admin, c => {
+    const row = sessionOf(c);
+    if (!row) return noSession();
+    const limit = Math.max(1, Math.min(200, +c.url.searchParams.get('limit') || 20));
+    return { session: chat.info(row), messages: chat.history(c.s.user.id, limit, row) };
+  });
+  on('POST', '/api/v1/agent-sessions/:name/messages', admin, c => {
+    const row = sessionOf(c);
+    if (!row) return noSession();
+    const text = String(c.body.text || '').trim().slice(0, 20000);
+    if (!text) return { code: 400, error: 'Write a message first.' };
+    // The implementor must know that the message is not from the Chat tab. The key belongs to an administrator, so the message has the same weight.
+    const via = c.s.key ? c.s.key.name : null;
+    const lead = via ? `[This message comes from an orchestrator session: Claude Code in a terminal, with the API key "${via}" of the administrator ${c.s.user.username}.]\n\n` : '';
+    const job = chat.add(c.s.user.id, { kind: 'chat', text: lead + text, show: text, write: c.body.write === true, session: row, via });
+    return { ok: true, job: job.id, session: row.name };
+  });
+  on('POST', '/api/v1/agent-sessions/:name/reset', admin, c => fine(chat.reset(c.s.user.id, decodeURIComponent(c.params.name))));
+  on('DELETE', '/api/v1/agent-sessions/:name', admin, c => fine(chat.remove(c.s.user.id, decodeURIComponent(c.params.name))));
+  on('GET', '/api/v1/jobs/:id', admin, c => { const job = chat.job(c.s.user.id, +c.params.id); return job ? { job } : { code: 404, error: 'There is no job with this number.' }; });
+
   /* ---------- Administration ---------- */
   on('GET', '/api/v1/admin', admin, () => ({
     options: options(db), agents: agents.list(), worlds: worlds.list(), active: worlds.active().world, previous: getSetting(db, 'previous_world'),
