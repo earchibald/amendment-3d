@@ -1,7 +1,7 @@
 ---
 type: Design
 title: Light
-description: The table LIGHT of the view, the lamps of the world, the shadows, the dark and the exposure, with a place for the bloom that a later change adds.
+description: The table LIGHT of the view, the lamps of the world, the shadows, the dark and the exposure, and the bloom.
 tags: [design, light, shadow, dark]
 status: stable
 generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T20:00:00Z }
@@ -31,7 +31,7 @@ sources:
 
 | Lamp | Colour | Character | Since |
 |---|---|---|---|
-| Torch | `#ffa85c` | Strong and warm, on a wall at 2.3 m. A slow random flicker of 14 %. A flame sprite and a halo. | world 1, new light in world 17 |
+| Torch | `#ffa85c` | Strong and warm, on a wall at 2.3 m. A slow random flicker of 14 %. A flame sprite. Its halo is the bloom since world 19. | world 1, new light in world 17 |
 | Lantern | `#ffb060` | The light is at the flame, in the cage. A flicker of 7 %. It reaches 3 m when it stands and 5 m in the hand. | world 5, a real lamp in world 18 |
 | Daylight | `#fff1d6` | Soft, at the end of the entrance passage. It reaches 2.5 m. | world 15 |
 | Glow | `#ffd29a` | A small light with no source, over the book and over the torn page. | world 2 |
@@ -43,7 +43,7 @@ sources:
 - Since world 17, the torches, the lantern and the daylight make shadows. A wall stops the light of a lamp.[^notes18]
 - The shadows are soft (`PCFSoftShadowMap`).
 - A solid thing makes a shadow. A transparent thing, a flat sign, a floor and a roof make none.
-- Since world 18, the four posts and the base of the lantern make shadows: four bands across the floor and the walls. The roof and the ring of the lantern make none.
+- Since world 19, the four posts of the lantern make only faint, soft lines: see "Shadows of the lantern" below. The base, the roof and the ring of the lantern make no shadow.
 - The shelf makes no shadow, because the lantern stands on it.
 - A lamp that does not move gets a new shadow picture only when a door, a gate or a plate moves.
 
@@ -65,11 +65,43 @@ sources:
 
 # Bloom
 
-Empty for now. A session adds a bloom to the view at this time. When it is in a world, that session writes here: what glows, the strength, the threshold, and the things that must not glow.
+World 19 has a bloom: a soft light around each bright thing. The file `worlds/19/bloom.js` makes it with three.js only. The numbers are in the row `bloom` of the table `LIGHT`.
+
+| Number | Value | Meaning |
+|---|---|---|
+| `strength` | 0.3 | The part of the bloom in the picture. The owner prefers restraint: keep it below 0.5. |
+| `limit` | 1.1 | A thing blooms when its light after the exposure is more than this. |
+| `knee` | 0.3 | The soft edge of the limit, so that a thing near the limit does not flash. |
+| `cap` | 3 | The most light that one point gives to the bloom. |
+
+- What glows: a flame, the panes of the lantern, the plane of daylight, coal, an open eye of a wall, the eye of the Listener.
+- What must not glow: a wall or a floor in the light of a lamp, chalk, a page, and each text of the HUD. If one of them glows, raise `limit`.
+- The eye of the Listener must stay a drawing that the player can read. A bloom that hides its lines is too strong.
+- Do not add a halo sprite to a new lamp for the look of a bloom. The bloom does this work.
+- A glow near a surface must be flat on that surface. A picture that always looks at the camera goes into the wall, and the wall cuts a part of it. World 19 repaired this for the open eyes of the walls.
+
+# Shadows of the lantern
+
+World 18 gave the lantern a brass cage, and its posts and base made shadows. The owner said that they were much too harsh. Since world 19:
+
+- The base makes no shadow.
+- A bar of 2 mm in each post makes the shadow, and not the post (`LIGHT.lamp.bar`).
+- The edge of each shadow of the lantern is wide (`LIGHT.lamp.soft`), and its shadow picture is small (`LIGHT.lamp.map`).
+- The result is four faint lines that sway. A thing between a lamp and the adventurer must never make most of the view black.
 
 # Screenshots of the light
 
-Empty for now. World 17 was checked with pictures from a headless browser, but no picture is in the repository. A session with a headless browser can add pictures to `wiki/design/images/` and link them here.
+A headless browser made these pictures of world 19, with the graphics card of one computer.
+
+| Picture | What it shows |
+|---|---|
+| [The first room](/design/images/shot-19-first-room.jpg) | Two torches, the shadow of the lectern, the bloom of a flame. |
+| [An open eye](/design/images/shot-19-open-eye.jpg) | The glow of an open eye, flat on its wall, below a torch. |
+| [The Listening Chamber](/design/images/shot-19-listening-chamber.jpg) | The light of the lantern in the hand, and the faint lines of its posts. |
+| [The Listener](/design/images/shot-19-listener.jpg) | The Listener awake, its eye with a bloom, and its shadow. |
+| [The lantern on the floor](/design/images/shot-19-lantern-on-floor.jpg) | The lantern at its first place, and the chalk words above it. |
+| [The Draught Room in the dark](/design/images/shot-19-draught-room-dark.jpg) | The lantern on the shelf, the coal on the latch and on the rims of the pits. |
+| [The Survey Gallery](/design/images/shot-19-survey-gallery.jpg) | A room with the coal lump as its only lamp, after the exposure adapted. |
 
 [^view18]: `worlds/18/view.js`, the table `LIGHT`, the functions `fill`, `shadow`, `flicker` and `exposureFor`.
 [^notes18]: `worlds/18/notes.json`, features W54 to W57 and defaults D94 to D109.

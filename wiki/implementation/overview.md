@@ -58,6 +58,7 @@ sources:
 | 16 | 0.16.0 | The Survey Gallery | The fourth room, with a draught that blows the lantern out, a torch that lights it again, a table with things on it, vents with dust, and a new undefined area. |
 | 17 | 0.17.0 | Light and shadow | A new light in the view: shadows, a fill light for each material, an exposure that adapts to the place of the adventurer, and one table of numbers. The map is that of world 16. |
 | 18 | 0.18.0 | The lamp of Orla Venn | The lantern is a model with a flame and a light at the flame. Its posts make shadows. In the hand, it is in the world and not on the screen. |
+| 19 | 0.19.0 | Bloom and soft shadows | A bloom in the view (`bloom.js`), faint shadows of the lantern posts, and glows that a wall does not cut. The map is that of world 18. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

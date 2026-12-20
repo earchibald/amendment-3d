@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.18.0**
-- Current world: **18**
+- Current version: **0.19.0**
+- Current world: **19**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 18)
+## The world in force (world 19)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -83,11 +83,12 @@ A change can replace each part of the world, but not these three points. They ar
 | W54 | The torches, the lantern and the daylight make shadows. A wall stops the light of a lamp. The lectern, the pedestals, the table and the Listener each have a shadow. With the lantern in your hand, the shadow of the Listener is on the wall behind it. | Request of the owner |
 | W55 | The view adapts to the light as an eye does. In a dark place, the view gets brighter in about 4 seconds. In a bright place, it gets darker in about 1 second. No place is fully black: a dark place has a weak, cool light, and you see the form of its walls. | Request of the owner |
 | W56 | The lantern in your hand lights the room around you, to its walls. Its light is at your right hand, so you see the shadows that it makes. A lantern that stands lights the area around it. | Request of the owner |
-| W57 | The light of the lantern is at its flame, in the cage. The four posts and the base make shadows from it: four soft dark bands go out from the lantern across the floor and the walls, and a dark square is below the base. With the lantern in the hand, the bands sway on the walls as the adventurer walks. | Change 17 |
+| W57 | The light of the lantern is at its flame, in the cage. The four posts make shadows from it: four faint, soft lines go out from the lantern across the floor and the walls. With the lantern in your hand, the lines sway on the walls as you walk. The base makes no shadow. | Change 17 |
+| W58 | Each bright thing has a soft light around it, a bloom: the flames of the torches, the flame and the panes of the lantern, the plane of daylight, the coal, the open eyes of the walls and the eye of the Listener. The bloom is weak. A wall in the light of a lamp does not bloom. | Request of the owner |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 18)
+## Defaults (world 19)
 
 | No. | Default |
 |-----|---------|
@@ -188,7 +189,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D95 | The map and the rules are the same as in world 16: the places of all things, the 3 m of the dark, the draught, the Listener and the texts for F. Only the view changed. The dark does not hide the eye of the Listener (D39). |
 | D96 | The stone of the dark places has almost the same colour as the stone of the first room. Before, it gave back 7 % of the light, so the lantern showed almost nothing. The dark places are dark now because they have no lamp. |
 | D97 | The light of a lamp gets weak with the distance more slowly than in nature. The rooms are small: with the law of nature, the wall near the lamp gets all the light. |
-| D98 | The lectern, the plate, the pedestals, the shelf and the Listener have a lighter stone than before, so that you see them in front of a wall. The shelf makes no shadow. Since world 18, the posts and the base of the lantern make shadows. |
+| D98 | The lectern, the plate, the pedestals, the shelf and the Listener have a lighter stone than before, so that you see them in front of a wall. The shelf makes no shadow. Since world 19, only a thin bar in each post of the lantern makes a shadow (D111). |
 | D99 | The flames change with a slow random motion, not with a regular pulse: 14 % for a torch and 7 % for the lantern. The seams of coal are 0.045 m wide (0.07 m before) and less bright. The dust of the gallery shows less in the dark. |
 | D100 | The tone mapping is ACES, as before. Claude Code also tried AgX: the picture was pale and flat. No file came into the repository: the shadows and the exposure are parts of three.js r170. |
 | D101 | Claude suggested the change text of world 18, and the player selected it. The change is in the view only. The rules are the same: the reach of 3 m and 5 m, the places, the texts for F, the draught and the Listener. |
@@ -200,9 +201,17 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D107 | The glow around the flame is 0.4 m wide. In the hand it is near the eye, so it is weaker there than on the floor or on the shelf. |
 | D108 | On the floor of the Listening Chamber, the soot pane looks south, to the passage. On the shelf of the Draught Room, it looks east, into the room. The light of a lantern that stands is now 0.1 m above its foot, not 0.3 m, so it lights the floor at a flat angle. |
 | D109 | The ember and the smoke show only after the draught blows the flame out in this run. The smoke rises 0.3 m above the roof of the lantern and moves with the lantern. |
+| D110 | This world comes from three requests of the owner in a terminal session, not from a change in the queue: add a bloom; make the shadows of the lantern cage less hard; and repair the halo of the open eyes in the first room, of which a wall cut a part. The map and the rules are those of world 18. Only the view changed. |
+| D111 | The base of the lantern makes no shadow now: its shadow made the floor below the adventurer black. Each post makes no shadow itself. A bar of 2 mm in each post makes a thin shadow, and the edge of each shadow of the lantern is wide and soft. Thus four faint lines go out from the lantern, and they still sway when you walk. The shadows of the other things in the light of the lantern are softer too. |
+| D112 | The glow of an open eye was a picture that always looked at the camera. It went into the wall, and the wall cut a part of it, a different part from each place. The glow is now flat on the wall. The flame of a torch is 0.2 m from its wall and at most 0.38 m wide for the same reason. The halo of world 17 around a torch is gone: the bloom does this work. The halo of the lantern is not wider than twice its height above the foot of the lantern, so the floor does not cut it. |
+| D113 | Claude Code wrote the bloom as one file of the world, `bloom.js`, with three.js only. No file came into `public/vendor/`. The bloom has a strength of 0.3 and starts at a light of 1.1 after the exposure. One point gives at most a light of 3 to the bloom, so the brass of the lantern near its flame does not fill the view with glare. A graphics card that cannot make the bloom shows the view with no bloom. |
+| D114 | Not repaired: the glow of the Listener, the halo over the veined pedestal and the halo of the coal lump are still pictures that look at the camera. The head, the pedestal or the table can cut a small part of them. |
 
-## Known properties (world 18)
+## Known properties (world 19)
 
+- World 19 comes from requests of the owner in a terminal session. It changes only the view: `core.js` differs from world 18 in its number, its version and its first comment. The world has one more file, `bloom.js`.
+- A check in a headless browser with the graphics card of one computer took pictures of world 18 and of world 19. With the lantern in the hand and a look down at the floor, 55 % of the picture of world 18 was almost black, because of the shadow of the base. In world 19, it is 1 %. The time of a frame did not change in that measurement (2.2 ms).
+- Seven pictures of world 19 are in `wiki/design/images/`, with names that start with `shot-19-`.
 - World 18 changes only the view and the numbers of the lantern model in the map. A test checks these numbers, and it checks that each other part of the map is the same as in world 17.
 - The same inputs give the same run in world 17 and world 18, also with the lantern in the hand in the draught of the gallery.
 - No check looked at the picture of world 18. The check in a headless browser of world 17 did not run for this world. The owner must look at the model, the shadows, the motion in the hand, the ember and the smoke.
@@ -290,6 +299,7 @@ The properties below are from world 17.
 | 16 | 24 | earchibald | Add the fourth room behind the door of the Draught Room: the Survey Gallery (5 m by 8 m, dark), at the end of a passage of 1.5 m. A wind hum plays, and three iron vents in the east wall blow pale dust west. The wind blows a carried lantern out at once, and a wall torch in the first room lights it again within 1.5 m. A wooden survey table has a coal lump in a brass dish, a brass theodolite, and the survey sheet of Orla Venn ("F: Read"). A stone plug with three wavy lines seals an arch in the north wall. An open archway in the east wall goes to an undefined exit. The text asked for an adaptation to a north door and for a passage with a barred door to the first room. The owner decided in the chat: the door stays in the east wall, and the passage is not in this change. This row is a short form of the text. | 16 |
 | Request | - | earchibald | The source is a request of the owner in a terminal session, not a change of the queue: tune the lighting, which was not smooth and was "irritatingly dark" when it was dark, and give more attention to the rendering. | 17 |
 | 17 | 25 | earchibald | Rebuild the lantern of Orla Venn as a real lamp in the world, with no rule changes. The model: a brass base, four corner posts, a pyramid roof, a wire ring, and four glass panes. One pane has soot with an open eye that a finger rubbed into it. A flame of 0.06 m with a glow of 0.4 m is in the cage, and the warm orange light is at the flame, with a flicker of 7 %. The posts and the base make shadows. In the hand, the same model hangs in the world, 0.35 m right, 0.35 m below and 0.5 m in front of the eye: it bobs, swings, follows a turn late and comes to rest. When the draught blows it out, the wick is a red point that fades, and smoke rises. A new flame grows in 0.4 seconds. Claude suggested the text, and the player selected it. This row is a short form of the text. | 18 |
+| Request | - | earchibald | The source is three requests of the owner in a terminal session: "yes, add bloom"; the shadows from the lantern cage are much too harsh, wash them out; and the halo of the activated eyes in the first room has a cut-off segment that changes as the viewer moves. | 19 |
 
 ## Technical changes
 
@@ -346,3 +356,4 @@ The properties below are from world 17.
 | 0.16.0 | 16 | 1.5.2 | 2026-12-19 | Change 16: the Survey Gallery behind the east door of the Draught Room, with the draught that blows the lantern out, the survey table and sheet of Orla Venn, the sealed shaft and a new way into the dark. |
 | 0.17.0 | 17 | 1.5.2 | 2026-12-19 | Request of the owner: a new light. Shadows from the torches, the lantern and the daylight; a weak, cool fill light in the dark places; an exposure that adapts; a softer falloff; a lighter stone for the carved things. The map and the rules are those of world 16. |
 | 0.18.0 | 18 | 1.5.2 | 2026-12-19 | Change 17: the lantern is a real lamp in the view, with a flame, shadows of its posts, a place at the hand in the world, and an ember and smoke when the draught blows it out. |
+| 0.19.0 | 19 | 1.5.2 | 2026-12-19 | Requests of the owner: a bloom around each bright thing (`bloom.js`, three.js only); faint, soft shadows of the posts of the lantern, and no shadow of its base; the glow of an open eye flat on its wall, so that the wall does not cut it. The map and the rules are those of world 18. |

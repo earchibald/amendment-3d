@@ -4,7 +4,7 @@ The design guide: the style of each thing that a player sees, hears or reads, an
 
 * [Design guide - start here](design-guide.md) - The one source for the style of Amendment 3D: how to use the guide, its pages, the rule that keeps it current, and the list of the parts that are still empty.
 * [Geometry](geometry.md) - The sizes that repeat in the world: the walls, the openings, the passages, the furniture and the ranges, with the floor plan of world 18.
-* [Light](light.md) - The table LIGHT of the view, the lamps of the world, the shadows, the dark and the exposure, with a place for the bloom that a later change adds.
+* [Light](light.md) - The table LIGHT of the view, the lamps of the world, the shadows, the dark and the exposure, and the bloom.
 * [Line art and designs on things](line-art.md) - The eyes, the chalk of Orla Venn, the carved draught lines, the coal, the pages and the soot: how the code draws each one, where it is, what it means, and the rules for a new design.
 * [Materials and textures](materials-and-textures.md) - How the world makes stone, wood, iron, brass and glass with no image file, the scale of a texture, and the rules for a new material.
 * [Palette](palette.md) - Each colour of the world and of the shell, with its value, its use and its meaning, and the rules for a new colour.

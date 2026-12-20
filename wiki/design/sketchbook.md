@@ -38,7 +38,7 @@ Sketches by the owner: empty for now. The owner can put a file in `wiki/design/i
 
 # Screenshots
 
-Empty for now. No session that wrote this guide saw the 3D view, so the guide has no picture of it.
+Seven pictures of world 19 are in [Light](/design/light.md), part "Screenshots of the light".
 
 A session with a headless browser can fill this part. World 17 had such a check, with 18 fixed views. Put each picture in `wiki/design/images/`, with a name that starts with `shot-` and has the world number, for example `shot-18-listening-chamber.png`. Add a row here with the world, the place and what the picture shows.
 
@@ -64,6 +64,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A dark room has a weak, cool light. | The player sees the form of a room. | 17 |
 | The lantern as a model in the world, with its light at its flame and shadows from its posts. | The lamp is a thing of Orla Venn, and its shadows show that the light is real. | 18 |
 | The rules of the keys of the shell in a module with tests. | A browser test does not exist, so the rules need a test in Node. | 0.15.1 |
+| A weak bloom around each bright thing. | It makes a flame and an eye read as a source of light, and the owner asked for it. | 19 |
 
 # Ideas that we did not keep
 
@@ -72,6 +73,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | An arrow in the chalk drawing above the shelf, which points down to the shelf. | The owner: it is too explicit. A small lantern alone is the hint. | Built in 13, removed in 14 |
 | A ring of soot and wax on the shelf, in the place of the drawing. | The owner selected the smaller change: the drawing with no arrow. The idea is free for a later use. | Not built (14) |
 | AgX tone mapping. | The picture was pale and flat. ACES stays. | Tried in 17 |
+| Hard shadows of the posts and the base of the lantern. | The owner said that they were much too harsh. The base made the floor below the adventurer black. World 19 keeps only faint lines. | Built in 18, changed in 19 |
+| A halo sprite around a torch, and a glow sprite on an open eye. | A wall cut a part of the picture, a different part from each place. The bloom and a flat glow replace them. | Built in 17 and 4, replaced in 19 |
+| The bloom pass of three.js (extra files in `public/vendor/`). | A small file of the world does the same work with no new vendor file. | Not built, 19 |
 | The Listener stops when the compass pointer is within 30 degrees of it. | It did not agree with the picture: the player saw the Listener, and it walked. | 5 and 6, removed in 7 |
 | Walls do not count for the look at the Listener. | The owner: it can advance when it is not in the line of sight. | 5 to 8, removed in 9 |
 | E for "use" and also for a quarter turn. | One key had two functions. | 10, removed in 11 |
@@ -86,7 +90,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A passage of 2.5 m from the Survey Gallery to a barred door in the first room. | The two places are 16 m apart. The owner moved the shortcut to a later change. The survey sheet names the door. | Not built (16) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
-| A lantern that makes no shadow. | The posts and the base now make shadows. | 17, removed in 18 |
+| A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
 | Letters as hotkeys of the tabs (P, W, S, C). | W and S are keys of a run. The digits 1 to 4 have no conflict. | Not built (0.15.1) |
 
 # Open ideas
@@ -99,7 +103,6 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
 | A map by Orla Venn. She is a mapmaker, and no world shows a map. | The lore of Orla Venn |
 | The final text of the journal, from Antigravity. | Default D9 |
-| A bloom for the lights. | A session builds it now: see [Light](/design/light.md). |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |
 
 # Notes for the next designer
