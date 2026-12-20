@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4682,6 +4682,83 @@ test('world 57: the plug answers a knock: one tap for one knock, two taps for tw
   const a = tour(W), b = tour(O);
   assert.deepEqual(a, b);
   assert.equal(a[1].includes('"t":"knock"'), false, 'the walk has no knock');
+});
+
+test('world 58: the key M opens the field sheet in a run, the world does not stop, and M, F or a step closes it', async () => {
+  const W = await import('../worlds/58/core.js'), O = await import('../worlds/57/core.js');
+  const K = W.MAP.sheet;
+  assert.deepEqual([K.key, K.hint, K.close, K.now, K.line], ['M', 'M: Field sheet', 'M: Close', 4, 2]);
+  const old = { ...K }; for (const n of ['key', 'hint', 'close', 'now']) delete old[n];
+  assert.deepEqual(old, O.MAP.sheet);
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'puzzle', 'pits', 'footsteps', 'dying', 'draught', 'plates', 'tallies', 'gates', 'rests', 'actors', 'objects', 'intro']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  const KINDS = ['sheet-open', 'sheet-close', 'open', 'close', 'listen', 'listen-end', 'caught', 'over'];
+  const run = (S, input, n = 1) => { const got = []; for (let i = 0; i < n && !S.over; i++) { for (const e of W.step(S, input, DT)) if (KINDS.includes(e.t)) got.push(e.t); assert.equal(W.audit(S), ''); } return got; };
+  // At the start the sheet is closed. M opens it while the adventurer stands.
+  const S = W.create(5);
+  assert.equal(S.sheet, false);
+  run(S, {}, 3);
+  assert.deepEqual([run(S, { sheet: true }), S.sheet], [['sheet-open'], true]);
+  // The drawing is that of the end screen, from the state of this moment. The floor where the adventurer is has its wall lines in "now", and its name in "where".
+  const P = W.sheetOf(S), here = W.MAP.floors.filter(f => S.x >= f.x0 && S.x <= f.x1 && S.z >= f.z0 && S.z <= f.z1).map(f => K.names[f.id] || f.id);
+  assert.equal(P.shown, false);
+  assert.deepEqual(P.where, [...new Set(here)]);
+  assert.ok(P.where.length >= 1 && P.now.length >= 4 && P.now.length <= P.lines.length,`${P.where}: ${P.now.length} of ${P.lines.length} lines`);
+  assert.ok(P.now.every(l => P.lines.includes(l)));
+  // The world does not stop, and a turn leaves the sheet open: the mouse, Q, E and the arrow keys for a turn.
+  const t0 = S.t, yaw0 = S.yaw;
+  assert.deepEqual(run(S, { turn: 1, dyaw: 0.01, dpitch: 0.01 }, 20), []);
+  assert.deepEqual(run(S, { quarter: 1 }), []);
+  assert.deepEqual(run(S, { quarter: -1 }, 20), []);
+  assert.ok(S.sheet === true && S.t > t0 + 1.3 && S.yaw !== yaw0);
+  // M closes it. A step closes it. M does not open it while the adventurer walks.
+  assert.deepEqual([run(S, { sheet: true }), S.sheet], [['sheet-close'], false]);
+  assert.deepEqual([run(S, { sheet: true }), S.sheet], [['sheet-open'], true]);
+  assert.deepEqual([run(S, { f: 1 }), S.sheet], [['sheet-close'], false]);
+  assert.deepEqual([run(S, { f: 1, sheet: true }), run(S, { s: -1, sheet: true }), S.sheet], [[], [], false]);
+  // F closes the sheet and does no other thing in that moment. The next F is a use. M does nothing while a panel is open.
+  const lectern = W.MAP.objects.find(o => o.id === 'journal');
+  const L = W.create(5);
+  Object.assign(L, { x: lectern.x, z: lectern.z + 0.9 });
+  run(L, {});
+  assert.equal(L.near, 'journal');
+  assert.deepEqual(run(L, { sheet: true }), ['sheet-open']);
+  assert.deepEqual([run(L, { use: true }), L.sheet, L.reading, L.used], [['sheet-close'], false, null, []]);
+  assert.deepEqual([run(L, { use: true }), L.reading], [['open'], 'journal']);
+  assert.deepEqual([run(L, { sheet: true }), L.sheet, L.reading], [[], false, 'journal']);
+  assert.deepEqual([run(L, { use: true }), L.reading], [['close'], null]);
+  // M is not a use: it leaves no circle on the sheet. The use of the lectern leaves one.
+  assert.deepEqual(L.used, ['journal']);
+  // M does nothing while the adventurer listens at a bore.
+  const bore = W.MAP.objects.find(o => o.id === 'bore');
+  const B = atGalleryDoor(W, 'hand');
+  Object.assign(B, { x: bore.x, z: bore.z + 0.8 });
+  run(B, {});
+  assert.equal(B.near, 'bore');
+  run(B, { use: true });
+  assert.equal(B.listening, 'bore');
+  assert.deepEqual([run(B, { sheet: true }), B.sheet], [[], false]);
+  // A catch closes the sheet at once, and M does nothing in the time of the catch.
+  const C = faceToFace(W, 3);
+  C.yaw = Math.PI;
+  assert.deepEqual(run(C, { sheet: true }), ['sheet-open']);
+  let got = [];
+  for (let i = 0; i < 300 && !C.caught; i++) got = run(C, {});
+  assert.ok(C.caught, 'the Listener reaches the adventurer');
+  assert.deepEqual([got.filter(e => e.startsWith('sheet')), C.sheet], [['sheet-close'], false]);
+  assert.deepEqual([run(C, { sheet: true }).filter(e => e.startsWith('sheet')), C.sheet], [[], false]);
+  // The sheet changes no other value: a run with M is the same as a run with no M, apart from the value of the sheet.
+  const same = T => { const U = { ...T, world: 0 }; delete U.sheet; return JSON.stringify(U); };
+  const calm = W.create(5), open = W.create(5);
+  for (let i = 0; i < 300; i++) { W.step(calm, { turn: Math.sin(i / 20) }, DT); W.step(open, { turn: Math.sin(i / 20), sheet: i === 5 || i === 120 || i === 200 }, DT); }
+  assert.deepEqual([open.sheet, same(open)], [true, same(calm)]);
+  // A run with no M is the same as in world 57: the same inputs give the same state, apart from the new value, and the same events.
+  const tour = (Q, T) => {
+    const list = [];
+    for (let i = 0; i < 900; i++) list.push(...Q.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0 }, DT));
+    return [same(T), JSON.stringify(list)];
+  };
+  assert.deepEqual(tour(W, W.create(5)), tour(O, O.create(5)));
+  assert.deepEqual(tour(W, atGalleryDoor(W, 'hand')), tour(O, atGalleryDoor(O, 'hand')));
 });
 
 // A state for the bow of the head: the Listener is awake in the first room, "far" metres north of the adventurer, with its face to the adventurer.

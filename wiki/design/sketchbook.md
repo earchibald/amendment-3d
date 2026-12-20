@@ -131,6 +131,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The sleeping Listener turns its head to a step that it does not see, and a look stops it. | A new player learned its rule only by the catch. Now the chamber shows the rule in small, before the danger: her chalk says "It walks when you do not look", and the stone shows it. | 55 |
 | The awake Listener bows its head to the adventurer, and its eye and its lamp bow with it. | A player who looked straight at the Listener from very near lost its eye above the screen and was caught: a danger with no sign. Now a level look is safe at each distance, and the figure looks down at the player. | 56 |
 | The plug of the gallery answers a knock, with taps from below through its bore. | The plug was a dead thing that each gallery run walks to. The coal sign in the glass gives the number two, and now it pays at once, three rooms before the rope. | 57 |
+| The key M opens the field sheet in a run, and the floor where the adventurer is has a thick outline. | The apprentice of a mapmaker had a map only after the run. The dark half of the world has ten places, and the compass gives only a direction. The thick outline is a band and not a point: the player still reads the place. The world does not stop, so the look at the map has a price. | 58 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -216,7 +217,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | More than four upright strokes. | The text has the limit. A fifth stroke would need a rule for a group. | Not built (48) |
 | A view of the world that puts the sheet into the result panel of the shell by itself. | The shell owns the result panel. The shell asks the view for one part, and the view gives a node or nothing. | Not built (49) |
 | A field sheet that grows from run to run. | No state stays between runs without a change to the server. Each run has its own sheet. The idea is free for a later change. | Not built (49) |
-| A field sheet in the view during a run, or a map on the HUD. | The text says that the sheet does not show during a run. The HUD has only the compass. | Not built (49) |
+| A field sheet in the view during a run, or a map on the HUD. | The text of world 49 said that the sheet does not show during a run. The HUD has only the compass. World 58 has the sheet behind the key M. A map that is always on the HUD is still not built. | Not built (49), changed in 58 |
+| A point or an arrow on the sheet at the place of the adventurer. | The text has a thick outline of the floor. A point gives the answer, and the outline leaves the read of the place to the player. | Not built (58) |
+| A sheet that stops the world while it is open. | The text says that the world does not stop. A reviewer saw the price: the panel can cover the eye of the Listener. | Not built (58) |
 | A catch that ends the run at once, with one heavy sound. | The clean rule of worlds 5 to 49. A reviewer preferred it: a locked moment with a turn and a fade is against the restraint of the owner. If the moment is too much, make it shorter. | 5 to 49, changed in 50 |
 | A key that saves the run in the moment of the catch. | The text says that a catch is not undone. | Not built (50) |
 | A black panel over the view for the fade. | The fade of the exposure lets the glow of the eye go last, as the text asks. | Not built (50) |

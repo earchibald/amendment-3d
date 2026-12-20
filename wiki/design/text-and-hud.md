@@ -51,6 +51,8 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 | F: Add a stroke | The small lump of coal below the tally in the camp, after the read of the note in coal (world 34) |
 | F: Look through the glass | The theodolite on the survey table, at its east end (world 33) |
 | Your field sheet | The title above the field sheet on the end screen, after a run that ended at the exit (world 49). The sheet itself has no words |
+| M: Field sheet | The second line of the start line, for the first 8 seconds of a run, and a line of the list of the controls (world 58). It is not a prompt at a thing |
+| M: Close | The foot of the field sheet in a run (world 58) |
 | F: Knock | The stone plug of the Survey Gallery, from the gallery floor, within 1.5 m of its foot (world 57) |
 | F: Set the lantern back | The small plate in the Listening Chamber, with the lantern in the hand, while the Listener is awake and not held (world 53) |
 | F: Try the door | The closed service door, from the floor of the first room, within 1.5 m (world 47). The door does not open: the text is for an action that the world refuses with an answer |
@@ -76,6 +78,15 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 - Since world 35, the mouse (left and right) and the arrow keys left and right turn the glass while the look is open, and not the adventurer. The foot then says "Mouse: Turn the glass · F: Close". It is the first text of the view that names the mouse. The picture is a part of a strip that is 3 pictures wide. The ring and the dust do not move with the turn.
 - The picture has no words. It uses the forms that exist: the sleeping figure of her last sheet, and the tally of the builders. Its one colour of light is the colour of the lantern, `#ffb060`.
 
+# The field sheet in a run
+
+- Since world 58, the key M opens the field sheet in a run: a parchment panel in the middle of the view, 680 points wide or 88 % of the view, with the colours of the parchment panel.
+- The title "Your field sheet" is above the drawing, in Georgia, with a weight of 600. The foot says "M: Close", in the small sans-serif font of the foot of a panel.
+- The drawing is the canvas of the end screen, 640 by 440 points. [Line art](/design/line-art.md) has its one new line.
+- M, F or a step closes it. A turn leaves it open. The compass stays. The prompt and the start line do not show while it is open.
+- M is the first key for an action that is not F. It has no prompt at a thing: the start line and the list of the controls name it.
+- The panel covers the middle of the view. The world does not stop behind it, so it can cover the eye of the Listener. This is a known weak point.
+
 # The compass
 
 - The compass is a strip at the top of the view: 260 by 38 points, 12 points from the top (world 3).
@@ -88,7 +99,7 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 
 | Text | Place | Rule |
 |---|---|---|
-| Start line | A pill, 64 points from the top | One line, for the first 8 seconds of a run: "Find out what happened to Orla Venn." |
+| Start line | A pill, 64 points from the top | For the first 8 seconds of a run: "Find out what happened to Orla Venn." Since world 58 a second line is below it in the same pill: "M: Field sheet" |
 | Hint | A pill, 44 points from the bottom | The keys, until the player moves. Then no hint. |
 | Version | Bottom left, 12 points, muted | "World 18 · version 0.18.0" |
 

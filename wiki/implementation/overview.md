@@ -101,6 +101,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 55 | 0.55.0 | The head follows your steps | A part of an actor that turns by itself (`heed` of the actor, `head` in its state, the events `head-turn` and `head-stop`): the head of the sleeping Listener follows the last footstep in its room, while its eye is not seen. The eye point follows the head. No rule changes. The source is Improvement 34 of the autonomous improvement. |
 | 56 | 0.56.0 | The Listener looks down at you | A bow of the head of an actor (`bow` of the actor, `pitch` in its state, `bowOf`, `faceOf`): the eye point and the lamp are on the line of the bowed face. It changes when the adventurer sees the eye at a near distance. The source is Improvement 35 of the autonomous improvement. |
 | 57 | 0.57.0 | The plug answers a knock | A thing to knock at (the use `knock`, `knock` in the state, the events `knock` and `plug-answer`): groups of knocks as at the rope, and an answer from below with taps or a scratch, with dust out of a bore. The source is Improvement 36 of the autonomous improvement. |
+| 58 | 0.58.0 | The field sheet in your hand | A panel of the view behind a key of its own (the input `sheet`, `sheet` in the state, the events `sheet-open` and `sheet-close`, `now` and `where` of `sheetOf`): the world does not stop, and F, the same key or a step closes it. The source is Improvement 38 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

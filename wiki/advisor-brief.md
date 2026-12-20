@@ -13,7 +13,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T18:00:00Z }
 - Fixed point 1: first person, with W, A, S, D, Q and E. F is "use": a text such as "F: Read" shows when it has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser.
 - Fixed point 3: the adventurer can always get to the entrance.
-- A run that ends at the exit shows a field sheet: an ink plan of the floors that the player walked.
+- A run that ends at the exit shows a field sheet: an ink plan of the floors that the player walked. The key M opens it in a run, and the world does not stop.
 
 # The canon in six lines
 
