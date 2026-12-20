@@ -790,8 +790,9 @@ test('world 11: F is "use", and E is a quarter turn to the right at each place',
   assert.equal(W.audit(S), '');
 });
 
-test('world 12: the plate locks the Listener, and the Draught Room opens to the dark', async () => {
-  const W = await import('../worlds/12/core.js');
+// World 13 has the same rules as world 12, so the two tests of world 12 run for the two worlds.
+for (const n of [12, 13]) test(`world ${n}: the plate locks the Listener, and the Draught Room opens to the dark`, async () => {
+  const W = await import(`../worlds/${n}/core.js`);
   const { run, face, stare, go, take, toLantern } = w5(W);
   const R = W.PLAYER.radius, L = W.MAP.actors[0], plate = W.MAP.plates[0];
   const all = ['plate-down', 'plate-up', 'lock', 'gate', 'gate-move', 'gate-open', 'fall', 'climb', 'set', 'take', 'latch', 'clack', 'dark', 'light', 'over'];
@@ -895,8 +896,8 @@ test('world 12: the plate locks the Listener, and the Draught Room opens to the 
   assert.equal(S.over, 'unknown');
 });
 
-test('world 12: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed', async () => {
-  const W = await import('../worlds/12/core.js');
+for (const n of [12, 13]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+  const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
   // The test puts the adventurer in the Draught Room with the lantern. The way there has its own test.
@@ -937,4 +938,42 @@ test('world 12: the south pit is at the latch, the lantern goes back in the hand
   assert.equal(N.listener.locked, false);
   // Wrong parts of the state do not break a step.
   for (const k of ['plate', 'gates', 'placed', 'pit']) { const X = W.create(2); X[k] = k === 'pit' ? 'no-pit' : null; assert.doesNotThrow(() => W.step(X, { f: 1, use: true }, DT)); assert.equal(W.audit(X), ''); }
+});
+
+test('world 13: coal marks each pit and the latch in the dark, and a drawing above the shelf shows where the lantern goes', async () => {
+  const W = await import('../worlds/13/core.js'), O = await import('../worlds/12/core.js');
+  const { run, go } = w5(W);
+  // Each pit has a seam of coal. Its place and its size are as in world 12.
+  assert.deepEqual(W.MAP.pits.map(p => p.coal), [true, true]);
+  assert.deepEqual(W.MAP.pits.map(({ coal, ...p }) => p), O.MAP.pits);
+  // Among the pedestals, only the latch has veins.
+  assert.deepEqual(W.MAP.objects.filter(o => o.veins).map(o => o.id), ['pedestal-south']);
+  assert.deepEqual(W.MAP.objects.filter(o => o.opens).map(o => o.id), ['pedestal-south']);
+  // The drawing is on the west wall, directly above the place of the lantern on the shelf, and it has no words.
+  const sign = W.MAP.texts.find(t => t.id === 'chalk-shelf'), shelf = W.MAP.objects.find(o => o.id === 'shelf');
+  assert.deepEqual(sign.signs, ['lamp', 'arrow-down']);
+  assert.equal(sign.lines, undefined);
+  assert.deepEqual([sign.z, sign.face], [shelf.z, 'east']);
+  assert.ok(sign.y - sign.width / 8 > shelf.y + 0.3, 'the drawing is above the lantern on the shelf');
+  assert.equal(W.blocked(sign.x - 0.1, sign.z), true, 'the drawing is on a wall');
+  // The words of Orla Venn are the same as in world 12.
+  assert.deepEqual(W.MAP.texts.filter(t => t.lines).map(t => t.lines), O.MAP.texts.filter(t => t.lines).map(t => t.lines));
+  // The coal shows in the dark only: the state "dark" is true more than 3 m from the lantern on the shelf, in the Draught Room.
+  const S = W.create(5);
+  Object.assign(S, { x: 5.6, z: -8.6 });
+  S.carried = ['lantern']; S.flags.took = true;
+  Object.assign(S.listener, { since: 2, awake: true, lit: 0.25, locked: true, x: -2, z: 0.8 });
+  S.plate.locked = true; S.gates['slab-east'] = 3.5;
+  run(S, {}); assert.equal(S.dark, false);
+  run(S, { use: true }); go(S, 5.6, -9.8); go(S, 7.2, -9.8);
+  assert.equal(S.dark, false, 'near the lantern, the adventurer is not in the dark');
+  go(S, 8.2, -9.8);
+  assert.equal(S.dark, true);
+  // From this place between the pits, each pit and the latch are near: the coal on them is in view at a short distance.
+  for (const p of W.MAP.pits) assert.ok(Math.hypot((p.x0 + p.x1) / 2 - S.x, (p.z0 + p.z1) / 2 - S.z) < 2.5);
+  // With the lantern in the hand again, the adventurer is not in the dark.
+  go(S, 5.6, -9.8); go(S, 5.6, -8.6); run(S, { use: true }); run(S, {});
+  assert.deepEqual(S.carried, ['lantern']);
+  go(S, 5.6, -9.8); go(S, 8.2, -9.8);
+  assert.equal(S.dark, false);
 });

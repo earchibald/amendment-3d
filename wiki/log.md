@@ -1,6 +1,7 @@
 # Wiki update log
 
 ## 2026-12-19
+* **Update**: World 13, from change 14. [The Draught Room](/lore/the-draught-room.md) has coal on the rims of the pits, a stronger glow on the latch, and a chalk drawing above the shelf. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Creation**: [The Draught Room](/lore/the-draught-room.md), for world 12: the third room, its pits, pedestals, shelf, chalk and coal, and the door to an undefined area.
 * **Update**: World 12, from change 12. [The stone room](/lore/the-stone-room.md) has the pressure plate. [The Listening Chamber](/lore/the-listening-chamber.md) has the lock of the Listener and the east slab. [Orla Venn](/lore/orla-venn.md) has her chalk words in the Draught Room. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.
 * **Update**: World 11, from a request of the owner. F is the key for "use", and E always turns right. No lore changed: two lore pages name the new key. The [advisor brief](/advisor-brief.md), [what a change can do](/implementation/what-a-change-can-do.md) and the [overview](/implementation/overview.md) follow.

@@ -8,6 +8,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T12:00:00Z }
 sources:
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
   - { id: core12, resource: amendment-3d/worlds/12/core.js }
+  - { id: notes13, resource: amendment-3d/worlds/13/notes.json }
 canon_since: world 12
 ---
 
@@ -26,6 +27,7 @@ canon_since: world 12
 - Each pit has a wooden floor 1.2 m down and wooden steps at its west edge. A fall does not end the run.[^notes12]
 - Three stone pedestals, 1 m high, stand in a line from north to south, 2 m from the east wall. In the light, the three look the same.[^notes12]
 - A stone shelf stands at the west wall, 1 m south of the passage. The adventurer can set the lantern on it and take it again.[^notes12]
+- Since world 13, a chalk drawing of Orla Venn is on the wall above the shelf: a lantern, and an arrow that points down to the shelf. It has no words.[^notes13]
 - A stone door with iron bands is in the middle of the east wall.[^notes12]
 
 ## The chalk and the coal
@@ -33,8 +35,10 @@ canon_since: world 12
 - Chalk words of [Orla Venn](/lore/orla-venn.md) are above the door: "Lamp-light shows the chalk; only the dark shows the coal. O.V."[^core12]
 - Chalk marks on the floor show the way between the pits. They show only in the light of the lantern.[^notes12]
 - When the lantern stands on the shelf and the adventurer is more than 3 m from it, veins of coal glow blue-green on the south pedestal only.[^notes12]
+- Since world 13, the veins are thick, and a soft halo is over the south pedestal. The adventurer sees it from each place in the room.[^notes13]
+- Since world 13, a thin seam of coal is on the rim of each pit. It glows only in the dark, as the veins do. Thus the dark shows the outline of the two pits.[^notes13]
 - The south pedestal is the latch. A press on it slides the door open in 2 seconds. A press on the north or the middle pedestal gives a hollow sound and does nothing.[^notes12]
-- Thus the two halves of her sentence are the two halves of the puzzle: the light for the safe way, and the dark for the latch.
+- Thus the two halves of her sentence are the two halves of the puzzle: the light for the safe way, and the dark for the latch. Since world 13, each half shows the pits: the chalk in the light, and the coal in the dark.
 
 ## The door
 
@@ -45,6 +49,7 @@ canon_since: world 12
 | Part | Source |
 |---|---|
 | The room, the pits, the pedestals, the shelf, the door, the chalk words, the coal and the latch | The change text of the player for world 12. Antigravity (Gemini) suggested it, and the player selected it. |
+| The coal on the rims of the pits, the stronger glow of the latch, the drawing above the shelf | Change 14 of the player asked for a way to see the pits and for more guidance (world 13). Claude Code selected the three things: defaults D72 to D76 |
 | The wooden floor of the pits, the south pedestal as a pillar in the south pit, the line of the chalk marks, the text "F: Press" | Claude Code (defaults D57 to D71) |
 
 # Readings of the session that wrote this page (not canon)
@@ -64,9 +69,11 @@ canon_since: world 12
 
 - The chalk words above the door are final.
 - The south pedestal is the latch, and only the dark shows it. A change must not make the three pedestals different in the light.
+- Coal glows only in the dark. Among the pedestals, only the latch has coal. The pits have coal on their rims.
 - The chalk marks show only in the light of the lantern.
 - A fall into a pit does not end the run, and the adventurer can climb out.
 - A change that builds the place behind the door removes the undefined area there.
 
 [^notes12]: `worlds/12/notes.json`, features W36 to W45 and defaults D57 to D71.
+[^notes13]: `worlds/13/notes.json`, features W42 and W43 and defaults D72 to D76.
 [^core12]: `worlds/12/core.js`, `MAP.pits`, `MAP.texts`, `MAP.dark`, `MAP.trails` and `MAP.objects`.
