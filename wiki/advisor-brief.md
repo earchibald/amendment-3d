@@ -14,7 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
 - Fixed point 1: first person, with W, A, S and D. Q and E turn 90 degrees to the left and to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 20) has an entrance passage with daylight, four rooms in a loop, and a compass on the screen. The canon below names the rooms. The run has three endings: the entrance, the Listener, and a step into the dark.
+- The world now (world 21) has an entrance passage with daylight, four rooms in a loop, and a compass on the screen. The canon below names the rooms. The run has three endings: the entrance, the Listener, and a step into the dark.
 
 # The canon in six lines
 
@@ -23,8 +23,8 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
 - [The Listening Chamber](/lore/the-listening-chamber.md), 4 m north: her brass lantern, and her chalk words "It walks when you do not look." The Listener, a stone figure with one eye, wakes when the adventurer takes the lantern. It stands still only while the adventurer sees its eye. At other times it walks fast, and its touch ends the run. A stone plate in the stone room locks it for the rest of the run, and then a slab opens to the east.
 - [The Draught Room](/lore/the-draught-room.md), east of the chamber: two pits, a shelf, three pedestals, and her chalk words "Lamp-light shows the chalk; only the dark shows the coal." The carried lantern shows chalk marks around the pits. With the lantern on the shelf, coal glows on the rims of the pits and on the one pedestal that opens the east door.
 - [The Survey Gallery](/lore/the-survey-gallery.md), east of the Draught Room: a draught blows a carried lantern out, and a torch in the stone room lights it again. Her survey sheet says: the draught comes from a deep shaft to the north, she will break its seal "tomorrow", and she will unbar the south service door. The seal is whole.
-- A dark service passage goes from the south wall of the gallery to that door, in the east wall of the stone room. The bar was still on it. The adventurer lifts it, and then the rooms are a loop.
-- Open: where she is, why the Listener wakes, who made the plate, what is in the shaft, and what is behind the east archway of the gallery (an undefined area now).
+- A dark service passage goes from the south wall of the gallery to that door, in the east wall of the stone room. The bar was still on it. The adventurer lifts it, and then the rooms are a loop. In that passage, the lit lantern shows her chalk map of the rooms, with no words: her dashes go out through the east archway of the gallery and end on a stair that goes down.
+- Open: where she is, why the Listener wakes, who made the plate, what is in the shaft, and what is at the foot of that stair (no world has built it: the archway is an undefined area now).
 
 # Limits of a change
 

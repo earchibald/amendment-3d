@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 470" font-family="Georgia, 'Times New Roman', serif">
-  <title>The floor plan of world 20</title>
-  <desc>A wireframe from the numbers of MAP in worlds/20/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
+  <title>The floor plan of world 21</title>
+  <desc>A wireframe from the numbers of MAP in worlds/21/core.js. One unit in the drawing group is 1 m. North is up: x goes east, and z goes south. The walls are 0.3 m thick and are not drawn.</desc>
   <rect width="520" height="470" fill="#1c1a18"/>
-  <text x="14" y="24" fill="#ece7dc" font-size="15">The floor plan of world 20 (1 square = 1 m, north is up)</text>
+  <text x="14" y="24" fill="#ece7dc" font-size="15">The floor plan of world 21 (1 square = 1 m, north is up)</text>
   <!-- The group has metres: x from -4.3 to 19.1, z from -14.1 to 6.5. -->
   <g transform="translate(110,330) scale(20)">
     <g stroke="#2e2b28" stroke-width="0.02">
@@ -25,6 +25,9 @@
     </g>
     <!-- The wooden service door in the east wall of the first room. -->
     <path d="M4.05 0.9 V2.1" stroke="#705839" stroke-width="0.16"/>
+    <!-- The chalk map of world 21 on the north wall of the passage (2.6 m wide), and the stool below it. -->
+    <path d="M5.7 0.93 H8.3" stroke="#ece8dc" stroke-width="0.07" stroke-dasharray="0.2 0.1"/>
+    <rect x="6.85" y="0.95" width="0.3" height="0.3" fill="#e6dcc4"/>
     <!-- The doors and the gates. -->
     <g stroke="#f0a843" stroke-width="0.12">
       <path d="M-0.6 -3.15 H0.6"/><path d="M3.15 -10.4 V-9.2"/><path d="M10.95 -10.4 V-9.2"/>
@@ -61,6 +64,7 @@
       <text x="14.2" y="-13.2" fill="#b3a892" font-size="0.36">plug</text>
       <text x="6.2" y="2.9">Service passage</text><text x="6.2" y="3.4" fill="#b3a892">7.3 south, 9.2 west</text>
       <text x="4.5" y="0.6" fill="#b3a892" font-size="0.36">wooden door, bar</text>
+      <text x="8.5" y="0.6" fill="#b3a892" font-size="0.36">chalk map, stool</text>
     </g>
   </g>
   <g font-size="12" fill="#b3a892">

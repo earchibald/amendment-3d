@@ -37,7 +37,8 @@ sources:
 | Wood | `woodPlanks` | 256 | 5 planks, each with its own brown and short dark lines. |
 | Door with iron | `ironDoor` | 256 | Stone with three iron bands and six rivets on each band. |
 | Wooden door | `woodDoor` | 256 | The planks of `woodPlanks`, with two iron bands and six rivets on each band, in the colours of the stone door (world 20). |
-| The lines and the pictures | See [Line art](/design/line-art.md) | 256, or 1024 by 256 | Transparent between the lines. |
+| Chalk dust | `chalkDust` | 128 | A pale round smear with no edge and small gaps, for the floor at the stool (world 21). |
+| The lines and the pictures | See [Line art](/design/line-art.md) | 256, 1024 by 256, or 1300 by 1000 for the chalk map | Transparent between the lines. |
 | The lights | `flameSprite`, `glowSprite`, `emberSprite`, `frostSprite`, `daylight` | 128 or 256 | A round gradient that goes to nothing at the edge. |
 
 # The materials
@@ -47,6 +48,8 @@ sources:
 | Stone, flagstone, roof | Standard | Roughness 0.9 to 1, no metal |
 | Carved stone | Standard | Roughness 0.85, with the tint `#b9b2a6` |
 | Wood | Standard | Roughness 0.9 |
+| Pale wood | Standard | The planks with the tint `#e6dcc4`, roughness 0.9. The stool of Orla Venn (world 21) |
+| Chalk | Standard | `#ece8dc`, roughness 1. The lump of chalk (world 21) |
 | Iron | Standard | `#1c1712`, roughness 0.7, metal 0.4 |
 | Brass | Standard | `#b08a3c`, roughness 0.4 to 0.45, metal 0.6 to 0.8 |
 | Glass | Standard, transparent | `#ffc98a`, opacity 0.25, roughness 0.2 |

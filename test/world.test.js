@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -1329,4 +1329,111 @@ test('world 20: the Listener cannot go into the service passage, also when the d
   face(T, 270);
   run(T, {}, 300);
   assert.equal(T.over, 'caught');
+});
+
+test('world 21: the chalk map is a plan of the map, with the route of Orla Venn to a stair behind the archway', async () => {
+  const W = await import('../worlds/21/core.js');
+  const floor = id => W.MAP.floors.find(f => f.id === id), solid = id => W.MAP.solids.find(s => s.id === id);
+  const map = W.MAP.texts.find(t => t.id === 'chalk-map'), P = map.plan, west = floor('service-west'), door = solid('service-door');
+  // The map is on the north wall of the west part of the passage: 3 m east of the door, 1.4 m high, 2.6 m wide and 2 m high, below the roof.
+  assert.deepEqual([map.x - door.x0, map.y, map.z, map.face, map.width, map.height], [3, 1.4, west.z0, 'south', 2.6, 2]);
+  assert.ok(map.y + map.height / 2 < west.height && map.y - map.height / 2 > 0);
+  assert.equal(map.lines, undefined, 'the map has no words');
+  // The scale is 0.1 m for each metre. The drawing has the place for each floor from west to east, and for 20 m from north to south.
+  const x1 = P.x0 + map.width / P.scale, z1 = P.z0 + map.height / P.scale;
+  assert.equal(P.scale, 0.1);
+  for (const f of W.MAP.floors) assert.ok(f.x0 > P.x0 && f.x1 < x1 && f.z0 > P.z0, `the floor ${f.id} is on the drawing`);
+  assert.ok(z1 > floor('passage').z0 + 2.5 && z1 < floor('passage').z1, 'the entrance passage goes to the lower edge');
+  // Each line is a part of the edge of a floor. A doorway is a gap.
+  const lines = W.planOf(map);
+  const covers = (x, z) => lines.some(([ax, az, bx, bz]) => x >= ax - 1e-6 && x <= bx + 1e-6 && z >= az - 1e-6 && z <= bz + 1e-6);
+  for (const [x, z, name] of [[4, 0], [-4, 0], [2, -3], [0.6, -5], [-3, -10], [7, -12.3], [12.6, -12], [15, -13.8], [17.6, -7], [14.4, -2], [8, 0.9], [8, 2.1], [15, -5.8]]) assert.equal(covers(x, z), true, `a wall line is at ${x}, ${z}${name || ''}`);
+  for (const [x, z] of [[4, 1.5], [0, -3], [0, 3], [0, -7.3], [3, -9.8], [4.8, -9.8], [10.8, -9.8], [12.6, -9.8], [17.6, -9.8], [13.8, -5.8], [13.2, 1.5]]) assert.equal(covers(x, z), false, `a doorway is at ${x}, ${z}`);
+  // The entrance is open to the south, and no line closes the way behind the archway. Its side lines go on to the end of the stair.
+  assert.equal(covers(0, floor('passage').z1), false);
+  assert.equal(covers(floor('dark-gallery').x1, -9.8), false);
+  const steps = Array.from({ length: P.stair.steps }, (_, n) => P.stair.x + Array.from({ length: n }, (_, j) => P.stair.first - j * P.stair.less).reduce((a, b) => a + b, 0));
+  assert.equal(steps.length, 5);
+  assert.ok(steps[0] > floor('gallery').x1 && steps[4] < x1 - 1, 'the stair is behind the archway and on the drawing');
+  for (let n = 2; n < 5; n++) assert.ok(steps[n] - steps[n - 1] < steps[n - 1] - steps[n - 2], 'each space is smaller');
+  assert.equal(covers(steps[4], floor('dark-gallery').z0), true);
+  // The things of the signs are in the map: the plate, the Listener in the north-west corner of the chamber, two pits, the plug and the bar.
+  const L = W.MAP.actors[0], room = floor('chamber');
+  assert.ok(L.x < (room.x0 + room.x1) / 2 && L.z < (room.z0 + room.z1) / 2);
+  assert.deepEqual([W.MAP.plates.length, W.MAP.pits.length, !!solid(P.plug), W.MAP.objects.find(o => o.id === P.bar).opens], [1, 2, true, 'service-door']);
+  // The route: from the entrance, through the first room, the chamber, the Draught Room and the gallery, and out through the archway to the stair.
+  const at = [];
+  for (let n = 0; n + 1 < P.route.length; n++) {
+    const [ax, az] = P.route[n], [bx, bz] = P.route[n + 1];
+    for (let k = 0; k <= 40; k++) {
+      const x = ax + (bx - ax) * k / 40, z = az + (bz - az) * k / 40, f = W.MAP.floors.find(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1);
+      assert.ok(f, `the route is on a floor at ${x.toFixed(2)}, ${z.toFixed(2)}`);
+      if (at[at.length - 1] !== f.id) at.push(f.id);
+    }
+  }
+  assert.deepEqual(at, ['passage', 'room', 'passage-north', 'chamber', 'passage-east', 'draught', 'passage-gallery', 'gallery', 'dark-gallery'], 'no dashes come back, and no dashes are in the service passage');
+  const end = P.route[P.route.length - 1];
+  assert.ok(end[0] > steps[0] && end[0] < steps[4], 'the dashes end on the stair');
+  // The route does not go through a pit, the lectern or the survey table.
+  for (let n = 0; n + 1 < P.route.length; n++) for (let k = 0; k <= 40; k++) {
+    const [ax, az] = P.route[n], [bx, bz] = P.route[n + 1], x = ax + (bx - ax) * k / 40, z = az + (bz - az) * k / 40;
+    assert.equal(W.pitAt(x, z), null);
+    for (const id of ['lectern', 'survey-table']) { const s = solid(id); assert.ok(!(x > s.x0 && x < s.x1 && z > s.z0 && z < s.z1), `the route is not in the ${id}`); }
+  }
+});
+
+test('world 21: only the lit lantern shows the chalk map, the sound comes one time, and the stool is solid', async () => {
+  const W = await import('../worlds/21/core.js');
+  const { run, go, take } = w5(W);
+  const R = W.PLAYER.radius, map = W.MAP.texts.find(t => t.id === 'chalk-map'), stool = W.MAP.solids.find(s => s.id === 'stool');
+  // The stool is 0.3 m square and 0.4 m high, 0.05 m from the wall, below the middle of the map. The chalk lies on it, and the dust is around it.
+  assert.deepEqual([+(stool.x1 - stool.x0).toFixed(2), +(stool.z1 - stool.z0).toFixed(2), stool.y1, +(stool.z0 - map.z).toFixed(2), +((stool.x0 + stool.x1) / 2).toFixed(2)], [0.3, 0.3, 0.4, 0.05, map.x]);
+  const lump = W.MAP.props.find(p => p.id === 'chalk-lump'), dust = W.MAP.props.find(p => p.id === 'chalk-dust');
+  assert.deepEqual([lump.size, lump.y, dust.size], [0.05, stool.y1, 0.5]);
+  assert.ok(lump.x > stool.x0 && lump.x < stool.x1 && lump.z > stool.z0 && lump.z < stool.z1);
+  assert.equal(W.MAP.objects.some(o => Math.hypot(o.x - map.x, o.z - 1.1) < 1.5), false, 'the stool has no text for F');
+  // The other writings show at all times, as before.
+  for (const t of W.MAP.texts) if (t.id !== 'chalk-map') assert.equal(W.chalkShown(W.create(1), t), true);
+  // From the gallery, the lantern is not lit. The adventurer passes the stool at a plain wall.
+  const S = atGalleryDoor(W, 'hand');
+  for (const [x, z] of [[13.4, -9.8], [13.8, -7], [13.8, 1.8], [7.6, 1.8]]) go(S, x, z);
+  assert.equal(S.lamp.lit, false);
+  assert.equal(W.chalkShown(S, map), false);
+  assert.equal(W.blocked(7, 1.5, R, S), true, 'the stool is solid');
+  assert.equal(W.blocked(7, 1.6, R, S), false, 'a way is free to the south of the stool');
+  go(S, 5.5, 1.8); go(S, 5.2, 1.5);
+  assert.equal(S.near, 'service-bar');
+  run(S, { use: true }); run(S, {}, 50);
+  // In the first room, the torch lights the lantern. The map is within 5 m, but it does not show from the room.
+  go(S, 3.4, 1.5); go(S, 3.2, 0.8);
+  assert.equal(S.lamp.lit, true);
+  assert.ok(Math.hypot(S.x - map.x, S.z - map.z) < map.within);
+  assert.equal(W.chalkShown(S, map), false);
+  assert.deepEqual(take('chalk'), []);
+  // Back in the passage, the map shows, and the sound comes one time.
+  go(S, 3.4, 1.5); go(S, 4.6, 1.6);
+  assert.equal(W.chalkShown(S, map), true);
+  assert.deepEqual(take('chalk'), [{ t: 'chalk', id: 'chalk-map', seconds: 0.6 }]);
+  assert.deepEqual([map.fade, map.within], [0.5, 5]);
+  // More than 5 m from the centre, the map does not show. It shows again when the adventurer comes back, with no second sound.
+  go(S, 12.2, 1.8);
+  assert.equal(S.lamp.lit, true);
+  assert.equal(W.chalkShown(S, map), false);
+  go(S, 11.6, 1.8);
+  assert.equal(W.chalkShown(S, map), true, 'the limit is 5 m');
+  go(S, 7.6, 1.8);
+  assert.equal(W.chalkShown(S, map), true);
+  assert.deepEqual(take('chalk'), []);
+  // With no lantern in the hand, the wall is plain stone.
+  const B = W.create(9);
+  Object.assign(B, { x: 7, z: 1.8 });
+  B.gates['service-door'] = 1.4;
+  assert.equal(W.audit(B), '');
+  run(B, {}, 5);
+  assert.equal(W.chalkShown(B, map), false);
+  assert.deepEqual(take('chalk'), []);
+  // The adventurer leaves by the entrance.
+  for (const [x, z] of [[4.6, 1.5], [3.4, 1.5], [0, 2.5], [0, 6]]) go(S, x, z);
+  run(S, {}); run(S, { use: true });
+  assert.equal(S.over, 'exit');
 });

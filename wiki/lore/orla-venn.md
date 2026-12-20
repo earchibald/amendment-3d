@@ -71,6 +71,12 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 - The sheet lies on her survey table in [the Survey Gallery](/lore/the-survey-gallery.md), beside her theodolite and a lump of coal that glows.
 - Thus she worked in the gallery, she knew the Listener ("that stone thing"), and she had two plans: the shaft to the north, and a door back to the first room.
 
+## The chalk map (the service passage)
+
+- Since world 21, a chalk map of the rooms is on the north wall of the service passage, above her stool and her chalk. Only the light of the lit lantern shows it. The page of [the Survey Gallery](/lore/the-survey-gallery.md) has the details.
+- The map has no words. It is the first map of the mapmaker that a world shows.
+- Her dashes on it go from the entrance through each room, out through the east archway of the gallery, and end on a stair that goes down. No dashes come back.
+
 # Open questions
 
 - What was in the room when she arrived?
@@ -89,11 +95,12 @@ The full text is: "The draught blows from a deep shaft to the north. My lamp die
 | What opens the north wall? | Three looks from the lectern: east, then west, then north. | 4 |
 | Did she go through the north wall? | Yes. Her lantern and her chalk words are in the chamber behind it. | 5 |
 | Did she go on from the Listening Chamber? | Yes. Her chalk words and her chalk marks are in the Draught Room. | 12 |
+| Which way did she go from the Survey Gallery? | Her chalk map shows it: out through the east archway and down a stair. The map does not show that she came back. | 21 |
 
 # A change must not contradict
 
 - She is a mapmaker, so her things are instruments, measures and maps. The compass agrees with this, and the puzzle uses compass directions.
-- The words of the torn page, the chalk words and the survey sheet are final.
+- The words of the torn page, the chalk words and the survey sheet are final. The chalk map is final too: its dashes end on the stair behind the east archway.
 - The run has no winner and no loser. To find her is not a win condition.
 
 [^notes5]: `worlds/5/notes.json`, summary, features W7 to W13, W20, W21 and default D9.

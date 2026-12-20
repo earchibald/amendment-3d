@@ -10,7 +10,7 @@ sources:
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 ---
 
-![The floor plan of world 20](/design/images/floor-plan.svg)
+![The floor plan of world 21](/design/images/floor-plan.svg)
 
 # Units and directions
 
@@ -81,6 +81,8 @@ sources:
 | Vent | 0.4 m by 0.2 m |
 | Service door | 1.2 m by 2.1 m, 0.1 m thick, of wood with two iron bands |
 | Bar of the service door | 1.4 m long, 1.1 m above the floor |
+| Stool | 0.3 m by 0.3 m, 0.4 m high, 0.05 m from the wall (world 21) |
+| Chalk map | 2.6 m by 2 m on the wall, with its centre at 1.4 m. Its scale is 0.1 m for each metre (world 21) |
 
 # Rules for new geometry
 

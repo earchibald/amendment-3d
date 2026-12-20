@@ -60,6 +60,7 @@ sources:
 | 18 | 0.18.0 | The lamp of Orla Venn | The lantern is a model with a flame and a light at the flame. Its posts make shadows. In the hand, it is in the world and not on the screen. |
 | 19 | 0.19.0 | Bloom and soft shadows | A bloom in the view (`bloom.js`), faint shadows of the lantern posts, and glows that a wall does not cut. The map is that of world 18. |
 | 20 | 0.20.0 | The south service door | A passage with a lower roof, a door that swings, a bar that is in range from one floor only, and dust that leaves a room. The rooms are a loop. |
+| 21 | 0.21.0 | The chalk map of Orla Venn | A writing that is a plan of the map (`planOf`), and that only the lit lantern shows (`chalkShown`). A stool, a lump of chalk and a smear of dust. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

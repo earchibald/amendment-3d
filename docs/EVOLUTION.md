@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.20.1**
-- Current world: **20**
+- Current version: **0.21.0**
+- Current world: **21**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 20)
+## The world in force (world 21)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -90,10 +90,15 @@ A change can replace each part of the world, but not these three points. They ar
 | W61 | At the west end of the passage is a wooden service door with two iron bands, 1.2 m wide and 2.1 m high. It is in the east wall of the first room, 1.5 m north of the south wall. A wooden bar lies across the door on the side of the passage. | Change 18 |
 | W62 | Within 1.5 m of the bar, in the passage, the text "F: Lift bar" shows. F slides the bar aside with a heavy clack, and the door swings open into the passage. It stays open until the run ends. Then the passage connects the gallery and the first room. | Change 18 |
 | W63 | From the first room, the closed wooden door shows in the east wall, south of the eye and the torch. It has no text and no use from that side. The Listener cannot go into the service passage. | Change 18 |
+| W64 | A wooden stool stands at the north wall of the service passage, 3 m east of the service door: 0.3 m square, 0.4 m high, of pale wood. A white lump of chalk lies on it, and a pale smear of chalk dust is on the floor around it. They show with no lantern. The stool is solid, and it has no text. | Change 19 |
+| W65 | Above the stool, the wall has a chalk map by Orla Venn: 2.6 m wide and 2 m high, with its centre 1.4 m above the floor. It shows only while the adventurer carries the lit lantern in the west part of the passage, within 5 m of its centre. It fades in over 0.5 seconds and fades out over 0.5 seconds. With no lit lantern, the wall is plain stone. | Change 19 |
+| W66 | The map is a plan of the rooms, with north up, at 0.1 m for each metre, with no words and no letters. White lines of an unsteady hand show each room and each passage, with gaps for the doorways. Signs: a square at the plate, an open eye in the north-west corner of the chamber, two squares for the pits, three wavy lines at the plug, and a short line across the service door. | Change 19 |
+| W67 | A line of chalk dashes on the map goes from the entrance through the first room, the chamber, the Draught Room and the gallery, and out through the east archway. Behind the archway are five steps of a stair that goes down, and the dashes end on it. No dashes come back, and no dashes are in the service passage. | Change 19 |
+| W68 | The first time in a run that the map shows, a quiet sound of chalk on stone plays for 0.6 seconds. | Change 19 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 20)
+## Defaults (world 21)
 
 | No. | Default |
 |-----|---------|
@@ -127,7 +132,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 20 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 21 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -221,8 +226,24 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D122 | The passage is not "the dark" of the rules: no coal is in it. With no lantern, it has only the weak cool light of a dark place. The wind hum of the gallery stops in the passage. |
 | D123 | The Listener cannot go through the service door, also when it is open, and it cannot go into the gallery. In a usual run, it is locked on the plate before the adventurer gets to the gallery. |
 | D124 | The sound of the bar is a made sound: a short scrape of wood, a heavy clack, and a low creak while the door swings. |
+| D125 | The centre of the chalk map is 3 m east of the west face of the service door, which is the face of the wall of the first room. |
+| D126 | At 0.1 m for each metre, the floors need 2.01 m from north to south, and the map is 2 m high. Thus the drawing shows 20 m: the two lines of the entrance passage go to the lower edge and stop there, 0.3 m of the map short of the daylight. The south end of the entrance has no line. |
+| D127 | The map shows only while the adventurer is on the floor of the west part of the passage. In the first room, behind the wall, it does not show and its sound does not play, also within 5 m. The distance is from the adventurer to the centre of the map, on the floor plan. |
+| D128 | The stair on the map is five lines across the way behind the archway. Each space between two lines is smaller than the last one, which shows that the stair goes down. The map has no arrow. No line closes the end of the stair. |
+| D129 | The dashes are 0.5 m long on the scale of the map, with spaces of 0.4 m. The line goes around the lectern and around the survey table. The open eye is 1.1 m wide on that scale. The wavy lines are 0.9 m long, in the gallery at the plug. |
+| D130 | The stool leaves a way of 0.85 m to its south. The adventurer must go around it. The lump of chalk and the smear of dust have no effect on the rules. |
+| D131 | The map shows the three closed doors as gaps, as each other doorway. It does not change when a door opens or when the bar is lifted. |
+| D132 | Claude suggested the change text of world 21, and the player selected it. The stair behind the archway is on the map only: no world has built it, and the archway is still an undefined area. |
 
-## Known properties (world 20)
+## Known properties (world 21)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the chalk map: the tests do.
+- A test checks the plan against the map: a line at each wall, a gap at each doorway, no line at the south end of the entrance, five steps behind the archway with smaller and smaller spaces, and a route that goes through each room in order, ends on the stair and does not touch the service passage.
+- A second test walks from the gallery with an unlit lantern past the stool (no map), lifts the bar, lights the lantern at the east torch (no map in the room), and goes back into the passage: the map shows, and the event "chalk" comes one time. At more than 5 m the map does not show. With no lantern, it does not show.
+- The stool stops the adventurer on the middle line of the passage. A way of 0.85 m is free to its south.
+- No check looked at the picture of world 21: the chalk lines on the wall, the fade, the stool, the lump of chalk and the smear of dust.
+
+The properties below are from world 20.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance. The gate does not get to the service passage: the tests do.
 - A test walks the loop with inputs only, from the door of the Draught Room: through the gallery, 7.3 m south and 9.2 m west to the bar, F, through the open door into the first room, to the east torch (which lights the lantern again) and out through the entrance.
@@ -326,6 +347,7 @@ The properties below are from world 17.
 | 17 | 25 | earchibald | Rebuild the lantern of Orla Venn as a real lamp in the world, with no rule changes. The model: a brass base, four corner posts, a pyramid roof, a wire ring, and four glass panes. One pane has soot with an open eye that a finger rubbed into it. A flame of 0.06 m with a glow of 0.4 m is in the cage, and the warm orange light is at the flame, with a flicker of 7 %. The posts and the base make shadows. In the hand, the same model hangs in the world, 0.35 m right, 0.35 m below and 0.5 m in front of the eye: it bobs, swings, follows a turn late and comes to rest. When the draught blows it out, the wick is a red point that fades, and smoke rises. A new flame grows in 0.4 seconds. Claude suggested the text, and the player selected it. This row is a short form of the text. | 18 |
 | Request | - | earchibald | The source is three requests of the owner in a terminal session: "yes, add bloom"; the shadows from the lantern cage are much too harsh, wash them out; and the halo of the activated eyes in the first room has a cut-off segment that changes as the viewer moves. | 19 |
 | 18 | 27 | earchibald | Open the south service door of Orla Venn: a loop of 16 m from the Survey Gallery back to the first room. A dark doorway (1.2 m by 2.1 m) is in the south wall of the gallery, 0.6 m from the west wall, and dust drifts through it. A passage, 1.2 m wide and 2.5 m high, goes 7.3 m south and 9.2 m west. At its west end, in the east wall of the first room, 1.5 m north of the south wall, is a wooden door with two iron bands. A bar holds it on the side of the passage: "F: Lift bar" opens it until the run ends. The room side has no prompt. The Listener cannot enter the passage. Hermes suggested the text, and the player selected it. This row is a short form of the text. | 20 |
+| 19 | 29 | earchibald | Add a chalk map by Orla Venn on the north wall of the west part of the service passage, 3 m east of the service door: 2.6 m wide and 2 m high, a plan of the real map with north up, at 0.1 m for each metre, with no words. It shows the rooms, small signs, and a line of dashes that goes out through the east archway and ends on five steps of a stair that goes down. Only the lit lantern shows it, within 5 m, with a fade of 0.5 seconds and a quiet chalk sound the first time. A solid stool of pale wood with a lump of chalk stands below it, with a smear of chalk dust on the floor. No other rule changes. Claude suggested the text, and the player selected it. This row is a short form of the text. | 21 |
 
 ## Technical changes
 
@@ -386,3 +408,4 @@ The properties below are from world 17.
 | 0.19.0 | 19 | 1.5.2 | 2026-12-19 | Requests of the owner: a bloom around each bright thing (`bloom.js`, three.js only); faint, soft shadows of the posts of the lantern, and no shadow of its base; the glow of an open eye flat on its wall, so that the wall does not cut it. The map and the rules are those of world 18. |
 | 0.20.0 | 20 | 1.5.2 | 2026-12-19 | Change 18: the south service door. A dark passage of 16.5 m goes from the Survey Gallery to a barred wooden door in the east wall of the first room, and "F: Lift bar" opens it. |
 | 0.20.1 | 20 | 1.6.0 | 2026-12-19 | T15: the size of the advisor brief in Settings, a compaction by Claude Code from a button, and an automatic compaction after a job when the brief is large. |
+| 0.21.0 | 21 | 1.6.0 | 2026-12-19 | Change 19: the chalk map of Orla Venn on the north wall of the service passage. Only the lit lantern shows it. A stool with a lump of chalk stands below it. |

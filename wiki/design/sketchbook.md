@@ -33,7 +33,7 @@ Sketches by the owner: empty for now. The owner can put a file in `wiki/design/i
 
 | Wireframe | Content |
 |---|---|
-| [The floor plan of world 20](/design/images/floor-plan.svg) | The four rooms, the service passage and the things in them, from the numbers of the map. |
+| [The floor plan of world 21](/design/images/floor-plan.svg) | The four rooms, the service passage and the things in them, from the numbers of the map. The chalk map of world 21 shows the same plan in the world. |
 | [The view during a run](/design/images/hud-wireframe.svg) | The places of the compass, the texts and the panel on the stage. |
 
 # Screenshots
@@ -68,6 +68,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The south service door: a loop back to the first room, with a bar on the far side. | The player sees the closed door from the first room as a promise, and opens it at the end of the way. A loop is better than a dead end. | 20 |
 | A door with a text on one side only. | The bar is on one side, so only that side has a use. The other side is silent. | 20 |
 | Dust that drifts into a doorway. | It shows the doorway in the dark with no text and no arrow: a visual hint. | 20 |
+| A chalk map by the mapmaker, with no words, that only the lit lantern shows. | She is a mapmaker. The map uses the rule "lamp-light shows the chalk", and the loop gives the lit lantern at that place. Her dashes tell where she went, with no sentence. | 21 |
+| A thing to notice in the dim below a hidden drawing: a stool, a lump of chalk and dust. | The player with no light sees that the wall has a meaning, and comes back with the lantern. A visual hint with no words. | 21 |
+| The code draws the chalk map from the numbers of the map. | The drawing cannot disagree with the world, and a test checks its lines. | 21 |
 
 # Ideas that we did not keep
 
@@ -91,6 +94,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A dark with almost no light. | The owner: "irritatingly dark". The player fell into the pits. | 12, changed in 13 and 17 |
 | A door in the north wall of the Draught Room. | The door is in the east wall. A text asked for the north; the owner decided for the east. | Not built (16) |
 | A passage of 2.5 m from the Survey Gallery to a barred door in the first room. | The two places are 16 m apart. The owner moved the shortcut to a later change. World 20 has it, with a passage of 16.5 m. | Not built (16) |
+| An arrow on the chalk map that shows that the stair goes down. | The owner does not want an arrow. Steps with smaller and smaller spaces show the same. | Not built (21) |
+| The chalk map shows at each place within 5 m, also in the first room behind the wall. | The chalk sound then plays in the first room, where the player cannot see the map. The map shows only on the floor of the passage. | Not built (21) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -103,7 +108,7 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | Idea | Source |
 |---|---|
 | The deep shaft to the north of the Survey Gallery, behind the plug. | The survey sheet (world 16) |
-| A map by Orla Venn. She is a mapmaker, and no world shows a map. | The lore of Orla Venn |
+| The stair behind the east archway of the gallery. Her chalk map shows it, and no world has built it. | The chalk map (world 21) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |
 

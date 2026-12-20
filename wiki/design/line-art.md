@@ -90,6 +90,15 @@ The function is `chalkSigns`. A sign is a drawing with no words.
 | `lamp` | A lantern: a ring, a roof, a box, a foot and a flame. 0.3 m wide. | On the wall above the shelf in the Draught Room | world 13, alone since world 14 |
 | `arrow-down` | An arrow that points down. | Not in use. World 14 removed it: see the [sketchbook](/design/sketchbook.md). | world 13 only |
 
+## The map
+
+- The function is `chalkPlan` (world 21). It draws a plan of `MAP`, with north up: the outline of each floor, with a gap where two floors meet. The lines come from `planOf` in `core.js`, so the plan agrees with the map.
+- One metre of the map is 0.1 m on the wall and 50 points on the canvas. The canvas is 1300 by 1000 points.
+- A wall line has a width of 5 points. A sign or a dash has a width of 3 to 4 points. Each long line has a point each 0.8 m that is a little off the straight line: an unsteady hand.
+- The signs: a square for the plate and for each pit, an open eye for the Listener (round iris, filled round pupil), three wavy lines at the plug (as on the plug itself), a short line across the service door for the bar.
+- Her route is a line of dashes of 0.5 m with spaces of 0.4 m. It ends on a stair: five lines across the way, with smaller and smaller spaces. The map has no arrow, no words and no letters.
+- The map is on the north wall of the service passage. Only the carried, lit lantern shows it, within 5 m, with a fade of 0.5 seconds.
+
 ## The floor marks
 
 - Short lines of 0.22 m by 0.05 m, 0.4 m apart, along a way (`MAP.trails`).[^core18]
@@ -104,6 +113,7 @@ The function is `chalkSigns`. A sign is a drawing with no words.
 3. A hint from her is a drawing, not a sentence. It has no arrow that points at the answer (world 14).
 4. Chalk has one colour. It does not glow. It needs a lamp.
 5. Use the signs that exist before you make a new sign. A new sign has the same line of width 11 and the same rough stroke.
+6. A drawing of the map comes from the numbers of `MAP`, as `chalkPlan` does. Do not draw a room by hand: the drawing must not disagree with the world.
 
 # The carved lines
 

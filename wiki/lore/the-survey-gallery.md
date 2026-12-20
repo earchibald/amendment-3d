@@ -9,6 +9,7 @@ sources:
   - { id: notes16, resource: amendment-3d/worlds/16/notes.json }
   - { id: core16, resource: amendment-3d/worlds/16/core.js }
   - { id: notes20, resource: amendment-3d/worlds/20/notes.json }
+  - { id: notes21, resource: amendment-3d/worlds/21/notes.json }
 canon_since: world 16
 ---
 
@@ -41,6 +42,15 @@ canon_since: world 16
 - The adventurer lifts the bar in the passage. The door swings open and stays open until the run ends. Then the rooms are a loop.[^notes20]
 - This is "the south service door back to the entry hall" of the survey sheet. The "entry hall" is the first room.
 
+## The chalk map in the service passage
+
+- Since world 21, a stool of pale wood stands at the north wall of the passage, 3 m east of the service door. A white lump of chalk lies on it, and chalk dust is on the floor around it. The adventurer sees them with no lantern.[^notes21]
+- Above the stool, the wall has a chalk map by [Orla Venn](/lore/orla-venn.md), 2.6 m wide and 2 m high. Only the light of the lit lantern shows it, within 5 m. With no lit lantern, the wall is plain stone.[^notes21]
+- The map is a plan of the rooms with north up, at 0.1 m for each metre. It has no words and no letters. Its signs are a square at the plate, an open eye at the place of the Listener, two squares for the pits, three wavy lines at the plug, and a short line across the service door: the bar.[^notes21]
+- A line of chalk dashes goes from the entrance through the first room, the chamber, the Draught Room and the gallery, and out through the east archway. Behind the archway, the map has five steps of a stair that goes down. The dashes end on the stair. No dashes come back, and no dashes are in the service passage.[^notes21]
+- A lantern is not lit when it comes from the gallery. Thus the adventurer sees the map only after the bar is up: the east torch of the first room lights the lantern, 1.5 m from the door.
+- The stair is on the map only. No world has built it: the place behind the archway is still an undefined area.
+
 ## The shaft and the archway
 
 - In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it. It does not open in world 16.[^notes16]
@@ -53,12 +63,15 @@ canon_since: world 16
 | The room, the draught, the vents, the table and its things, the words of the sheet, the plug, the archway | The change text of the player for world 16. Antigravity (Gemini) suggested it, and the player selected it. |
 | The gallery to the east, and no passage to the first room in world 16 | Decisions of the owner in the chat (defaults D86 and D87) |
 | The service passage, the wooden door and the bar | The change text of the player for world 20. Hermes suggested it, and the player selected it. Claude Code filled the gaps: defaults D115 to D124. |
+| The chalk map, its signs, the dashes, the stair, the stool, the chalk and the dust | The change text of the player for world 21. Claude suggested it, and the player selected it. Claude Code filled the gaps: defaults D125 to D132. |
 | The height of the middle vent, the direction of the table, the rule for an unlit lantern in the Draught Room | Claude Code (defaults D88 to D93) |
 
 # Readings of the session that wrote this page (not canon)
 
 - The sheet says "tomorrow". Orla Venn planned to break the seal, and the seal is whole. Possibly that tomorrow did not come for her here.
 - The bar is still on the service door, on the side of the passage. Thus she did not go out that way. This agrees with the whole seal.
+- The map shows the bar on the door, and her dashes go out through the east archway. Thus she drew the map in the passage, left the bar in its place, and went east and down. Possibly this is her last mark for the apprentice.
+- The map shows an open eye at the Listener. She knew that it was awake.
 - "That stone thing" is the Listener. She wanted a way that does not go past it.
 - She left her lantern in the Listening Chamber, because it is of no use in the gallery. This can be the answer to "Why did she leave her lantern?"
 - The theodolite points at the plug. She measured the shaft before she opened it.
@@ -68,7 +81,8 @@ canon_since: world 16
 - What is in the deep shaft to the north, and what makes the draught?
 - Did Orla Venn break the seal? The plug is closed.
 - Why is the bar still on the service door? The sheet says that she will unbar it "tomorrow". The adventurer finds it barred (world 20).
-- What is behind the archway in the east wall?
+- What is behind the archway in the east wall? Her map shows a stair that goes down (world 21). No world has built it.
+- Why did she go down the stair, and not out through the service door? Her map has no dashes that come back.
 - Why does coal glow in these rooms?
 
 # A change must not contradict
@@ -77,8 +91,10 @@ canon_since: world 16
 - No lit lantern can be in the gallery. A change that puts a light there must say why the draught does not blow it out.
 - The door of the Draught Room is in its east wall, and the gallery is to the east of it.
 - The service door is barred on the side of the passage at the start of each run. The first room has no use for it. The Listener cannot go into the service passage.
-- A change that builds the place behind the archway removes the undefined area there.
+- A change that builds the place behind the archway removes the undefined area there. Her map shows a stair that goes down at that place: a change that builds it must agree with the map, or must say why the map is wrong.
+- The chalk map has no words. Only the lit lantern shows it. Its dashes go one way.
 
 [^notes16]: `worlds/16/notes.json`, features W45 to W53 and defaults D86 to D93.
 [^notes20]: `worlds/20/notes.json`, features W59 to W63 and defaults D115 to D124.
+[^notes21]: `worlds/21/notes.json`, features W64 to W68 and defaults D125 to D132.
 [^core16]: `worlds/16/core.js`, `MAP.draught`, `MAP.vents`, `MAP.props`, the constant `SURVEY_SHEET` and `step()`.
