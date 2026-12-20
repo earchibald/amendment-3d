@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4597,6 +4597,91 @@ test('world 55: the sleeping Listener turns its head to the last footstep in its
   };
   assert.deepEqual(tour(W), tour(O));
   assert.ok(room.x0 < actor.x && actor.x < room.x1);
+});
+
+test('world 57: the plug answers a knock: one tap for one knock, two taps for two knocks, and a scratch for three or more', async () => {
+  const W = await import('../worlds/57/core.js'), O = await import('../worlds/56/core.js');
+  const plug = W.MAP.objects.find(o => o.id === 'plug'), stone = W.MAP.solids.find(s => s.id === 'shaft-plug'), gallery = W.MAP.floors.find(f => f.id === 'gallery'), rope = W.MAP.objects.find(o => o.id === 'rope');
+  assert.deepEqual([plug.use, plug.prompt, plug.range, plug.within, plug.solid], ['knock', 'F: Knock', 1.5, 'gallery', 'shaft-plug']);
+  // The place: the middle of the foot of the plug, at its south face, on the edge of the gallery floor. The bore is in the plug.
+  assert.deepEqual([+plug.x.toFixed(6), plug.z, plug.y], [+((stone.x0 + stone.x1) / 2).toFixed(6), stone.z1, 0]);
+  assert.ok(stone.z1 === gallery.z0 && stone.bore && stone.face === 'south');
+  // The groups are those of the rope: 2 seconds, the right number 2, and an answer after 3 seconds, with 0.5 seconds between two taps.
+  assert.deepEqual([plug.group, plug.pulls, plug.wait, plug.apart], [rope.group, rope.pulls, rope.wait, rope.apart]);
+  assert.deepEqual([plug.dust, plug.sound], [{ points: 6, out: 0.15, fade: 0.6 }, { knock: { seconds: 0.05, band: 300 }, tail: { tone: 70, fade: 1.2, level: 0.4 }, tap: { level: 0.5 }, scratch: 0.3 }]);
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== 'plug'), O.MAP.objects);
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'puzzle', 'pits', 'footsteps', 'dying', 'draught', 'plates', 'tallies', 'sheet', 'gates', 'rests', 'actors']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  const KINDS = ['knock', 'knock-end', 'plug-answer'];
+  const run = (S, input, n = 1) => { const got = []; for (let i = 0; i < n && !S.over; i++) { for (const e of W.step(S, input, DT)) if (KINDS.includes(e.t)) got.push(e); assert.equal(W.audit(S), ''); } return got; };
+  const secs = s => Math.round(s * 30);
+  const at = C => { const T = atGalleryDoor(C, 'hand'); Object.assign(T, { x: 15.1, z: -13.2 }); C.step(T, {}, DT); return T; };
+  // Within 1.5 m of the foot of the plug, on the gallery floor, the text shows. At 1.7 m it does not show.
+  const S = at(W);
+  assert.deepEqual([S.near, W.promptOf(S, plug), S.knock], ['plug', 'F: Knock', { n: 0, quiet: 0, due: null, kind: null, taps: 0, next: 0 }]);
+  const off = at(W);
+  Object.assign(off, { x: 15.1, z: -12.05 });
+  W.step(off, {}, DT);
+  assert.notEqual(off.near, 'plug');
+  // One knock: the group ends after 2 seconds, and 3 seconds later one soft tap comes. Then silence.
+  assert.deepEqual(run(S, { use: true }), [{ t: 'knock', id: 'plug', n: 1 }]);
+  assert.deepEqual(run(S, {}, secs(2) - 2), []);
+  assert.deepEqual(run(S, {}, 3), [{ t: 'knock-end', id: 'plug', n: 1 }]);
+  assert.deepEqual([S.knock.kind, S.knock.n], ['one', 0]);
+  assert.deepEqual(run(S, {}, secs(3) - 4), []);
+  assert.deepEqual(run(S, {}, 5), [{ t: 'plug-answer', id: 'plug', kind: 'one', n: 1, clink: false }]);
+  assert.deepEqual([run(S, {}, secs(4)), S.knock], [[], { n: 0, quiet: 0, due: null, kind: null, taps: 0, next: 0 }]);
+  // Two knocks: two taps come back, 0.5 seconds apart.
+  const two = [...run(S, { use: true }), ...run(S, {}, 8), ...run(S, { use: true })], when = [];
+  for (let i = 0; i < secs(7); i++) for (const e of run(S, {})) { two.push(e); if (e.t === 'plug-answer') when.push(i); }
+  assert.deepEqual(two.map(e => [e.t, e.n, e.kind]), [['knock', 1, undefined], ['knock', 2, undefined], ['knock-end', 2, undefined], ['plug-answer', 1, 'two'], ['plug-answer', 2, 'two']]);
+  assert.ok(two.slice(3).every(e => e.clink === false));
+  assert.ok(Math.abs(when[0] - secs(5)) <= 2 && when[1] - when[0] === 15, `the taps come after 5 seconds, 0.5 seconds apart: ${when}`);
+  // Three knocks and four knocks: no tap, and one answer of the kind "many": a scratch of coal.
+  for (const n of [3, 4]) {
+    const got = [];
+    for (let i = 0; i < n; i++) { got.push(...run(S, { use: true })); got.push(...run(S, {}, 5)); }
+    got.push(...run(S, {}, secs(7)));
+    assert.deepEqual(got.filter(e => e.t === 'plug-answer'), [{ t: 'plug-answer', id: 'plug', kind: 'many' }], `${n} knocks`);
+    assert.equal(got.filter(e => e.t === 'knock').length, n);
+  }
+  // A knock before the answer starts a new group, and the answer that was due does not come. A knock between two taps stops the second tap.
+  run(S, { use: true }); run(S, {}, secs(3.5));
+  assert.equal(S.knock.kind, 'one');
+  assert.deepEqual(run(S, { use: true }), [{ t: 'knock', id: 'plug', n: 1 }]);
+  assert.deepEqual([S.knock.kind, S.knock.due], [null, null]);
+  run(S, {}, 6); run(S, { use: true });
+  let first = [];
+  for (let i = 0; i < secs(6) && !first.some(e => e.t === 'plug-answer'); i++) first = run(S, {});
+  assert.deepEqual(first.filter(e => e.t === 'plug-answer').map(e => e.n), [1]);
+  assert.equal(S.knock.taps, 1);
+  run(S, {}, 5);
+  assert.deepEqual(run(S, { use: true }), [{ t: 'knock', id: 'plug', n: 1 }]);
+  assert.deepEqual(run(S, {}, 20), [], 'the second tap does not come');
+  run(S, {}, secs(6));
+  // After the lowered lantern is out of view, each tap has the clink of brass too.
+  const F = afterLowering(W, w5(W));
+  Object.assign(F, { x: 15.1, z: -13.2 });
+  run(F, {});
+  const low = [...run(F, { use: true }), ...run(F, {}, 6), ...run(F, { use: true }), ...run(F, {}, secs(6))];
+  assert.deepEqual(low.filter(e => e.t === 'plug-answer'), [{ t: 'plug-answer', id: 'plug', kind: 'two', n: 1, clink: true }, { t: 'plug-answer', id: 'plug', kind: 'two', n: 2, clink: true }]);
+  // The plug does not open, and the knock changes no other value: the state is that of a run with no knock, apart from the knocks and the mark of the field sheet.
+  assert.ok(W.blocked(15.1, -13.9, 0.1, S));
+  assert.deepEqual([S.used.includes('plug'), W.sheetOf(S).marks.filter(m => m.id === 'plug')], [true, [{ id: 'plug', x: 15.1, z: -13.8 }]]);
+  const same = T => { const U = { ...T, world: 0 }; delete U.knock; return JSON.stringify(U); };
+  const calm = at(W);
+  for (let i = 0; i < 300; i++) W.step(calm, {}, DT);
+  const loud = at(W);
+  for (let i = 0; i < 300; i++) W.step(loud, { use: i === 5 || i === 12 || i === 200 }, DT);
+  assert.equal(same({ ...loud, used: [] }), same({ ...calm, used: [] }));
+  // A run with no knock is the same as in world 56: the same inputs give the same state, apart from the new value, and the same events.
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand'), list = [];
+    for (let i = 0; i < 900; i++) list.push(...C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0 }, DT));
+    return [same(T), JSON.stringify(list)];
+  };
+  const a = tour(W), b = tour(O);
+  assert.deepEqual(a, b);
+  assert.equal(a[1].includes('"t":"knock"'), false, 'the walk has no knock');
 });
 
 // A state for the bow of the head: the Listener is awake in the first room, "far" metres north of the adventurer, with its face to the adventurer.

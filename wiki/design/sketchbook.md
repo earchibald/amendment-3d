@@ -130,6 +130,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The glass shows her coal before the lowering: a dish that glows, the end of her bedroll, and her sign in coal. | The first look through the glass was black and paid nothing. Coal glows in the dark, and she works by coal. A weak haze at the right edge tells the player to turn the glass. The plinths stay a reveal for the lantern. | 54 |
 | The sleeping Listener turns its head to a step that it does not see, and a look stops it. | A new player learned its rule only by the catch. Now the chamber shows the rule in small, before the danger: her chalk says "It walks when you do not look", and the stone shows it. | 55 |
 | The awake Listener bows its head to the adventurer, and its eye and its lamp bow with it. | A player who looked straight at the Listener from very near lost its eye above the screen and was caught: a danger with no sign. Now a level look is safe at each distance, and the figure looks down at the player. | 56 |
+| The plug of the gallery answers a knock, with taps from below through its bore. | The plug was a dead thing that each gallery run walks to. The coal sign in the glass gives the number two, and now it pays at once, three rooms before the rope. | 57 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -232,6 +233,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A final text of the journal in the voice of Orla Venn (the idea that lost the draw). | It fills default D9, and it is free for a later change. | Not built (55) |
 | An eye of the Listener at a fixed height of 1.9 m, and the advice "look up a little". | D25 of worlds 5 to 55. The eye was above the screen nearer than 0.6 m with a level look. The head bows now. | 5 to 55, changed in 56 |
 | A larger field of view, or a lower figure, to keep the eye on the screen. | The text changes the figure only at its head. The field of view and the sizes stay. | Not built (56) |
+| A plug that opens after the right knock. | The text says that the plug does not open. The knock is an answer, and not a key. | Not built (57) |
+| A different answer scheme at the plug than at the rope. | The text uses the groups of the rope. A reviewer saw that the two are close. One signal for the one below is simpler to learn. | Not built (57) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

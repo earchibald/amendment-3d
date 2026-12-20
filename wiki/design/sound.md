@@ -59,6 +59,9 @@ sources:
 | Hiss | The draught blows the lantern out | High noise of 0.4 s, above 3200 Hz | world 16 |
 | Hiss, soft | A torch of the first room dies, two times, 0.7 s apart | The hiss of the lantern at 50 % of its level (0.14), with no direction | world 42 |
 | Whoosh | A torch lights the lantern | Soft noise of 0.7 s that grows and goes | world 16 |
+| Knock on stone | The adventurer knocks at the plug of the gallery | White noise of 0.05 s through a band filter at 300 Hz, at the level of the clack. Then a hollow tail: a sine tone at 70 Hz that fades in 1.2 s, at 40 % | world 57 |
+| Tap from below | The answer to one knock or two knocks, 3 s after the group ends | The knock sound at 50 %, behind the low filter of the sounds from below (700 Hz), with no tail. Two taps are 0.5 s apart. After the lowering, the far clink of brass follows each tap | world 57 |
+| Scratch from below | The answer to three knocks or more | The far scratch of coal of the chamber bore, 0.3 s. No tap | world 57 |
 | Knock and rattle | The adventurer tries the closed service door from the first room | A dull knock of wood: white noise of 0.09 s through a band filter at 180 Hz. After 0.06 s, two clinks of iron, 0.08 s apart: noise of 0.05 s below 1200 Hz, at 50 % of the knock. Then a quiet creak of 0.15 s below 260 Hz. No direction | world 47 |
 | Bar and door | The adventurer lifts the bar of the service door | A scrape of wood of 0.3 s, a heavy clack at 300 Hz, and a low creak of 0.9 s while the door swings | world 20 |
 | Chalk | The chalk map shows for the first time in a run | Three short strokes of dry noise in 0.6 s, below 3200 Hz, quiet (level 0.07) | world 21 |

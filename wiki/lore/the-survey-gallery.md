@@ -15,6 +15,7 @@ sources:
   - { id: notes43, resource: amendment-3d/worlds/43/notes.json }
   - { id: notes45, resource: amendment-3d/worlds/45/notes.json }
   - { id: notes54, resource: amendment-3d/worlds/54/notes.json }
+  - { id: notes57, resource: amendment-3d/worlds/57/notes.json }
 canon_since: world 16
 ---
 
@@ -62,6 +63,7 @@ canon_since: world 16
 ## The shaft and the archway
 
 - In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it. It does not open in world 16.[^notes16]
+- Since world 57 the plug answers a knock: "F: Knock", within 1.5 m of its foot. A knock has a hollow tail, so a deep space is behind the stone, and dust comes out of the bore. Three seconds after a group of knocks, an answer comes from below through the bore: two soft taps for two knocks, one tap for one knock, and a scratch of coal on stone for three or more. After the lantern is below, each tap has a clink of brass. The plug still does not open.[^notes57]
 
 ## The bore and the glass
 
@@ -101,6 +103,7 @@ canon_since: world 16
 - The theodolite points at the plug. She measured the shaft before she opened it.
 - Since world 33: she did not break the seal, but she drilled a bore through it and set her glass on it. She looked before she went. With no lamp below, she saw only dust, as the adventurer does before the lowering.
 - The plinth in the glass has seven strokes, and the Listener of the rooms above has twelve on its back. Possibly each figure has the number of its plinth, as the hours of a clock. The world does not say it in words.
+- Since world 57: the one below answers a knock at the plug with the signal of the rope: two. The glass gives that number, an eye and two strokes in coal, so the coal sign pays at the plug. The world does not say who answers, or how the one below is at the plug and at the rope. One reading, not canon: a knock goes through the stone, and she hears it where she is. The scratch of coal for too many knocks is the sound of her coal at the chamber bore.
 - Since world 54: she drew her sign two times at the same place, first in coal and then in chalk, when she had her lamp. Her survey sheet says "I work by phosphor coal". The two strokes are the two pulls of the rope, so a player with no lit lantern can find the number here. The world does not say this in words.
 - Since world 45: the shadow comes from the side of the lamp and goes to the side of the plinths, with a step of a person. The world does not say whose shadow it is. The reading of the improvement text, not canon: it is Orla Venn, who walks between her lamp and the sleepers.
 - Since world 35: the chalk eye on the floor looks up at the glass. She knows that a person can look down the bore, and she drew her answer where the glass sees it. The two strokes are the signal of the rope. Possibly she says: I am awake, pull two times.
@@ -132,6 +135,7 @@ canon_since: world 16
 - The stair behind the east archway agrees with her map: five steps that go down. A change must keep that.
 - The chalk map has no words. Only the lit lantern shows it. Its dashes go one way.
 
+[^notes57]: `worlds/57/notes.json`, features W218 to W220 and defaults D356 to D360. The source is Improvement 36 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes54]: `worlds/54/notes.json`, features W209 to W211 and defaults D342 to D345. The source is Improvement 33 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes45]: `worlds/45/notes.json`, features W180 to W182 and defaults D295 to D299. The source is Improvement 24 of the autonomous improvement: Hermes gave the idea, and three advisors ranked it first.
 [^notes43]: `worlds/43/notes.json`, features W171 to W175 and defaults D283 to D288. The source is Improvement 22 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.

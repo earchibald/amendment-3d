@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.56.0**
-- Current world: **56**
+- Current version: **0.57.0**
+- Current world: **57**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 56)
+## The world in force (world 57)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -78,7 +78,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W49 | When the adventurer carries the unlit lantern within 1.5 m of one of the two wall torches in the first room, it lights again with a soft whoosh. A lantern on the shelf of the Draught Room stays lit, because it does not go into the gallery. | Change 16 |
 | W50 | A wooden survey table stands in the middle of the gallery: 1.4 m by 0.9 m, and 0.9 m high. A lump of coal in a brass dish glows blue-green on it, with a dim light of 2.5 m. A brass theodolite on a small tripod points at the north wall. | Change 16 |
 | W51 | Within 1.8 m of the table, the text "F: Read" shows. F opens the parchment panel "Orla’s survey sheet": "The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V." | Change 16 |
-| W52 | In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it, from top to foot. It has no text for F, and it does not open. | Change 16 |
+| W52 | In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it, from top to foot. It does not open. Since world 57 it has the text "F: Knock" (W218). | Change 16, Improvement 36 |
 | W53 | In the middle of the east wall, below the middle vent, an open dark archway of 1.2 m by 2.2 m goes 1.2 m east to a stair. No text shows there. | Change 16, improvement 1 |
 | W54 | The torches, the lantern and the daylight make shadows. A wall stops the light of a lamp. The lectern, the pedestals, the table and the Listener each have a shadow. With the lantern in your hand, the shadow of the Listener is on the wall behind it. | Request of the owner |
 | W55 | The view adapts to the light as an eye does. In a dark place, the view gets brighter in about 4 seconds. In a bright place, it gets darker in about 1 second. No place is fully black: a dark place has a weak, cool light, and you see the form of its walls. | Request of the owner |
@@ -244,10 +244,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W215 | The awake Listener bows its head to the adventurer: on the hunt, on its way home, and after the plate lets it go. The head ball turns about its centre, so that the face points at the eye of the adventurer. The bow is the angle of the line from the centre of the head to that eye, below the level. The limit is 35 degrees down and 0 degrees up. The bow follows its target at 120 degrees each second, also while the adventurer sees the eye. It has no sound. At 3 m the bow is about 6 degrees. At 1 m it is 17 degrees. At 0.5 m, the nearest place, it is 31 degrees. | Improvement 35 |
 | W216 | The eye point of the rule of the look is on the front of the bowed head. The eye lamp is 0.15 m in front of that point, on the same line. The carved eye, its glow and its bloom move with the face. At 0.5 m the eye is about 30 degrees above the middle of a level view, and the top of the screen is at 36 degrees. So a level look keeps the eye on the screen at each distance. A look down at the floor or at the plate still loses the eye. The stone figure looks down at the adventurer when the adventurer is near, and its pale blue light falls on the floor at the feet of the adventurer. | Improvement 35 |
 | W217 | A sleeping Listener has no bow, and its head turns to the steps as before. At the waking, the bow goes from 0 to its target in the 0.25 seconds in which the Listener does not hunt. A Listener that the plate holds keeps the bow of the moment of the lock. At home, the bow goes back to 0 while the eye closes. At the catch, the view turns to the true place of the eye. No other rule changes: the speed, the 0.8 m, the field of view, the walls that hide the eye, the steps and the plates are as before. No text shows. | Improvement 35 |
+| W218 | The stone plug of the Survey Gallery answers a knock. While the centre of the adventurer is on the gallery floor, within 1.5 m of the middle of the foot of the plug, the text "F: Knock" shows. Each F is one knock. The adventurer can knock at each time of a run, as often as the player wants. One knock is a short dull knock on stone, at the level of the hollow clack of a wrong pedestal, and then a hollow tail: a low tone at 70 Hz that fades in 1.2 seconds. It says that a deep space is behind the plug. At each knock, six pale dust points come 0.15 m south out of the bore and fade in 0.6 seconds. The plug does not move, and the view does not shake. | Improvement 36 |
+| W219 | Groups, as at the rope: knocks less than 2 seconds apart are one group. A group ends 2 seconds after its last knock, and the answer comes 3 seconds after the group ends. A knock before that starts a new group, and the answer that was due does not come. Exactly two knocks: two soft taps come from below through the bore, 0.5 seconds apart, each with six dust points out of the bore. A tap is the knock sound behind a low filter, at 50 % of its level, with no tail. After the lowered lantern is out of view, each tap also has the small clink of brass. Exactly one knock: one soft tap comes, and then silence. Three knocks or more: no tap, and one scratch of coal on stone for 0.3 seconds. | Improvement 36 |
+| W220 | The answer is a direction (more, or less), not the number. The glass gives the number: an eye and two strokes in coal. No other rule changes. The plug does not open. The knock does not wake, call, hold or slow the Listener, and it has no effect on the rope, the tube, the sheets, the glass or the end screen. The plug gets one circle on the field sheet. The world does not say in words who answers. A run with no knock is the same as in world 56. | Improvement 36 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 56)
+## Defaults (world 57)
 
 | No. | Default |
 |-----|---------|
@@ -281,7 +284,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 56 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 57 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -606,8 +609,27 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D353 | The bow depends on the distance on the floor plan between the two centres, and on the height of the eye of the adventurer above the floor. The yaw of the head and of the body is as before. The head bows also while the Listener stands and the adventurer sees its eye. At the sleep at home, the simulation has the bow at 0 at once, and the view takes 0.3 seconds for it. |
 | D354 | A chase is not exactly the same as in world 55: the eye point is a little lower when the head bows, so the moment in which the adventurer sees the eye or loses it can change by a small part. A run in which the Listener sleeps, or in which a plate holds it, is the same as in world 55. |
 | D355 | The bow needs time: 31 degrees take 0.26 seconds. In a walk or a run of the adventurer to a Listener that stands, the bow is fast enough: a test walks to the figure from 3 m with a level look, and the eye is in view in each moment. If the Listener walks to the adventurer while the adventurer does not see it, and the adventurer turns to it when it is within 0.8 m, it catches the adventurer as before: the catch comes before the look. |
+| D356 | The source of world 57 is Improvement 36 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The text "F: Knock" is from that text. |
+| D357 | The plug is one more object of the map (`plug`), with the new use "knock". The state has one new part (`knock`): the knocks of the open group, the time since the last knock, the answer that is due with its kind, and the taps that are still to come. The events are "knock", "knock-end" and "plug-answer" with its kind: "one", "two" or "many". The times of the knocks run on while the adventurer walks away: the answer comes also when the adventurer is not at the plug. |
+| D358 | A knock between the two taps of an answer stops the second tap. The level number of the knock is two times that of the clack, because a band filter at 300 Hz lets less sound through. The tail has 40 % of the level of the clack, and its tone falls a little at its start. The clink of a tap comes 0.12 seconds after the tap. The ear must judge the levels. |
+| D359 | The taps and the scratch go through the level of the sounds from below, behind its low filter at 700 Hz, as the steps at the chamber bore. The knock of the adventurer and its tail go through the level of the world. The dust points spread a little while they go south, and they get weaker in a bright view. |
+| D360 | The reviewers saw two weak points. The groups of one, two and three knocks are close to the rule of the rope (W203 to W205). And the world does not say how the one below is at the plug and at the rope: the bore of the plug goes down to the round room, and the shaft is 12 m to the east. One reading, not canon: a knock goes through stone, and she hears it where she is. The one tap for one knock is near to a count: it says "more", as the hold of the rope does. |
 
-## Known properties (world 56)
+## Known properties (world 57)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 56.
+- A test checks the place: the plug object is at the middle of the foot of the stone plug, on the north edge of the gallery floor. Its group, its right number, its wait and the time between two taps are those of the rope.
+- At 0.6 m from the plug, the text "F: Knock" shows. At 1.75 m it does not show.
+- One knock: the event "knock-end" comes 2 seconds later, and one event "plug-answer" of the kind "one" comes 3 seconds after that. Then no event comes in 4 seconds.
+- Two knocks: two events of the kind "two" come 5 seconds after the last knock, 15 moments of 1/30 second apart.
+- Three knocks and four knocks: one event of the kind "many", and no tap.
+- A knock in the wait takes the answer away. A knock between two taps stops the second tap.
+- After the lowered lantern is out of view, each tap event has the clink.
+- The plug stays solid. A run with three knocks has the same state as a run with no knock, apart from the knocks and the mark of the field sheet. The sheet has one mark at the plug.
+- A run with no knock gives the same state as in world 56, apart from the new value, and the same events: a walk of 900 steps.
+- No check heard a sound or looked at the dust: the knock, the hollow tail, the taps behind the filter, the scratch, and the points out of the bore. A test in Node has no canvas and no sound.
+
+The properties below are from world 56.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 55.
 - The first test of the text: the Listener is awake 0.5 m in front of the adventurer, with the bow of that distance, and the adventurer looks level at it for 3 seconds. Its eye is in view in each moment, it does not walk, and no catch comes. The bow is 31 degrees, and the eye is between 28 and 33 degrees above the middle of the view. In world 55, the same place and the same look end with a catch.
@@ -1141,6 +1163,7 @@ The properties below are from world 17.
 | Improvement 33 | - | (no player) | The source is Improvement 33 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the glass of the theodolite show her coal before the lantern is lowered. At the right end of the strip, a brass dish with a lump of coal glows blue-green, with a round glow and a dim patch of floor, and the rolled end of the bedroll shows at 25 %. At the place of the later chalk sign, the same sign is in coal: an open eye and two strokes. The middle is black, with a haze of 0 to 6 % in its right quarter. No plinth and no sleeper show before the lamp. After the lowering, the dish stays with a dull lump, and the coal sign does not show. The state has no new value. This row is a short form of the text. | 54 |
 | Improvement 34 | - | (no player) | The source is Improvement 34 of the autonomous improvement: an idea of Claude, which got the best rank after a draw between two equal ideas. Let the sleeping Listener turn its head to the adventurer while the adventurer does not look. Asleep, with the adventurer on the floor of the chamber and its eye not seen, the head turns about its upright axis to the place of the last footstep in the chamber, at 60 degrees each second, to 100 degrees to each side. A turn starts at more than 5 degrees. A quiet grit plays, with the pan of a step. When a turn of more than 10 degrees stops because of a look, six dust points fall from the neck. At the waking the head goes back in the 0.25 seconds. No rule changes. W22 changes in one sentence. This row is a short form of the text. | 55 |
 | Improvement 35 | - | (no player) | The source is Improvement 35 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. The server cut the text in its last part. Let the awake Listener bow its head to the adventurer, so that a level look sees its eye at each distance. The head ball turns about its centre: the pitch is the angle of the line from the centre of the head to the eye of the adventurer, from 0 to 35 degrees down, and it follows at 120 degrees each second. The eye point is on the front of the pitched head, and the lamp is 0.15 m in front of it on the same line. Asleep, the pitch is 0. At the waking it goes to its target in the 0.25 seconds. A held Listener keeps its pitch. D25 loses its last sentence. Two tests: at 0.5 m a level look sees the eye for 3 seconds, and a look 40 degrees down loses it. This row is a short form of the text. | 56 |
+| Improvement 36 | - | (no player) | The source is Improvement 36 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the stone plug of the Survey Gallery answer a knock. On the gallery floor, within 1.5 m of the foot of the plug, "F: Knock" shows. One knock is a dull knock on stone with a hollow tail at 70 Hz, and six dust points come out of the bore. Groups are as at the rope. Three seconds after a group: two soft taps from below for two knocks, one tap for one knock, and a scratch of coal for three or more. After the lowering, each tap has a clink of brass. The plug does not open, and no other rule changes. The plug is one more object, with the use "knock", and it gets a circle on the field sheet. This row is a short form of the text. | 57 |
 
 ## Technical changes
 
@@ -1241,3 +1264,4 @@ The properties below are from world 17.
 | 0.54.0 | 54 | 1.7.0 | 2026-12-20 | Improvement 33 of the autonomous improvement (an idea of Claude): before the lowering, the glass of the theodolite shows her coal at the right end of its strip: a dish that glows, the end of her bedroll, and her sign in coal. |
 | 0.55.0 | 55 | 1.7.0 | 2026-12-20 | Improvement 34 of the autonomous improvement (an idea of Claude): the sleeping Listener turns its head to the last footstep of the adventurer in its room, while the adventurer does not see its eye, with a quiet grit. A look stops the head, and dust falls from its neck. |
 | 0.56.0 | 56 | 1.7.0 | 2026-12-20 | Improvement 35 of the autonomous improvement (an idea of Claude): the awake Listener bows its head to the adventurer. The eye point and the lamp are on the bowed face, so a level look sees the eye at each distance. |
+| 0.57.0 | 57 | 1.7.0 | 2026-12-20 | Improvement 36 of the autonomous improvement (an idea of Claude): the stone plug of the Survey Gallery answers a knock. A group of knocks gets soft taps or a scratch from below, through the bore. |
