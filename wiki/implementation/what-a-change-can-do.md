@@ -33,7 +33,7 @@ sources:
 - A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 - The shell has its own keys outside a run: the digits 1 to 4 select the tabs Play, World, Settings and Chat, and Enter enters the world from the start panel. A change to the world must not take these keys.
 
-# Building blocks that exist (world 47)
+# Building blocks that exist (world 48)
 
 A note for the implementor: the gate reads `view.js` for imports. A comment with the word "from" before a word in quotation marks counts as an import and fails the gate. Use other words in such a comment.
 
@@ -64,6 +64,7 @@ A note for the implementor: the gate reads `view.js` for imports. A comment with
 | Eye that follows a distance | `eye` of a plate, and `plateEyeOf` | The carved eye on a plate has a progress from the distance of its actor, as a function of the state. The view shows the slit of a wall eye, flat on the plate, and plays the rasp while the actor walks. The event `plate-lid` tells that the progress fell back to 0. While the plate holds the actor, the eye is open (world 44). |
 | Progress of a hold | `puzzle.lift`, and `liftOf` | While a look is held at a closed eye, the simulation gives a progress from 0 to 1, as a function of the state. The view shows it (a slit in the carving) and plays a sound in a loop whose filter follows it. The events `lid` and `refuse` tell that a hold ended with no result (world 39). A change can ask for a progress for one more hold. |
 | Sound with a direction | `sound` of an actor, and `stepSound` | The simulation computes a pan, a filter frequency and a level factor from two places, the look and the line of sight, and puts them in an event. The view plays the sound through a stereo panner and a low-pass filter. Only the steps of the Listener use it (world 38). A change can ask for it for one more sound. |
+| Tally that counts out and in | `out` and `again` of a tally, `strikesOf` | After a time in a zone, the newest stroke of the adventurer gets a strike: the event `strike`. After a strike, the first moment on a floor adds a stroke: the event `count` with the number of the stroke. The tally has a limit for its strokes. The state keeps the count in `outs` (world 48). No state stays between runs: a tally that remembers earlier runs needs a change to the server. |
 | Tally on a wall | `tallies` | Upright cuts of the builders, flat on a face of a solid, with light from lamps only. With `count`, one more stroke is cut at a time of the run: the event `count`, a chisel tap at a level, and chips. `strokesOf` gives the number in a state (world 37). |
 | Thing to listen at | `objects`, with the use `listen` | The listening bore. F starts the listening (`S.listening`), and F or a step ends it: the events `listen` and `listen-end`. With `clear`, the object is in range only while an actor is far from it. The view then sends each sound of the world through one level and makes it quiet, and it plays the sounds of `heardBelow` in a cycle (world 36). |
 | Thing to make a mark with | `objects`, with the use `mark` | The small lump of coal. After a flag of the run, F uses it at once: it is gone, and the writing that it names has one stroke more (`addedStroke`, `strokeAdded`, the event `mark`). The adventurer does not carry it (world 34). |

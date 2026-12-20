@@ -119,6 +119,7 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 - Since world 35, the glass turns. To the right it shows her lamp, her empty bedroll, and her chalk on the floor: an open eye that looks up at the glass, with two short strokes. The glass does not show her.
 - Since world 45, after the adventurer read her last sheet, a soft shadow passes her lamp one time in the glass, with one soft step. The glass shows no figure. The world does not say in words that it is she.
 - Since world 36, the adventurer can hear her at the listening bore in [the Listening Chamber](/lore/the-listening-chamber.md): soft steps, and a scratch of coal on stone, again and again. No voice plays. The world does not say in words that it is she.
+- Since world 48, the tally in the entrance passage strikes out the stroke of the adventurer in the exit, and the first stroke stays whole. The reading, not canon: the whole stroke is hers, because she is still inside.
 - Since world 37, a tally of the builders in the entrance passage of [the stone room](/lore/the-stone-room.md) has one stroke at the start of each run, and a second one is cut for the adventurer. The world does not say that the first stroke is hers: it is a reading.
 - The light of the lantern shows a tally of straight cuts in the shaft. Its top row ends in the four strokes of her sheet. It is not from her hand.
 

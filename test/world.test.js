@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3863,4 +3863,85 @@ test('world 47: the closed service door answers from the first room: F pushes it
     return same(T);
   };
   assert.equal(tour(W), tour(O));
+});
+
+test('world 48: the tally of the entrance passage counts the adventurer out with a strike, and in again with a new stroke, to four strokes at most', async () => {
+  const W = await import('../worlds/48/core.js'), O = await import('../worlds/47/core.js');
+  const k = W.MAP.tallies[0], exit = W.MAP.zones.find(q => q.id === 'exit');
+  assert.deepEqual([k.out, k.again], [{ zone: 'exit', after: 0.5, long: 0.02, time: 0.15 }, { floor: 'room', most: 4 }]);
+  assert.deepEqual({ ...k, out: undefined, again: undefined }, { ...O.MAP.tallies[0], out: undefined, again: undefined });
+  // The tally is 1.1 m north of the exit. The strike is shorter than the space between two strokes, so it crosses one stroke only.
+  assert.equal(+(exit.z0 - k.z).toFixed(2), 1.1);
+  assert.ok(k.out.long < k.gap);
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'objects', 'puzzle', 'actors', 'pits', 'footsteps', 'dying', 'gates', 'draught', 'plates', 'rests']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  const KINDS = ['count', 'strike'];
+  const run = (S, input, n = 1) => { const got = []; for (let i = 0; i < n && !S.over; i++) { got.push(...W.step(S, input, DT)); assert.equal(W.audit(S), ''); } return got.filter(e => KINDS.includes(e.t)); };
+  const tally = S => [W.strokesOf(S, k), W.strikesOf(S, k)];
+  // A run starts with one whole stroke. After 2 seconds, the stroke of the adventurer is cut, as before.
+  const S = W.create(5);
+  assert.deepEqual(tally(S), [1, []]);
+  assert.deepEqual(run(S, {}, 60), [{ t: 'count', id: 'threshold-tally' }]);
+  assert.deepEqual(tally(S), [2, []]);
+  // In the entrance passage, north of the exit, no strike comes.
+  Object.assign(S, { x: 0, z: 5.4 });
+  assert.deepEqual(run(S, {}, 60), []);
+  // In the exit: no strike in the first 14 moments. The strike comes 0.5 seconds after the centre came in, one time. The first stroke stays whole.
+  Object.assign(S, { x: 0, z: 5.8 });
+  assert.deepEqual(run(S, {}, 14), []);
+  assert.deepEqual(run(S, {}, 2), [{ t: 'strike', id: 'threshold-tally', stroke: 1 }]);
+  assert.deepEqual(tally(S), [2, [1]]);
+  assert.deepEqual(run(S, {}, 90), [], 'no second strike in the exit');
+  assert.equal(W.promptOf ? S.leaving : 'exit', 'exit');
+  // A step out of the exit before the 0.5 seconds end: no strike. The time starts again at the next step in.
+  const B = W.create(5);
+  run(B, {}, 60);
+  Object.assign(B, { x: 0, z: 5.8 }); assert.deepEqual(run(B, {}, 10), []);
+  Object.assign(B, { x: 0, z: 5.2 }); assert.deepEqual(run(B, {}, 10), []);
+  Object.assign(B, { x: 0, z: 5.8 }); assert.deepEqual(run(B, {}, 14), []);
+  assert.deepEqual(run(B, {}, 2).map(e => e.t), ['strike']);
+  // In the exit before the stroke of the start: the strike waits until 0.5 seconds after that stroke.
+  const E = W.create(5);
+  Object.assign(E, { x: 0, z: 5.8 });
+  const early = [];
+  for (let i = 0; i < 90; i++) for (const e of run(E, {})) early.push([e.t, +E.t.toFixed(2)]);
+  assert.deepEqual(early, [['count', 2], ['strike', 2.5]]);
+  // The adventurer goes in again: in the passage, no stroke. On the floor of the first room, one new stroke is cut, north of the last one. It has no strike.
+  Object.assign(S, { x: 0, z: 3.4 });
+  assert.deepEqual(run(S, {}, 20), []);
+  Object.assign(S, { x: 0, z: 2.9 });
+  assert.deepEqual(run(S, {}), [{ t: 'count', id: 'threshold-tally', stroke: 2 }]);
+  assert.deepEqual(tally(S), [3, [1]]);
+  assert.deepEqual(run(S, {}, 60), [], 'one stroke for one way in');
+  // The next time in the exit, the new stroke gets the strike. Then the way in gives the fourth stroke, and the exit gives its strike.
+  Object.assign(S, { x: 0, z: 5.8 });
+  assert.deepEqual(run(S, {}, 16), [{ t: 'strike', id: 'threshold-tally', stroke: 2 }]);
+  assert.deepEqual(tally(S), [3, [1, 2]]);
+  Object.assign(S, { x: 0, z: 2.9 });
+  assert.deepEqual(run(S, {}, 3), [{ t: 'count', id: 'threshold-tally', stroke: 3 }]);
+  Object.assign(S, { x: 0, z: 5.8 });
+  assert.deepEqual(run(S, {}, 16), [{ t: 'strike', id: 'threshold-tally', stroke: 3 }]);
+  assert.deepEqual(tally(S), [4, [1, 2, 3]]);
+  // The limit is four upright strokes: after that, no stroke and no strike is cut. The first stroke never has a strike.
+  Object.assign(S, { x: 0, z: 2.9 }); assert.deepEqual(run(S, {}, 30), []);
+  Object.assign(S, { x: 0, z: 5.8 }); assert.deepEqual(run(S, {}, 60), []);
+  assert.deepEqual(tally(S), [4, [1, 2, 3]]);
+  // F in the exit ends the run at once: it does not wait for the strike. The end screen is as before.
+  const F = W.create(5);
+  run(F, {}, 60);
+  Object.assign(F, { x: 0, z: 5.8 });
+  run(F, {}, 2); run(F, { use: true });
+  assert.deepEqual([F.over, tally(F)], ['exit', [2, []]]);
+  assert.deepEqual(W.endingOf(F, 'exit'), O.endingOf(F, 'exit'));
+  // A new run starts with one whole stroke.
+  assert.deepEqual(tally(W.create(6)), [1, []]);
+  // No rule changes: the same inputs give the same state as in world 47, apart from the new value, and the same events apart from the new cuts.
+  const same = T => { const U = { ...T, world: 0 }; delete U.outs; return JSON.stringify(U); };
+  const walk = C => {
+    const T = C.create(9), got = [];
+    for (let i = 0; i < 700 && !T.over; i++) got.push(...C.step(T, { f: Math.sin(i / 55) > 0 ? -1 : 1, turn: Math.sin(i / 200) * 0.05 }, DT));
+    return [same(T), JSON.stringify(got.filter(e => e.t !== 'strike' && !(e.t === 'count' && e.stroke !== undefined))), got.filter(e => e.t === 'strike').length];
+  };
+  const a = walk(W), b = walk(O);
+  assert.deepEqual([a[0], a[1], b[2]], [b[0], b[1], 0]);
+  assert.ok(a[2] >= 1, 'the walk goes into the exit');
 });

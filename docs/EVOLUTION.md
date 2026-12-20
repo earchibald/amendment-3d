@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.47.0**
-- Current world: **47**
+- Current version: **0.48.0**
+- Current world: **48**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 47)
+## The world in force (world 48)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -176,7 +176,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W147 | The listening changes no other rule. The Listener hunts as before while the adventurer listens: if its eye is not on the screen, it walks, and it can end the run. The listening does not wake it, hold it or slow it. A run with no listening is the same as in world 35. | Improvement 15 |
 | W148 | A tally of the builders is cut into the west wall of the entrance passage, flat on the wall. It is 1.2 m south of the doorway of the first room and 1.4 m above the floor. At the start of a run it has one upright stroke: a dark cut with a light edge, exactly straight, 0.08 m high, with no colour and no glow. It takes light from lamps only, as the tally of the shaft (W104): the daylight lamp lights it. It makes no shadow, and it is not solid. | Improvement 16 |
 | W149 | 2 seconds after a run starts, a second stroke is cut 0.03 m north of the first one, with the same size. As the adventurer looks at the wall, it is to the right of the first stroke. It appears from top to foot in 0.2 seconds. At the same moment, the chisel tap with the small scrape of W130 plays one time, at 60 % of its level. Six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and the view does not shake. No hand and no tool is at the wall. The adventurer looks north at that moment, so the cut is behind. The cut also comes when a panel is open or when the adventurer moves. | Improvement 16 |
-| W150 | The second stroke stays for the rest of the run. The tally then has two strokes, with no stroke across them. A new run starts again with one stroke. The tally has no text for F and no line on the end screen. No other rule changes: the Listener, the exit, the text "F: Leave the dungeon" and the start line are as before. The world does not show who cuts. | Improvement 16 |
+| W150 | The second stroke stays for the rest of the run. The tally then has two strokes, with no stroke across them. Since world 48, the exit strikes the stroke of the adventurer out, and a way in again adds a stroke (W189 to W191). A new run starts again with one stroke. The tally has no text for F and no line on the end screen. No other rule changes: the Listener, the exit, the text "F: Leave the dungeon" and the start line are as before. The world does not show who cuts. | Improvement 16 |
 | W151 | Each heavy stone step of the Listener (W26) has a direction. It comes from the place of the Listener, the place of the adventurer and the compass direction of the look, at the moment of the step. The look up or down does not count. A Listener at the right plays in the right ear, and a Listener at the left plays in the left ear: the pan is 0.85 times the sine of its bearing from the look. In front or behind, the step is in the middle. | Improvement 17 |
 | W152 | A step in front, with a bearing of 90 degrees or less, plays through a low-pass filter at 3500 Hz. A step behind plays through the filter at 700 Hz: it is dull and low. If a wall hides the eye of the Listener at the moment of the step, the step has 60 % of its usual level: a step around a corner is more quiet than a step in the open. Each step has its own values: they do not glide between two steps. | Improvement 17 |
 | W153 | A nearer step is louder, as before. The listening at the bore still puts the steps to 30 %. If the browser has no stereo panner, the steps play as in world 37. No other sound has a direction. No rule of the Listener changes: its speed, the 0.8 m, the 0.25 seconds, the plate and the field of view are as before. No text shows, and the HUD does not change. | Improvement 17 |
@@ -215,10 +215,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W186 | The closed service door answers from the first room. While the adventurer is on the floor of the first room, within 1.5 m of the middle of the door, and the door is closed, the text "F: Try the door" shows. The distance is on the floor plan. F pushes the door: the door slab moves 0.015 m east, into its frame, and comes back, in 0.25 seconds together. The door does not open. The adventurer can try again as often as the player wants, but not while the door moves. | Improvement 26 |
 | W187 | The sound, with no direction: one dull knock of wood, at the level of the hollow clack of a wrong pedestal. 0.06 seconds later, the bar rattles in its two iron brackets on the far side: two short clinks of iron, 0.08 seconds apart, behind a low filter, at 50 % of the level of the knock. Then a short, quiet creak of wood. At each try, eight pale dust points fall 0.4 m from the top edge of the door and fade in 0.6 seconds. The view does not shake. On the side of the passage, the bar jumps 0.01 m in its brackets and comes back in the same 0.25 seconds. | Improvement 26 |
 | W188 | After the bar is lifted (W62), the door is open, and it has no text from either side. The text "F: Lift bar" in the passage is as before. No rule changes: the try does not open the door, and it does not wake, call, hold or slow the Listener. A look at the door can take the eye of the Listener off the screen, as each look does. A run with no try is the same as in world 46. | Improvement 26 |
+| W189 | The tally of the entrance passage counts the adventurer out. 0.5 seconds after the centre of the adventurer comes into the exit (the last 0.7 m of the passage, where "F: Leave the dungeon" shows), the newest stroke of the adventurer gets a strike: a short level cut across its middle. It is 0.02 m long, dark with a light edge, exactly straight. It takes light from lamps only. It appears from south to north in 0.15 seconds. At the same moment, the chisel tap with the small scrape plays one time, at 60 % of its level, with no direction, and six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and the view does not shake. | Improvement 27 |
+| W190 | If the adventurer leaves the exit before the 0.5 seconds end, no strike is cut. If the stroke of the start is not cut yet, the strike waits until 0.5 seconds after it. The tally is 1.1 m north of the exit, on the west wall. In a walk out forward, the tap is behind. In a walk out backward, the cut is on the screen, to the left. The first stroke, the south one, never gets a strike: it stays whole. | Improvement 27 |
+| W191 | If the adventurer goes in again: after a strike, at the moment that the centre is on the floor of the first room, one new upright stroke is cut 0.03 m north of the last stroke, with the size, the 0.2 seconds, the tap and the chips of the stroke of the start. The next time in the exit, this new stroke gets the strike. The limit is four upright strokes: the first stroke and three of the adventurer. After that, no stroke and no strike is cut. No stroke goes across a group. A new run starts with one whole stroke. | Improvement 27 |
+| W192 | No rule changes. F in the exit ends the run at once, as before: it does not wait for the strike. The strike and the new strokes have no text for F and no line on the end screen. They do not wake, call, hold or slow the Listener. The world does not show who cuts. The reading: a stroke counts a person who is in the dungeon now, and one person is still inside. | Improvement 27 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 47)
+## Defaults (world 48)
 
 | No. | Default |
 |-----|---------|
@@ -252,7 +256,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 47 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 48 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -531,8 +535,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D307 | The knock is noise of 0.09 seconds through a band filter at 180 Hz. Its level number is more than that of the clack, because a band filter at 180 Hz lets less sound through. Each clink is noise of 0.05 seconds below 1200 Hz. The creak is 0.15 seconds below 260 Hz and starts 0.2 seconds after the knock. The ear must judge the levels. |
 | D308 | The dust points are pale and get weaker in a bright view, as the stone chips of the tallies. They start along the top edge of the door, 0.02 m in front of it, on the side of the first room. After the torches died, the door still has its text and its answer. |
 | D309 | With the Listener free in the first room after the lowering, the service door is open, so it has no text then. The try is a thing of the time before the bar is lifted. |
+| D310 | The source of world 48 is Improvement 27 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The server cut the text in its last part, "To confirm in the next run". The rules were complete before the cut. |
+| D311 | The state has one new part for the tally (`outs`): the number of strokes of the adventurer after the stroke of the start, whether the newest stroke has its strike, and the time in the exit. The event "strike" comes for each strike, and the event "count" for each new stroke, with the number of the stroke. The functions `strokesOf` and `strikesOf` give the strokes and the strikes. |
+| D312 | The fourth upright stroke gets its strike too, the next time in the exit. After that, no cut comes. "The centre crosses the doorway to the floor of the first room" is the first moment with the centre on that floor: 0.3 m north of the south face of the doorway. |
+| D313 | The strike is on its own small plane, 0.006 m in front of the wall, so it is over the stroke. The chips of a strike start along its length, at the middle of the stroke. One set of chips serves each cut of the tally: a new cut takes the chips of the cut before. |
+| D314 | The world does not say in words that the whole stroke is that of Orla Venn. The reading of the text, not canon: she is still inside, so her stroke has no strike. A reviewer saw that this answers the tension of D252: one stroke was there at the start, because each other person who came in went out again. A reviewer saw the risk that the player presses F before the 0.5 seconds end: then the strike does not show in that run. |
 
-## Known properties (world 47)
+## Known properties (world 48)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 47.
+- A run starts with one whole stroke. After 2 seconds the tally has two strokes and no strike, as before.
+- In the passage north of the exit, no strike comes in 2 seconds. In the exit, no strike comes in the first 14 moments of 1/30 second, and one strike comes in moment 15 or 16, on stroke 1. No second strike comes in the next 3 seconds.
+- A step out of the exit after 10 moments gives no strike, and the time starts again at the next step in.
+- An adventurer who stands in the exit from the start gets the stroke at 2 seconds and the strike at 2.5 seconds.
+- In the passage after a strike, no stroke comes. On the floor of the first room, one stroke comes, with the number 2. The exit then strikes it, and the same happens one more time for stroke 3.
+- With four upright strokes and three strikes, a way in and 2 seconds in the exit give no cut. Stroke 0 has no strike at each time.
+- F in the exit after 2 moments ends the run with two strokes and no strike, and the end screen is that of world 47.
+- The same inputs give the same state as in world 47, apart from the value `outs`, and the same events apart from the new cuts: a walk of 700 steps between the room and the exit.
+- No check looked at the picture or heard the tap: the level cut across a stroke, its growth from south to north, and the chips. A test in Node has no canvas and no sound.
+
+The properties below are from world 47.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 46.
 - A test checks the object: it is at the middle of the west face of the door, and no other object without a floor rule is within its range.
@@ -944,6 +966,7 @@ The properties below are from world 17.
 | Improvement 24 | - | (no player) | The source is Improvement 24 of the autonomous improvement: an idea of Hermes, which 3 advisors ranked first with no names. Let the shadow of Orla Venn pass one time across the theodolite glass after the read of her last sheet. She stays unseen. With the lantern below and the sheet read, 1.5 seconds after the look opens, a soft dark band enters at the right end of the strip and crosses to the left end in 2.5 seconds. It moves only while the look is open, and it comes one time in a run. It is one fifth of the picture wide, a little wider at the foot, and each thing below it has 35 % of its brightness. The ring and the dust do not change. 0.3 seconds after its middle is at the middle of the strip, one soft step plays, at half the level of a step at the bore. No other thing changes. This row is a short form of the text. | 45 |
 | Improvement 25 | - | (no player) | The source is Improvement 25 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Put a small plate of the builders under the lantern of Orla Venn in the Listening Chamber: 0.4 m square, level with the floor, with a groove of 0.01 m and a carved closed eye of 0.3 m. At the take, the plate rises 0.02 m in the 2 seconds before the Listener wakes, the lid of the eye lifts as on a wall eye, and the stone rasp plays. At 2 seconds the eye opens fully in 0.2 seconds and stays orange, and the plate stays up to the end of the run. It is not solid and has no text. No rule changes. The lantern was the weight that held the Listener asleep. This row is a short form of the text. | 46 |
 | Improvement 26 | - | (no player) | The source is Improvement 26 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the closed service door answer from the first room. On the floor of the first room, within 1.5 m of the middle of the closed door, the text "F: Try the door" shows. F pushes the door: it moves 0.015 m into its frame and back in 0.25 seconds. A dull knock of wood plays, then two clinks of the bar in its iron brackets, then a short creak. Eight dust points fall from the top edge. The bar jumps 0.01 m on the far side. The door does not open. After the bar is lifted, the door has no text. One new event, "door-try", and no new state apart from the time of the push. This row is a short form of the text. | 47 |
+| Improvement 27 | - | (no player) | The source is Improvement 27 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. The server cut the text in its last part. Let the tally of the entrance passage count the adventurer out. 0.5 seconds after the centre comes into the exit, a short level cut of 0.02 m strikes out the newest stroke of the adventurer, from south to north in 0.15 seconds, with the chisel tap at 60 % and six chips. The first stroke never gets a strike. After a strike, a way in to the floor of the first room cuts one new upright stroke, and the next time in the exit strikes it. The limit is four upright strokes. F in the exit ends the run at once. The simulation keeps the number of strokes and the strike, and gives one event for each cut. This row is a short form of the text. | 48 |
 
 ## Technical changes
 
@@ -1034,3 +1057,4 @@ The properties below are from world 17.
 | 0.45.0 | 45 | 1.7.0 | 2026-12-20 | Improvement 24 of the autonomous improvement (an idea of Hermes): after the read of the last sheet, a soft dark band crosses the strip of the theodolite glass one time, with one soft step. The glass does not show her. |
 | 0.46.0 | 46 | 1.7.0 | 2026-12-20 | Improvement 25 of the autonomous improvement (an idea of Claude): a small plate of the builders under the lantern of Orla Venn. After the take it rises, and the lid of its carved eye lifts with a stone rasp, in the 2 seconds before the Listener wakes. |
 | 0.47.0 | 47 | 1.7.0 | 2026-12-20 | Improvement 26 of the autonomous improvement (an idea of Claude): the closed service door answers from the first room. "F: Try the door" pushes it, the bar rattles on the far side, and the door does not open. |
+| 0.48.0 | 48 | 1.7.0 | 2026-12-20 | Improvement 27 of the autonomous improvement (an idea of Claude): the tally of the entrance passage counts the adventurer out with a strike in the exit, and in again with a new stroke, to four strokes at most. |

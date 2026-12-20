@@ -72,6 +72,7 @@ sources:
 | Rope tight, soft | The rope goes tight with the rolled sheet, 10 s after the lantern is gone | The creak and the clink of the ring, with no brass knock. Each haul has the creak only, and the roll comes over the curb with the paper sound | world 29 |
 | Chisel | One stroke is cut into the tally of the shaft, when the lowered lantern passes 2 m | One sharp tap of 0.045 s below 3600 Hz, and a small scrape of 0.18 s below 1500 Hz: quiet (levels 0.2 and 0.06) | world 32 |
 | Chisel, at the threshold | One stroke is cut into the tally of the entrance passage, 2 seconds after the start of a run | The chisel sound of world 32 at 60 % of its level (0.12 and 0.036). The player hears it here first, and at the shaft later | world 37 |
+| Chisel, at the exit | The tally strikes the stroke of the adventurer out, 0.5 seconds after the step into the exit. Also each new stroke after a way in again | The same chisel sound at 60 % | world 48 |
 | Brass click | The adventurer puts the eye to the glass of the theodolite | Two high tones (2350 and 3520 Hz) of 0.09 s, quiet | world 33 |
 | Coal scratch | The adventurer adds a stroke to the tally in the camp | One rough stroke of dry noise of 0.3 s below 2000 Hz, quiet (level 0.09) | world 34 |
 | Brass creak | The glass of the theodolite turns | A quiet noise of 0.16 s below 1700 Hz, whose level shakes. At most one each 0.3 s. At a limit of the turn, the brass click plays one time | world 35 |
