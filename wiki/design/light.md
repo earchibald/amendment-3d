@@ -60,6 +60,7 @@ sources:
 - The view adapts: it gets brighter in about 4 seconds in a dark place, and darker in about 1 second in a bright place.
 - "The dark" of the rules (`MAP.dark`) is a state of the simulation: the Draught Room with no lit lantern near, and the Survey Gallery. In that state, the coal shows.
 - Since world 42, the first room can become a dark place in a run: when its torches die, the weak light of its materials goes from warm (0.2) to cool (0.11) with the flames, and the exposure counts the room as a dark place. The entrance passage has the same stone and goes with it. This room is still not "the dark" of the rules. If the owner finds it too dark, raise the weak light of this room only.
+- Since world 50, the catch fades the picture to black in its last 0.5 seconds. The fade is the exposure: it goes to 0 as the square of the part that is left, so the most bright thing, the glow of the eye of the Listener, goes last. No black panel covers the view. This is the one fade of the world. The view does not shake in the catch.
 - The background and the fog are `#07080a`. The fog starts at 9 m and ends at 30 m.
 
 # Rules for light

@@ -123,6 +123,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The tally strikes the stroke of the adventurer out in the exit, and the first stroke stays whole. | The exit gave no sign from the world. Now the player reads with no words what a stroke counts: a person who is inside now. One person is still inside. | 48 |
 | A field sheet on the end screen: a plan in ink of the places where the adventurer walked. | The end screen had only words, and a run that saw two rooms ended as a run that saw ten. The apprentice of a mapmaker carries out a map. The catch of the Listener costs it: a stake with no winner and no loser. | 49 |
 | A slab that did not open is plain wall on the sheet, and a way that was not walked is empty parchment behind a gap. | The sheet shows no secret, and it shows what is still to find. | 49 |
+| The catch has a moment: the look turns by itself to the eye of the Listener, the lantern dies, and the picture goes black. | A catch that ended at once taught nothing: the player did not see where the Listener came from. The side of the turn tells it, with no shake and no word. | 50 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -209,6 +210,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A view of the world that puts the sheet into the result panel of the shell by itself. | The shell owns the result panel. The shell asks the view for one part, and the view gives a node or nothing. | Not built (49) |
 | A field sheet that grows from run to run. | No state stays between runs without a change to the server. Each run has its own sheet. The idea is free for a later change. | Not built (49) |
 | A field sheet in the view during a run, or a map on the HUD. | The text says that the sheet does not show during a run. The HUD has only the compass. | Not built (49) |
+| A catch that ends the run at once, with one heavy sound. | The clean rule of worlds 5 to 49. A reviewer preferred it: a locked moment with a turn and a fade is against the restraint of the owner. If the moment is too much, make it shorter. | 5 to 49, changed in 50 |
+| A key that saves the run in the moment of the catch. | The text says that a catch is not undone. | Not built (50) |
+| A black panel over the view for the fade. | The fade of the exposure lets the glow of the eye go last, as the text asks. | Not built (50) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

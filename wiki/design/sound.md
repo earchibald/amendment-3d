@@ -43,7 +43,7 @@ sources:
 | Clink | The adventurer takes the lantern or sets it down | Two tones, 1480 and 2210 Hz, 0.4 s | world 5 |
 | Wake tone | The Listener wakes | Two tones of 46 and 47 Hz with a slow beat, 2.5 s | world 5 |
 | Stone step | The Listener walks 0.5 m | Noise of 0.16 s, low pass at 240 Hz. A nearer step is louder. Since world 38 it has a direction: see "Direction" below. | world 5, direction in world 38 |
-| Caught | The Listener reaches the adventurer | Noise of 0.9 s, low pass at 120 Hz | world 5 |
+| Caught | The Listener reaches the adventurer | Since world 50: one stone step at the level of a step at 1 m, in the middle of the two ears, at 3500 Hz. Then each sound of the world, and each sound from below, goes to 0 in 0.4 s. A lit lantern dies at 0.4 s with the hiss at 50 %, which does not go through the level of the world. After it, no sound plays. Before world 50: noise of 0.9 s, low pass at 120 Hz, at the end of the run | world 5, new in world 50 |
 | Scrape | The adventurer steps on the plate | Noise of 0.22 s, low pass at 1100 Hz | world 12 |
 | Clunk and bolts | The plate locks | A heavy noise at 110 Hz, then two short high sounds | world 12 |
 | Far grind | The east slab rises | Noise of 2.5 s, low pass at 170 Hz, very quiet | world 12 |

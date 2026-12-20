@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.49.0**
-- Current world: **49**
+- Current version: **0.50.0**
+- Current world: **50**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 49)
+## The world in force (world 50)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -53,7 +53,7 @@ A change can replace each part of the world, but not these three points. They ar
 | W24 | Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue. For 0.25 seconds after its eye opens, the Listener does not hunt: it does not walk, and it does not end the run. | Change 5, change 10 |
 | W25 | You see the Listener when its eye is in your field of view: the eye is in the picture on your screen, between the four edges, and no wall is between you and the eye. A wall hides it: then the Listener can walk, also when you look in its direction. While you see it, it stands still and makes no sound. | Change 5, change 8, change 10 |
 | W26 | The Listener moves closer only while you do not see its eye: the eye is not in your field of view, or a wall hides it. Then it walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you. | Change 5, change 8 |
-| W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
+| W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. Since world 50 the run ends 1.2 seconds after that moment: the player sees the catch (W197). | Change 5, change 8, Improvement 29 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
 | W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
 | W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 24 has no undefined area, so this text and this ending are not in the world now. The rule stays for a later change. | Issue 1, change 12, improvement 3 |
@@ -223,10 +223,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W194 | The sheet draws the outline of the walls of each floor where the centre of the adventurer was: each room, each passage, each doorway and the stair. The stair is five lines across its way. An opening that is open at the end of the run is a gap in the line. The wooden service door and the stone door of the Draught Room are a short thick line across their gap while they are closed. A slab that did not open is plain wall, so the sheet shows no secret. A floor where the adventurer did not walk is not on the sheet: the parchment is empty there. So an open gap with empty parchment behind it is a way that the adventurer saw and did not walk. | Improvement 28 |
 | W195 | One sign: a small ink circle of 6 points at the place of each thing that the adventurer used with F in this run. It has no label. When the end screen shows the sheet, the paper sound plays one time. A screen reader gets the names of the places on the sheet. | Improvement 28 |
 | W196 | If the run ends with "The Listener reached you.", no sheet shows, and the end screen is as before. The map stays inside with the adventurer: this is the stake of the catch. No other rule changes. The lines of the end screen, the time and the distance are as before. The sheet does not show during a run. The run has no winner and no loser. No state stays between runs: each run has its own sheet. | Improvement 28 |
+| W197 | The catch has a moment. The condition of the catch does not change: the Listener is 0.8 m or less from the adventurer while the adventurer does not see its eye. When it is true, a state starts and stays for 1.2 seconds. Then the run ends as before, with the same title and the same lines. The time and the distance of the end screen stop at the start of the state. In the state, the keys and the mouse do nothing, and no text for F shows. An open panel, the look through the glass and the listening at the bore close at once. The Listener does not walk and does not turn. A catch is not undone: no key saves the run. | Improvement 29 |
+| W198 | The turn: in the first 0.4 seconds, the view turns by itself to the eye of the Listener, on the shortest way, left or right, and up or down. The motion is smooth: slow, fast, slow. At 0.4 seconds the centre of the eye is in the middle of the screen. The eye is at 1.9 m and the eye of the adventurer is at 1.6 m, so the view looks up a little. The view does not shake. The side of the turn tells where the Listener was. | Improvement 29 |
+| W199 | At the start of the state, one heavy stone step plays, at the level of a step at 1 m, in the middle of both ears. From then, each other sound of the world goes to 0 in 0.4 seconds. If the adventurer carries the lit lantern, its flame dies at 0.4 seconds, with the hiss at 50 % of its level, the red wick and the smoke. Then the pale blue lamp of the eye is the light on the view. After the hiss, no sound plays. From 0.7 to 1.2 seconds the picture fades to black, and the glow of the eye is the last thing that shows. Then the end screen shows, with no field sheet. A run with no catch is the same as in world 49. | Improvement 29 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 49)
+## Defaults (world 50)
 
 | No. | Default |
 |-----|---------|
@@ -260,7 +263,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 49 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 50 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -550,8 +553,25 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D318 | The south end of the entrance passage has no line: it is open to the outside. An opening is a place where a floor of the map touches the edge of a floor of the sheet. The slab in the north wall of the first room and the slab in the east wall of the chamber are plain wall until they open. The plug of the shaft, the pits, the shaft and each thing in a room are not on the sheet. The line across a step of the stair is at its upper edge. |
 | D319 | A thing that the adventurer used has its circle at its first place on the map: the lantern at the north wall of the chamber, and the chalk on the stool. Each use with F counts: a read, a take, a press, a pull, a haul, a look, a listen, a try, and also a set, a strike of the flint, a mark, a send and a lowering. A thing has one circle, also after many uses. The exit is not a thing. |
 | D320 | The parchment is pale, a little darker at its edges, with weak spots that are the same on each sheet. The circle has a line of 1.5 points. The closed door has a line of 5 points. The sheet gets smaller on a narrow screen. The title is a text of the page, so the sheet itself has no letters. |
+| D321 | The source of world 50 is Improvement 29 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D322 | The state has one new value: the time of the catch that is left (`caught`). One event is new: "caught", with the bearing of the Listener from the look. The simulation turns the look, so a test can read it. In the state, the full world stands still: the gates, the rope, the torches and each time of the world wait. The time of the run does not go on. |
+| D323 | The Listener turns its face to the adventurer in the moment of the catch, and not after it. The look turns to the centre of its eye. If a panel was open, it closes before the event of the catch. The flame of the lantern dies with the event of the draught, with one more value for the level. The world does not say why the flame dies: a reviewer saw this. |
+| D324 | The heavy sound of the end of a catch, from world 5, does not play from world 50: the text says that no sound plays after the hiss. The hiss does not go through the level of the world, because that level goes to 0. A new run has each level at its full value again. |
+| D325 | The fade to black is in the light of the view: the exposure goes to 0 as the square of the part that is left. So the most bright thing, the glow of the eye, goes last. The compass stays to the end. A reviewer saw a risk: the owner prefers restraint, and a locked moment of 1.2 seconds with a turn and a fade is more than the clean rule of before. If it is too much, a change can make the time shorter. |
 
-## Known properties (world 49)
+## Known properties (world 50)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 49.
+- In a test, the Listener walks to an adventurer who looks north in the chamber. The state "caught" starts in the same moment, and at the same place, as the end of the run in world 49. The run is not over then.
+- The event "caught" has a bearing between -135 and -45 degrees for a Listener at the west, and more than 45 degrees for a Listener at the east.
+- In 12 moments of 1/30 second with each input on, the adventurer does not move, the time of the run stands still, and the look turns to the left only. The middle moment turns more than two times as much as the first and the last. After the 12 moments, the look is at the centre of the eye, to less than 1e-9.
+- The Listener does not walk and does not turn in the state. The lit lantern dies at 0.4 seconds, with the level 0.5. An unlit lantern gives no event.
+- The fade is 0 to 0.7 seconds, about 0.43 at 0.93 seconds, and 1 at the end. The run ends 36 moments after the start of the state, with the ending of world 49 and no field sheet. The event "over" is the last event.
+- A panel that was open closes before the event of the catch.
+- A run with no catch gives the same state and the same events as in world 49: a walk of 900 steps.
+- No check looked at the picture or heard the sounds: the turn, the dying flame, the blue light, the fade, the step and the hiss. A test in Node has no canvas and no sound.
+
+The properties below are from world 49.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 48.
 - A test bot that turns and leaves at once gets a sheet with the first room and the entrance passage, and no mark. The sheet has 8 wall lines and 1 door line.
@@ -991,6 +1011,7 @@ The properties below are from world 17.
 | Improvement 26 | - | (no player) | The source is Improvement 26 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the closed service door answer from the first room. On the floor of the first room, within 1.5 m of the middle of the closed door, the text "F: Try the door" shows. F pushes the door: it moves 0.015 m into its frame and back in 0.25 seconds. A dull knock of wood plays, then two clinks of the bar in its iron brackets, then a short creak. Eight dust points fall from the top edge. The bar jumps 0.01 m on the far side. The door does not open. After the bar is lifted, the door has no text. One new event, "door-try", and no new state apart from the time of the push. This row is a short form of the text. | 47 |
 | Improvement 27 | - | (no player) | The source is Improvement 27 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. The server cut the text in its last part. Let the tally of the entrance passage count the adventurer out. 0.5 seconds after the centre comes into the exit, a short level cut of 0.02 m strikes out the newest stroke of the adventurer, from south to north in 0.15 seconds, with the chisel tap at 60 % and six chips. The first stroke never gets a strike. After a strike, a way in to the floor of the first room cuts one new upright stroke, and the next time in the exit strikes it. The limit is four upright strokes. F in the exit ends the run at once. The simulation keeps the number of strokes and the strike, and gives one event for each cut. This row is a short form of the text. | 48 |
 | Improvement 28 | - | (no player) | The source is Improvement 28 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the apprentice a field sheet. After a run that ends with F in the exit, the end screen shows a parchment "Your field sheet" above the text: a plan of the floors where the centre of the adventurer was, 640 by 440 points, north up, in dark brown ink of 2 points, with one scale for the full map. An open opening is a gap. A closed door is a short thick line. A slab that did not open is plain wall. A floor that was not walked is empty parchment. A small circle is at each thing that the adventurer used with F. The paper sound plays one time. A run that the Listener ended has no sheet. No state stays between runs. This row is a short form of the text. | 49 |
+| Improvement 29 | - | (no player) | The source is Improvement 29 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player see the Listener at the moment of the catch. The condition does not change. When it is true, a state "caught" starts and stays for 1.2 seconds, and then the run ends as before. In the state, no input has an effect. In the first 0.4 seconds the view turns by itself to the eye of the Listener, on the shortest way: slow, fast, slow. One heavy step plays, and each other sound goes to 0 in 0.4 seconds. A lit lantern in the hand dies at 0.4 seconds, with the hiss at 50 %. From 0.7 to 1.2 seconds the picture fades to black. One new value in the state, and one new event "caught" with the bearing. This row is a short form of the text. | 50 |
 
 ## Technical changes
 
@@ -1084,3 +1105,4 @@ The properties below are from world 17.
 | 0.47.0 | 47 | 1.7.0 | 2026-12-20 | Improvement 26 of the autonomous improvement (an idea of Claude): the closed service door answers from the first room. "F: Try the door" pushes it, the bar rattles on the far side, and the door does not open. |
 | 0.48.0 | 48 | 1.7.0 | 2026-12-20 | Improvement 27 of the autonomous improvement (an idea of Claude): the tally of the entrance passage counts the adventurer out with a strike in the exit, and in again with a new stroke, to four strokes at most. |
 | 0.49.0 | 49 | 1.7.0 | 2026-12-20 | Improvement 28 of the autonomous improvement (an idea of Claude): the field sheet. After a run that ends at the exit, the end screen shows a plan in ink of the places where the adventurer walked. A run that the Listener ended has no sheet. With a small change to the shell (T18). |
+| 0.50.0 | 50 | 1.7.0 | 2026-12-20 | Improvement 29 of the autonomous improvement (an idea of Claude): the catch has a moment of 1.2 seconds. The look turns by itself to the eye of the Listener, the lantern dies, the picture goes black, and then the run ends as before. |

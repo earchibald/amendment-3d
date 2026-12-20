@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4058,4 +4058,97 @@ test('world 49: the field sheet has the floors where the adventurer walked, with
   };
   assert.deepEqual(tour(W), tour(O));
   assert.deepEqual(W.endingOf(S, 'exit'), O.endingOf(S, 'exit'));
+});
+
+test('world 50: the catch has a moment of 1.2 seconds: the look turns to the eye of the Listener, the lantern dies, and then the run ends', async () => {
+  const W = await import('../worlds/50/core.js'), O = await import('../worlds/49/core.js');
+  const actor = W.MAP.actors[0], K = actor.catch;
+  assert.deepEqual(K, { time: 1.2, turn: 0.4, lamp: 0.4, hiss: 0.5, fade: 0.7 });
+  assert.deepEqual({ ...actor, catch: undefined }, { ...O.MAP.actors[0], catch: undefined });
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'objects', 'puzzle', 'pits', 'footsteps', 'dying', 'gates', 'draught', 'plates', 'rests', 'tallies', 'sheet']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  assert.deepEqual(W.ENDINGS, O.ENDINGS);
+  // A state in the Listening Chamber after the take: the adventurer looks north, and the Listener is awake at the west side. "lit" tells if the lantern burns.
+  const start = (C, lit = true) => {
+    const T = C.create(41);
+    Object.assign(T, { x: 0, z: -9.5, yaw: 0 });
+    T.carried = ['lantern']; T.flags.took = true; T.lamp.lit = lit;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25, x: -2.2, z: -9.5 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    return T;
+  };
+  const S = start(W), all = [];
+  const run = (input, n = 1) => { const got = []; for (let i = 0; i < n && !S.over; i++) { const ev = W.step(S, input, DT); assert.equal(W.audit(S), ''); got.push(...ev); all.push(...ev); } return got; };
+  // The Listener walks, because its eye is not on the screen. When it is within 0.8 m, the state "caught" starts. The run does not end at that moment.
+  let n = 0, first = [];
+  while (!S.caught && n < 60) { first = run({}); n++; }
+  assert.ok(S.caught && S.over === null);
+  const ev = first.find(e => e.t === 'caught');
+  assert.deepEqual([ev.id, S.caught.left], ['listener', 1.2]);
+  assert.ok(ev.bearing < -45 && ev.bearing > -135, `the Listener is at the left: ${ev.bearing}`);
+  assert.ok(Math.hypot(S.listener.x - S.x, S.listener.z - S.z) <= actor.reach + 1e-9);
+  assert.equal(W.fadeOf(S), 0);
+  // In world 49 the run ends in that same moment, at the same place.
+  const P = start(O);
+  let m = 0;
+  while (!P.over && m < 60) { O.step(P, {}, DT); m++; }
+  assert.deepEqual([m, P.over, P.x, P.z, +P.t.toFixed(6)], [n, 'caught', S.x, S.z, +S.t.toFixed(6)]);
+  // In the state: no input has an effect. The adventurer does not move, the time of the run stands still, and no text for F shows.
+  const at = { x: S.x, z: S.z, t: S.t, dist: S.dist, lx: S.listener.x, lz: S.listener.z, lyaw: S.listener.yaw };
+  const eye = W.eyeOf(S.listener), yawTo = Math.atan2(-(eye.x - S.x), -(eye.z - S.z)), pitchTo = Math.atan2(eye.y - 1.6, Math.hypot(eye.x - S.x, eye.z - S.z));
+  assert.ok(yawTo > 0.5 && pitchTo > 0.1, 'the eye is to the left and above');
+  // The turn: slow, fast, slow, to the left, on the shortest way. After 0.4 seconds the centre of the eye is in the middle of the screen.
+  const yaws = [S.yaw];
+  for (let i = 0; i < 12; i++) { run({ f: 1, s: 1, turn: -1, dyaw: -0.3, dpitch: -0.2, use: true, quarter: 1, run: true }); yaws.push(S.yaw); }
+  const moves = yaws.slice(1).map((v, i) => v - yaws[i]);
+  assert.ok(moves.every(v => v >= -1e-12), 'the look turns to the left only');
+  assert.ok(moves[5] > moves[0] * 2 && moves[5] > moves[11] * 2, `slow, fast, slow: ${moves.map(v => v.toFixed(3))}`);
+  assert.ok(Math.abs(S.yaw - yawTo) < 1e-9 && Math.abs(S.pitch - pitchTo) < 1e-9, 'the look is at the eye');
+  assert.ok(W.sees(S, eye, 16 / 9));
+  assert.deepEqual([S.x, S.z, S.t, S.dist, S.near, S.reading, S.leaving], [at.x, at.z, at.t, at.dist, null, null, null]);
+  assert.deepEqual([S.listener.x, S.listener.z, S.listener.yaw], [at.lx, at.lz, at.lyaw], 'the Listener does not walk and does not turn');
+  // At 0.4 seconds the flame of the lit lantern dies: the event of the draught, with the level 0.5.
+  assert.deepEqual(all.filter(e => e.t === 'blow-out'), [{ t: 'blow-out', id: 'lantern', level: 0.5 }]);
+  assert.equal(S.lamp.lit, false);
+  // From 0.7 seconds the picture fades, and at 1.2 seconds the run ends with the ending of before. No key saves the run.
+  run({ use: true }, 8);
+  assert.equal(W.fadeOf(S), 0);
+  run({ f: -1 }, 8);
+  assert.ok(W.fadeOf(S) > 0.35 && W.fadeOf(S) < 0.5 && S.over === null);
+  const last = run({ f: -1, use: true }, 8);
+  assert.deepEqual([S.over, W.fadeOf(S), S.caught.left], ['caught', 1, 0]);
+  assert.deepEqual(last.filter(e => e.t === 'over'), [{ t: 'over', reason: 'caught' }]);
+  assert.equal(all.filter(e => e.t === 'caught').length, 1);
+  assert.equal(all.indexOf(all.find(e => e.t === 'over')), all.length - 1);
+  // The state lasted 36 moments of 1/30 second. The time and the distance of the end screen are those of the start of the state.
+  assert.deepEqual([S.t, S.dist, S.x, S.z], [at.t, at.dist, at.x, at.z]);
+  assert.deepEqual(W.endingOf(S, 'caught'), O.endingOf(P, 'caught'));
+  assert.equal(W.sheetOf(S).shown, false);
+  assert.deepEqual(W.step(S, { f: 1 }, DT), [], 'the run is over');
+  // With an unlit lantern, no flame dies. With the Listener at the right, the look turns to the right.
+  const U = start(W, false);
+  Object.assign(U.listener, { x: 2.2 });
+  const got = [];
+  let yaw0 = null;
+  for (let i = 0; i < 120 && !U.over; i++) { got.push(...W.step(U, {}, DT)); if (U.caught && yaw0 === null) yaw0 = U.yaw; }
+  assert.equal(U.over, 'caught');
+  assert.ok(got.find(e => e.t === 'caught').bearing > 45 && U.yaw < yaw0 - 0.5);
+  assert.equal(got.some(e => e.t === 'blow-out'), false);
+  // An open panel closes at once at the catch.
+  const R = start(W), book = W.MAP.objects.find(o => o.use === 'read' && Math.hypot(o.x, o.z) < 0.1);
+  Object.assign(R, { x: 0, z: 1.2, yaw: Math.PI });
+  Object.assign(R.listener, { x: 0, z: -2.5 });
+  W.step(R, {}, DT); W.step(R, { use: true }, DT);
+  assert.equal(R.reading, book.id);
+  let shut = [];
+  for (let i = 0; i < 60 && !R.caught; i++) shut = W.step(R, {}, DT);
+  assert.ok(R.caught && R.reading === null);
+  assert.ok(shut.some(e => e.t === 'close' && e.id === book.id) && shut.findIndex(e => e.t === 'close') < shut.findIndex(e => e.t === 'caught'));
+  // A run with no catch is the same as in world 49: the same inputs give the same state and the same events.
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand'), list = [];
+    for (let i = 0; i < 900; i++) list.push(...C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT));
+    return [same(T), JSON.stringify(list)];
+  };
+  assert.deepEqual(tour(W), tour(O));
 });
