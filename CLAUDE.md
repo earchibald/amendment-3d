@@ -65,7 +65,7 @@ A change can replace each part of the world, but not these points. If a change t
 - Each value of `S.over` needs a text in `ENDINGS`. A new ending (for example a death) is permitted. The ending `exit` must stay.
 - If the bot of the gate cannot find the way out by a path search (a locked door, a key, a moving wall), export `solve(S)` from `core.js`. It returns the input of the bot for the next step. With `solve()`, the bot must still end the run with `exit`. In each step in which the bot stands in a zone with `ends: 'exit'`, the gate adds `use: true` to its input, also to the input from `solve()`. Thus the bot confirms the exit.
 
-`view.js` exports `mount(root, api)` and returns `{ start(run), stop(), prefs(p), snapshot() }`.
+`view.js` exports `mount(root, api)` and returns `{ start(run), stop(), prefs(p), snapshot() }`. It can also return `result()`: the shell calls it when it shows the result panel of a run that ended in this page, and puts the node that it gives above the text of the ending. It gives `null` for a run with no such part. World 49 uses it for the field sheet.
 
 - The view decides nothing about the world. It reads the keyboard and the mouse, calls `step()`, and draws the state.
 - It calls `api.end({ reason, seconds, metres, ending })` one time when `S.over` gets a value.

@@ -14,6 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T18:00:00Z }
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser.
 - Fixed point 3: the adventurer can always get to the entrance.
 - The footsteps of the adventurer tell the kind of place: an echo in a room, tight in a narrow way, dry in the exit.
+- After a run that ends at the exit, the end screen shows a field sheet: a plan in ink of the floors that the player walked. A catch gives no sheet.
 
 # The canon in six lines
 

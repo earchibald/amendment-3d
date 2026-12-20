@@ -121,6 +121,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A small plate under the lantern that rises at the take, with the lid and the rasp of a wall eye. | The 2 seconds before the waking were silent and had no cause in the world. Now the player sees and hears them, and sees why the Listener wakes: the lantern was the weight. | 46 |
 | The closed service door answers a try: a knock, the rattle of the bar on the far side, and dust. | It is the first door that a new player walks to, and it was silent. Now it says with no words that a bar holds it, and the survey sheet later names that bar. | 47 |
 | The tally strikes the stroke of the adventurer out in the exit, and the first stroke stays whole. | The exit gave no sign from the world. Now the player reads with no words what a stroke counts: a person who is inside now. One person is still inside. | 48 |
+| A field sheet on the end screen: a plan in ink of the places where the adventurer walked. | The end screen had only words, and a run that saw two rooms ended as a run that saw ten. The apprentice of a mapmaker carries out a map. The catch of the Listener costs it: a stake with no winner and no loser. | 49 |
+| A slab that did not open is plain wall on the sheet, and a way that was not walked is empty parchment behind a gap. | The sheet shows no secret, and it shows what is still to find. | 49 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -204,6 +206,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A sound of the knock that the Listener hears. | The text says that the try does not wake or call the Listener. The idea is free for a later change. | Not built (47) |
 | An exit that waits for the strike before it ends the run. | The text says that F ends the run at once. A reviewer saw that a fast player does not see the strike. The idea is free for a later change. | Not built (48) |
 | More than four upright strokes. | The text has the limit. A fifth stroke would need a rule for a group. | Not built (48) |
+| A view of the world that puts the sheet into the result panel of the shell by itself. | The shell owns the result panel. The shell asks the view for one part, and the view gives a node or nothing. | Not built (49) |
+| A field sheet that grows from run to run. | No state stays between runs without a change to the server. Each run has its own sheet. The idea is free for a later change. | Not built (49) |
+| A field sheet in the view during a run, or a map on the HUD. | The text says that the sheet does not show during a run. The HUD has only the compass. | Not built (49) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

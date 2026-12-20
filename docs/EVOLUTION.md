@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.48.0**
-- Current world: **48**
+- Current version: **0.49.0**
+- Current world: **49**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 48)
+## The world in force (world 49)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -219,10 +219,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W190 | If the adventurer leaves the exit before the 0.5 seconds end, no strike is cut. If the stroke of the start is not cut yet, the strike waits until 0.5 seconds after it. The tally is 1.1 m north of the exit, on the west wall. In a walk out forward, the tap is behind. In a walk out backward, the cut is on the screen, to the left. The first stroke, the south one, never gets a strike: it stays whole. | Improvement 27 |
 | W191 | If the adventurer goes in again: after a strike, at the moment that the centre is on the floor of the first room, one new upright stroke is cut 0.03 m north of the last stroke, with the size, the 0.2 seconds, the tap and the chips of the stroke of the start. The next time in the exit, this new stroke gets the strike. The limit is four upright strokes: the first stroke and three of the adventurer. After that, no stroke and no strike is cut. No stroke goes across a group. A new run starts with one whole stroke. | Improvement 27 |
 | W192 | No rule changes. F in the exit ends the run at once, as before: it does not wait for the strike. The strike and the new strokes have no text for F and no line on the end screen. They do not wake, call, hold or slow the Listener. The world does not show who cuts. The reading: a stroke counts a person who is in the dungeon now, and one person is still inside. | Improvement 27 |
+| W193 | The adventurer has a field sheet. After a run that ends with F at the exit, the end screen shows a parchment with the title "Your field sheet", above the text. It is a plan of the places where the adventurer walked in this run, with north up, 640 by 440 points. One scale fits the full map of the world into it, with a margin of 20 points, so each place has the same position in each run. The lines are dark brown ink, 2 points wide, straight and steady: not chalk, and not a cut. The sheet has no words, no letters, no arrow and no number. | Improvement 28 |
+| W194 | The sheet draws the outline of the walls of each floor where the centre of the adventurer was: each room, each passage, each doorway and the stair. The stair is five lines across its way. An opening that is open at the end of the run is a gap in the line. The wooden service door and the stone door of the Draught Room are a short thick line across their gap while they are closed. A slab that did not open is plain wall, so the sheet shows no secret. A floor where the adventurer did not walk is not on the sheet: the parchment is empty there. So an open gap with empty parchment behind it is a way that the adventurer saw and did not walk. | Improvement 28 |
+| W195 | One sign: a small ink circle of 6 points at the place of each thing that the adventurer used with F in this run. It has no label. When the end screen shows the sheet, the paper sound plays one time. A screen reader gets the names of the places on the sheet. | Improvement 28 |
+| W196 | If the run ends with "The Listener reached you.", no sheet shows, and the end screen is as before. The map stays inside with the adventurer: this is the stake of the catch. No other rule changes. The lines of the end screen, the time and the distance are as before. The sheet does not show during a run. The run has no winner and no loser. No state stays between runs: each run has its own sheet. | Improvement 28 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 48)
+## Defaults (world 49)
 
 | No. | Default |
 |-----|---------|
@@ -256,7 +260,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 48 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 49 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -540,8 +544,27 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D312 | The fourth upright stroke gets its strike too, the next time in the exit. After that, no cut comes. "The centre crosses the doorway to the floor of the first room" is the first moment with the centre on that floor: 0.3 m north of the south face of the doorway. |
 | D313 | The strike is on its own small plane, 0.006 m in front of the wall, so it is over the stroke. The chips of a strike start along its length, at the middle of the stroke. One set of chips serves each cut of the tally: a new cut takes the chips of the cut before. |
 | D314 | The world does not say in words that the whole stroke is that of Orla Venn. The reading of the text, not canon: she is still inside, so her stroke has no strike. A reviewer saw that this answers the tension of D252: one stroke was there at the start, because each other person who came in went out again. A reviewer saw the risk that the player presses F before the 0.5 seconds end: then the strike does not show in that run. |
+| D315 | The source of world 49 is Improvement 28 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D316 | The end screen is a part of the shell, and a world could not put a thing on it. Thus this change has one small change to the shell (T18): when the shell shows the result of a run, it asks the view of the world for one more part, and puts it above the text of the ending. The view gives the sheet, or nothing. The shell gives the view no data. A world with no such part has the end screen of before. After a new load of the page, the result of the last run shows with no sheet, because the state of that run was in the page only. |
+| D317 | The state has two new records: the floors where the centre of the adventurer was (`seen`), and the things that the adventurer used (`used`). The function `sheetOf` makes the lines of the sheet from them, from the gates and from the slab. A door or a slab counts as open from the moment that it starts to move. |
+| D318 | The south end of the entrance passage has no line: it is open to the outside. An opening is a place where a floor of the map touches the edge of a floor of the sheet. The slab in the north wall of the first room and the slab in the east wall of the chamber are plain wall until they open. The plug of the shaft, the pits, the shaft and each thing in a room are not on the sheet. The line across a step of the stair is at its upper edge. |
+| D319 | A thing that the adventurer used has its circle at its first place on the map: the lantern at the north wall of the chamber, and the chalk on the stool. Each use with F counts: a read, a take, a press, a pull, a haul, a look, a listen, a try, and also a set, a strike of the flint, a mark, a send and a lowering. A thing has one circle, also after many uses. The exit is not a thing. |
+| D320 | The parchment is pale, a little darker at its edges, with weak spots that are the same on each sheet. The circle has a line of 1.5 points. The closed door has a line of 5 points. The sheet gets smaller on a narrow screen. The title is a text of the page, so the sheet itself has no letters. |
 
-## Known properties (world 48)
+## Known properties (world 49)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 48.
+- A test bot that turns and leaves at once gets a sheet with the first room and the entrance passage, and no mark. The sheet has 8 wall lines and 1 door line.
+- On that sheet, the north wall and the west wall of the room are whole. The south wall has a gap at the doorway. The east wall has a gap at the service door, with one thick line across it. The passage has two side lines and no line at its south end.
+- The scale puts the bounds of the map into 640 by 440 points, in the middle, with a margin of 20 points at the narrow sides. It is the same in each run.
+- A real walk in a test (the read of the journal, the three sightings, the way around the lectern, the dark passage, the take of the lantern) gives the floors "room", "passage-north" and "chamber", two marks, and a gap in the north wall of the room.
+- The next cases have states from a helper that jumps, so the test gives them the records. With the stone door of the Draught Room closed, the sheet has a thick line there and no floor behind it. With the slab of the chamber closed, the east wall of the chamber is whole and has no thick line.
+- With each floor in the record, the sheet has each floor, five lines for the stair, and each name one time.
+- A try at the service door gives a mark at the door. A run that the Listener ended has no sheet.
+- The function changes no value. The same inputs give the same state as in world 48, apart from the two records, and the same events: a walk of 900 steps. The text of the ending is the same.
+- No check looked at the sheet, heard the paper sound, or ran the result panel of the shell in a browser. A test in Node has no canvas, no sound and no page. The change to the shell has no test of its own.
+
+The properties below are from world 48.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 47.
 - A run starts with one whole stroke. After 2 seconds the tally has two strokes and no strike, as before.
@@ -967,6 +990,7 @@ The properties below are from world 17.
 | Improvement 25 | - | (no player) | The source is Improvement 25 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Put a small plate of the builders under the lantern of Orla Venn in the Listening Chamber: 0.4 m square, level with the floor, with a groove of 0.01 m and a carved closed eye of 0.3 m. At the take, the plate rises 0.02 m in the 2 seconds before the Listener wakes, the lid of the eye lifts as on a wall eye, and the stone rasp plays. At 2 seconds the eye opens fully in 0.2 seconds and stays orange, and the plate stays up to the end of the run. It is not solid and has no text. No rule changes. The lantern was the weight that held the Listener asleep. This row is a short form of the text. | 46 |
 | Improvement 26 | - | (no player) | The source is Improvement 26 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the closed service door answer from the first room. On the floor of the first room, within 1.5 m of the middle of the closed door, the text "F: Try the door" shows. F pushes the door: it moves 0.015 m into its frame and back in 0.25 seconds. A dull knock of wood plays, then two clinks of the bar in its iron brackets, then a short creak. Eight dust points fall from the top edge. The bar jumps 0.01 m on the far side. The door does not open. After the bar is lifted, the door has no text. One new event, "door-try", and no new state apart from the time of the push. This row is a short form of the text. | 47 |
 | Improvement 27 | - | (no player) | The source is Improvement 27 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. The server cut the text in its last part. Let the tally of the entrance passage count the adventurer out. 0.5 seconds after the centre comes into the exit, a short level cut of 0.02 m strikes out the newest stroke of the adventurer, from south to north in 0.15 seconds, with the chisel tap at 60 % and six chips. The first stroke never gets a strike. After a strike, a way in to the floor of the first room cuts one new upright stroke, and the next time in the exit strikes it. The limit is four upright strokes. F in the exit ends the run at once. The simulation keeps the number of strokes and the strike, and gives one event for each cut. This row is a short form of the text. | 48 |
+| Improvement 28 | - | (no player) | The source is Improvement 28 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Give the apprentice a field sheet. After a run that ends with F in the exit, the end screen shows a parchment "Your field sheet" above the text: a plan of the floors where the centre of the adventurer was, 640 by 440 points, north up, in dark brown ink of 2 points, with one scale for the full map. An open opening is a gap. A closed door is a short thick line. A slab that did not open is plain wall. A floor that was not walked is empty parchment. A small circle is at each thing that the adventurer used with F. The paper sound plays one time. A run that the Listener ended has no sheet. No state stays between runs. This row is a short form of the text. | 49 |
 
 ## Technical changes
 
@@ -989,6 +1013,7 @@ The properties below are from world 17.
 | T15 | The size of the advisor brief, and its compaction (`server/brief.js`, `tools/brief.js`). The server counts the text that an advisor gets and gives it a state: ok, large (more than 7800 characters) or cut (more than 9000). Settings, section "Advisors", shows the size of each part and has the button "Compact the brief now": Claude Code makes the brief 6500 characters or shorter as a job of the kind `brief`, by the rules in CLAUDE.md. After a job that can change files, the server starts a compaction when the brief is not ok (option `autoBrief`, on by default). `npm test` fails when the brief is cut. New in the API: `GET /api/v1/admin/brief`, `POST /api/v1/admin/brief/compact`, the field `brief` of `GET /api/v1/admin`, and the event `brief`. The brief was compacted by hand from 7463 to 6500 characters. | 0.20.1 |
 | T16 | The autonomous improvement (`server/loop.js`, migration 004, `tools/loop.js`). A loop improves the game with no person in it. In one cycle, each advisor gives one idea; the server removes the names and puts the ideas in a random order; each advisor ranks the ideas and comments; Claude Code builds the idea with the most points; the gate decides. The server keeps each idea, ranking and comment, and gives the ideas that did not win to the next cycle. The World tab has the panel "Autonomous improvement" with the state, the three steps, the record of the cycles, and the controls of an administrator: start with a number of cycles, pause, resume, stop, and "Give feedback". The strip above the view shows the loop and has the same button. A failed cycle pauses the loop. New in the API: `GET /api/v1/loop`, `POST /api/v1/admin/loop/start`, `pause`, `resume`, `stop` and `feedback`, `DELETE /api/v1/admin/loop/feedback/:id`, the field `loop` of the bootstrap, the event `loop`, and the job kind `improve`. | 0.21.1 |
 | T17 | The local network. The server reads `A3D_HOST`, `A3D_PORT`, `A3D_ALLOWED_HOSTS` and `A3D_SECURE_COOKIE` from the file `.env` of the repository, and no other name. A server that is open to the network accepts its own addresses and the name `<computer>.local` as host names, and it prints its addresses at the start. | 0.21.1 |
+| T18 | The result panel of the shell can show one part of the world. When the shell shows the result of a run that ended in this page, it calls the function `result` of the view, if the view has one, and puts the node above the text of the ending (`public/shell.js`). The shell gives the view no data. The server did not change, and it needs no restart. World 49 uses the part for the field sheet (Improvement 28). | 0.49.0 |
 
 ## Version history
 
@@ -1058,3 +1083,4 @@ The properties below are from world 17.
 | 0.46.0 | 46 | 1.7.0 | 2026-12-20 | Improvement 25 of the autonomous improvement (an idea of Claude): a small plate of the builders under the lantern of Orla Venn. After the take it rises, and the lid of its carved eye lifts with a stone rasp, in the 2 seconds before the Listener wakes. |
 | 0.47.0 | 47 | 1.7.0 | 2026-12-20 | Improvement 26 of the autonomous improvement (an idea of Claude): the closed service door answers from the first room. "F: Try the door" pushes it, the bar rattles on the far side, and the door does not open. |
 | 0.48.0 | 48 | 1.7.0 | 2026-12-20 | Improvement 27 of the autonomous improvement (an idea of Claude): the tally of the entrance passage counts the adventurer out with a strike in the exit, and in again with a new stroke, to four strokes at most. |
+| 0.49.0 | 49 | 1.7.0 | 2026-12-20 | Improvement 28 of the autonomous improvement (an idea of Claude): the field sheet. After a run that ends at the exit, the end screen shows a plan in ink of the places where the adventurer walked. A run that the Listener ended has no sheet. With a small change to the shell (T18). |

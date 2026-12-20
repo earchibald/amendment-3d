@@ -34,6 +34,7 @@ The colours are variables in `public/shell.css`.[^css] The [palette](/design/pal
 | Tab | Text with no box. The tab that shows has a brass line of 3 points below it and bold text. The other tabs are muted. |
 | Button | A pill with a border of 1.5 points. The main button is brass with ink text. |
 | Start panel and result panel | Ivory, 520 or 680 points wide, with a brass top edge of 5 points and round corners of 14 points. The title is in Bodoni Moda, 30 points. |
+| Part of the world in the result panel | Since world 49, the result panel can have one part that the view of the world gives: a node below the title and above the text of the ending. The shell gives it a plain block with no frame, and no data. The first use is the field sheet: a parchment of 640 by 440 points with a title above it. The part is not a control: it takes no focus and has no key. |
 | Sheet (World tab, Settings) | Ivory, with round corners of 14 points. |
 | Strip | A dark panel with a brass left edge of 4 points. It tells the state of the queue. |
 | Button that waits | A button whose action runs now stays in the tab order, with `aria-disabled` and half opacity. A second use gives a text that tells the state. A disabled button loses the keyboard focus, so the shell does not use one for this (version 0.20.1, the button "Compact the brief now"). |
@@ -74,6 +75,7 @@ The rules are in `public/keys.js`.[^keys]
 5. Write each text in Simplified Technical English.
 6. A motion obeys "prefers-reduced-motion".
 7. The shell draws nothing in the 3D picture apart from the crosshair. The view owns the stage.
+8. The shell owns the result panel. A world puts a thing there only through the function `result` of its view, which gives one node or nothing. A world must not reach into the page of the shell in any other way.
 
 # Wireframes of the shell
 

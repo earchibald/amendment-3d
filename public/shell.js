@@ -316,9 +316,14 @@ function showResult(ending) {
   const e = ending || { title: 'You left the room.', text: 'The run is complete. No player wins, and no player loses.' };
   changeBox = h('div', { class: 'amend' });
   const s = run.summary || {};
+  // A world can give one more part for the result panel: its view has the function "result", which gives a node or null. The part goes above the text of the ending.
+  // The shell gives it no data and reads nothing from it. Only a run that ended in this page has such a part: "ending" is null after a new load of the page.
+  let part = null;
+  try { part = ending && view && typeof view.result === 'function' ? view.result() : null; } catch (err) { console.error(err); }
   panel(
     h('p', { class: 'eyebrow' }, `Run ${run.number} · world ${run.world}`),
     h('h2', { id: 'result-title', tabindex: '-1' }, e.title),
+    part instanceof Node ? h('div', { class: 'world-part' }, part) : null,
     h('p', {}, e.text, s.seconds ? ` The run took ${Math.round(s.seconds)} seconds. You walked ${Math.round(s.metres)} metres.` : ''),
     changeBox,
     h('div', { class: 'row end' },

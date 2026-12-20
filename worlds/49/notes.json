@@ -1,0 +1,2101 @@
+{
+  "world": 49,
+  "version": "0.49.0",
+  "title": "The field sheet",
+  "summary": "You are the apprentice of the mapmaker Orla Venn. She went into this stone room one month ago to map it, and she did not come out. Her field journal lies open on a lectern, and a torn page tells how to open the north wall. While you hold a look at a wall eye, its lid lifts with a stone rasp: the wall hears you. Behind the wall, a dark passage goes to the Listening Chamber. The lantern of Orla Venn stands there, on a small stone plate with a carved eye, and a stone figure with one closed eye stands in the corner. After it wakes, it stands still only while you see its eye: the eye is on your screen, and no wall hides it. Its stone steps tell you where it is: they play in the ear of its side, and a step behind you is dull. Its open eye is a weak pale blue lamp: its light comes into your view before it does. A stone plate in the first room can lock it for the rest of the run. The carved eye on the plate begins to open as the Listener comes near it: look down at the plate, and you see how near it is. While the plate holds it, it does not turn, and a tally of twelve strokes shows on its back. Then a slab opens in the east wall of the chamber, and a passage goes to the Draught Room, with two pits, three pedestals, a shelf for the lantern and a stone door. Behind that door is the Survey Gallery, where a draught blows your lantern out. Before that, the flame leans away from the gallery and flutters: the draught shows before it hits. The survey table of Orla Venn stands there, with her sheet. A stone plug seals a shaft to the north, and an archway in the east wall goes to a stair. Five steps go down to the camp of Orla Venn: a dish of coal that glows, a bedroll, a satchel, and a tally of coal strokes on the wall. A flint and steel lie on the flap of the satchel: they light your lantern below the draught, and the lamp-light then shows her chalk on the walls of the camp. An archway in the east wall of the camp goes to a way that turns north, to the Shaft Head. A shaft with a stone curb is there, and a rope goes down into the black. Two pulls on the rope get an answer from below. The first time, the rope then goes tight, and four hauls bring up a brass tube with a note from Orla Venn. If you send her chalk down in the tube, she sends back a sheet that shows what is below. Then you can lower her lit lantern down the shaft: its light shows rows of straight cuts in the stone, and you walk out with no lamp. But then the plate lets the Listener go, and it hunts again in the first room. When you come back to a doorway of that room, its two torches die, and the room is dark: keep the pale blue eye on your screen on the way to the entrance. If you wait at the shaft after the lowering, the rope brings up one last sheet: by lamp-light, she drew what sleeps below. After you read it, look through the glass of the theodolite on her table one more time: a shadow passes her lamp. A doorway in the south wall of the gallery goes to a dark service passage. The passage ends at a wooden door with a bar. Behind that door is the first room. From the first room, you can try that door: it does not open, and the bar rattles on its far side. A stool with a lump of chalk stands at the north wall of the passage. In the light of a lit lantern, a chalk map of the rooms shows on that wall. The entrance that you came through is to the south. On the west wall of its passage, a tally of straight cuts counts each person who comes in: one stroke is there at the start, and a second one is cut behind your back. When you stand in the exit, a short cut strikes your stroke out: the tally counts who is inside. At the end of its passage, the text \"F: Leave the dungeon\" shows, and F ends the run. The end screen then shows your field sheet: a plan in ink of the places where you walked. If the Listener reaches you, you have no sheet. No exit ends the run before you press F. Your own footsteps tell the kind of the place: open in a room, tight in a narrow way, and dry in the exit. A compass at the top of the view shows the direction of your look. Each lamp makes shadows, and your view adapts to the dark as an eye does: after some seconds in a dark place, you see more.",
+  "features": [
+    {
+      "id": "W1",
+      "html": "The world is one stone room. It is 8 m wide, 6 m long and 3 m high."
+    },
+    {
+      "id": "W2",
+      "html": "The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight. The passage is 1.2 m wide and 3 m high. A stone door frame closes its south end, 3 m from the doorway. The opening of the frame is 0.8 m wide and 2.2 m high. A plane of warm white-gold light fills it: the daylight. It is brighter in the middle and softer at the edges. You cannot go through it."
+    },
+    {
+      "id": "W3",
+      "html": "A run starts just inside the doorway. You look into the room, and the entrance is behind you."
+    },
+    {
+      "id": "W4",
+      "html": "When you go out through the entrance and press <kbd>F</kbd>, the run ends. No player wins, and no player loses."
+    },
+    {
+      "id": "W5",
+      "html": "Two torches light the room. One is in the middle of the east wall, and one is in the middle of the west wall."
+    },
+    {
+      "id": "W6",
+      "html": "After each run, you can propose one addition or one change to the world."
+    },
+    {
+      "id": "W7",
+      "html": "A stone lectern stands in the middle of the room. It is 1.1 m high. An open book lies on it, and a small warm light glows over the book."
+    },
+    {
+      "id": "W8",
+      "html": "When you come within 2 m of the lectern, a soft paper sound plays and the text \"F: Read\" shows."
+    },
+    {
+      "id": "W9",
+      "html": "<kbd>F</kbd> opens a parchment panel in the middle of the screen. <kbd>F</kbd> again closes the panel, and a movement closes it."
+    },
+    {
+      "id": "W10",
+      "html": "The panel shows the last page of the field journal of Orla Venn. The page says that the room was not empty when she arrived, and that the north wall was a door. The page ends in the middle of a sentence."
+    },
+    {
+      "id": "W11",
+      "html": "At the start of each run, one line of text shows: \"Find out what happened to Orla Venn.\""
+    },
+    {
+      "id": "W12",
+      "html": "A compass is at the top of the view during a run. It is the first instrument of the head-up display (HUD). Its marks move when you turn, and the pointer in the middle shows the direction of your look. At the start of a run, you look north."
+    },
+    {
+      "id": "W13",
+      "html": "A torn journal page lies on the floor in the north-east corner, below a small warm glow. Within 1.5 m, the text \"F: Read\" shows, and <kbd>F</kbd> opens the parchment panel. The page says: \"Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you.\""
+    },
+    {
+      "id": "W14",
+      "html": "A stone eye is carved in the middle of the east wall, the west wall and the north wall, at a height of 1.6 m. Each eye is closed at the start of a run. On the east wall and the west wall, the eye is below the torch."
+    },
+    {
+      "id": "W15",
+      "html": "The first puzzle, the three sightings: stand within 2 m of the lectern. Keep the compass pointer within 10 degrees of E for 1.5 seconds. The east eye opens and glows orange, a low stone tone plays, and the E mark of the compass becomes orange. Then do the same for W, and then for N. Each tone is higher than the one before."
+    },
+    {
+      "id": "W16",
+      "html": "If you hold a wrong direction of the three for 1.5 seconds, or go more than 2 m from the lectern, all open eyes close with a dull sound, and the order starts again. Other directions do nothing."
+    },
+    {
+      "id": "W17",
+      "html": "When the north eye opens, the view shakes a little, a grinding sound plays for 3 seconds, and a slab in the middle of the north wall sinks into the floor. The slab is 1.2 m wide and 2.2 m high. It stays open until the run ends."
+    },
+    {
+      "id": "W18",
+      "html": "Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into the Listening Chamber."
+    },
+    {
+      "id": "W19",
+      "html": "The Listening Chamber is the second room. It is 6 m wide, 5 m long and 3 m high. The dark passage meets the middle of its south wall. The chamber has no torch."
+    },
+    {
+      "id": "W20",
+      "html": "The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a brass lamp, 0.2 m wide and 0.24 m high: a base, four corner posts, a pyramid roof and a wire ring. Four glass panes are between the posts. One pane has dark soot, and a finger rubbed an open eye into the soot. That pane looks into the room. A small bright flame burns in the middle, with a round glow. Its warm orange light reaches 3 m."
+    },
+    {
+      "id": "W21",
+      "html": "Chalk words are on the north wall above the lantern, at a height of 1.4 m: \"It walks when you do not look. Do not turn your back. O.V.\" To the left of the words is a chalk sign: an open eye, and an arrow that points left, to the corner where the Listener stands. It tells where to look when you take the lantern."
+    },
+    {
+      "id": "W22",
+      "html": "The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It is a stone figure, 1.7 m high, with a stone ball as its head. One closed eye is carved on the head. It does not move while the lantern is in its place."
+    },
+    {
+      "id": "W23",
+      "html": "Within 1.5 m of the lantern, the text \"F: Take the lantern\" shows. <kbd>F</kbd> takes it. You now carry it: the same lamp hangs in the world at your right hand, 0.35 m to the right of your eye, 0.35 m below it and 0.5 m in front of it. Its light reaches 5 m around you. When you walk, it bobs and swings a little. When you turn, it follows a moment later. When you stand, it comes to rest. It is the first thing that you can carry."
+    },
+    {
+      "id": "W24",
+      "html": "Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue. For 0.25 seconds after its eye opens, the Listener does not hunt: it does not walk, and it does not end the run."
+    },
+    {
+      "id": "W25",
+      "html": "You see the Listener when its eye is in your field of view: the eye is in the picture on your screen, between the four edges, and no wall is between you and the eye. A wall hides it: then the Listener can walk, also when you look in its direction. While you see it, it stands still and makes no sound."
+    },
+    {
+      "id": "W26",
+      "html": "The Listener moves closer only while you do not see its eye: the eye is not in your field of view, or a wall hides it. Then it walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you."
+    },
+    {
+      "id": "W27",
+      "html": "If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with \"The Listener reached you.\" This ending has no winner and no loser."
+    },
+    {
+      "id": "W28",
+      "html": "The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way."
+    },
+    {
+      "id": "W29",
+      "html": "No exit ends the run at once. At the end of the entrance passage, the text \"F: Leave the dungeon\" shows. <kbd>F</kbd> ends the run. If you step back out of the exit, the text goes away and the run continues."
+    },
+    {
+      "id": "W30",
+      "html": "An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text \"F: Go into the dark\" shows, and <kbd>F</kbd> ends the run with \"You went into the dark.\" This ending has no winner and no loser. World 24 has no undefined area, so this text and this ending are not in the world now. The rule stays for a later change."
+    },
+    {
+      "id": "W31",
+      "html": "<kbd>Q</kbd> turns you 90 degrees to the left (counterclockwise). <kbd>E</kbd> turns you 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for <kbd>F</kbd> shows and while a panel is open."
+    },
+    {
+      "id": "W32",
+      "html": "<kbd>F</kbd> is the key for \"use\": it reads, it takes, and it confirms an exit. Each text for it starts with \"F:\", for example \"F: Read\". When no text shows, <kbd>F</kbd> does nothing."
+    },
+    {
+      "id": "W33",
+      "html": "A square stone plate is in the floor of the first room, in the south-west part. It is 1.2 m by 1.2 m and 0.04 m above the floor. Its centre is 2 m from the west wall and 1.8 m from the south wall. A closed eye is carved on it."
+    },
+    {
+      "id": "W34",
+      "html": "When you step on the plate, it sinks 0.01 m with a brief stone scrape. When you step off, it comes back. You are too light to lock it."
+    },
+    {
+      "id": "W35",
+      "html": "When the centre of the Listener comes within 0.5 m of the centre of the plate, the plate sinks 0.08 m below the floor with a heavy stone clunk, and iron bolts lock it. The eye of the Listener changes from pale blue to dim amber. The Listener then stands still: it does not hunt, it does not walk, and it cannot end the run. It stays solid. It stays so for the rest of the run, unless you lower the lantern down the shaft (W110)."
+    },
+    {
+      "id": "W36",
+      "html": "One second after the clunk, a stone grind plays for 2.5 seconds, far away. In the middle of the east wall of the Listening Chamber, a slab of 1.2 m by 2.2 m rises into the roof. The view does not shake."
+    },
+    {
+      "id": "W37",
+      "html": "Behind the slab is a dark east passage, 1.2 m wide, 1.5 m long and 3 m high. It goes into the Draught Room, the third room. The room is 6 m from west to east, 5 m from north to south and 3 m high. It is as dark as the Listening Chamber. The passage meets the middle of its west wall."
+    },
+    {
+      "id": "W38",
+      "html": "A stone door with iron bands, 1.2 m wide and 2.2 m high, is in the middle of the east wall of the Draught Room. Chalk words are above it: \"Lamp-light shows the chalk; only the dark shows the coal. O.V.\""
+    },
+    {
+      "id": "W39",
+      "html": "Three stone pedestals, 0.4 m square and 1 m high, stand in a line from north to south, 2 m from the east wall. Their centres are 1.5 m apart. In the light, the three look the same: plain grey."
+    },
+    {
+      "id": "W40",
+      "html": "The floor has two open pits, each 1.6 m by 1.6 m. The first is 1.8 m east and 1.2 m north of the west doorway. The second is 3.4 m east and 1.2 m south of it, in front of the south pedestal. If you fall in, your eye is 1.2 m lower. Wooden steps at the west edge bring you out."
+    },
+    {
+      "id": "W41",
+      "html": "Chalk marks on the floor show the way between the pits, to the pedestals and to the door. You see a mark only in the light of the lantern: within 5 m of you while you carry it, or within 3 m of the lantern while it stands."
+    },
+    {
+      "id": "W42",
+      "html": "A stone shelf, 0.5 m wide, 0.4 m deep and 1 m high, stands at the west wall, 1 m south of the passage. Within 1.5 m, while you carry the lantern, the text \"F: Set down lantern\" shows. <kbd>F</kbd> puts the lantern on the shelf, where its light reaches 3 m. Then the text \"F: Take the lantern\" shows, and <kbd>F</kbd> takes it again. A small chalk drawing of a lantern, 0.3 m wide, is on the wall directly above the shelf. It has no arrow and no words."
+    },
+    {
+      "id": "W43",
+      "html": "When the lantern stands on the shelf and you are more than 3 m from it in the Draught Room, you are in the dark. Then coal glows blue-green in two places. Thick veins glow on one pedestal only, the south one, with a soft halo that you see from each place in the room. They mark the latch. A thin seam of coal glows on the rim of each pit, so you see the outline of the two pits in the dark."
+    },
+    {
+      "id": "W44",
+      "html": "Within 1.5 m of a pedestal, the text \"F: Press\" shows. At the south pedestal, <kbd>F</kbd> clicks a latch, and the door slides open in 2 seconds. At the north or the middle pedestal, <kbd>F</kbd> gives a hollow clack and does nothing."
+    },
+    {
+      "id": "W45",
+      "html": "Behind the open door, a dark passage of 1.5 m goes east into the Survey Gallery, the fourth room. The entrance in the first room works as before."
+    },
+    {
+      "id": "W46",
+      "html": "The Survey Gallery is 5 m from west to east, 8 m from north to south and 3 m high. It is dark. The passage meets the middle of its west wall. A low wind hum plays in it without end."
+    },
+    {
+      "id": "W47",
+      "html": "Three iron vents are in the east wall, 2 m apart. Pale grey dust comes out of them and goes west across the room. Thin seams of coal glow blue-green along the edges of the floor, so you see where the walls are."
+    },
+    {
+      "id": "W48",
+      "html": "If you go into the gallery with the lit lantern in your hand, the draught blows it out at once, with a sharp hiss. The flame, its glow and its light go off at once, and the panes look dark. The wick is a red point that fades in 3 seconds, and ten grey points of smoke rise from the roof and fade in 2 seconds. When a torch lights the lantern again, the flame grows to its full size in 0.4 seconds."
+    },
+    {
+      "id": "W49",
+      "html": "When you carry the unlit lantern within 1.5 m of one of the two wall torches in the first room, it lights again with a soft whoosh. A lantern on the shelf of the Draught Room stays lit, because it does not go into the gallery."
+    },
+    {
+      "id": "W50",
+      "html": "A wooden survey table stands in the middle of the gallery: 1.4 m by 0.9 m, and 0.9 m high. A lump of coal in a brass dish glows blue-green on it, with a dim light of 2.5 m. A brass theodolite on a small tripod points down at the foot of the plug in the north wall. Since world 33, you can look through it."
+    },
+    {
+      "id": "W51",
+      "html": "Within 1.8 m of the table, the text \"F: Read\" shows. <kbd>F</kbd> opens the parchment panel \"Orla’s survey sheet\": \"The draught blows from a deep shaft to the north. My lamp dies at the threshold, so I work by phosphor coal. Tomorrow I break the seal on the shaft—and unbar the south service door back to the entry hall so I need not pass that stone thing again. O.V.\""
+    },
+    {
+      "id": "W52",
+      "html": "In the middle of the north wall, a stone plug closes an arch of 1.4 m by 2.4 m. Three wavy lines are carved on it, from top to foot. It has no text for <kbd>F</kbd>, and it does not open. Since world 33, a round black bore of 0.06 m is in its middle, 0.15 m above the floor."
+    },
+    {
+      "id": "W53",
+      "html": "In the middle of the east wall, below the middle vent, an open dark archway of 1.2 m by 2.2 m goes 1.2 m east to a stair. No text shows there."
+    },
+    {
+      "id": "W54",
+      "html": "The torches, the lantern and the daylight make shadows. A wall stops the light of a lamp. The lectern, the pedestals, the table and the Listener each have a shadow. With the lantern in your hand, the shadow of the Listener is on the wall behind it."
+    },
+    {
+      "id": "W55",
+      "html": "The view adapts to the light as an eye does. In a dark place, the view gets brighter in about 4 seconds. In a bright place, it gets darker in about 1 second. No place is fully black: a dark place has a weak, cool light, and you see the form of its walls."
+    },
+    {
+      "id": "W56",
+      "html": "The lantern in your hand lights the room around you, to its walls. Its light is at your right hand, so you see the shadows that it makes. A lantern that stands lights the area around it."
+    },
+    {
+      "id": "W57",
+      "html": "The light of the lantern is at its flame, in the cage. The four posts make shadows from it: four faint, soft lines go out from the lantern across the floor and the walls. With the lantern in your hand, the lines sway on the walls as you walk. The base makes no shadow."
+    },
+    {
+      "id": "W58",
+      "html": "Each bright thing has a soft light around it, a bloom: the flames of the torches, the flame and the panes of the lantern, the plane of daylight, the coal, the open eyes of the walls and the eye of the Listener. The bloom is weak. A wall in the light of a lamp does not bloom."
+    },
+    {
+      "id": "W59",
+      "html": "In the south wall of the Survey Gallery, 0.6 m from the west wall, is an open dark doorway: 1.2 m wide and 2.1 m high. A part of the pale dust from the vents turns there and drifts through the doorway. The doorway has no lamp and no text."
+    },
+    {
+      "id": "W60",
+      "html": "Behind the doorway is the service passage: 1.2 m wide and 2.5 m high, of plain dark stone. It goes 7.3 m south, and then 9.2 m west. It has no lamp."
+    },
+    {
+      "id": "W61",
+      "html": "At the west end of the passage is a wooden service door with two iron bands, 1.2 m wide and 2.1 m high. It is in the east wall of the first room, 1.5 m north of the south wall. A wooden bar lies across the door on the side of the passage."
+    },
+    {
+      "id": "W62",
+      "html": "Within 1.5 m of the bar, in the passage, the text \"F: Lift bar\" shows. <kbd>F</kbd> slides the bar aside with a heavy clack, and the door swings open into the passage. It stays open until the run ends. Then the passage connects the gallery and the first room."
+    },
+    {
+      "id": "W63",
+      "html": "From the first room, you see the closed wooden door in the east wall, south of the eye and the torch. You cannot open it from that side. Since world 47 it has the text \"F: Try the door\" there (W186). The Listener cannot go into the service passage."
+    },
+    {
+      "id": "W64",
+      "html": "A wooden stool stands at the north wall of the service passage, 3 m east of the service door. It is 0.3 m square and 0.4 m high, of pale wood. A white lump of chalk lies on it, and a pale smear of chalk dust is on the floor around it. You see them with no lantern. The stool is solid. Since world 26, you can take the lump of chalk."
+    },
+    {
+      "id": "W65",
+      "html": "Above the stool, the wall has a chalk map by Orla Venn: 2.6 m wide and 2 m high, with its centre 1.4 m above the floor. You see it only while you carry the lit lantern in the west part of the passage, within 5 m of its centre. It fades in over 0.5 seconds and fades out over 0.5 seconds. With no lantern, or with a lantern that is not lit, the wall is plain stone."
+    },
+    {
+      "id": "W66",
+      "html": "The map is a plan of the rooms, with north up, at 0.1 m for each metre. It has no words and no letters. White lines of an unsteady hand show the entrance passage, the first room, the dark passage, the Listening Chamber, the Draught Room, the Survey Gallery and the service passage, with gaps for the doorways. Small signs: a square at the plate, an open eye in the north-west corner of the chamber, two squares for the pits, three wavy lines at the plug of the shaft, and a short line across the service door, for the bar."
+    },
+    {
+      "id": "W67",
+      "html": "A line of chalk dashes on the map goes from the entrance through the first room, the chamber, the Draught Room and the gallery, and out through the east archway. Behind the archway, she drew five steps of a stair that goes down. The dashes end on the stair. No dashes come back, and no dashes are in the service passage."
+    },
+    {
+      "id": "W68",
+      "html": "The first time in a run that the map shows, a quiet sound of chalk on stone plays for 0.6 seconds."
+    },
+    {
+      "id": "W69",
+      "html": "Behind the east archway of the gallery, five stone steps go down to the east. Each step is 0.3 m long and 0.2 m lower than the one before: the stair is 1.5 m long and ends 1 m below the floor of the gallery. Your eye goes down with the floor. You walk up and down with no key. The roof of the stair is flat, 2.2 m above the floor of the gallery. The stair has no lamp, and the wind hum plays there."
+    },
+    {
+      "id": "W70",
+      "html": "At the foot of the stair is the camp of Orla Venn: a room of 4 m from west to east, 3 m from north to south and 2.5 m high, of dark stone. Its floor is 1 m below the floor of the gallery. The stair meets the middle of its west wall. The room has no torch."
+    },
+    {
+      "id": "W71",
+      "html": "Three things are in the camp. A brass dish with a lump of coal stands on the floor in the middle: it glows blue-green, and its dim light reaches 2.5 m. A grey bedroll of 1.8 m by 0.6 m lies at the north wall, with a rolled end at its west end. A brown leather satchel stands at the east end of the bedroll. Its open flap lies on the floor in front of it. Each thing is solid. The dish and the bedroll have no text."
+    },
+    {
+      "id": "W72",
+      "html": "On the south wall of the camp, in the middle and 1.3 m above the floor, is a tally in coal. It glows blue-green, with a weak bloom, and it has no words. It has 26 strokes of an unsteady hand, each 0.12 m high: five groups of four strokes with a fifth across them, and one more stroke. A small lump of coal lies on the floor below the last stroke. Since world 34, you can add one stroke with it, after you read the note in coal (W137)."
+    },
+    {
+      "id": "W73",
+      "html": "In the middle of the east wall of the camp is an open dark archway, 1.2 m wide and 2.2 m high. Behind it, a way goes to the Shaft Head. No text shows there."
+    },
+    {
+      "id": "W74",
+      "html": "The Listener cannot go onto the stair or into the camp. A carried lantern is not lit when you come there, because the gallery blows it out. From the camp, you walk up the stair and back to the entrance."
+    },
+    {
+      "id": "W75",
+      "html": "The flint and steel of Orla Venn lie on the open flap of the satchel: a dark steel striker, 0.08 m long, and a pale flint, 0.04 m wide. You see them in the glow of the coal dish."
+    },
+    {
+      "id": "W76",
+      "html": "Within 1.5 m of the flint, with the unlit lantern in your hand, the text \"F: Light the lantern\" shows. <kbd>F</kbd> plays two scrapes of steel on stone, and six orange sparks fly for 0.3 seconds. Then the flame grows in 0.4 seconds, with a whoosh. With the lit lantern in your hand, no text shows."
+    },
+    {
+      "id": "W77",
+      "html": "With no lantern in your hand, the text is \"F: Strike the flint\". <kbd>F</kbd> plays one scrape with six sparks, and a warm light with a reach of 3 m flashes at the satchel for 0.3 seconds. In the flash, the chalk of the camp shows at half strength, and then it fades in 0.5 seconds. You can strike again."
+    },
+    {
+      "id": "W78",
+      "html": "The lantern stays lit in the camp, in the way to the Shaft Head, in the Shaft Head, on the stair and in the way behind the gallery archway. Its light reaches 5 m. On the floor of the gallery, the draught blows it out, as before."
+    },
+    {
+      "id": "W79",
+      "html": "While you carry the lit lantern in the camp, two chalk drawings by Orla Venn show, with no words. They fade in and out over 0.5 seconds. The first time in a run, the quiet chalk sound plays one time."
+    },
+    {
+      "id": "W80",
+      "html": "On the south wall, 0.1 m east of the first stroke of the tally and at the height of the strokes, is one closed eye in chalk: an arc with five lashes, 0.12 m wide. The coal tally is as before."
+    },
+    {
+      "id": "W81",
+      "html": "On the north wall, above the bedroll, is a chalk plan of the camp: 1.6 m wide and 1 m high, with its centre 1.5 m above the floor, north up, at 0.1 m for each metre. It shows the camp as a rectangle with gaps for the two archways, five lines in the west gap for the stair, and a small circle for the coal dish. Her dashes come down the stair, go around the dish and go out through the east gap. Behind the gap, two side lines go east and then turn north. The dashes follow them and end at three wavy lines, the sign of the shaft. No line closes the way. The plan has no arrow."
+    },
+    {
+      "id": "W82",
+      "html": "Behind the east archway of the camp, a way of dark stone goes on, as her plan shows: 1.2 m wide and 2.5 m high, at the level of the camp, with no lamp. It goes 3 m east from the east wall of the camp, and then 5 m north. No text shows there. The wind hum plays in the way."
+    },
+    {
+      "id": "W83",
+      "html": "The way meets the middle of the south wall of the Shaft Head: a room of dark stone, 4 m by 4 m and 2.5 m high. In its middle is the shaft: a square hole of 1.6 m by 1.6 m in the floor and in the roof, black inside. Its stone sides go 6 m down and 6 m up. A stone curb, 0.3 m thick and 0.5 m high, goes around the hole. It is solid: you cannot fall in. Forty pale dust points rise in the shaft. The wind hum is louder in this room."
+    },
+    {
+      "id": "W84",
+      "html": "A lit lantern stays lit in the Shaft Head. Its flame flickers more there: 20 % and not 7 %."
+    },
+    {
+      "id": "W85",
+      "html": "An iron ring of 0.12 m is in the top of the south curb, in its middle. A pale rope, 0.03 m thick, goes from the ring over the curb and straight down into the black. You see it with no lantern."
+    },
+    {
+      "id": "W86",
+      "html": "Within 1.5 m of the ring, the text \"F: Pull the rope\" shows. Each <kbd>F</kbd> is one pull: the rope goes up 0.1 m and back in 0.4 seconds, with a creak of fibre. Pulls that are less than 2 seconds apart are one group. A group ends 2 seconds after its last pull."
+    },
+    {
+      "id": "W87",
+      "html": "If a group has exactly two pulls, an answer comes 3 seconds after the group ends: the rope jerks down 0.15 m two times by itself, 0.5 seconds apart. Each jerk has the creak, a clink of the ring and a low, far thud from below. Each other number of pulls gets no answer. You can pull again as often as you want. The answer changes no other rule."
+    },
+    {
+      "id": "W88",
+      "html": "On the north wall of the Shaft Head, opposite the way, 1.4 m above the floor, is a chalk drawing by Orla Venn of 0.5 m by 0.9 m. You see it only while you carry the lit lantern in the room. It fades over 0.5 seconds, and the chalk sound plays the first time. It has no words and no arrow: a small circle at the top, a line straight down from it, two short strokes beside the circle, and an open eye at the foot of the line."
+    },
+    {
+      "id": "W89",
+      "html": "The world has no undefined area. The text \"F: Go into the dark\" is not in the world. The Listener cannot come to the Shaft Head. The way back to the entrance is as before."
+    },
+    {
+      "id": "W90",
+      "html": "The first time in a run that the answer of two jerks comes, the rope brings up a thing. One second after the second jerk, the rope jerks down 0.15 m a third time and stays tight, with a small knock of brass on stone, far below. From then, the text at the ring is \"F: Haul the rope\"."
+    },
+    {
+      "id": "W91",
+      "html": "Each <kbd>F</kbd> is one haul: the rope goes up 0.1 m and back in 0.4 seconds, with the creak, and the brass knock plays again, louder each time. A haul is not a pull, and no answer comes in this state. The state stays if you walk away. At the fourth haul, a brass tube comes over the curb with a clink of the ring."
+    },
+    {
+      "id": "W92",
+      "html": "The tube is a brass cylinder, 0.3 m long and 0.05 m thick, with a cap at each end. It lies on top of the south curb, 0.2 m east of the iron ring, along the curb. A loop of the pale rope is around its middle. It has a weak glint, and you see it with no lantern. It is not solid. It stays on the curb until the run ends, unless you send it down with the chalk."
+    },
+    {
+      "id": "W93",
+      "html": "Within 1.5 m of the tube, the text \"F: Open the tube\" shows. <kbd>F</kbd> plays the paper sound and opens the parchment panel \"A note in coal\", with a note from Orla Venn. <kbd>F</kbd> or a movement closes the panel. After the first read, the text at the tube is \"F: Read\"."
+    },
+    {
+      "id": "W94",
+      "html": "After the tube is up, the rope has the text \"F: Pull the rope\" again. Two pulls get the two jerks as before. A pull brings no second tube. A run with no pull on the rope is the same as in world 24."
+    },
+    {
+      "id": "W95",
+      "html": "If you read the note in a run and then leave with <kbd>F</kbd> at the entrance, the end screen has one more line: \"You carry word from Orla Venn.\" The run still has no winner and no loser. If you did not read the note, the ending is as before. The ending of the Listener does not change."
+    },
+    {
+      "id": "W96",
+      "html": "Within 1.5 m of the stool in the service passage, the text \"F: Take the chalk\" shows. <kbd>F</kbd> takes the lump, with a short tick of chalk on wood. The lump is gone from the stool, and you carry it. It shows no model in your hand. It is the second thing that you can carry. The smear of dust and the chalk map stay."
+    },
+    {
+      "id": "W97",
+      "html": "Below \"O.V.\", the panel of the note has one small coal drawing with no words and no arrow: a stool with three legs and a lump on it. The words of the note do not change."
+    },
+    {
+      "id": "W98",
+      "html": "After you read the note, while you carry the chalk, the text at the tube is \"F: Send the chalk down\", and it wins over the ring. <kbd>F</kbd> plays the brass clink. The tube goes over the curb and out of view in 0.5 seconds, and the rope runs with the creak for 3 seconds. You do not carry the chalk from then. While the tube is below, the ring has no text."
+    },
+    {
+      "id": "W99",
+      "html": "8 seconds after the send, the rope jerks two times, and one second later it jerks a third time and stays tight, with the brass knock. The text at the ring is \"F: Haul the rope\". Four hauls bring the tube up, to the same place on the curb. The state stays if you walk away."
+    },
+    {
+      "id": "W100",
+      "html": "Within 1.5 m of the tube, the text \"F: Open the tube\" shows again. <kbd>F</kbd> plays the paper sound and opens the panel \"A sheet in chalk\": a plan in white chalk lines with no words, north up. At its foot is a small square with three wavy lines: the shaft. Two side lines go north from it and open into a large circle: a round room. In the circle, twelve eyes stand in a ring, as the hours of a clock. Eleven are closed. The eye at the north is open. Her dashes go from the square to a small rectangle in the middle of the circle: her bedroll. At the lower right are the letters \"O.V.\""
+    },
+    {
+      "id": "W101",
+      "html": "On the sheet, beside the open eye and outside the circle, are four strokes of a tally. They are not from her hand: each is exactly straight, with the same length and the same space. They are dark with a light edge, as a cut in stone."
+    },
+    {
+      "id": "W102",
+      "html": "After the first read of the sheet, the text at the tube is \"F: Read\", and it opens the sheet. The rope has \"F: Pull the rope\" again, and two pulls get two jerks. No third tube comes."
+    },
+    {
+      "id": "W103",
+      "html": "If you read the sheet and then leave with <kbd>F</kbd> at the entrance, the line of the end screen is \"You carry word and a map from Orla Venn.\" It replaces the line \"You carry word from Orla Venn.\" The run still has no winner and no loser. A run with no chalk is the same as in world 25."
+    },
+    {
+      "id": "W104",
+      "html": "A tally is cut into the north face of the shaft, below the floor of the Shaft Head. It is in the style of the builders: dark cuts with a light edge, each exactly straight. Each stroke is 0.08 m high. A group is four strokes, 0.03 m apart, with a fifth across them. Each row has 7 groups, in the middle of the face. The rows are 0.15 m apart, from 1.2 m below the floor down to 6 m. The top row is not full: three groups, and then four strokes with no fifth across. These are the four strokes of her sheet. The face takes light from lamps only: with no lamp it is black. The other three faces are plain."
+    },
+    {
+      "id": "W105",
+      "html": "After the first read of the sheet, while you carry the lit lantern within 1.5 m of the iron ring, the text at the ring is \"F: Lower the lantern\", not \"F: Pull the rope\". <kbd>F</kbd> plays the metal sound of the lantern and the creak. You do not carry the lantern from then."
+    },
+    {
+      "id": "W106",
+      "html": "The lantern hangs on the rope, 0.15 m north of the south face of the shaft, with its light of 5 m and its flicker. It goes down at 0.5 m/s, and the creak plays each 0.4 seconds. Its light moves down the faces, and the rows of the tally show one after the other. At 5.5 m below the floor it stops for 4 seconds. Then the rope jerks two times, as an answer. Then the lantern goes down and out of view in 2 seconds. While the lantern moves, the ring has no text."
+    },
+    {
+      "id": "W107",
+      "html": "From then, a weak warm light stays in the shaft to the end of the run: at 6 m below the floor, with a reach of 6 m and one quarter of the strength of the lantern. The lowest rows stay dim in view from the curb, and the top row is dark again. The ring has \"F: Pull the rope\" again, and two pulls get two jerks."
+    },
+    {
+      "id": "W108",
+      "html": "The lantern is gone for the rest of the run. You see no chalk in the light of a lamp from then, and you walk back in the dim. The Draught Room is then \"the dark\" at each place, so the coal shows the pits. The entrance works as before."
+    },
+    {
+      "id": "W109",
+      "html": "If you lowered the lantern and then leave with <kbd>F</kbd> at the entrance, one sentence follows the line of the end screen: \"You carry word and a map from Orla Venn. She has her light again.\" The run has no winner and no loser. A run with no lowering is the same as in world 26. The world does not show the foot of the shaft, and it does not say who cut the tally."
+    },
+    {
+      "id": "W110",
+      "html": "Two seconds after the lowered lantern goes out of view in the shaft, a quiet, far sound plays: two iron bolts draw back, and then a short stone scrape. No text shows. In the first room, the plate comes up to 0.04 m above the floor, and its four bolts are gone. It does not lock again in this run. When you step on it, it sinks 0.01 m with the scrape."
+    },
+    {
+      "id": "W111",
+      "html": "The eye of the Listener changes from dim amber to pale blue. It stands on the plate until it walks. From then it walks when you do not see its eye, and its touch ends the run, as before the lock. It has two limits. It hunts only while your centre is on the floor of the first room: at each other place, it stands still and cannot end the run. And it stays in the first room: it stops 0.4 m from each wall, so it does not go through the north doorway, the service door or the south doorway."
+    },
+    {
+      "id": "W112",
+      "html": "You are safe in the service passage, in the dark passage and in the entrance passage. The exit works as before. The Listener turns its eye to you at each time, also while it stands."
+    },
+    {
+      "id": "W113",
+      "html": "From the open service door and from the north doorway, you see the first room in the light of its two torches: the plate is up, and the pale blue eye has its bloom. When you come within 3 m of one of these two doorways from outside the room, the low tone of the waking plays one time in the run."
+    },
+    {
+      "id": "W114",
+      "html": "The way out: from the service door, the Listener is 6 m to the west, and the entrance is 4 m to the south-west. Keep its eye on your screen, walk sideways along the south wall, and go backward into the entrance passage. You have no lantern in your hand."
+    },
+    {
+      "id": "W115",
+      "html": "If the Listener reaches you after you read the note, one sentence follows the title \"The Listener reached you.\": \"The word of Orla Venn stays below.\" The run has no winner and no loser. If you leave with <kbd>F</kbd>, the lines of the end screen are as before. A run with no lowering is the same as in world 27."
+    },
+    {
+      "id": "W116",
+      "html": "10 seconds after the lowered lantern goes out of view, the rope jerks down 0.15 m one time and stays tight, with the creak and the clink of the ring. No brass knock plays. From then, the text at the ring is \"F: Haul the rope\". A group of pulls that is open at that moment ends with no answer. The state stays if you walk away. The far bolts sound as before, 8 seconds earlier."
+    },
+    {
+      "id": "W117",
+      "html": "Each <kbd>F</kbd> is one haul, with the creak only. At the fourth haul, a rolled sheet comes over the curb with the paper sound. The ring then has \"F: Pull the rope\" again."
+    },
+    {
+      "id": "W118",
+      "html": "The roll is a dark grey cylinder, 0.25 m long and 0.04 m thick, with a loop of the pale rope around its middle. It lies on top of the south curb, along the curb, with its east end 0.2 m west of the middle of the ring. You see it with no lantern. It is not solid. It stays until the run ends."
+    },
+    {
+      "id": "W119",
+      "html": "Within 1.5 m of the roll, \"F: Unroll the sheet\" shows, and it wins over the ring and the tube until the first read. <kbd>F</kbd> plays the paper sound and opens the panel \"A sheet by lamp-light\". After the first read, the text is \"F: Read\", and the nearest thing counts."
+    },
+    {
+      "id": "W120",
+      "html": "The sheet is a drawing in white chalk on a dark sheet, with no words, north up. It shows the round room as a large circle, with a gap at the south: the way from the shaft. Twelve small squares stand in a ring inside the circle, as the hours of a clock: plinths. On eleven of them stands a small figure, seen from the front: a short body and a round ball as its head, with one closed eye in the ball. They are eleven Listeners, asleep. The north plinth is empty. Above it is the open eye of the first sheet, and beside it are the four exactly straight strokes, dark with a light edge. In the middle are her bedroll and a small lantern with eight short rays around it. At the lower right are the letters \"O.V.\""
+    },
+    {
+      "id": "W121",
+      "html": "If you read this sheet and then leave with <kbd>F</kbd> at the entrance, the line of the end screen is \"You carry word and two maps from Orla Venn. She has her light again.\" The ending of the Listener is as before. The world still does not show the place below, and it does not say who cut the strokes."
+    },
+    {
+      "id": "W122",
+      "html": "A tally in the style of the builders is cut into the back of the body of the Listener: dark cuts with a light edge, each exactly straight, with no colour and no glow. It has twelve strokes in one row: two groups of four strokes with a fifth across them, and then two strokes. Each stroke is 0.05 m high. The row is about 0.23 m wide. Its centre is in the middle of the back, 1.2 m above the floor. It takes light from lamps only, and it makes no shadow. The front of the figure and its head are as before."
+    },
+    {
+      "id": "W123",
+      "html": "The mark is there from the start of each run. Before the Listener wakes, its back is to the wall of the chamber. After it wakes, it turns its eye to you when it walks, so you do not see its back."
+    },
+    {
+      "id": "W124",
+      "html": "While the plate holds the Listener (its eye is dim amber), it does not turn. Then you can walk around it. It is safe and solid, as before. On its back, in the light of the two torches or of the lantern, you see the twelve strokes. After the plate lets it go, it turns its eye to you at each time again, and its back is hidden again."
+    },
+    {
+      "id": "W125",
+      "html": "The mark has no text for <kbd>F</kbd>, no sound and no line of the end screen. The last sheet of Orla Venn shows twelve plinths, eleven sleepers and one empty plinth. The world does not say who cut the strokes."
+    },
+    {
+      "id": "W126",
+      "html": "A chalk drawing by Orla Venn is on the north wall of the first room: 1.2 m wide and 0.6 m high. Its centre is 2 m from the west wall and 1.4 m above the floor, directly north of the plate, and west of the slab. You see it only while you carry the lit lantern on the floor of the first room, within 5 m of its centre. It fades in and out over 0.5 seconds, and the quiet chalk sound plays the first time in a run. With no lantern, with an unlit lantern or in the light of the torches only, the wall is plain stone."
+    },
+    {
+      "id": "W127",
+      "html": "The drawing has no words, no letters and no arrow. It has two small plans, side by side, with north up. The left plan, from top to foot: an open eye, five short thick marks in a line that goes down (heavy steps), a square with a closed eye in it (the plate), and a small lantern with eight rays. The right plan has the same marks, the square and the lantern, and no eye above the marks: the open eye is in the square, and a short thick tick is at each corner of the square (the four bolts)."
+    },
+    {
+      "id": "W128",
+      "html": "The reading: put the plate between the lamp and the figure. Its steps come onto the plate, and the plate holds it. The drawing has no text for <kbd>F</kbd>, and it has no effect on the Listener, the plate, the sightings or the entrance."
+    },
+    {
+      "id": "W129",
+      "html": "The tally of the shaft counts one time while the lantern goes down. When the foot of the lowered lantern is 2 m below the floor of the Shaft Head, one more stroke is cut across the four strokes of the top row. It is the usual fifth stroke of a group, from the lower left to the upper right: dark with a light edge, with the size of the other fifth strokes. It appears from left to right in 0.2 seconds. The four old strokes stay."
+    },
+    {
+      "id": "W130",
+      "html": "At the same moment, one quiet sound plays: a short chisel tap on stone, with a small scrape. Six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and no light comes. The stroke stays for the rest of the run. The rope, the lantern, the other rows of the tally and the ending do not change. Before the lowering, the top row has only the four strokes."
+    },
+    {
+      "id": "W131",
+      "html": "A round black bore, 0.06 m wide, is in the stone plug of the gallery, in its middle, 0.15 m above the floor. A ring of pale dust, 0.2 m wide, is on the floor below it: Orla Venn drilled it. It has no text. The tube of the theodolite is tilted down and turned, so that it points at the bore."
+    },
+    {
+      "id": "W132",
+      "html": "When you are within 1.2 m of the theodolite and nearer to it than to the coal dish, the text is \"F: Look through the glass\", not \"F: Read\". At each other place of the table, \"F: Read\" is as before. <kbd>F</kbd> plays a short click of brass. The screen goes black, with one round picture in the middle. Its width is 60 % of the height of the screen. Below it is \"F: Close\". <kbd>F</kbd> or a movement closes it. The compass stays, and the wind hum plays on."
+    },
+    {
+      "id": "W133",
+      "html": "Before the lantern is lowered, the picture is black. A faint grey ring at the edge is the wall of the bore. Twelve pale dust points drift slowly from the middle to the edge. You see nothing below."
+    },
+    {
+      "id": "W134",
+      "html": "From the moment that the lowered lantern is out of view, to the end of the run, the picture has the same ring and dust, and in its middle a small warm patch of stone floor, orange in its middle and black at its edge. On it stands one square plinth of lighter stone, seen from the front and a little from above. On the plinth stands one figure, as on her last sheet: a short body and a round ball as its head, with one closed eye. A long dark shadow goes from the plinth to the lower left. The patch flickers a little, as the flame of the lantern. The figure does not move, and its eye does not open."
+    },
+    {
+      "id": "W135",
+      "html": "On the front of the plinth is a tally in the style of the builders, dark cuts with a light edge, each exactly straight: one group of four strokes with a fifth across them, and then two strokes. It is seven."
+    },
+    {
+      "id": "W136",
+      "html": "The look has no effect on the Listener, the rope, the sheets or the end screen. The plug does not open. A run with no look is the same as in world 32. The way out from the shaft goes past the table, so each run with a lowering passes the glass."
+    },
+    {
+      "id": "W137",
+      "html": "After you read the note \"A note in coal\", the small lump of coal below the tally in the camp has a text: within 1.5 m of it, \"F: Add a stroke\" shows. Before the note it has no text. <kbd>F</kbd> uses the lump at once: you do not carry it. A quiet scratch of coal on stone plays for 0.3 seconds, and the lump is gone from the floor."
+    },
+    {
+      "id": "W138",
+      "html": "A new upright stroke fades in over 0.5 seconds, 0.03 m west of the 26th stroke, with the same height as the other strokes. The tally then has five groups of five and two strokes: 27. The new stroke glows blue-green as the other strokes do. It stays for the rest of the run. After the act, the place of the lump and the tally have no text. The closed chalk eye and the other strokes stay as they are. No rule, no ending and no other text changes."
+    },
+    {
+      "id": "W139",
+      "html": "While the look through the glass is open, the mouse (left and right) and the arrow keys <kbd>←</kbd> <kbd>→</kbd> turn the glass, and not the adventurer. <kbd>Q</kbd> and <kbd>E</kbd> are as before. <kbd>F</kbd> or a step closes the look. The glass has a pan from the left limit to the right limit. It starts in the middle each time that the look opens. A mouse motion of 600 points is one half of the full way, and an arrow key needs 2 seconds for it. At each limit, the pan stops with one short click of brass. While the glass turns, a quiet creak of brass plays, at most one each 0.3 seconds. Below the picture, the text is \"Mouse: Turn the glass · F: Close\"."
+    },
+    {
+      "id": "W140",
+      "html": "The things below are on one strip, 3 times as wide as the round picture, and the picture shows the part that the pan selects. In the middle, the picture is that of world 34. The grey ring and the twelve dust points do not move with the pan. Before the lantern is lowered, the strip is black at each pan: only the click and the creak answer."
+    },
+    {
+      "id": "W141",
+      "html": "After the lowered lantern is out of view, the left end of the strip has a second plinth of the same size, with a sleeper of the same form and one closed eye. It has 40 % of the brightness of the first one. On its front is a tally of the builders: one group of four strokes with a fifth across them, and one stroke. It is six. Its shadow goes to the lower left and is longer. Left of it, the strip is black. Between the plinths, the floor is dim, warm stone with no thing on it."
+    },
+    {
+      "id": "W142",
+      "html": "The right end of the strip has the source of the light. The brass lantern stands on the floor, with a bright flame and a soft warm glow. The floor is most bright here. Behind it lies the grey bedroll, with a rolled end. It is empty. On the floor in front of the lantern is chalk from her hand, white, with no words and no arrow: an open eye with a round iris and a round pupil, which looks up at the glass, and two short strokes to its right. It is the sign of her drawing in the Shaft Head: two pulls, and an eye that is awake."
+    },
+    {
+      "id": "W143",
+      "html": "The full strip flickers by 7 % at most. No figure moves. No eye of a sleeper opens. The glass does not show Orla Venn. The look has no effect on the Listener, the rope, the sheets or the end screen. The plug does not open. A run that does not turn the glass is the same as in world 34."
+    },
+    {
+      "id": "W144",
+      "html": "A listening bore of the builders is in the floor of the Listening Chamber: a square of lighter stone, 0.5 m by 0.5 m, level with the floor. Its centre is 0.8 m from the west wall and 0.8 m from the north wall: the first place of the Listener. In its middle is a round black bore, 0.06 m wide. Around the bore, twelve short cuts stand in a ring of 0.3 m, as the hours of a clock: dark with a light edge, each exactly straight, 0.04 m long. Six pale dust points rise 0.3 m from the bore and fade, without end. You see them with no lantern. The square is not solid and makes no shadow. At the start of a run, the Listener stands on it and hides it."
+    },
+    {
+      "id": "W145",
+      "html": "Within 1.5 m of the bore, while the centre of the Listener is more than 1 m from the bore, the text \"F: Listen\" shows. If the lantern on the floor is also in range, the nearer thing counts. <kbd>F</kbd> starts the listening: each other sound of the world drops to 30 % in 0.3 seconds, and the text is \"F: Stop listening\". <kbd>F</kbd> or a step ends it, and the sounds come back in 0.3 seconds. The mouse, <kbd>Q</kbd> and <kbd>E</kbd> turn you as usual. The view does not change. You can listen as often as you want."
+    },
+    {
+      "id": "W146",
+      "html": "While you listen, quiet sounds come from below, behind a low filter. A low breath of air plays without end. A cycle of 7 seconds starts 1 second after <kbd>F</kbd>: four soft steps of a person, 0.6 seconds apart, then a pause of 1 second, then a scratch of coal on stone for 0.3 seconds, and then silence. From the moment that the lowered lantern is out of view, one small clink of brass comes 0.4 seconds after each scratch. No voice plays, and no chisel plays. The world does not say in words who walks below."
+    },
+    {
+      "id": "W147",
+      "html": "The listening changes no other rule. The Listener hunts as before while you listen: if its eye is not on your screen, it walks, and it can end the run. The listening does not wake it, hold it or slow it. A run with no listening is the same as in world 35."
+    },
+    {
+      "id": "W148",
+      "html": "A tally of the builders is cut into the west wall of the entrance passage, flat on the wall. It is 1.2 m south of the doorway of the first room and 1.4 m above the floor. At the start of a run it has one upright stroke: a dark cut with a light edge, exactly straight, 0.08 m high, with no colour and no glow. It takes light from lamps only, as the tally of the shaft (W104): the daylight lamp lights it. It makes no shadow, and it is not solid."
+    },
+    {
+      "id": "W149",
+      "html": "2 seconds after a run starts, a second stroke is cut 0.03 m north of the first one, with the same size. As you look at the wall, it is to the right of the first stroke. It appears from top to foot in 0.2 seconds. At the same moment, the chisel tap with the small scrape of W130 plays one time, at 60 % of its level. Six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and the view does not shake. No hand and no tool is at the wall. You look north at that moment, so the cut is behind you. The cut also comes when a panel is open or when you move."
+    },
+    {
+      "id": "W150",
+      "html": "The second stroke stays for the rest of the run. The tally then has two strokes, with no stroke across them. Since world 48, the exit strikes your stroke out, and a way in again adds a stroke (W189 to W191). A new run starts again with one stroke. The tally has no text for <kbd>F</kbd> and no line on the end screen. No other rule changes: the Listener, the exit, the text \"F: Leave the dungeon\" and the start line are as before. The world does not show who cuts."
+    },
+    {
+      "id": "W151",
+      "html": "Each heavy stone step of the Listener (W26) has a direction. It comes from the place of the Listener, your place and the compass direction of your look, at the moment of the step. The look up or down does not count. A Listener at your right plays in the right ear, and a Listener at your left plays in the left ear: the pan is 0.85 times the sine of its bearing from your look. In front of you or behind you, the step is in the middle."
+    },
+    {
+      "id": "W152",
+      "html": "A step in front of you, with a bearing of 90 degrees or less, plays through a low-pass filter at 3500 Hz. A step behind you plays through the filter at 700 Hz: it is dull and low. If a wall hides the eye of the Listener at the moment of the step, the step has 60 % of its usual level: a step around a corner is more quiet than a step in the open. Each step has its own values: they do not glide between two steps."
+    },
+    {
+      "id": "W153",
+      "html": "A nearer step is louder, as before. The listening at the bore still puts the steps to 30 %. If the browser has no stereo panner, the steps play as in world 37. No other sound has a direction. No rule of the Listener changes: its speed, the 0.8 m, the 0.25 seconds, the plate and the field of view are as before. No text shows, and the HUD does not change. Use headphones or two speakers."
+    },
+    {
+      "id": "W154",
+      "html": "A wall eye begins to open while you hold a look at it. The conditions: you are within 2 m of the lectern, the slab is not open, the compass pointer is within 10 degrees of E, W or N, the eye of that direction is closed, and the look can count (D16). Then the eye has a progress: it goes from 0 to 1 in the 1.5 seconds of the hold. It is the same for the three eyes, and for a right and a wrong direction."
+    },
+    {
+      "id": "W155",
+      "html": "While the progress grows, the lid of the carved eye lifts: a slit of orange shows between the lids, in the middle of the eye. Its height is the progress times 60 % of the height of the open eye. Its light is the progress times 35 % of the glow of an open eye. A quiet stone rasp plays: noise behind a band filter that goes from 300 Hz to 600 Hz with the progress, at 25 % of the level of the stone tone. It stops when the hold ends."
+    },
+    {
+      "id": "W156",
+      "html": "The end of a hold has three cases. The right direction, to the end: the eye opens fully with its tone, as in W15. A look away, or a step to more than 2 m from the lectern, before the end: the lid falls shut in 0.2 seconds with one soft stone tick, and no open eye closes for this reason. A wrong direction, to the end: if an eye is open, all eyes close with the dull sound, as in W16. If no eye is open, the lid falls shut in 0.2 seconds with the same tick, lower by one fifth: the wall refuses."
+    },
+    {
+      "id": "W157",
+      "html": "No other rule changes: the order E, W, N, the 10 degrees, the 1.5 seconds, the 2 m, the tones, the orange compass marks and the slab are as before. An eye that is open does nothing. The compass does not show the progress. The view does not shake, and no text shows. The eyes do nothing after the slab is open. The lid shows that the wall hears you, and not which order is right."
+    },
+    {
+      "id": "W158",
+      "html": "The open eye of the Listener is a weak lamp: one point of light, 0.15 m in front of the surface of the head, at the height of the eye (1.9 m). It moves and turns with the Listener. It reaches 3.5 m. Its strength is 35 % of the lantern in your hand. It does not flicker: stone light is steady. A wall stops it, and the lectern has a second shadow from it. The body and the head of the Listener make no shadow from this lamp."
+    },
+    {
+      "id": "W159",
+      "html": "The colour follows the eye. Closed (asleep): the lamp is off. Awake: pale blue, the colour of the eye. Held by the plate: dim amber, at 40 % of the awake strength. When the eye opens (W24), the lamp grows from 0 to full in 0.25 seconds. When the plate locks (W35) or lets go (W111), the colour changes in 0.3 seconds."
+    },
+    {
+      "id": "W160",
+      "html": "What you see: the Listener walks only while you do not see its eye. When it is 3.5 m behind you, the floor and the walls in front of you start to turn pale blue. The blue gets stronger with each step, and it is stronger on the side of the Listener. The shadow of the lectern from this lamp moves over the floor as the Listener walks. When you turn and see the eye, the light stands still. Around a corner, the blue light comes through the doorway before the figure does. The amber light of a held Listener lies on the plate in front of it."
+    },
+    {
+      "id": "W161",
+      "html": "The lamp changes no rule: the speed, the 0.8 m, the 0.25 seconds, the field of view, the plate and the steps with their direction are as before. The lamp is not lamp-light for chalk: only the lit lantern shows chalk. It has no effect on \"the dark\" of the Draught Room. The tallies of the builders take its light as from each other lamp. The glow picture of the eye and its bloom are as before. No text shows, and no sound is new."
+    },
+    {
+      "id": "W162",
+      "html": "Your footsteps: one made sound for each 0.75 m that your centre really moves on the floor plan (0.95 m while you run). A slide against a wall counts only by its real motion. No step plays while you stand or fall. The sound is a soft tap of leather on stone: noise of 0.05 seconds through a band filter at 900 Hz. Its level is 25 % of a Listener step at 1 m. It is in the middle of both ears, with no direction. Each second step is 8 % lower in pitch."
+    },
+    {
+      "id": "W163",
+      "html": "The place of your centre at the moment of the step gives each step its echo: a copy of the tap, later and more quiet. A room (the first room, the Listening Chamber, the Draught Room, the gallery, the camp): one echo after 0.09 seconds at 30 %. A narrow way (each floor that is 1.2 m wide: the entrance passage, the dark passage, the two east passages, the service passage, the stair, the way to the Shaft Head, and each doorway below its lintel): one echo after 0.03 seconds at 50 %, with the band filter at 1400 Hz. The step is tight and near."
+    },
+    {
+      "id": "W164",
+      "html": "The exit (the last 0.7 m of the entrance passage): no echo. The step is dry, as in open air. The Shaft Head: two echoes, after 0.18 seconds at 40 % and after 0.36 seconds at 20 %. The shaft answers. Wood (the floor and the steps of a pit): the tap is a hollow knock, with the band filter at 220 Hz and 0.08 seconds long, with no echo."
+    },
+    {
+      "id": "W165",
+      "html": "What you hear on the way out with the lantern, backward: the steps get tight in the dark passage, they open in the first room, they get tight again in the entrance passage, where the Listener cannot come, and then they are dry in the exit. At the bore, the four soft steps of the person below now use this same tap with the echo of a room, behind their low filter at 700 Hz. Their times and their level are as before. The ear then knows a step of a person from a step of stone."
+    },
+    {
+      "id": "W166",
+      "html": "No rule changes. Your steps do not wake, call or slow the Listener. Its heavy steps, with their direction, are as before: much louder and lower. While you listen at the bore, your steps go to 30 % as each sound of the world, and a step ends the listening as before. The speed, the texts for <kbd>F</kbd>, the HUD and the endings are as before. No text shows."
+    },
+    {
+      "id": "W167",
+      "html": "The two torches of the first room die when the Listener comes back to the hunt. The start is the moment of W113: after the plate lets the Listener go, you come within 3 m of the service door or of the north doorway, from outside the room, and the low tone plays. 0.5 seconds after the tone starts, the west torch dies. 0.7 seconds later, the east torch dies. You stand in a safe passage and see it."
+    },
+    {
+      "id": "W168",
+      "html": "One torch dies so: its flame and its light go from full to 0 in 0.5 seconds. A soft hiss plays: the hiss of W48 at 50 % of its level, with no direction. A red ember of 0.03 m stays at the place of the flame to the end of the run, with a weak bloom and no light on the room. Eight grey points of smoke rise 0.3 m and fade in 2 seconds. The view does not shake, and no text shows."
+    },
+    {
+      "id": "W169",
+      "html": "The room after that, to the end of the run: no torch lights it, and no torch makes a shadow. It is a dark place as in W55: dim and cool, not black. The view adapts in about 4 seconds. The eye lamp of the Listener (W158) is as before, and it is now the strongest light in the room: you see where the Listener is by its light on the floor and the walls. The open wall eyes stay orange with their small glow. With the two embers, they show where the walls are. The plane of daylight shows through the south doorway, as before. The tally on the back of the Listener and the plate are dark apart from the blue light."
+    },
+    {
+      "id": "W170",
+      "html": "No rule of the Listener changes: its speed, the 0.8 m, the field of view, its limits of W111 and its steps with their direction are as before. The dark does not hide its eye. The first room is not \"the dark\" of the Draught Room rules. A dead torch lights no lantern. The exit and \"F: Leave the dungeon\" are as before. A run with no lowering is the same as in world 41: the torches burn to the end. The world does not say why the torches die."
+    },
+    {
+      "id": "W171",
+      "html": "The draught of the Survey Gallery has a value near each of its three openings: the east end of the passage from the Draught Room, the south doorway and the east archway. The value is 1 minus the distance divided by 4 m, from 0 to 1. The distance is on the floor plan, from your centre to the nearest point where an opening meets the gallery floor. An opening counts only while you are in its way or in its room. The stone door of the Draught Room counts from the moment that it starts to slide. On the gallery floor, the value is 1."
+    },
+    {
+      "id": "W172",
+      "html": "While you carry the lit lantern and the value is more than 0, the flame cone tilts about its foot, away from that opening, by the value times 35 degrees. The glow moves with the tip. The flicker grows from 7 % to 7 % plus the value times 18 %. The light is at the flame, so the shadows of the four posts shake more on the walls. In the Shaft Head, the flicker of 20 % stays, with no lean."
+    },
+    {
+      "id": "W173",
+      "html": "A quiet flutter of the flame plays: noise through a band filter at 500 Hz, with its level pulsed 9 times each second. Its level is the value times 30 % of the hiss of W48. It has no direction. It stops when the value is 0, when the lantern is not lit, or when it is not in your hand."
+    },
+    {
+      "id": "W174",
+      "html": "Where it acts. In the Draught Room, after the door starts to open, the lean starts 2.5 m west of the door, near the pedestals, and it is strongest in the east passage. The flame points back west, to the shelf with its chalk lantern. In the service passage, a lantern that a torch lit leans south in the last 4 m before the gallery doorway. In the camp, a lantern that the flint lit leans east when you come within 1.3 m of the foot of the stair, and more on the stair."
+    },
+    {
+      "id": "W175",
+      "html": "No rule changes. The draught still blows the lantern out only on the gallery floor, at once, with the hiss, the ember and the smoke. A lantern on the shelf does not lean. The Listener, the chalk, the coal, the texts for <kbd>F</kbd> and the entrance are as before. No text shows."
+    },
+    {
+      "id": "W176",
+      "html": "The carved eye on the plate of the first room begins to open as the Listener comes near it. Its progress is (2.5 m minus the distance) divided by 2 m, from 0 to 1, with the distance on the floor plan from the centre of the Listener to the centre of the plate. So it is 0 at 2.5 m and 1 at 0.5 m, where the plate locks. It counts only while the Listener is awake (pale blue eye) and the plate can still lock. Before the Listener wakes, and after the plate let it go, the eye stays shut."
+    },
+    {
+      "id": "W177",
+      "html": "The lid: a slit of orange shows between the lids of the carved eye, as on a wall eye. Its height is the progress times 60 % of the height of the open eye. Its glow, flat on the plate, and its small lamp have the progress times 35 % of the level of an open wall eye. The view follows the progress in about 0.1 seconds, up and down: when the Listener goes away, the lid sinks. While the progress is more than 0 and the Listener walks, the stone rasp of the wall eyes plays, from 300 Hz to 600 Hz with the progress. It has no direction, and it stops when the Listener stands. When the progress falls back to 0, the soft stone tick plays one time."
+    },
+    {
+      "id": "W178",
+      "html": "At the clunk of the lock, the eye opens fully in 0.2 seconds and stays orange, with the glow and the bloom of an open wall eye, while the plate holds the Listener. It is the right plan of her chalk drawing (W127): the open eye is in the square. When the plate lets the Listener go (W110), the eye closes at once, and it does not lift again in this run."
+    },
+    {
+      "id": "W179",
+      "html": "Your own step on the plate is as before: the scrape only, and no lid. The plate does not answer to you. What you can do now: stand south of the plate, face the Listener, and look down at the plate. The eye of the Listener is at 1.9 m, so it leaves your screen, and the Listener walks. You see the lid lift with each heavy step. If the steps come near and the lid does not lift, the Listener is not on the line of the plate: look up. No rule changes: the 0.5 m of the lock, the 0.8 m of the catch, the speed and the field of view are as before. No text shows. The slit is not lamp-light for chalk."
+    },
+    {
+      "id": "W180",
+      "html": "The shadow of a person passes one time across the glass of the theodolite. The conditions: in this run the lowered lantern is out of view, and you opened the panel \"A sheet by lamp-light\" at least one time. 1.5 seconds after the look through the glass opens, a soft dark band enters at the right end of the strip, on the side of the lamp, and crosses to the left end in 2.5 seconds. It moves only while the look is open: if the look closes, the band holds its place and goes on at the next opening. It comes one time in a run."
+    },
+    {
+      "id": "W181",
+      "html": "The band is a dark shape with soft edges, from the top of the strip to its foot. It is one fifth of the width of the picture at its foot, and a little narrower at its top. It lies on the strip, so it moves with the pan and not with the mouse. Each thing below it has 35 % of its brightness: the floor, the plinths, the bedroll, the lamp and its glow, the chalk eye, the shadows. When its middle passes the flame, the warm patch around the lamp is at its dimmest. The grey ring and the twelve dust points of the bore do not change. No figure moves, no eye opens, and the glass does not show Orla Venn."
+    },
+    {
+      "id": "W182",
+      "html": "0.3 seconds after the middle of the band is at the middle of the strip, one soft step of a person plays: the tap with one room echo of the steps at the bore, behind the filter at 700 Hz, at half the level of one step at the bore. No other sound plays. No other thing changes: the pan, the click, the creak, the two plinths, the Listener, the rope, the sheets, the plate, the torches and the end screen are as before. A run with no lowering, or with no read of the last sheet, has the glass of world 44."
+    },
+    {
+      "id": "W183",
+      "html": "A small plate of the builders is under the lantern of Orla Venn in the Listening Chamber: a square of 0.4 m by 0.4 m, of the lighter stone of the plate in the first room. Its centre is directly below the lantern. While the lantern stands on it, its top is level with the floor, with a dark groove of 0.01 m around it. A closed eye of the builders is carved on it, 0.3 m wide. The base of the lantern hides its middle: you see the two corners of the eye and the groove in the light of the lantern. The plate is not solid and makes no shadow."
+    },
+    {
+      "id": "W184",
+      "html": "The take: at <kbd>F</kbd>, the plate starts to rise. It goes up 0.02 m in the 2 seconds before the Listener wakes. In the same time the lid of the carved eye lifts, as on a wall eye: an orange slit with a height of the progress times 60 % of the open eye, and a glow of the progress times 35 %. The progress is the time since the take divided by 2 seconds. The stone rasp of the wall eyes plays for these 2 seconds, from 300 Hz to 600 Hz, with no direction."
+    },
+    {
+      "id": "W185",
+      "html": "At 2 seconds, the eye on the plate opens fully in 0.2 seconds and stays orange, with the glow of an open wall eye. This is the moment of the low tone and of the pale blue eye of the Listener. The plate stays up, and the eye stays open, to the end of the run. A step on it does nothing, and it has no text for <kbd>F</kbd>. No rule changes: the 2 seconds, the 0.25 seconds, the speed, the 0.8 m and the field of view are as before. The lantern still cannot go back. The slit and the open eye are not lamp-light for chalk. The world does not say in words who put the lantern there."
+    },
+    {
+      "id": "W186",
+      "html": "The closed service door answers from the first room. While you are on the floor of the first room, within 1.5 m of the middle of the door, and the door is closed, the text \"F: Try the door\" shows. The distance is on the floor plan. <kbd>F</kbd> pushes the door: the door slab moves 0.015 m east, into its frame, and comes back, in 0.25 seconds together. The door does not open. You can try again as often as you want, but not while the door moves."
+    },
+    {
+      "id": "W187",
+      "html": "The sound, with no direction: one dull knock of wood, at the level of the hollow clack of a wrong pedestal. 0.06 seconds later, the bar rattles in its two iron brackets on the far side: two short clinks of iron, 0.08 seconds apart, behind a low filter, at 50 % of the level of the knock. Then a short, quiet creak of wood. At each try, eight pale dust points fall 0.4 m from the top edge of the door and fade in 0.6 seconds. The view does not shake. On the side of the passage, the bar jumps 0.01 m in its brackets and comes back in the same 0.25 seconds."
+    },
+    {
+      "id": "W188",
+      "html": "After the bar is lifted (W62), the door is open, and it has no text from either side. The text \"F: Lift bar\" in the passage is as before. No rule changes: the try does not open the door, and it does not wake, call, hold or slow the Listener. A look at the door can take the eye of the Listener off your screen, as each look does. A run with no try is the same as in world 46."
+    },
+    {
+      "id": "W189",
+      "html": "The tally of the entrance passage counts you out. 0.5 seconds after your centre comes into the exit (the last 0.7 m of the passage, where \"F: Leave the dungeon\" shows), your newest stroke gets a strike: a short level cut across its middle. It is 0.02 m long, dark with a light edge, exactly straight. It takes light from lamps only. It appears from south to north in 0.15 seconds. At the same moment, the chisel tap with the small scrape plays one time, at 60 % of its level, with no direction, and six pale stone chips drop 0.2 m from the cut and fade in 0.4 seconds. No text shows, and the view does not shake."
+    },
+    {
+      "id": "W190",
+      "html": "If you leave the exit before the 0.5 seconds end, no strike is cut. If your stroke of the start is not cut yet, the strike waits until 0.5 seconds after it. The tally is 1.1 m north of the exit, on the west wall. If you walk out forward, the tap is behind you. If you walk out backward, the cut is on your screen, to the left. The first stroke, the south one, never gets a strike: it stays whole."
+    },
+    {
+      "id": "W191",
+      "html": "If you go in again: after a strike, at the moment that your centre is on the floor of the first room, one new upright stroke is cut 0.03 m north of the last stroke, with the size, the 0.2 seconds, the tap and the chips of the stroke of the start. The next time in the exit, this new stroke gets the strike. The limit is four upright strokes: the first stroke and three of yours. After that, no stroke and no strike is cut. No stroke goes across a group. A new run starts with one whole stroke."
+    },
+    {
+      "id": "W192",
+      "html": "No rule changes. <kbd>F</kbd> in the exit ends the run at once, as before: it does not wait for the strike. The strike and the new strokes have no text for <kbd>F</kbd> and no line on the end screen. They do not wake, call, hold or slow the Listener. The world does not show who cuts. The reading: a stroke counts a person who is in the dungeon now, and one person is still inside."
+    },
+    {
+      "id": "W193",
+      "html": "You have a field sheet. When you leave with <kbd>F</kbd> at the exit, the end screen shows a parchment with the title \"Your field sheet\", above the text. It is a plan of the places where you walked in this run, with north up, 640 by 440 points. One scale fits the full map of the world into it, with a margin of 20 points, so each place has the same position in each run. The lines are dark brown ink, 2 points wide, straight and steady: not chalk, and not a cut. The sheet has no words, no letters, no arrow and no number."
+    },
+    {
+      "id": "W194",
+      "html": "The sheet draws the outline of the walls of each floor where your centre was: each room, each passage, each doorway and the stair. The stair is five lines across its way. An opening that is open at the end of the run is a gap in the line. The wooden service door and the stone door of the Draught Room are a short thick line across their gap while they are closed. A slab that did not open is plain wall, so the sheet shows no secret. A floor where you did not walk is not on the sheet: the parchment is empty there. So an open gap with empty parchment behind it is a way that you saw and did not walk."
+    },
+    {
+      "id": "W195",
+      "html": "One sign: a small ink circle of 6 points at the place of each thing that you used with <kbd>F</kbd> in this run. It has no label. When the end screen shows the sheet, the paper sound plays one time. A screen reader gets the names of the places on the sheet."
+    },
+    {
+      "id": "W196",
+      "html": "If the run ends with \"The Listener reached you.\", no sheet shows, and the end screen is as before. Your map stays inside with you: this is the stake of the catch. No other rule changes. The lines of the end screen, the time and the distance are as before. The sheet does not show during a run. The run has no winner and no loser. No state stays between runs: each run has its own sheet."
+    }
+  ],
+  "defaults": [
+    {
+      "id": "D1",
+      "html": "The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m."
+    },
+    {
+      "id": "D2",
+      "html": "The adventurer cannot go through a wall, the lectern or the Listener. The adventurer slides along them."
+    },
+    {
+      "id": "D3",
+      "html": "The exit starts 2.3 m after the doorway, in the passage. It is 0.7 m long and goes to the plane of daylight. The body of the adventurer can be at each place of it, up to the plane. The centre of the adventurer stops 0.3 m before the plane, because the adventurer has a radius of 0.3 m."
+    },
+    {
+      "id": "D4",
+      "html": "The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern."
+    },
+    {
+      "id": "D5",
+      "html": "The paper sound plays each time that the adventurer comes within 2 m of the lectern. It does not play when the panel opens, and it does not play at the torn page."
+    },
+    {
+      "id": "D6",
+      "html": "W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. <kbd>F</kbd> does not open the panel while the adventurer moves."
+    },
+    {
+      "id": "D7",
+      "html": "The start line shows for the first 8 seconds of a run, below the compass."
+    },
+    {
+      "id": "D8",
+      "html": "The north wall looks like a usual wall with a carved eye until the slab sinks."
+    },
+    {
+      "id": "D9",
+      "html": "The journal text on the lectern is a temporary text of 84 words. Claude Code wrote it from the outline, because the job could not run agy. Gemini must write the final text. The words of the torn page come from the change text of the player."
+    },
+    {
+      "id": "D10",
+      "html": "The compass is a strip, not a dial. It shows 120 degrees of the horizon, with a mark each 15 degrees and the names N, NE, E, SE, S, SW, W and NW. The mark for north is white. Orange is only for the mark of an open eye."
+    },
+    {
+      "id": "D11",
+      "html": "The compass shows always during a run, also when the journal panel is open. It does not show the entrance, the lectern or the torn page."
+    },
+    {
+      "id": "D12",
+      "html": "The HUD has only the compass. Each other instrument needs its own change."
+    },
+    {
+      "id": "D13",
+      "html": "The two torches moved to the middle of their walls, at a height of 2.3 m. Before, they were 1.2 m to the north of the middle, at 1.9 m. Thus each eye is in the middle of its wall and below its torch."
+    },
+    {
+      "id": "D14",
+      "html": "The north eye is on the slab. It sinks with the slab."
+    },
+    {
+      "id": "D15",
+      "html": "The torn page is 0.6 m from the east wall and 0.6 m from the north wall. Its glow is 0.4 m above the floor. The title of its panel is \"A torn page of the journal\"."
+    },
+    {
+      "id": "D16",
+      "html": "A look has one effect. After a sighting or a wrong look, the adventurer must look away before the same direction counts again. A direction whose eye is open does nothing."
+    },
+    {
+      "id": "D17",
+      "html": "A wrong look makes the dull sound only when an eye is open. With no open eye, a wrong look closed no eye and had no answer before world 39. Since world 39 it has the tick of the refusal (W156)."
+    },
+    {
+      "id": "D18",
+      "html": "The puzzle also works while the adventurer moves and while a panel is open, if the adventurer is within 2 m of the lectern. Only the compass direction counts: a look up or down has no effect."
+    },
+    {
+      "id": "D19",
+      "html": "The slab blocks the adventurer until it is fully down, 3 seconds after the north eye opens. The view shakes 8 mm at most during these 3 seconds."
+    },
+    {
+      "id": "D20",
+      "html": "The passage starts behind the north wall, which is 0.3 m thick. Its walls, floor and roof are darker than the room, and it has no lamp. Its roof is 3 m high, and the opening in the wall is 2.2 m high."
+    },
+    {
+      "id": "D21",
+      "html": "After the slab opens, the three eyes stay open and the three compass marks stay orange until the run ends, also away from the lectern."
+    },
+    {
+      "id": "D22",
+      "html": "The server cut the change text of world 5 after the words \"While it is not look\". No copy of the full text exists. Claude Code wrote the rule for the time when you do not look (W26, W27, W28) and the defaults D23 to D30. An advisor wrote the part before the cut."
+    },
+    {
+      "id": "D23",
+      "html": "The Listener walks at 6 m/s. The adventurer walks at 3.2 m/s and runs at 5.2 m/s. Thus its eye in your view is the only defence when the Listener is near."
+    },
+    {
+      "id": "D24",
+      "html": "The Listener goes around walls and the lectern on the shortest way. In the dark passage, it fills the way: you cannot go past it there."
+    },
+    {
+      "id": "D25",
+      "html": "A Listener whose eye you see is safe to touch. It is solid, and it catches you only while its eye is not in your view. Its eye is at 1.9 m, above your eye. Nearer than 0.6 m, with a level look, the eye is above the top of your screen: look up a little."
+    },
+    {
+      "id": "D26",
+      "html": "The lantern cannot go back to its first place. It can stand only on the shelf in the Draught Room. No action puts the Listener to sleep again, but the plate can lock it. A new run starts with the lantern in its place and the Listener asleep in its corner."
+    },
+    {
+      "id": "D27",
+      "html": "The Listener stops 0.4 m north of the south doorway of the stone room. In the entrance passage, 0.8 m or more from the doorway, you are safe."
+    },
+    {
+      "id": "D28",
+      "html": "The use of the lantern is its light: it shows the chalk marks on the floor of the Draught Room, and its absence shows the veins of coal. The draught of the Survey Gallery blows it out, and a torch in the first room lights it again. The run ends in the same way with the lantern and without it."
+    },
+    {
+      "id": "D29",
+      "html": "A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye."
+    },
+    {
+      "id": "D30",
+      "html": "The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound."
+    },
+    {
+      "id": "D31",
+      "html": "An object in range wins over the exit: <kbd>F</kbd> then uses the object. No exit of world 20 has an object in range."
+    },
+    {
+      "id": "D32",
+      "html": "<kbd>F</kbd> confirms an exit only when the text already showed before the key press. <kbd>F</kbd> in the same moment as the step into the exit does nothing."
+    },
+    {
+      "id": "D33",
+      "html": "The confirmation is the text and <kbd>F</kbd>. No second question follows. The text has the same place and style as the text of an object."
+    },
+    {
+      "id": "D34",
+      "html": "An undefined area that has no text of its own shows \"F: Go into the dark\". It ends the run with the ending \"unknown\", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene."
+    },
+    {
+      "id": "D35",
+      "html": "The Listener stops 0.4 m north of the south doorway (D27). The exit starts 3 m south of that line, and the light of the door is behind it. Thus the Listener cannot reach you while the text \"F: Leave the dungeon\" shows."
+    },
+    {
+      "id": "D36",
+      "html": "This change comes from GitHub issue 1 of the owner, not from a change in the queue. Claude Code wrote the texts \"F: Leave the dungeon\" and \"F: Go into the dark\", and the ending \"You went into the dark.\""
+    },
+    {
+      "id": "D37",
+      "html": "The field of view is the picture on the screen. From its top to its bottom, it is 72 degrees. Its width follows the shape of the window: 104 degrees for a window of 16 to 9. A wider window sees more to the left and to the right."
+    },
+    {
+      "id": "D38",
+      "html": "The eye is in view when its centre is in the picture. The eye is on the front of the head of the Listener, 1.9 m above the floor."
+    },
+    {
+      "id": "D39",
+      "html": "A wall hides the eye, and the slab hides it until it is down. The lectern is 1.1 m high and does not hide the eye, which is at 1.9 m. The dark does not hide the eye. The body of the Listener does not hide it: if you are behind the figure and its head is on your screen, you see the eye."
+    },
+    {
+      "id": "D40",
+      "html": "The compass pointer has no effect on the Listener now. The rule of 30 degrees of world 5 and world 6 is removed."
+    },
+    {
+      "id": "D41",
+      "html": "The player asked for one of two things: a Listener that is easier to notice, or a hint in the message. World 8 has the hint. The Listener looks the same as before."
+    },
+    {
+      "id": "D42",
+      "html": "The hint is a drawing with no words, because the chalk words of Orla Venn are final. Claude Code made the drawing: an arrow that points west and an open eye whose pupil looks along the arrow."
+    },
+    {
+      "id": "D43",
+      "html": "The sign is 1.2 m wide and 0.3 m high, at a height of 1.4 m. It starts 0.15 m to the left of the words. The point of the arrow is 0.7 m from the west wall, above the place of the Listener."
+    },
+    {
+      "id": "D44",
+      "html": "A take with a look to the north still ends the run less than 3 seconds later, if you do not turn to the Listener. A take with the eye of the Listener on your screen is safe. You can take the lantern from 1.5 m while you look at the Listener."
+    },
+    {
+      "id": "D45",
+      "html": "\"Its eye has been lit\" is the moment when the Listener wakes: the low tone starts, and the eye opens. The 0.25 seconds start then. They also run while you look at the Listener."
+    },
+    {
+      "id": "D46",
+      "html": "\"Hunt\" is to walk and to end the run. In the 0.25 seconds, the Listener does not do the one or the other. After them, the rules are as before."
+    },
+    {
+      "id": "D47",
+      "html": "The line of sight is a straight line from your eye (1.6 m) to the centre of the eye of the Listener (1.9 m). Each wall, each lintel and the slab can block it. One point of the eye counts, so the edge of a wall hides the eye at once."
+    },
+    {
+      "id": "D48",
+      "html": "When a wall hides the eye and you look in its direction, the Listener walks only until you see its eye again. Thus it follows you from corner to corner. It can catch you if it comes around a corner 0.8 m or less from you."
+    },
+    {
+      "id": "D49",
+      "html": "The way from the chamber to the entrance has two places where a wall hides the eye: the dark passage, and the doorway of the entrance passage. A test walks this way backward with the look to the Listener, and the adventurer gets out."
+    },
+    {
+      "id": "D50",
+      "html": "<kbd>E</kbd> was the key for \"use\" before world 11. In world 10, it had two functions: \"use\" when a text showed, and the quarter turn to the right at each other place. The owner asked for one function for each key. Thus <kbd>E</kbd> is only the quarter turn to the right, and \"use\" has the new key <kbd>F</kbd>."
+    },
+    {
+      "id": "D51",
+      "html": "A quarter turn is 90 degrees from the direction of your look. It does not go to the nearest compass point."
+    },
+    {
+      "id": "D52",
+      "html": "A quarter turn needs 0.2 seconds. It is not a jump. You can move and look with the mouse during the turn. A second key press during a turn adds 90 degrees, and the limit is a half turn to each side. A key that you hold gives one turn."
+    },
+    {
+      "id": "D53",
+      "html": "A quarter turn changes only the compass direction. The look up or down stays. The arrow keys left and right still turn slowly."
+    },
+    {
+      "id": "D54",
+      "html": "A quarter turn has no sound. It can take the eye of the Listener out of your view, and then the Listener walks."
+    },
+    {
+      "id": "D55",
+      "html": "The owner asked for a new key for \"use\" and gave no name. Claude Code selected <kbd>F</kbd>: it is adjacent to <kbd>D</kbd>, and no other function has it. The texts of world 10 stay, with \"F:\" in the place of \"E:\"."
+    },
+    {
+      "id": "D56",
+      "html": "<kbd>E</kbd> does not close a panel now. <kbd>F</kbd> closes it, and a movement closes it. A quarter turn with <kbd>Q</kbd> or <kbd>E</kbd> leaves the panel open."
+    },
+    {
+      "id": "D57",
+      "html": "Antigravity (Gemini) wrote the change text of world 12 as a suggestion, and the player selected it. The chalk words above the door come from that text. Claude Code wrote the text \"F: Press\"."
+    },
+    {
+      "id": "D58",
+      "html": "To lock the Listener, you must bring it over the plate. It walks to you on the shortest way while you do not see its eye. A good place is directly south of the plate, at the south wall, with your back to the room: the Listener then comes over the plate from the north. The plate locks it before it can reach you, if you are more than 1.3 m from the centre of the plate."
+    },
+    {
+      "id": "D59",
+      "html": "The plate locks the Listener also when you see it, if it stands within 0.5 m of the centre. The lock comes before the catch. The plate does not lift your eye, and it does not stop you."
+    },
+    {
+      "id": "D60",
+      "html": "The view shows a locked plate 0.08 m down in its hole, with four iron bolts at its corners. Before world 44, the closed eye on the plate stayed closed. Since world 44, the eye is fully open and orange while the plate holds the Listener (W178)."
+    },
+    {
+      "id": "D61",
+      "html": "The slab in the chamber stops you until it is fully up, 3.5 seconds after the clunk. It stays open until the run ends. The Listener cannot go into the east passage or the Draught Room."
+    },
+    {
+      "id": "D62",
+      "html": "The east passage starts at the east wall of the chamber, which is 0.3 m thick, and then goes 1.5 m. The Draught Room has the same north and south limits as the Listening Chamber. The positions of the pits use this rule: east is +x, and south is +z."
+    },
+    {
+      "id": "D63",
+      "html": "The change text gives the pits a depth of 2 m and an eye that is 1.2 m lower. Thus each pit has a wooden floor 1.2 m below the floor of the room. The view shows this wooden floor and three wooden steps at the west edge. In a pit, each other edge is a wall."
+    },
+    {
+      "id": "D64",
+      "html": "The numbers of the change text put the south pedestal in the east part of the south pit. The pedestal stands there as a pillar from the wooden floor, with its top 1 m above the floor of the room. You can press it from the floor east of the pit, or from the pit."
+    },
+    {
+      "id": "D65",
+      "html": "Only the centre of the adventurer counts for a pit. You fall in when your centre is over it."
+    },
+    {
+      "id": "D66",
+      "html": "The latch works also in the light: the dark shows it, but the dark is not a condition for it. After the door starts, the south pedestal has no text and no use. The door stops you until it is fully open."
+    },
+    {
+      "id": "D67",
+      "html": "\"The dark\" is only in the Draught Room. In the dark, the view has little light other than the lantern on the shelf and the coal. The seams of coal show where the pits are. The dark does not hide the eye of the Listener (D39)."
+    },
+    {
+      "id": "D68",
+      "html": "The chalk marks are short lines, 0.4 m apart. One line of marks goes from the doorway east between the pits, north around the middle pedestal, and south to the east side of the south pedestal. A second line goes to the door."
+    },
+    {
+      "id": "D69",
+      "html": "The door slides north, into the wall. Since world 16, the passage to the Survey Gallery is behind it."
+    },
+    {
+      "id": "D70",
+      "html": "The change text says \"or F if use is bound to F\". In this world, F is the key for \"use\" (world 11), so each new text starts with \"F:\"."
+    },
+    {
+      "id": "D71",
+      "html": "The sounds of world 12 are made sounds: the scrape, the clunk with two bolt sounds, the far grind, the latch click, the hollow clack, the landing in a pit, and a metal sound when you set the lantern down."
+    },
+    {
+      "id": "D72",
+      "html": "The player asked for a way to see the pits, and for more guidance to the latch. The text gave no method. Claude Code selected three things that agree with the chalk words \"only the dark shows the coal\": coal on the rims of the pits, a stronger glow on the latch, and a drawing above the shelf."
+    },
+    {
+      "id": "D73",
+      "html": "The seam of coal is a line of 0.045 m on the floor around each pit, and a second line on each inner wall of the pit, 0.1 m below the rim. The seams show only in the dark, as the veins do. With the lantern in your hand, you see the pits by its light and by the chalk marks."
+    },
+    {
+      "id": "D74",
+      "html": "The veins on the south pedestal are 3 times as thick as in world 12. Their light reaches 4.5 m and also shows the floor near the south pit. The north and the middle pedestal have no coal. In the light, the three pedestals look the same, as before."
+    },
+    {
+      "id": "D75",
+      "html": "The drawing above the shelf is a chalk drawing of Orla Venn, with no words. Her words on the walls are final, so Claude Code added a drawing and not a sentence. Since world 14, it is only a lantern, with no arrow: the owner wants a visual hint, not an instruction."
+    },
+    {
+      "id": "D76",
+      "html": "The dark is a little less dark than in world 12. The rules did not change: the places of the pits, the latch, the texts for F and the 3 m of the dark are the same."
+    },
+    {
+      "id": "D77",
+      "html": "The drawn lantern is 0.3 m wide and 0.44 m high. \"0.3 m above its top\" is the distance from the top of the shelf to the foot of the drawn lantern. The lantern on the shelf is 0.24 m high, so it stands below the drawing and does not cover it."
+    },
+    {
+      "id": "D78",
+      "html": "The change of world 14 comes from a message of the owner in the Chat tab, not from a change in the queue."
+    },
+    {
+      "id": "D79",
+      "html": "\"The doorway of the first room\" is the south face of the south wall, as for the start of the exit (D3). The back of the door frame and the plane of daylight are 3 m from it."
+    },
+    {
+      "id": "D80",
+      "html": "The change text says that the opening of the frame has the size of the doorway of the first room. That doorway is 1.2 m wide and 2.1 m high, and it did not change. The frame has the numbers of the text: jambs of 0.2 m, a lintel of 0.2 m, and an opening of 0.8 m by 2.2 m."
+    },
+    {
+      "id": "D81",
+      "html": "The lintel is from 2.2 m to 2.4 m. Above it, stone closes the passage up to the roof at 3 m."
+    },
+    {
+      "id": "D82",
+      "html": "In the middle of the frame, the centre of the adventurer goes to 2.7 m from the doorway, and the body touches the plane at 3 m. At the sides, the jambs stop the adventurer 0.2 m earlier."
+    },
+    {
+      "id": "D83",
+      "html": "The light of the daylight replaces the light of world 14, which was at the same end of the passage and reached 12 m. The new light reaches 2.5 m, as the text says. Thus the south part of the first room gets no light from the entrance now. From the room, you see the bright plane through the doorway."
+    },
+    {
+      "id": "D84",
+      "html": "\"Within 0.5 m of the daylight plane\" is the distance from the centre of the adventurer to the plane. The wind sounds one time in a run, also when the sound is off at that moment. It is a made sound of 2 seconds, and it is quiet."
+    },
+    {
+      "id": "D85",
+      "html": "No step ends the run. Only <kbd>F</kbd> in an exit, and the Listener, end it. A test walks into the plane of daylight and into the end of the undefined area: the run goes on, and the texts stay."
+    },
+    {
+      "id": "D86",
+      "html": "Antigravity (Gemini) suggested the change text of world 16, and the player selected it. The words of the survey sheet come from that text. The text named a north door of the Draught Room. The door is in the east wall, and the owner decided that it stays there. Thus the gallery is to the east, as the text describes it."
+    },
+    {
+      "id": "D87",
+      "html": "The change text also asked for a passage from the gallery to a barred wooden door in the first room. With the numbers of the text, that passage does not get to the first room: the way is about 16 m. The owner decided that world 16 has no such passage. The survey sheet names the door. World 20 has the passage and the door, with a way of 16.5 m."
+    },
+    {
+      "id": "D88",
+      "html": "The draught blows the lantern out when your centre is on the floor of the gallery, 1.5 m behind the door. The lantern does not light again by itself, and no thing in the gallery or the Draught Room lights it. An unlit lantern can stand on the shelf: it stays unlit there."
+    },
+    {
+      "id": "D89",
+      "html": "With an unlit lantern, you have no light and you see no chalk marks. In the Draught Room, you are then in the dark at each place, so the coal shows there. In the gallery, you are in the dark at each place."
+    },
+    {
+      "id": "D90",
+      "html": "The long side of the survey table is from west to east. The table is in the line from the passage to the archway, so you walk around it. The coal dish is at its west end, and the theodolite is at its east end."
+    },
+    {
+      "id": "D91",
+      "html": "The north and the south vent are 1.8 m high. The middle vent is 2.5 m high, because the archway of 2.2 m is below it. The dust is 180 pale points. It does not push you, and it has no effect on the rules."
+    },
+    {
+      "id": "D92",
+      "html": "The arch in the north wall has straight sides in the wall. Its round top is only in the carving on the plug. The plug is a wall for the adventurer."
+    },
+    {
+      "id": "D93",
+      "html": "The wind hum plays while you are in the gallery, in the way behind the archway or on the stair. The hiss, the whoosh and the hum are made sounds. The Listener cannot come into the gallery."
+    },
+    {
+      "id": "D94",
+      "html": "This world comes from a request of the owner in a terminal session, not from a change in the queue. The owner said that the light was not smooth and that the dark was \"irritatingly dark\". The request gave no numbers. Claude Code took pictures of 18 fixed views after each step and selected the numbers from them."
+    },
+    {
+      "id": "D95",
+      "html": "The map and the rules are the same as in world 16: the places of all things, the 3 m of the dark, the draught, the Listener and the texts for F. Only the view changed. The dark does not hide the eye of the Listener (D39)."
+    },
+    {
+      "id": "D96",
+      "html": "The stone of the dark places has almost the same colour as the stone of the first room. Before, it gave back 7 % of the light, so the lantern showed almost nothing. The dark places are dark now because they have no lamp."
+    },
+    {
+      "id": "D97",
+      "html": "The light of a lamp gets weak with the distance more slowly than in nature. The rooms are small: with the law of nature, the wall near the lamp gets all the light."
+    },
+    {
+      "id": "D98",
+      "html": "The lectern, the plate, the pedestals, the shelf and the Listener have a lighter stone than before, so that you see them in front of a wall. The shelf makes no shadow. Since world 19, only a thin bar in each post of the lantern makes a shadow (D111)."
+    },
+    {
+      "id": "D99",
+      "html": "The flames change with a slow random motion, not with a regular pulse: 14 % for a torch and 7 % for the lantern. The seams of coal are 0.045 m wide (0.07 m before) and less bright. The dust of the gallery shows less in the dark."
+    },
+    {
+      "id": "D100",
+      "html": "The tone mapping is ACES, as before. Claude Code also tried AgX: the picture was pale and flat. No file came into the repository: the shadows and the exposure are parts of three.js r170."
+    },
+    {
+      "id": "D101",
+      "html": "Claude suggested the change text of world 18, and the player selected it. The change is in the view only. The rules are the same: the reach of 3 m and 5 m, the places, the texts for F, the draught and the Listener."
+    },
+    {
+      "id": "D102",
+      "html": "The roof of the lantern is a pyramid with four sides, and the ring is a small torus. The other parts are boxes and flat panes. The roof and the ring make no shadow, so the roof of the room above the lantern has light. The text names only the posts and the base for shadows."
+    },
+    {
+      "id": "D103",
+      "html": "The heights are 0.03 m for the base, 0.15 m for the posts, 0.04 m for the roof and 0.02 m for the ring: 0.24 m together. The soot pane is 0.16 m wide, and the eye in it is 0.06 m wide."
+    },
+    {
+      "id": "D104",
+      "html": "In your hand, \"0.35 m below your eye\" is the height of the flame. The lantern follows your turn to the left and right, not your look up and down: it hangs from a hand. So a look far up takes it out of the view."
+    },
+    {
+      "id": "D105",
+      "html": "\"Walls must not cut it\": when a wall is at the place of the lantern, the lantern comes nearer to you, down to 0.2 m from your centre. Thus the lantern and its light are never in a wall. Very near a wall, the lantern is large in the view."
+    },
+    {
+      "id": "D106",
+      "html": "In your hand, the soot pane with the eye looks at you. The lantern swings about its ring. \"Comes to rest in 1 second\" is a smooth end of the motion: after 1 second, less than 2 % of it is left."
+    },
+    {
+      "id": "D107",
+      "html": "The glow around the flame is 0.4 m wide. In your hand it is near your eye, so it is weaker there than on the floor or on the shelf."
+    },
+    {
+      "id": "D108",
+      "html": "On the floor of the Listening Chamber, the soot pane looks south, to the passage. On the shelf of the Draught Room, it looks east, into the room. The light of a lantern that stands is now 0.1 m above its foot, not 0.3 m, so it lights the floor at a flat angle."
+    },
+    {
+      "id": "D109",
+      "html": "The ember and the smoke show only after the draught blows the flame out in this run. The smoke rises 0.3 m above the roof of the lantern and moves with the lantern."
+    },
+    {
+      "id": "D110",
+      "html": "This world comes from three requests of the owner in a terminal session, not from a change in the queue: add a bloom; make the shadows of the lantern cage less hard; and repair the halo of the open eyes in the first room, of which a wall cut a part. The map and the rules are those of world 18. Only the view changed."
+    },
+    {
+      "id": "D111",
+      "html": "The base of the lantern makes no shadow now: its shadow made the floor below the adventurer black. Each post makes no shadow itself. A bar of 2 mm in each post makes a thin shadow, and the edge of each shadow of the lantern is wide and soft. Thus four faint lines go out from the lantern, and they still sway when you walk. The shadows of the other things in the light of the lantern are softer too."
+    },
+    {
+      "id": "D112",
+      "html": "The glow of an open eye was a picture that always looked at the camera. It went into the wall, and the wall cut a part of it, a different part from each place. The glow is now flat on the wall. The flame of a torch is 0.2 m from its wall and at most 0.38 m wide for the same reason. The halo of world 17 around a torch is gone: the bloom does this work. The halo of the lantern is not wider than twice its height above the foot of the lantern, so the floor does not cut it."
+    },
+    {
+      "id": "D113",
+      "html": "Claude Code wrote the bloom as one file of the world, `bloom.js`, with three.js only. No file came into `public/vendor/`. The bloom has a strength of 0.3 and starts at a light of 1.1 after the exposure. One point gives at most a light of 3 to the bloom, so the brass of the lantern near its flame does not fill the view with glare. A graphics card that cannot make the bloom shows the view with no bloom."
+    },
+    {
+      "id": "D114",
+      "html": "Not repaired: the glow of the Listener, the halo over the veined pedestal and the halo of the coal lump are still pictures that look at the camera. The head, the pedestal or the table can cut a small part of them."
+    },
+    {
+      "id": "D115",
+      "html": "Hermes suggested the change text of world 20, and the player selected it. Claude Code wrote no text for the world: \"F: Lift bar\" is from the change text."
+    },
+    {
+      "id": "D116",
+      "html": "The numbers of the text fit the map. \"7.3 m south\" is from the south wall of the gallery to the middle line of the west part. \"9.2 m west\" is from the west side of the south part to the east wall of the first room. \"1.5 m north of the south wall\" is the middle of the door."
+    },
+    {
+      "id": "D117",
+      "html": "The walls of the passage are 0.3 m thick. Its roof is at 2.5 m, and the two doorways are 2.1 m high. The roof of the first room and of the gallery stays at 3 m."
+    },
+    {
+      "id": "D118",
+      "html": "The door is a slab of wood, 0.1 m thick, at the room side of the wall. It swings about its north edge, to the east, in 1 second. Before that, the bar slides to the north for 0.4 seconds. The open door lies along the north wall of the passage and does not stop you. The door stops you until it is fully open."
+    },
+    {
+      "id": "D119",
+      "html": "The bar is 1.1 m above the floor and 1.4 m long, in two iron brackets. The text for it shows only while you are on the floor of the west part of the passage. Thus no text shows in the first room, also directly at the door. After the door starts, the bar has no text."
+    },
+    {
+      "id": "D120",
+      "html": "One point in four of the dust turns: at the west side of the gallery, it goes south, through the doorway and 2.5 m into the passage. The dust has no effect on the rules."
+    },
+    {
+      "id": "D121",
+      "html": "The draught blows the lantern out only on the floor of the gallery, as before. A lit lantern stays lit in the service passage. So you can carry a lit lantern from the first room into the passage, up to the doorway of the gallery."
+    },
+    {
+      "id": "D122",
+      "html": "The passage is not \"the dark\" of the rules: no coal is in it. With no lantern, it has only the weak cool light of a dark place. The wind hum of the gallery stops when you are in the passage."
+    },
+    {
+      "id": "D123",
+      "html": "The Listener cannot go through the service door, also when it is open, and it cannot go into the gallery. In a usual run, it is locked on the plate before you get to the gallery."
+    },
+    {
+      "id": "D124",
+      "html": "The sound of the bar is a made sound: a short scrape of wood, a heavy clack, and a low creak while the door swings."
+    },
+    {
+      "id": "D125",
+      "html": "The centre of the chalk map is 3 m east of the west face of the service door, which is the face of the wall of the first room."
+    },
+    {
+      "id": "D126",
+      "html": "At 0.1 m for each metre, the floors need 2.01 m from north to south, and the map is 2 m high. Thus the drawing shows 20 m: the two lines of the entrance passage go to the lower edge and stop there, 0.3 m of the map short of the daylight. The south end of the entrance has no line."
+    },
+    {
+      "id": "D127",
+      "html": "The map shows only while you are on the floor of the west part of the passage. In the first room, behind the wall, it does not show and its sound does not play, also within 5 m. The distance is from you to the centre of the map, on the floor plan."
+    },
+    {
+      "id": "D128",
+      "html": "The stair on the map is five lines across the way behind the archway. Each space between two lines is smaller than the last one. This shows that the stair goes down. The map has no arrow. The two side lines of the way go on to the end of the stair, and no line closes it."
+    },
+    {
+      "id": "D129",
+      "html": "The dashes are 0.5 m long on the scale of the map, with spaces of 0.4 m. The line goes around the lectern and around the survey table. The open eye is 1.1 m wide on the scale of the map. The wavy lines are 0.9 m long, in the gallery at the plug."
+    },
+    {
+      "id": "D130",
+      "html": "The stool leaves a way of 0.85 m to its south. You must go around it: the middle of the passage is not free there. The smear of dust has no effect on the rules."
+    },
+    {
+      "id": "D131",
+      "html": "The map shows the three closed doors as gaps, as each other doorway. It does not change when a door opens or when you lift the bar."
+    },
+    {
+      "id": "D133",
+      "html": "The source of world 22 is Improvement 1 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text."
+    },
+    {
+      "id": "D134",
+      "html": "The stair starts at the east end of the old way, 1.5 m behind the east wall of the gallery. The fifth step is at the level of the camp. Then the way goes 0.3 m below the west wall of the camp, as each other doorway. The side walls of the stair are 0.3 m thick."
+    },
+    {
+      "id": "D135",
+      "html": "A step does not stop you and makes no sound of its own. Your eye follows the floor in a short time, so a step is not a jump. On the line between two steps, the lower step counts."
+    },
+    {
+      "id": "D136",
+      "html": "The way behind the gallery archway keeps its roof of 3 m. Stone closes it above the first step, from 2.2 m up. The roof of the camp is 2.5 m above the floor of the camp. Above the foot of the stair, stone closes the difference between the two roofs."
+    },
+    {
+      "id": "D137",
+      "html": "The bedroll is in the middle of the north wall. The satchel is 0.1 m east of it, 0.15 m from the wall, with its long side along the wall. The dish is a solid of 0.3 m square, so you walk around it on the way from the stair to the east archway."
+    },
+    {
+      "id": "D138",
+      "html": "The tally glows at all times, as the lump of coal in a dish does. It does not need \"the dark\" of the rules. The strokes are 0.03 m apart from middle to middle. The whole tally is 0.95 m wide. You look south at the wall, so the last stroke is at the west end, and the small lump of coal lies below it. The small lump is not solid."
+    },
+    {
+      "id": "D139",
+      "html": "The camp is not \"the dark\" of the rules, and it has no seam of coal on its floor. The wind hum plays in the gallery, in the way behind its archway and on the stair. It does not play in the camp."
+    },
+    {
+      "id": "D140",
+      "html": "The archway in the east wall of the camp is 2.2 m high above the floor of the camp. The way behind it has the roof of the camp."
+    },
+    {
+      "id": "D141",
+      "html": "The chalk map does not change. It shows the floors of world 21 only: the stair on it is the sign that Orla Venn drew, and the camp is not on it."
+    },
+    {
+      "id": "D142",
+      "html": "The Listener cannot come to the stair, because it cannot go into the gallery. For the look at the Listener, the eye of the adventurer has the level of the floor."
+    },
+    {
+      "id": "D143",
+      "html": "The source of world 23 is Improvement 2 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The two texts for F are from that text."
+    },
+    {
+      "id": "D144",
+      "html": "The open flap of the satchel lies flat on the floor to the south of the satchel, 0.18 m long. In world 22 the flap stood up behind the satchel. The distance of 1.5 m is from you to the flint, on the floor plan."
+    },
+    {
+      "id": "D145",
+      "html": "After \"F: Light the lantern\", the lantern lights when the 0.3 seconds of the sparks end. In that time, the flint has no text. If you are on the floor of the gallery at that moment, the lantern does not light."
+    },
+    {
+      "id": "D146",
+      "html": "The flash changes no rule: it does not light the lantern on the shelf, it does not wake the Listener, and it gives no chalk sound. The two chalk drawings show only on the floor of the camp, not on the stair and not in the way to the east archway."
+    },
+    {
+      "id": "D147",
+      "html": "The draught rule did not change: it acts only on the floor of the gallery. Thus a lantern that the flint lit stays lit below. You cannot carry a lit lantern from the camp to another room, because the way goes through the gallery."
+    },
+    {
+      "id": "D148",
+      "html": "The first stroke of the tally is at its east end: you look south and read from the left. The west edge of the chalk eye is 0.1 m east of that stroke. The eye has no iris: it is closed."
+    },
+    {
+      "id": "D149",
+      "html": "On the plan of the camp, the side lines behind the east gap go to 3 m from the wall (0.3 m on the drawing), and then 5 m north (0.5 m on the drawing). The way on the plan is 1.2 m wide. The three wavy lines are past its north end. The dashes are 0.5 m long on the scale of the plan, with spaces of 0.4 m. The code draws the camp, the stair and the dish from the numbers of the map."
+    },
+    {
+      "id": "D150",
+      "html": "In world 23, the plan showed a way that no world had built. World 24 built it as the plan shows it."
+    },
+    {
+      "id": "D151",
+      "html": "The scrape of steel is a made sound: a short, sharp noise of 0.11 seconds. Two scrapes are 0.14 seconds apart. The sparks are six orange points that fly up from the flint and fall."
+    },
+    {
+      "id": "D152",
+      "html": "The source of world 24 is Improvement 3 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The text \"F: Pull the rope\" is from that text."
+    },
+    {
+      "id": "D153",
+      "html": "The 3 m of the way are from the room side of the east wall of the camp. The 5 m to the north are from the north side of the east part. Then the way goes 0.3 m below the south wall of the Shaft Head. These are the lines of her plan. The opening into the Shaft Head has the full height of the room, with no lintel."
+    },
+    {
+      "id": "D154",
+      "html": "The curb is 0.9 m from each wall of the Shaft Head, so you can walk around the shaft. The hole itself is also a solid, with no picture."
+    },
+    {
+      "id": "D155",
+      "html": "The flame flickers 20 % only on the floor of the Shaft Head, and 7 % in the way. The hum has its usual level in the way, and 1.6 times that level in the Shaft Head. The camp has no hum, as before."
+    },
+    {
+      "id": "D156",
+      "html": "A pull before an answer starts is the first pull of a new group, and the answer that was due does not come. A pull while the rope jerks does not stop the jerks. The rope has its text at all times, also while it moves."
+    },
+    {
+      "id": "D157",
+      "html": "A jerk of the answer goes down and back in 0.3 seconds. The first jerk comes exactly when the 3 seconds end. The creak, the clink and the thud are made sounds."
+    },
+    {
+      "id": "D158",
+      "html": "On the chalk drawing, the two short strokes are to the right of the circle. The eye has a round iris and a round pupil, as each open eye from her hand. The drawing shows only on the floor of the Shaft Head, not in the way."
+    },
+    {
+      "id": "D159",
+      "html": "The rules for an undefined area and the ending \"You went into the dark.\" stay in the code, for a later change. No place of world 24 uses them. The run has two endings now: the entrance and the Listener."
+    },
+    {
+      "id": "D160",
+      "html": "The rope and the stone of the shaft show with no lantern in the weak light of a dark place. The room has no lamp: the nearest light is the coal dish of the camp."
+    },
+    {
+      "id": "D161",
+      "html": "The answer says that a thing below pulls the rope. The world does not say what it is. The shaft of this room is 12 m east of the plug in the gallery: the world does not say that the two are one shaft."
+    },
+    {
+      "id": "D163",
+      "html": "The source of world 25 is Improvement 4 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The words of the note, the title of the panel, the three texts for F and the line of the end screen are from that text."
+    },
+    {
+      "id": "D164",
+      "html": "The full text of the note is: \"Two pulls. Then you read my chalk, and you are no stone. I am alive. The rope took me down and will not take me up: it is frayed below the curb. Do not climb. I made twenty-six sleeps above before I went down. I have stopped the count here. Something below counts for me. Tell them I am mapping. O.V.\" The panel shows it in five short paragraphs."
+    },
+    {
+      "id": "D165",
+      "html": "The west end of the tube is 0.2 m east of the middle of the ring. Thus the tube does not touch the ring. The distance of 1.5 m is from you to the middle of the tube."
+    },
+    {
+      "id": "D166",
+      "html": "The ring and the tube are 0.35 m apart, so the two are in range at the same time. Until the first read, the tube wins: the text is \"F: Open the tube\". After the first read, the nearer of the two counts, as for each pair of objects."
+    },
+    {
+      "id": "D167",
+      "html": "A pull in the one second before the third jerk has its creak, but its group ends at the third jerk and gets no answer. In the tight state, the rope stays 0.15 m lower, and it goes back to its place when the tube is up."
+    },
+    {
+      "id": "D168",
+      "html": "The line \"You carry word from Orla Venn.\" is the last sentence of the text of the end screen, before the time and the distance of the run. The shell shows that text as one paragraph. The first read sets the condition: the panel must open one time."
+    },
+    {
+      "id": "D169",
+      "html": "The brass knock is a made sound: three short tones behind a filter. Its level goes up with each haul. The paper sound plays when the panel of the note opens, not when you come near the tube."
+    },
+    {
+      "id": "D170",
+      "html": "The note is in coal, as the tally: she has no chalk below. The world still does not show the foot of the shaft or the fray of the rope."
+    },
+    {
+      "id": "D171",
+      "html": "The source of world 26 is Improvement 5 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The server cut the text in its last part, \"To confirm in the next run\". Each rule of the text was complete, so Claude Code built it. The texts for F, the title of the sheet and the line of the end screen are from that text."
+    },
+    {
+      "id": "D172",
+      "html": "You can take the chalk at each time of a run, also before you read the note. The take has no effect on the Listener. The distance of 1.5 m is from you to the lump on the stool."
+    },
+    {
+      "id": "D173",
+      "html": "The send needs three things: the tube came up one time, you read the note, and you carry the chalk. Then F at the tube sends, and it does not open the note. Before the send, with no chalk, the tube has \"F: Read\", as in world 25."
+    },
+    {
+      "id": "D174",
+      "html": "The chalk is gone for the rest of the run after the send. The stool stays empty. The first second after the two jerks, the ring has its text \"F: Pull the rope\", as the first time, and a pull in that second gets no answer."
+    },
+    {
+      "id": "D175",
+      "html": "The sheet is white chalk on a dark sheet, in the parchment panel. White chalk does not show on parchment, so the sheet itself is dark. The panel has the title, the drawing and \"F: Close\", and no other text. The drawing has a text for a screen reader."
+    },
+    {
+      "id": "D176",
+      "html": "On the sheet, each eye stands upright. The open eye has an outline, a round iris and a filled round pupil. A closed eye is an arc with five lashes, as the closed eye in the camp. The four straight strokes are above the circle, to the right of the open eye. The square of the shaft has three wavy lines, as the plug and her plans."
+    },
+    {
+      "id": "D177",
+      "html": "The sheet shows a place that no world has built: a round room to the north of the foot of the shaft, with twelve eyes. The world does not say who cut the four strokes. In her note, \"Something below counts for me.\""
+    },
+    {
+      "id": "D178",
+      "html": "The small coal drawing in the note is dark on the parchment, 84 points wide. The tick of the chalk is a made sound of 0.05 seconds. For the send, the creak plays about each 0.4 seconds for 3 seconds, and the rope shakes a little."
+    },
+    {
+      "id": "D179",
+      "html": "The line of the end screen needs the first read of the sheet. With the note only, the line is that of world 25."
+    },
+    {
+      "id": "D180",
+      "html": "The source of world 27 is Improvement 6 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The text \"F: Lower the lantern\" and the sentence \"She has her light again.\" are from that text."
+    },
+    {
+      "id": "D181",
+      "html": "With groups that are 0.2 m apart from end to start, a row of 7 groups is 1.83 m wide, and the face is 1.6 m wide. Thus the 0.2 m are from the start of a group to the start of the next one. A row is then 1.29 m wide. In the top row, the groups start at the west side: you look north at the face, and you read from the left."
+    },
+    {
+      "id": "D182",
+      "html": "The tally has 32 rows: the top row with 19 strokes, and 31 full rows of 35 strokes. The lowest row is 5.85 m below the floor. The world does not say what a stroke counts. The stroke across a group goes from the lower left to the upper right."
+    },
+    {
+      "id": "D183",
+      "html": "The lowering needs the sheet, the lit lantern in the hand and the tube on the curb. With an unlit lantern, the ring has \"F: Pull the rope\". The lantern starts at the level of the floor, in the shaft. Its foot is the point that the depths measure."
+    },
+    {
+      "id": "D184",
+      "html": "The lantern stays lit until it is out of view. In those 2 seconds it goes from 5.5 m to 7.5 m below the floor, through the black end of the shaft. The two jerks are 0.5 seconds apart, as for an answer, and no tube comes after them. The full time from F to the end is about 17.5 seconds."
+    },
+    {
+      "id": "D185",
+      "html": "While the lantern is on the rope, its flame flickers 20 %, as in the Shaft Head. The weak light that stays makes no shadow. It is 0.1 m above the black end of the shaft."
+    },
+    {
+      "id": "D186",
+      "html": "The Draught Room is \"the dark\" from the moment that the lantern is on the rope. The Listener does not go back to sleep. The first place of the lantern in the Listening Chamber stays empty, and the shelf has no text."
+    },
+    {
+      "id": "D187",
+      "html": "With no lantern, \"F: Strike the flint\" in the camp still gives its flash, and the chalk of the camp shows weakly in it, as in world 23. No lamp-light shows chalk from then."
+    },
+    {
+      "id": "D188",
+      "html": "The sentence \"She has her light again.\" comes only after the line with the map. The lowering needs the read of the sheet, so the line with the map is always there."
+    },
+    {
+      "id": "D189",
+      "html": "A reviewer saw a tension: the sheet has the four strokes beside the open eye of the round room, and this world has them on the wall of the shaft. The world does not explain it. One reading: she saw the top of this tally from below and drew it where she had room on the sheet. This is not canon."
+    },
+    {
+      "id": "D190",
+      "html": "The source of world 28 is Improvement 7 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The sentence \"The word of Orla Venn stays below.\" is from that text."
+    },
+    {
+      "id": "D191",
+      "html": "The plate lets the Listener go only if the plate holds it at that moment. This is so in each run that gets to the shaft, because the slab to the east opens only with the lock."
+    },
+    {
+      "id": "D192",
+      "html": "After the plate let it go, the Listener has no new wait of 0.25 seconds. It hunts from the first moment that you are on the floor of the first room and do not see its eye. The floor of the first room ends at the faces of its walls: in a doorway, below the lintel, you are still on that floor until your centre is past the room side of the wall."
+    },
+    {
+      "id": "D193",
+      "html": "The Listener can reach you at 0.8 m, as before. It stops 0.4 m from each wall, so it can reach a place in a doorway of the first room. One step more, into a passage, and you are safe."
+    },
+    {
+      "id": "D194",
+      "html": "The low tone needs a place within 3 m of the middle of the service door or of the north doorway, outside the first room. It plays also when the service door is closed, in the passage behind it. It does not play at the south doorway: you do not come to the first room from the entrance in such a run."
+    },
+    {
+      "id": "D195",
+      "html": "The sentence \"The word of Orla Venn stays below.\" is the first sentence of the text of the end screen, directly after the title. After the plate let the Listener go, that text does not say \"Its stone hand closed on the lantern.\", because you have no lantern then. The other words of that text are as before."
+    },
+    {
+      "id": "D196",
+      "html": "The world does not say why the bolts let go. One reading is in the canon: the Listener does not move while the lantern is in its place, and now the lantern left the rooms above. The far sound of the bolts is a made sound, quiet, behind a low filter."
+    },
+    {
+      "id": "D197",
+      "html": "The slab to the east and each other door stay open after the plate lets the Listener go. The Listener does not go back to the Listening Chamber. On the plate, it is a solid of 0.4 m, and you can step on the plate beside it."
+    },
+    {
+      "id": "D198",
+      "html": "The source of world 29 is Improvement 8 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The texts \"F: Unroll the sheet\", the title \"A sheet by lamp-light\" and the line of the end screen are from that text."
+    },
+    {
+      "id": "D199",
+      "html": "The rope goes tight 10 seconds after the lantern is out of view at each place of the adventurer, also far from the shaft. Thus a run that does not wait at the shaft is the same for the player as in world 28, and the rolled sheet waits on the rope if you come back. The roll needs no read of an earlier thing: the lowering needs the first sheet."
+    },
+    {
+      "id": "D200",
+      "html": "While the rope is tight for the roll, each F at the ring is a haul and not a pull. Two jerks of an answer that are in progress go on. The rope stays 0.15 m lower until the roll is up."
+    },
+    {
+      "id": "D201",
+      "html": "The middle of the roll is 0.325 m west of the middle of the ring, and the tube is to the east of the ring. The distance of 1.5 m is from you to the middle of the roll."
+    },
+    {
+      "id": "D202",
+      "html": "On the sheet, each figure stands upright on its plinth, also at the south of the ring. The closed eye of a figure is an arc with three lashes: the head is too small for five. The four straight strokes are to the right of the open eye, inside the circle. The lantern is to the right of the bedroll."
+    },
+    {
+      "id": "D203",
+      "html": "The sheet says with no words that the twelve eyes of the first sheet are twelve plinths, and that eleven Listeners sleep there. It does not say that the Listener of the rooms above is the twelfth. The empty plinth is at the north, where the open eye is."
+    },
+    {
+      "id": "D204",
+      "html": "The line with two maps needs the first read of the last sheet. The sentence \"She has her light again.\" follows it, as it follows the line with one map."
+    },
+    {
+      "id": "D205",
+      "html": "The source of world 30 is Improvement 9 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The change adds no text to the world."
+    },
+    {
+      "id": "D206",
+      "html": "The text asks for one change of a rule: the held Listener does not turn. This was the rule of the simulation since world 12 already: a locked Listener does not walk and does not turn. Thus world 30 changes no rule. It adds the mark, and a test that keeps the rule."
+    },
+    {
+      "id": "D207",
+      "html": "The held Listener looks to the place where you were at the moment of the lock. It walked to you then, so this is the direction of its last step. You come to its back when you go to the side that it came from: in a usual run, the north side."
+    },
+    {
+      "id": "D208",
+      "html": "The body of the Listener is a box, so the mark is on a flat plane, 0.005 m outside the surface of the back. The groups start at the left, as you look at the back. The first stroke and the last stroke are 0.215 m apart."
+    },
+    {
+      "id": "D209",
+      "html": "The mark has no light of its own, as the tally of the shaft. In the Listening Chamber with no lamp near, it is black. On the plate, the two torches of the first room show it."
+    },
+    {
+      "id": "D210",
+      "html": "The mark is the number twelve. The world does not say that the Listener is the twelfth figure of the round room: the player puts the mark and the last sheet together."
+    },
+    {
+      "id": "D211",
+      "html": "The source of world 31 is Improvement 10 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The change adds no text to the world and changes no rule."
+    },
+    {
+      "id": "D212",
+      "html": "The distance of 5 m is from you to the centre of the drawing, on the floor plan. In the dark passage, before the north doorway, the drawing does not show, also within 5 m: you must be on the floor of the first room. At the east torch you are more than 5 m away."
+    },
+    {
+      "id": "D213",
+      "html": "On the wall, the five marks are 0.036 m apart from top to top, and each is a thick line of 0.05 m. The closed eye in the square is 0.115 m wide. The four ticks are outside the corners of the square. The lantern is below the square, and its rays are short. The canvas has one point for each millimetre."
+    },
+    {
+      "id": "D214",
+      "html": "The drawing shows the method and not the place where you must stand. It shows that the lamp is on the far side of the plate from the figure. The chalk sign of the Listening Chamber stays as it is."
+    },
+    {
+      "id": "D215",
+      "html": "A reviewer saw a tension with the survey sheet, where she wants a way \"so I need not pass that stone thing again\". The drawing says that she knew how the plate holds it. The world does not say when she drew it, or why the Listener was free again when she wrote the sheet. One reading: the plate holds it only for one run, as for you."
+    },
+    {
+      "id": "D216",
+      "html": "The source of world 32 is Improvement 11 of the autonomous improvement. Hermes gave the idea, and the advisors ranked it first. No player wrote the text. The change adds no text to the world."
+    },
+    {
+      "id": "D217",
+      "html": "The lantern passes 2 m four seconds after the lowering starts. It is then 0.8 m below the top row, so its light shows the cut. The new stroke takes light from lamps only, as the tally: after the lantern is gone, the top row is dark again, and the stroke is in the dark with it."
+    },
+    {
+      "id": "D218",
+      "html": "After the cut, the top row has four full groups: 20 strokes. The tally then has 1105 strokes. The world does not show who cuts the stroke: no thing is at the face, 1.2 m below the curb. The chips are pale points with no light of their own. The sound does not come from a place: it has the same level at each place."
+    },
+    {
+      "id": "D219",
+      "html": "The stroke comes in each run with a lowering, also when you do not look at the north face. A reviewer saw that a player can miss the 0.2 seconds. The stroke stays, but with no lamp it does not show after the lantern is gone."
+    },
+    {
+      "id": "D220",
+      "html": "Her first sheet and her last sheet show four strokes. She drew them before the lantern came down. The world does not change the sheets after the cut."
+    },
+    {
+      "id": "D221",
+      "html": "The source of world 33 is Improvement 12 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The text \"F: Look through the glass\" is from that text."
+    },
+    {
+      "id": "D222",
+      "html": "The glass is in range at the east end of the survey table. There it wins over the survey sheet, which is also in range. The look is open as a panel is: it needs no movement at the moment of F, and a step closes it. A look in a run does not change the state of the world: only a record that you looked."
+    },
+    {
+      "id": "D223",
+      "html": "The bore is a flat black circle on the face of the plug. The ring of dust is on the floor of the gallery, in front of the plug. The text calls the dust \"chalk dust\". It is pale stone dust from the drill: the plug is stone. A reviewer saw this."
+    },
+    {
+      "id": "D224",
+      "html": "On the picture, the plinth is 90 points wide and 50 high, with a top of 12 points above it. The figure is 50 by 80 points with a head of 44 points, and its closed eye has three lashes. The strokes of the tally are 14 points high and 6 points apart. The patch is 300 points wide, a little below the middle of the picture. The light changes by 7 % at most."
+    },
+    {
+      "id": "D225",
+      "html": "The crosshair of the shell stays in the middle of the screen during the look. The mouse, Q and E do not change the picture. A quarter turn in the look turns the adventurer, as with a panel."
+    },
+    {
+      "id": "D226",
+      "html": "This is the first look at the place below. Until world 32, no world showed it. The look shows one plinth of the round room, and not the room. The survey sheet says that she will \"break the seal\": the plug is whole apart from a bore of 0.06 m, and it does not open."
+    },
+    {
+      "id": "D227",
+      "html": "The world does not say how a straight line goes from the plug of the gallery to a plinth of the round room. A reviewer saw this. The glass is an instrument of a mapmaker: the world says only what it shows."
+    },
+    {
+      "id": "D228",
+      "html": "The plinth in the glass has seven strokes, and the back of the Listener has twelve. The world does not say in words that each figure has the number of its plinth."
+    },
+    {
+      "id": "D229",
+      "html": "The source of world 34 is Improvement 13 of the autonomous improvement. Hermes gave the idea, and the advisors ranked it first. No player wrote the text. The text \"F: Add a stroke\" is from that text."
+    },
+    {
+      "id": "D230",
+      "html": "The lump stays as it is: 0.05 m wide. The text says \"about 0.08 m\", and it says that the lump stays as now. The distance of 1.5 m is from you to the lump."
+    },
+    {
+      "id": "D231",
+      "html": "The text says that the new stroke is \"the first stroke of the next group\". The 26th stroke is that first stroke already, so the new stroke is the second stroke of that group, 0.03 m past it. The result is what the text says: five groups of five and two strokes."
+    },
+    {
+      "id": "D232",
+      "html": "You can add the stroke one time in a run. It needs only the read of the note, not the sheets and not the lowering. The act has no record on the end screen."
+    },
+    {
+      "id": "D233",
+      "html": "Two reviewers saw a tension: a stroke of this tally is one sleep of Orla Venn, and this stroke is from the hand of the apprentice. The world does not say what the new stroke counts. One reading: the apprentice carries her count on, above, while a different hand counts for her below. This is not canon."
+    },
+    {
+      "id": "D234",
+      "html": "The source of world 35 is Improvement 14 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The server cut the text in its last part, \"To confirm in the next run\". Each rule of the text was complete, so Claude Code built it. The text \"Mouse: Turn the glass · F: Close\" is from that text."
+    },
+    {
+      "id": "D235",
+      "html": "This change replaces a part of default D225: in the look, the mouse now turns the glass. The pitch of the look does not change while the look is open. The arrow keys up and down are steps, so they close the look, as W and S do."
+    },
+    {
+      "id": "D236",
+      "html": "The pan is a state of the run, from -1 to 1. The click comes one time when the pan gets to a limit, and not again while you push against the limit. The pan stays in the state after the look closes, and it has no effect then."
+    },
+    {
+      "id": "D237",
+      "html": "In the middle, the picture is exactly that of world 34. Thus the dim floor between the plinths ends at the left edge of the middle picture, and the bright floor at the lantern starts at its right edge. A part of the floor between the patches is black."
+    },
+    {
+      "id": "D238",
+      "html": "On the strip, the lantern is 60 points high with a glow of 160 points, the bedroll is 220 points long, and the chalk eye is 70 points wide. The rolled end of the bedroll is at its left. The two strokes are 13 points apart and 26 points long. The chalk lines do not move: each is drawn two times with a fixed shift."
+    },
+    {
+      "id": "D239",
+      "html": "The glass shows more of the place below than world 33: two plinths, her lamp, her bedroll and her chalk. It does not show the round room as a whole, the other ten plinths or Orla Venn. The sign on the floor says that she is awake and that she knows the glass. The world does not say where she is at that moment."
+    },
+    {
+      "id": "D240",
+      "html": "The plinths in the glass have six and seven strokes, side by side. With the twelve on the back of the Listener, the numbers agree with a ring of twelve plinths. The world does not say it in words."
+    },
+    {
+      "id": "D241",
+      "html": "The source of world 36 is Improvement 15 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The texts \"F: Listen\" and \"F: Stop listening\" are from that text."
+    },
+    {
+      "id": "D242",
+      "html": "The listening starts only while you stand, as a read does. It ends with F, with a step, or at once when the bore is not the thing in range: the Listener came within 1 m, or you turned to a nearer thing. A step is W, A, S, D or the arrow keys up and down."
+    },
+    {
+      "id": "D243",
+      "html": "Each sound of the world goes through one level, and the listening sets that level to 30 %. The sounds from below have their own level and a low filter at 700 Hz. When the run ends or stops while you listen, the sounds of the world come back."
+    },
+    {
+      "id": "D244",
+      "html": "The cycle of 7 seconds: the steps are at 0, 0.6, 1.2 and 1.8 seconds, the scratch is at 2.8 seconds, and the clink is at 3.5 seconds: 0.4 seconds after the end of the scratch. The cycle starts again each time that you start to listen. The steps do not go from left to right: the sound has no direction."
+    },
+    {
+      "id": "D245",
+      "html": "The dust of the bore does not show while the Listener stands on the bore. The sleeping Listener is solid, so you cannot stand on the square before it walks. After the plate holds it in the first room, the bore is free."
+    },
+    {
+      "id": "D246",
+      "html": "A reviewer saw two tensions. Her note says that she has stopped her count, and the scratch of coal comes again and again: the world does not say what she writes. And the world does not say how a bore in this floor leads to the room below. One reading, not canon: the bore is the ear of the Listener, and the ring of twelve cuts is the ring of the plinths."
+    },
+    {
+      "id": "D247",
+      "html": "The source of world 37 is Improvement 16 of the autonomous improvement. Claude gave the idea. Two advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D248",
+      "html": "The place in the text (1.2 m south of the doorway, 1.4 m high) is the centre of the first stroke. The second stroke is 0.03 m north of it. Each stroke is 0.004 m in front of the wall."
+    },
+    {
+      "id": "D249",
+      "html": "The 2 seconds are time of the run: the clock starts with the first moment of the simulation. A browser gives no sound before the first click or key. If you did not click before the cut, the stroke is cut with no sound."
+    },
+    {
+      "id": "D250",
+      "html": "The tap has no direction, as each sound of the world apart from the steps of the Listener (world 38). It is only more quiet than at the shaft. You know that it is behind you only when you find the cut."
+    },
+    {
+      "id": "D251",
+      "html": "\"Lamps only\" is each lamp of the world: the daylight lamp is the nearest one, and a lantern in your hand lights the tally also. The six chips fall along the height of the cut, 0.03 m in front of the wall. If a run ends before 2 seconds, no stroke is cut."
+    },
+    {
+      "id": "D252",
+      "html": "The world does not say in words whom the first stroke counts. The reading of the text, not canon: one stroke for Orla Venn and one for you. The reviewers saw two tensions. One earlier stroke means that only one person came in before you. And a stroke that counts a person does not agree fully with the numbers on the plinths and on the back of the Listener. The world leaves the two open."
+    },
+    {
+      "id": "D253",
+      "html": "The source of world 38 is Improvement 17 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D254",
+      "html": "Before world 38, the step was noise below 240 Hz. A filter at 3500 Hz or at 700 Hz changes such a sound very little, so the front and the back would sound the same. Thus the step now has a quiet rough part above 600 Hz, at 35 % of the level of the noise, together with its heavy body. In front of you, the filter keeps that part. Behind you, the filter removes it. The step in front is thus a little more rough than in world 37."
+    },
+    {
+      "id": "D255",
+      "html": "The simulation computes the three values with the function <code>stepSound</code> and puts them in the event of the step. They change no state. \"A wall hides the eye\" is the line of D47 only: the field of view does not count for the level. Each solid that can hide the eye counts as a wall, also a slab that is not fully open."
+    },
+    {
+      "id": "D256",
+      "html": "A bearing of exactly 90 degrees is \"in front\". A bearing of 180 degrees is behind, in the middle. The pan is at most 0.85, so each step plays a little in the two ears."
+    },
+    {
+      "id": "D257",
+      "html": "The idea adds no lore. With one speaker, or with a mono output, you hear only the dull step behind you and the quiet step behind a wall."
+    },
+    {
+      "id": "D258",
+      "html": "The source of world 39 is Improvement 18 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D259",
+      "html": "The progress is not a new value of the state. The simulation computes it from the time of the look, with the function <code>liftOf</code>, and a test reads it there. Thus the state of a run is the same as in world 38. Two events are new: \"lid\" for a lid that falls, and \"refuse\" for the refusal."
+    },
+    {
+      "id": "D260",
+      "html": "The first moment of a look has a progress of 0, as the hold of world 4 starts with the next moment. D17 changes: a wrong look with no open eye now has an answer, the lower tick. It comes one time for one look."
+    },
+    {
+      "id": "D261",
+      "html": "If you go more than 2 m from the lectern while a lid is up and an eye is open, the lid falls with its tick, and the open eyes close with the dull sound: the rule of W16 is as before. After a wrong look closed the open eyes, the lid falls with no tick: the dull sound is the answer."
+    },
+    {
+      "id": "D262",
+      "html": "The slit is a flat orange shape of the eye, behind the lines of the closed carving. The lines of the lids do not move. The slit has its own light, at 65 % of the orange of the open eye, so that it shows below a torch and stays below the bloom in the usual light of the room. The small glow and the lamp of the eye have 35 % of their open level at the end of the hold. In a dark-adapted view, a weak bloom is possible."
+    },
+    {
+      "id": "D263",
+      "html": "The tick is a short knock of low noise, 0.07 seconds, below 900 Hz. The refusal has it below 720 Hz. The rasp has a level of 0.105. The lid of the view falls in 0.2 seconds from each height."
+    },
+    {
+      "id": "D264",
+      "html": "The source of world 40 is Improvement 19 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D265",
+      "html": "Before world 40, the eye had a small lamp already: weaker, with a flicker of 10 %, with no shadow, so a wall did not stop it. The lamp of world 40 replaces it. The function <code>lampOf</code> of the simulation gives the state, the level and the place of the lamp. It changes no value of the state."
+    },
+    {
+      "id": "D266",
+      "html": "\"It reaches 3.5 m\" is as for the lantern: the range of the light in the view is 1.6 times the distance, because the light is weak at its edge. The lamp has the fall of the lantern. The growth in 0.25 seconds is the time in which the Listener does not hunt (W24)."
+    },
+    {
+      "id": "D267",
+      "html": "The shadow picture of the lamp gets a new picture only when the lamp is on and the Listener moved or turned, or a door, a gate or a plate moved. The body and the head still make their shadows from the torches and the lantern."
+    },
+    {
+      "id": "D268",
+      "html": "When the Listener stands with its face directly at a wall, the place 0.15 m in front of the head can be in the wall. Then the lamp is at the surface of the head, so its light does not go through the wall."
+    },
+    {
+      "id": "D269",
+      "html": "The view does not measure the speed of the graphics card. The lamp has its shadow on each device. The form with no shadow is in the view as one number of the light table (<code>eye.shadow</code>): with it, the lamp is on only while no wall is between it and you. The lamp does not count for the exposure of the view, so the view does not get darker when the Listener comes near."
+    },
+    {
+      "id": "D270",
+      "html": "The source of world 41 is Improvement 20 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. The server cut the text in its last part, \"To confirm in the next run\". The rules were complete before the cut."
+    },
+    {
+      "id": "D271",
+      "html": "The text says that you make no sound when you walk. But the world had a footstep from world 1: a dull noise each 0.8 m, the same at each place. The step of world 41 replaces it. It is more quiet: a level of 0.225, and 0.22 before, but through a band filter."
+    },
+    {
+      "id": "D272",
+      "html": "The simulation counts the steps: the state has the metres since the last step, the number of steps and the kind of the last step. The event \"foot\" has the kind of the place, so a test can read it. The function <code>groundOf</code> gives the kind for a place: wood in a pit, then the exit, then the Shaft Head, then a narrow way, and a room at each other place."
+    },
+    {
+      "id": "D273",
+      "html": "The exit is shorter than a stride: your centre has only 0.4 m in it. With the plain rule, a straight walk to the daylight gives no step in the exit. Thus the first step in the exit comes 0.3 m after the last step. Then the stride is 0.75 m again."
+    },
+    {
+      "id": "D274",
+      "html": "A doorway below its lintel is a part of a floor that is 1.2 m wide, so it is a narrow way with no rule of its own. The small rooms before the camp and before the Shaft Head are 0.3 m long and 1.2 m wide: they are narrow too. The stair is narrow."
+    },
+    {
+      "id": "D275",
+      "html": "A fall into a pit has no step, and the count starts again in the pit. The climb out of a pit has two knocks on wood, as the two steps before world 41. The tap of your step is white noise with a fast end. An echo is the same tap again, so each echo has the same pitch."
+    },
+    {
+      "id": "D276",
+      "html": "\"Their level stays\" for the steps from below is the level number of the old sound (0.5). The new tap is thinner than the old dull pat, so it can sound more quiet behind the filter at 700 Hz. The ear must judge it."
+    },
+    {
+      "id": "D277",
+      "html": "The source of world 42 is Improvement 21 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. The server cut the text in its last part, \"To confirm in the next run\". The rules were complete before the cut."
+    },
+    {
+      "id": "D278",
+      "html": "The state has one new part for the torches: the time from the start of the tone, and the torches that are dead. Each torch has one event when it dies. The torches die by the time only: they die also when you walk into the room at once after the tone."
+    },
+    {
+      "id": "D279",
+      "html": "The entrance passage has the same stone as the first room, so its own weak light goes dim and cool with the room. The daylight lamp lights its last 2.5 m as before. The service passage and the dark passage were dark places already."
+    },
+    {
+      "id": "D280",
+      "html": "The ember is a small red ball at the foot of the flame, 0.2 m from the wall. It has its own light. In a view that adapted to the dark it has a weak bloom. The smoke starts at the moment of the event. The flame gets small and low while it dies."
+    },
+    {
+      "id": "D281",
+      "html": "A reviewer saw the risk that the room is too dark: the owner did not like a heavy dark. The room has the weak cool light of each dark place (W55), and the measure of the view takes the dead torches out, so the view gets brighter in about 4 seconds. The eye lamp does not count for the measure. If the room is too dark, a change can raise the weak light of this room only."
+    },
+    {
+      "id": "D282",
+      "html": "\"A dead torch lights no lantern\" is a rule of the simulation now. It has no effect in a run of this world: the lantern is below when the torches die. It is there for a later change."
+    },
+    {
+      "id": "D283",
+      "html": "The source of world 43 is Improvement 22 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text."
+    },
+    {
+      "id": "D284",
+      "html": "The function <code>draughtOf</code> of the simulation gives the value, the direction of the wind and the opening. It reads your place and the gates only, and it has no new state. \"Its way or its room\" is a list of floors for each opening: the east passage and the Draught Room; the two parts of the service passage; the way behind the archway, the stair and the camp."
+    },
+    {
+      "id": "D285",
+      "html": "The 2.5 m in the Draught Room are from the east face of the door. The 1.3 m in the camp are from the start of the last step of the stair. The two agree with the 4 m from the gallery floor. At the side of an opening, the nearest point of its line counts, so the flame leans a little to the side there."
+    },
+    {
+      "id": "D286",
+      "html": "The view follows the value in a short time (about 0.2 seconds), so the flame does not jump when the door starts to slide. The lean shakes by 8 %. The lantern turns with your hand, and the lean stays in the direction of the wind in the world. The small swing of the lantern in a walk does not count for the direction."
+    },
+    {
+      "id": "D287",
+      "html": "The pulse of the flutter takes its level between 10 % and 90 %, as a sine wave. The level number is set so that the mean level is the value times 30 % of the hiss. The flutter is in a lower band than the hiss, so it can sound more quiet or more loud than that number says. The ear must judge it."
+    },
+    {
+      "id": "D288",
+      "html": "On the gallery floor, the lantern is out at once, so no lean shows there. In the Shaft Head no opening counts, so the value is 0 there with no rule of its own."
+    },
+    {
+      "id": "D289",
+      "html": "The source of world 44 is Improvement 23 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D290",
+      "html": "The function <code>plateEyeOf</code> of the simulation gives the progress and tells when the eye is open. It reads the place of the Listener and the state of the plate only, and it adds no state. One event is new: \"plate-lid\", in the moment when the progress falls back to 0 with no lock. The state of a run is the same as in world 43."
+    },
+    {
+      "id": "D291",
+      "html": "A reviewer saw that the Listener walks at 6 m/s: the lid goes from 0 to 1 in about 0.3 seconds when the Listener walks straight to the plate. It is a band only in looks that stop and go: look down for a moment, look up, and look down again. The numbers of the text stay."
+    },
+    {
+      "id": "D292",
+      "html": "\"The Listener walks\" is in the view: the place of the Listener changed in the last 0.12 seconds. The rasp of the plate and the rasp of a wall eye are one sound: the larger progress of the two sets the filter. The rasp does not play at a progress of 1."
+    },
+    {
+      "id": "D293",
+      "html": "At the lock, the slit grows from its height to the full height of the eye in the first 0.1 seconds, and then the open eye of the walls shows in its place. The eye on the plate is 0.72 m wide, so the Listener that stands on the plate hides only its middle. The glow and the small lamp go to the full level of an open wall eye. The small lamp makes no shadow, as that of a wall eye."
+    },
+    {
+      "id": "D294",
+      "html": "After the plate let the Listener go, the Listener still stands on the plate until it walks. The eye is closed then, and no tick plays at the release: the far bolts are the sound of that moment."
+    },
+    {
+      "id": "D295",
+      "html": "The source of world 45 is Improvement 24 of the autonomous improvement. Hermes gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D296",
+      "html": "The state has one new part for the shadow: the time of the wait, the time of the crossing, and the step. The function <code>shadeOf</code> gives the place of the band on the strip. Two events are new: \"shade\" when the band starts, and \"shade-step\" for the step."
+    },
+    {
+      "id": "D297",
+      "html": "If you close the look in the 1.5 seconds before the band starts, the wait starts again at the next opening. After the band started, it holds its place while the look is closed, and it goes on with no new wait. Each opening puts the pan to the middle, as before."
+    },
+    {
+      "id": "D298",
+      "html": "The middle of the band goes from just outside the right end of the strip to just outside the left end, so the band is fully in and fully out. It is at the middle of the strip after 1.25 seconds, and the step plays at 1.55 seconds of the crossing. With the pan in the middle, the band is in the round picture from about 0.8 seconds to 1.7 seconds of the crossing. It passes the lamp about 0.5 seconds after it starts. To see it at the lamp, turn the glass to the right in the 1.5 seconds of the wait."
+    },
+    {
+      "id": "D299",
+      "html": "The top of the band has 75 % of the width of its foot. The band is black at 65 % cover in its middle third, with soft edges to each side. The world does not say in words whose shadow it is. A reviewer saw that the event answers no open question, and that only a full run meets it."
+    },
+    {
+      "id": "D300",
+      "html": "The source of world 46 is Improvement 25 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D301",
+      "html": "The plate has no state of its own. The function <code>restOf</code> of the simulation gives the progress, the height and the open eye from the state of the Listener: the time since the take, and the waking. Thus the state and the events of a run are the same as in world 45."
+    },
+    {
+      "id": "D302",
+      "html": "The plate is a thin block of the lighter stone, with the weak cool light of a dark room, so it does not glow in the chamber. The groove is a black square below its edge. The eye on it has the three pictures of a wall eye. At the waking, the slit grows to the full height in 0.1 seconds, and then the open eye shows. The small lamp of the open eye has 60 % of the lamp of a wall eye, because the eye is 0.3 m wide and not 0.5 m. It makes no shadow."
+    },
+    {
+      "id": "D303",
+      "html": "The reviewers saw three tensions. A light lantern holds this plate, but the adventurer is too light for the large plate of the first room: the world does not say why. A look down at the plate takes the eye of the Listener off the screen. And an orange eye is here the sign that the Listener is free, while the orange eye on the large plate is the sign that it is held. One reading, not canon: an orange eye on a plate means that the plate did its work."
+    },
+    {
+      "id": "D304",
+      "html": "The plate stays up also while the large plate holds the Listener and after it let the Listener go. The rasp is the one rasp of the walls and the plates: the largest progress sets the filter."
+    },
+    {
+      "id": "D305",
+      "html": "The source of world 47 is Improvement 26 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The text \"F: Try the door\" is from that text."
+    },
+    {
+      "id": "D306",
+      "html": "The door to try is one more object of the map, with the new use \"try\". The state has one new value: the time of the push that is left. The event \"door-try\" comes at each push. The function <code>pushOf</code> gives the motion of the door and of the bar, as one half of a sine wave."
+    },
+    {
+      "id": "D307",
+      "html": "The knock is noise of 0.09 seconds through a band filter at 180 Hz. Its level number is more than that of the clack, because a band filter at 180 Hz lets less sound through. Each clink is noise of 0.05 seconds below 1200 Hz. The creak is 0.15 seconds below 260 Hz and starts 0.2 seconds after the knock. The ear must judge the levels."
+    },
+    {
+      "id": "D308",
+      "html": "The dust points are pale and get weaker in a bright view, as the stone chips of the tallies. They start along the top edge of the door, 0.02 m in front of it, on the side of the first room. After the torches died, the door still has its text and its answer."
+    },
+    {
+      "id": "D309",
+      "html": "With the Listener free in the first room after the lowering, the service door is open, so it has no text then. The try is a thing of the time before the bar is lifted."
+    },
+    {
+      "id": "D310",
+      "html": "The source of world 48 is Improvement 27 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The server cut the text in its last part, \"To confirm in the next run\". The rules were complete before the cut."
+    },
+    {
+      "id": "D311",
+      "html": "The state has one new part for the tally: the number of your strokes after the stroke of the start, whether your newest stroke has its strike, and your time in the exit. The event \"strike\" comes for each strike, and the event \"count\" for each new stroke, with the number of the stroke. The functions <code>strokesOf</code> and <code>strikesOf</code> give the strokes and the strikes."
+    },
+    {
+      "id": "D312",
+      "html": "The fourth upright stroke gets its strike too, the next time in the exit. After that, no cut comes. \"Your centre crosses the doorway to the floor of the first room\" is the first moment with your centre on that floor: 0.3 m north of the south face of the doorway."
+    },
+    {
+      "id": "D313",
+      "html": "The strike is on its own small plane, 0.006 m in front of the wall, so it is over the stroke. The chips of a strike start along its length, at the middle of the stroke. One set of chips serves each cut of the tally: a new cut takes the chips of the cut before."
+    },
+    {
+      "id": "D314",
+      "html": "The world does not say in words that the whole stroke is that of Orla Venn. The reading of the text, not canon: she is still inside, so her stroke has no strike. A reviewer saw that this answers the tension of D252: one stroke was there at your start, because each other person who came in went out again. A reviewer saw the risk that you press <kbd>F</kbd> before the 0.5 seconds end: then you do not see the strike in that run."
+    },
+    {
+      "id": "D315",
+      "html": "The source of world 49 is Improvement 28 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text."
+    },
+    {
+      "id": "D316",
+      "html": "The end screen is a part of the shell, and a world could not put a thing on it. Thus this change has one small change to the shell: when the shell shows the result of a run, it asks the view of the world for one more part, and puts it above the text of the ending. The view gives the sheet, or nothing. The shell gives the view no data. A world with no such part has the end screen of before. After a new load of the page, the result of the last run shows with no sheet, because the state of that run was in the page only."
+    },
+    {
+      "id": "D317",
+      "html": "The state has two new records: the floors where your centre was, and the things that you used. The function <code>sheetOf</code> makes the lines of the sheet from them, from the gates and from the slab. A door or a slab counts as open from the moment that it starts to move."
+    },
+    {
+      "id": "D318",
+      "html": "The south end of the entrance passage has no line: it is open to the outside. An opening is a place where a floor of the map touches the edge of a floor of the sheet. The slab in the north wall of the first room and the slab in the east wall of the chamber are plain wall until they open. The plug of the shaft, the pits, the shaft and each thing in a room are not on the sheet. The line across a step of the stair is at its upper edge."
+    },
+    {
+      "id": "D319",
+      "html": "A thing that you used has its circle at its first place on the map: the lantern at the north wall of the chamber, and the chalk on the stool. Each use with <kbd>F</kbd> counts: a read, a take, a press, a pull, a haul, a look, a listen, a try, and also a set, a strike of the flint, a mark, a send and a lowering. A thing has one circle, also after many uses. The exit is not a thing."
+    },
+    {
+      "id": "D320",
+      "html": "The parchment is pale, a little darker at its edges, with weak spots that are the same on each sheet. The circle has a line of 1.5 points. The closed door has a line of 5 points. The sheet gets smaller on a narrow screen. The title is a text of the page, so the sheet itself has no letters."
+    }
+  ],
+  "note": "The defaults fill gaps in the description of the world. A change can replace them.",
+  "controls": [
+    {
+      "term": "<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>",
+      "html": "Go forward, left, back and right."
+    },
+    {
+      "term": "Mouse",
+      "html": "Click the view, then move the mouse to look around. <kbd>Esc</kbd> gives the mouse pointer back."
+    },
+    {
+      "term": "<kbd>←</kbd> <kbd>→</kbd>",
+      "html": "Turn left and right with the keyboard. <kbd>↑</kbd> and <kbd>↓</kbd> go forward and back."
+    },
+    {
+      "term": "<kbd>Shift</kbd>",
+      "html": "Hold to run."
+    },
+    {
+      "term": "<kbd>Q</kbd>",
+      "html": "Turn 90 degrees to the left."
+    },
+    {
+      "term": "<kbd>E</kbd>",
+      "html": "Turn 90 degrees to the right."
+    },
+    {
+      "term": "<kbd>F</kbd>",
+      "html": "Use, when a text for <kbd>F</kbd> shows. Near the lectern or the torn page, <kbd>F</kbd> opens the page, and <kbd>F</kbd> again closes it. Near the lantern, <kbd>F</kbd> takes it. At the shelf in the Draught Room, <kbd>F</kbd> sets the lantern down. At a pedestal, <kbd>F</kbd> presses it. At the survey table, <kbd>F</kbd> opens the survey sheet. At the bar of the service door, <kbd>F</kbd> lifts the bar. At the end of the entrance passage, <kbd>F</kbd> leaves the dungeon and ends the run."
+    },
+    {
+      "term": "A look",
+      "html": "Near the lectern, hold the compass pointer on E, W or N for 1.5 seconds. This is a sighting. Before you take the lantern, turn to the Listener, as the chalk sign shows. Then keep its eye on your screen to stop it."
+    }
+  ]
+}

@@ -160,6 +160,7 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 - She is a mapmaker, so her things are instruments, measures and maps. The compass agrees with this, and the puzzle uses compass directions.
 - The words of the torn page, the chalk words and the survey sheet are final. The chalk map is final too: its dashes end on the stair behind the east archway. The tally has 26 strokes. The words of the note in coal are final: she is alive below, and she maps. The sheet in chalk is final too.
 - The run has no winner and no loser. To find her is not a win condition.
+- Since world 49 the apprentice makes a map too: a field sheet in ink of the places where the apprentice walked, which shows on the end screen after a run that ended at the exit. Ink is the hand of the apprentice. Chalk and coal are her hand, and a straight cut is the hand of the builders. An apprentice whom the Listener reached carries out no sheet.
 
 [^notes5]: `worlds/5/notes.json`, summary, features W7 to W13, W20, W21 and default D9.
 [^core5]: `worlds/5/core.js`, the constants `JOURNAL`, `TORN_PAGE`, `MAP.intro` and `MAP.texts`.

@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3944,4 +3944,118 @@ test('world 48: the tally of the entrance passage counts the adventurer out with
   const a = walk(W), b = walk(O);
   assert.deepEqual([a[0], a[1], b[2]], [b[0], b[1], 0]);
   assert.ok(a[2] >= 1, 'the walk goes into the exit');
+});
+
+test('world 49: the field sheet has the floors where the adventurer walked, with gaps at openings, a thick line at a closed door, and a mark at each used thing', async () => {
+  const W = await import('../worlds/49/core.js'), O = await import('../worlds/48/core.js');
+  const K = W.MAP.sheet, B = W.MAP.bounds;
+  assert.deepEqual([K.ending, K.title, K.wide, K.high, K.margin, K.line, K.mark], ['exit', 'Your field sheet', 640, 440, 20, 2, 6]);
+  for (const f of W.MAP.floors) assert.ok(K.names[f.id], `the floor ${f.id} has a name`);
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'objects', 'puzzle', 'actors', 'pits', 'footsteps', 'dying', 'gates', 'draught', 'plates', 'rests', 'tallies']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  const has = (list, line) => list.some(q => q.every((v, n) => Math.abs(v - line[n]) < 1e-6));
+  // Each line of a list that lies on the given line of the map: [fixed coordinate, "x" or "z"], as sorted ranges along it.
+  const along = (list, axis, c) => list.filter(q => (axis === 'z' ? Math.abs(q[1] - c) < 1e-6 && Math.abs(q[3] - c) < 1e-6 : Math.abs(q[0] - c) < 1e-6 && Math.abs(q[2] - c) < 1e-6))
+    .map(q => (axis === 'z' ? [q[0], q[2]] : [q[1], q[3]])).sort((p, q) => p[0] - q[0]);
+  // A bot that turns and leaves at once: the first room and the entrance passage.
+  const S = W.create(2);
+  assert.deepEqual([S.seen, S.used], [[], []]);
+  S.yaw = Math.PI;
+  for (let i = 0; i < 80 && !S.leaving; i++) { W.step(S, { f: 1 }, DT); assert.equal(W.audit(S), ''); }
+  W.step(S, {}, DT); W.step(S, { use: true }, DT);
+  assert.equal(S.over, 'exit');
+  const A = W.sheetOf(S);
+  assert.deepEqual([A.shown, A.floors, A.names, A.marks, A.treads], [true, ['room', 'passage'], ['the first room', 'the entrance passage'], [], []]);
+  // The room: its north wall is whole, because the slab did not open. Its south wall has a gap at the doorway. Its east wall has a gap at the service door,
+  // with one thick line across it. Its west wall is whole.
+  assert.deepEqual(along(A.lines, 'z', -3), [[-4, 4]]);
+  assert.deepEqual(along(A.lines, 'z', 3), [[-4, -0.6], [0.6, 4]]);
+  assert.deepEqual(along(A.lines, 'x', 4), [[-3, 0.9], [2.1, 3]]);
+  assert.deepEqual(along(A.lines, 'x', -4), [[-3, 3]]);
+  assert.deepEqual(A.doors, [[4, 0.9, 4, 2.1]]);
+  // The entrance passage: two side walls, and no line at its south end: it is open to the outside.
+  assert.ok(has(A.lines, [-0.6, 3, -0.6, 6.3]) && has(A.lines, [0.6, 3, 0.6, 6.3]));
+  assert.deepEqual(along(A.lines, 'z', 6.3), []);
+  // Six lines for the room (the north wall, the west wall, two parts of the south wall and two parts of the east wall), and two for the passage.
+  assert.equal(A.lines.length, 8);
+  // One scale fits the bounds of the map into 640 by 440 points, with a margin of 20 points or more. It is the same in each run.
+  const { k, x, y } = A.fit;
+  assert.ok(Math.abs(Math.min(x + k * B.x0, y + k * B.z0) - 20) < 1e-6 && x + k * B.x0 >= 20 - 1e-6 && y + k * B.z0 >= 20 - 1e-6);
+  assert.ok(x + k * B.x1 <= 620 + 1e-6 && y + k * B.z1 <= 420 + 1e-6);
+  assert.ok(Math.abs((x + k * B.x0) - (640 - (x + k * B.x1))) < 1e-6 && Math.abs((y + k * B.z0) - (440 - (y + k * B.z1))) < 1e-6, 'the map is in the middle');
+  assert.deepEqual(W.sheetOf(W.create(9)).fit, A.fit);
+  // A run to the Listening Chamber and the Draught Room: the sheet grows to the north and the east. The read and the take have marks.
+  // First a real walk: the read of the journal, the three sightings, the way around the lectern and through the dark passage, and the take of the lantern.
+  const R = W.create(3), h = w5(W), book = W.MAP.objects.find(o => o.use === 'read' && Math.hypot(o.x, o.z) < 0.1);
+  h.go(R, 0, 1.2);
+  h.run(R, {}); h.run(R, { use: true }); h.run(R, { use: true });
+  for (const deg of [90, 270, 0]) { h.face(R, 45); h.run(R, {}); h.face(R, deg); h.run(R, {}, 47); }
+  h.run(R, {}, 95);
+  h.go(R, 1, 1.2); h.go(R, 1, -2.5); h.go(R, 0, -2.8); h.go(R, 0, -8); h.go(R, 0, -10.6);
+  h.run(R, {}); h.run(R, { use: true });
+  assert.ok(R.carried.includes('lantern'));
+  const walked = W.sheetOf(R);
+  assert.deepEqual([walked.shown, walked.floors, R.seen], [false, ['room', 'passage-north', 'chamber'], ['room', 'passage-north', 'chamber']]);
+  assert.deepEqual(walked.marks, [{ id: book.id, x: book.x, z: book.z }, { id: 'lantern', x: 0, z: -11.8 }]);
+  assert.deepEqual(along(walked.lines, 'z', -3), [[-4, -0.6], [0.6, 4]], 'the slab is open: the north wall has a gap');
+  // The states of the next cases come from a helper that jumps, so the test gives them the record of the floors and of the things.
+  const G = atGalleryDoor(W, 'hand');
+  G.seen = ['room', 'passage-north', 'chamber', 'passage-east', 'draught', 'passage-gallery'];
+  G.used = ['lantern', 'pedestal-south'];
+  assert.equal(W.audit(G), '');
+  const T = W.sheetOf(G);
+  assert.equal(T.shown, false, 'the run did not end');
+  for (const id of ['room', 'passage-north', 'chamber', 'passage-east', 'draught']) assert.ok(T.floors.includes(id), id);
+  assert.ok(T.marks.some(m => m.id === 'lantern') && T.marks.some(m => m.id === 'pedestal-south'));
+  assert.deepEqual(T.marks.find(m => m.id === 'lantern'), { id: 'lantern', x: 0, z: -11.8 });
+  // The north wall of the room now has a gap: the slab is open. The east wall of the chamber has a gap too.
+  assert.deepEqual(along(T.lines, 'z', -3).filter(([p]) => p < 4.1 && p >= -4), [[-4, -0.6], [0.6, 4]]);
+  assert.deepEqual(along(T.lines, 'x', 3).filter(([p]) => p < -7), [[-12.3, -10.4], [-9.2, -7.3]]);
+  // A closed stone door of the Draught Room is a thick line. With the door open, it is a gap.
+  const shut = { ...G, gates: { ...G.gates, 'door-draught': null }, seen: G.seen.filter(id => id !== 'passage-gallery' && id !== 'gallery') };
+  const C = W.sheetOf(shut);
+  assert.ok(has(C.doors, [10.8, -10.4, 10.8, -9.2]));
+  assert.deepEqual(along(C.lines, 'x', 10.8), [[-12.3, -10.4], [-9.2, -7.3]]);
+  assert.ok(!C.floors.includes('passage-gallery'), 'the parchment is empty behind the door');
+  assert.equal(has(T.doors, [10.8, -10.4, 10.8, -9.2]), false);
+  // The slab in the east wall of the chamber, before the plate locks: plain wall, and no thick line. The sheet shows no secret.
+  const secret = { ...G, gates: { ...G.gates, 'slab-east': null }, seen: ['room', 'passage-north', 'chamber'] };
+  const Z = W.sheetOf(secret);
+  assert.deepEqual(along(Z.lines, 'x', 3).filter(([p]) => p < -7), [[-12.3, -7.3]]);
+  assert.equal(Z.doors.some(d => Math.abs(d[0] - 3) < 1e-6), false);
+  // A full run gets each floor, to the Shaft Head, with five lines for the stair.
+  const F = afterLowering(W, w5(W));
+  F.seen = W.MAP.floors.map(f => f.id);
+  F.used = [...new Set([...F.used, 'rope', 'tube'])];
+  assert.equal(W.audit(F), '');
+  const U = W.sheetOf(F);
+  assert.deepEqual(U.floors, W.MAP.floors.map(f => f.id));
+  for (const id of ['room', 'chamber', 'draught', 'gallery', 'stair-1', 'stair-5', 'camp', 'way-north', 'shaft-head']) assert.ok(U.floors.includes(id), id);
+  assert.equal(U.treads.length, 5);
+  assert.ok(U.names.includes('the Shaft Head') && U.names.includes('the stair') && U.names.filter(n => n === 'the stair').length === 1);
+  assert.ok(U.marks.some(m => m.id === 'rope') && U.marks.some(m => m.id === 'tube'));
+  // A try at the service door has a mark at the door.
+  const D = W.create(6);
+  Object.assign(D, { x: 2.8, z: 1.5 });
+  W.step(D, {}, DT); W.step(D, { use: true }, DT);
+  assert.deepEqual([D.used, W.sheetOf(D).marks], [['door-try'], [{ id: 'door-try', x: 4, z: 1.5 }]]);
+  // If the Listener reaches the adventurer, no sheet shows.
+  const H = W.create(41);
+  Object.assign(H, { x: 0, z: -8 });
+  H.carried = ['lantern']; H.flags.took = true;
+  Object.assign(H.listener, { since: 2, awake: true, lit: 0.25 });
+  H.puzzle = { n: 3, dir: null, held: 0, fired: true, door: W.MAP.puzzle.grind };
+  for (let i = 0; i < 400 && !H.over; i++) W.step(H, { f: 1, turn: Math.sin(i / 20) }, DT);
+  assert.deepEqual([H.over, W.sheetOf(H).shown], ['caught', false]);
+  // The function changes no value. No rule changes: the same inputs give the same state as in world 48, apart from the two records, and the same events.
+  const before = JSON.stringify(F);
+  W.sheetOf(F);
+  assert.equal(JSON.stringify(F), before);
+  const same = X => { const V = { ...X, world: 0 }; delete V.seen; delete V.used; return JSON.stringify(V); };
+  const tour = M => {
+    const X = atGalleryDoor(M, 'hand'), got = [];
+    for (let i = 0; i < 900; i++) got.push(...M.step(X, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0 }, DT));
+    return [same(X), JSON.stringify(got)];
+  };
+  assert.deepEqual(tour(W), tour(O));
+  assert.deepEqual(W.endingOf(S, 'exit'), O.endingOf(S, 'exit'));
 });

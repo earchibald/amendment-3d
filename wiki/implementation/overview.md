@@ -92,6 +92,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 46 | 0.46.0 | The plate under the lantern | A rest plate under a thing (`rests`, `restOf`), with no state of its own: it rises and opens its carved eye in the time from the take to the waking of an actor. No rule changes. The source is Improvement 25 of the autonomous improvement. |
 | 47 | 0.47.0 | The door answers | A door to try (the use `try`, `pushOf`, the event `door-try`): a refused action with a motion, a sound and dust, in range only from one floor and only while the gate is closed. The source is Improvement 26 of the autonomous improvement. |
 | 48 | 0.48.0 | The tally counts you out | A wall tally that strikes a stroke out in a zone and adds a stroke on a floor (`out` and `again` of the tally, `strikesOf`, the event `strike`), with a limit for the strokes. No rule changes. The source is Improvement 27 of the autonomous improvement. |
+| 49 | 0.49.0 | The field sheet | A record of the floors and of the used things in the state (`seen`, `used`), a plan from them (`sheet`, `sheetOf`), and one part of the world in the result panel of the shell (the function `result` of the view). It has a small change to the shell. The source is Improvement 28 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

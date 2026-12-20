@@ -79,6 +79,7 @@ sources:
 | Listening | The adventurer listens at the bore in the Listening Chamber | Each other sound of the world drops to 30 % in 0.3 s. A breath of air from below plays without end: low noise below 240 Hz | world 36 |
 | Sounds from below | While the adventurer listens, in a cycle of 7 s | Four soft steps: since world 41, the tap of a footstep with the echo of a room (dull pats of 0.1 s below 300 Hz before). A scratch of coal of 0.3 s. After the lowering, one small clink at 1480 Hz. Each is behind a low filter at 700 Hz | world 36 |
 | Step, in the glass | The shadow in the glass is 0.3 s past the middle of the strip, one time in a run | One tap of a footstep with the echo of a room, behind the low filter at 700 Hz, at half the level of a step at the bore (0.25) | world 45 |
+| Paper, at the end | The end screen shows the field sheet, after a run that ended at the exit | The paper sound of the journal, one time | world 49 |
 | Paper, at the tube | The panel of the note opens | The paper sound of the journal | world 25 |
 | Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
 
