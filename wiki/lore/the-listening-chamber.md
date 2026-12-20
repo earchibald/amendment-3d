@@ -21,6 +21,7 @@ sources:
   - { id: notes46, resource: amendment-3d/worlds/46/notes.json }
   - { id: notes50, resource: amendment-3d/worlds/50/notes.json }
   - { id: notes51, resource: amendment-3d/worlds/51/notes.json }
+  - { id: notes53, resource: amendment-3d/worlds/53/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -76,7 +77,8 @@ canon_since: world 5
 - If it reaches the adventurer after the read of the note of Orla Venn, the end screen says: "The word of Orla Venn stays below."[^notes28]
 - Since world 31, a chalk drawing by Orla Venn on the north wall of the stone room shows the method of the lock, with no words: see [the stone room](/lore/the-stone-room.md). Before world 31, no hint for the lock was in the world.
 - Since world 12, the lock of the plate opens a slab in the middle of the east wall of the chamber. The slab is 1.2 m wide and 2.2 m high, and it rises into the roof. Behind it, a passage goes east to [the Draught Room](/lore/the-draught-room.md).[^notes12]
-- Since world 12, the lantern can stand on a shelf in the Draught Room. It cannot go back to its first place.[^notes12]
+- Since world 12, the lantern can stand on a shelf in the Draught Room. Before world 53, it could not go back to its first place.[^notes12]
+- Since world 53, the lantern can go back on its small plate: "F: Set the lantern back", while the Listener is awake and the large plate does not hold it. The plate sinks, and the orange eye on it closes, with the rasp. The Listener does not hunt from that moment. Its lamp is weaker. While the adventurer does not see its eye, it walks home to its first place, with its steps. It waits if the adventurer is in its way, and the large plate does not lock it. At home it turns to the south, its eye closes, and a low tone plays: it sleeps, as at the start. Then a take wakes it again. Thus the lantern is the weight that holds it asleep, in the two directions.[^notes53]
 - A new run starts with the lantern in its place and the Listener asleep in its corner.[^notes5]
 
 # Where the rule comes from
@@ -111,6 +113,7 @@ A later change can replace the second part.
 - After the plate lets it go, the Listener does not leave the stone room, and it does not go back to its corner. Possibly it now guards the way out and not the lantern: the one who carries her word must pass it.
 - Since world 46 the take has a cause that the player can see: a plate under the lantern rises, and then the Listener wakes. The reading of the improvement text: her lantern was the weight that held the Listener asleep. The world shows the plate and the order of the two events, and it does not say this in words. Her drawing in the stone room shows that she knew plates. Possibly she put the lantern there, to hold the Listener while she went on.
 - A lantern is light, and the adventurer is too light for the large plate of the stone room. The world does not say why the small plate needs so little. An orange eye on this plate comes when the Listener is free. An orange eye on the large plate comes when the Listener is held. One reading, not canon: an orange eye on a plate means that the plate did its work.
+- Since world 53 the world shows that the Listener sleeps while the lantern is on its small plate, and wakes when the plate is free. Possibly Orla Venn put her lantern there for this reason, and went on with no lamp. The world does not say it. The Listener goes home also from the first room, so it knows its place.
 - Since world 50 the flame of the lantern dies in the catch. The world does not say why. The end text of world 5 says: "Its stone hand closed on the lantern." Possibly the hand puts the flame out. A reviewer saw that the flame has no cause that the player can see.
 - Her note says "you are no stone". The Listener is stone. Possibly the thing below and the Listener are of one kind, and the lowering told the one below that the lantern is there.
 
@@ -149,6 +152,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes53]: `worlds/53/notes.json`, features W206 to W208 and defaults D336 to D341. The source is Improvement 32 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes51]: `worlds/51/notes.json`, features W200 to W202 and defaults D326 to D330. The source is Improvement 30 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes50]: `worlds/50/notes.json`, features W197 to W199 and defaults D321 to D325. The source is Improvement 29 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes46]: `worlds/46/notes.json`, features W183 to W185 and defaults D300 to D304. The source is Improvement 25 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.

@@ -33,6 +33,8 @@ sources:
 | Paper | Within 2 m of the lectern | Two swishes in 0.55 s, band pass at 3400 Hz | world 2 |
 | Stone tone | An eye opens | A low tone of 1.8 s: 65, 87 or 117 Hz. Each tone is higher than the one before. | world 4 |
 | Stone rasp | The lid of a wall eye lifts, while the adventurer holds a look at it | Noise in a loop behind a band filter that goes from 300 Hz to 600 Hz with the progress. Level 0.105: 25 % of the stone tone. It stops when the hold ends | world 39 |
+| Stone rasp, at the return | The 2 seconds after the lantern goes back on its small plate | The same rasp, with the filter from 600 Hz down to 300 Hz, and then the soft stone tick | world 53 |
+| Low tone, at the sleep | The Listener is home and sleeps again | The low tone of the waking, one fifth lower and at 60 % of its level, one time | world 53 |
 | Stone rasp, at the take | The 2 seconds from the take of the lantern to the waking of the Listener | The same rasp, with the filter from 300 Hz to 600 Hz with the progress of the small plate. Then the wake tone plays | world 46 |
 | Stone rasp, at the plate | The lid of the eye on the plate is up, and the Listener walks | The same rasp, with the filter from 300 Hz to 600 Hz with the progress of the plate. One rasp plays for the walls and the plate: the larger progress sets the filter | world 44 |
 | Stone tick, at the plate | The lid of the eye on the plate falls shut: the Listener went away | The same tick | world 44 |

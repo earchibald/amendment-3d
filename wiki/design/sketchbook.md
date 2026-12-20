@@ -126,6 +126,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The catch has a moment: the look turns by itself to the eye of the Listener, the lantern dies, and the picture goes black. | A catch that ended at once taught nothing: the player did not see where the Listener came from. The side of the turn tells it, with no shake and no word. | 50 |
 | The far grind of the east slab has a direction and follows the look while it plays. | The grind said that a thing opened, and not where. The player often looks south at that moment. Now the ear finds the slab: a direction, not the answer. | 51 |
 | The rope answers a wrong number of pulls: a hold after one pull, a swing after three or more. | One pull got silence, and a new player went away. The chalk hint needs a lit lantern. Now the hand below answers each group, with a direction (more, or less) and not the number. | 52 |
+| The lantern goes back on its small plate, and the Listener walks home and sleeps. | A new player who woke the Listener had no retreat, and learned by the catch only. Now the plate is true in the two directions: the lantern is the weight. The way on still needs the large plate. | 53 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -204,7 +205,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A slower lid, so that it is a band also when the Listener walks straight to the plate. | The numbers of the text stay: 2 m at 6 m/s are about 0.3 seconds. A reviewer saw this. The idea is free for a later change. | Not built (44) |
 | A shadow in the glass with the form of a person. | The text says: no figure, no face. The band is a shape of light only. | Not built (45) |
 | A shadow that comes again at each look. | The text says one time in a run. A thing that comes one time stays in the memory. | Not built (45) |
-| A way to put the lantern back on its plate, so that the Listener sleeps again. | The text says that the lantern still cannot go back (D26). The idea is free for a later change. | Not built (46) |
+| A way to put the lantern back on its plate, so that the Listener sleeps again (not built in world 46, built in world 53). | In world 46, the text said that the lantern still cannot go back (D26). The idea is free for a later change. | Not built (46) |
 | A closed door with no text and no answer. | Silence is the worst answer. The door has a text and a refusal now. | 20 to 46, changed in 47 |
 | A sound of the knock that the Listener hears. | The text says that the try does not wake or call the Listener. The idea is free for a later change. | Not built (47) |
 | An exit that waits for the strike before it ends the run. | The text says that F ends the run at once. A reviewer saw that a fast player does not see the strike. The idea is free for a later change. | Not built (48) |
@@ -219,6 +220,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A grind that a wall makes more quiet, as a step of the Listener. | The text gives no rule for a wall. The slab is two rooms away at each time, so a wall is always between. | Not built (51) |
 | A thud from below for a wrong number of pulls. | The text says that no thud plays. The thud is the sign of the true answer only. | Not built (52) |
 | A rope of more than one part, so that the swing has a curve. | The text says that the rope is one straight cylinder, as before. It turns about its top end. | Not built (52) |
+| A Listener that walks home with its back to the adventurer. | In the hunt it keeps its face to the adventurer. It does the same on its way home, so the rule of the eye is the same. | Not built (53) |
+| A Listener that goes home also while the adventurer sees its eye. | The text says that it goes home by its own rule. It stands while the eye is on the screen. | Not built (53) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

@@ -33,6 +33,7 @@ sources:
 | Lamp | Colour | Character | Since |
 |---|---|---|---|
 | Torch | `#ffa85c` | Strong and warm, on a wall at 2.3 m. A slow random flicker of 14 %. A flame sprite. Its halo is the bloom since world 19. | world 1, new light in world 17 |
+| Eye of the Listener, on its way home | Pale blue `#9fd0ff` | 40 % of the awake strength, from the moment that the lantern is back on its plate. At the sleep the lamp goes off. Each fall of the lamp takes 0.3 s in the view. | world 53 |
 | Dead torch | Ember `#e23a12` | After the low tone at a doorway (world 42), each torch of the first room dies: the flame and the light go to 0 in 0.5 s. A red ember of 0.03 m stays, with its own light and no light on the room. Eight points of smoke rise 0.3 m. | world 42 |
 | Lantern | `#ffb060` | The light is at the flame, in the cage. A flicker of 7 %. It reaches 3 m when it stands and 5 m in the hand. | world 5, a real lamp in world 18 |
 | Lantern in the draught | `#ffb060` | Within 4 m of an opening of the Survey Gallery, the flame cone of the lit lantern in the hand tilts about its foot, away from the opening, by the draught value times 35 degrees. The glow moves with the tip. The flicker is 7 % plus the value times 18 %. The lean shakes by 8 %. | world 43 |
