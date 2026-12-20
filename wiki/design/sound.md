@@ -65,6 +65,8 @@ sources:
 | Brass click | The adventurer puts the eye to the glass of the theodolite | Two high tones (2350 and 3520 Hz) of 0.09 s, quiet | world 33 |
 | Coal scratch | The adventurer adds a stroke to the tally in the camp | One rough stroke of dry noise of 0.3 s below 2000 Hz, quiet (level 0.09) | world 34 |
 | Brass creak | The glass of the theodolite turns | A quiet noise of 0.16 s below 1700 Hz, whose level shakes. At most one each 0.3 s. At a limit of the turn, the brass click plays one time | world 35 |
+| Listening | The adventurer listens at the bore in the Listening Chamber | Each other sound of the world drops to 30 % in 0.3 s. A breath of air from below plays without end: low noise below 240 Hz | world 36 |
+| Sounds from below | While the adventurer listens, in a cycle of 7 s | Four soft steps: dull pats of 0.1 s below 300 Hz. A scratch of coal of 0.3 s. After the lowering, one small clink at 1480 Hz. Each is behind a low filter at 700 Hz | world 36 |
 | Paper, at the tube | The panel of the note opens | The paper sound of the journal | world 25 |
 | Hum, louder | In the Shaft Head | The hum of the gallery at 1.6 times its level. In the way to the room it has its usual level | world 24 |
 
@@ -85,6 +87,7 @@ sources:
 5. A sound with no end (the hum) is only for a place, and it stops when the adventurer leaves the place.
 6. Give each action an answer, also a refused action.
 7. Add the sound to the table of this page.
+8. Send each sound through the function `out` of the view, and not directly to the output. Since world 36, the listening makes each sound of the world quiet with this one level. Only the sounds from below go around it, through `below`.
 
 # Music
 

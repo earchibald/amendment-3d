@@ -104,6 +104,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The player adds the twenty-seventh stroke to her tally, with the lump of coal that she left. | The lump was only a picture. The act is small and needs no word, and the walk back through the camp finds it. It is an idea of Hermes. | 34 |
 | The glass turns, and it answers also before the lowering. | The player has an action at the instrument. Before the lowering, the creak and the click answer. After it, the turn shows a second plinth, her lamp and her chalk, and it does not show her. | 35 |
 | A chalk eye on the floor below that looks up at the glass. | She answers the look in her own signs, with no word: the eye that is awake, and the two strokes of the rope. | 35 |
+| A new sense: the adventurer listens at a bore in the floor, and the other sounds go quiet. | The Listening Chamber gets the reason for its name, and the player hears a person below before a world shows her. The sounds need no word and no picture. | 36 |
+| The bore is under the first place of the Listener. | The figure hides it at the start, so the player finds it only after the lock. The ring of twelve cuts has the number of the plinths. | 36 |
+| A clink of brass after the scratch, only after the lowering. | The gift of the lantern gets an answer that the player can hear. | 36 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -159,6 +162,9 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A line on the end screen for the added stroke. | The text says that the ending does not change. Two reviewers said that the stroke answers no question. | Not built (34) |
 | A dim floor through the full strip of the glass. | The middle picture must be exactly that of world 34. The dim floor ends at the edge of the middle picture. | Not built (35) |
 | A glass that shows Orla Venn. | The text says that the glass does not show her. Her lamp, her bedroll and her chalk are there, and she is not. | Not built (35) |
+| A voice or a word from below at the bore. | The text asks for steps and a scratch only. She speaks in chalk and coal, and no world has a voice. | Not built (36) |
+| A sound from below that has a direction. | The adventurer stands on the bore, so the sound comes from each side equally. | Not built (36) |
+| Listening while the adventurer walks. | A step ends the listening. The player must select: to listen, or to move. | Not built (36) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |
@@ -175,6 +181,7 @@ These ideas are in the record or the lore, and no world has them. They are not c
 | A second thing to send down to her, or a way to answer her sheet. | The tube and the rope (world 26) |
 | The round room itself, with its plinths, and what comes when a second figure wakes. | The last sheet (world 29) |
 | The one who cuts the tally, and the next stroke of the top row. | The tally in the shaft (world 27) |
+| What she writes below with coal, again and again, and a sound at the bore that changes with more states. | The listening bore (world 36) |
 | The place above the hole in the roof of the Shaft Head. | The Shaft Head (world 24) |
 | The final text of the journal, from Antigravity. | Default D9 |
 | A hint that makes the Listener easier to notice before the take, other than the chalk sign. | Change 9 gave two options, and world 8 built one. |

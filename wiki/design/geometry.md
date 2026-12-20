@@ -100,6 +100,7 @@ sources:
 | Tally in the shaft | Strokes of 0.08 m, 0.03 m apart, in groups of five; 7 groups in a row with a pitch of 0.2 m; 32 rows, 0.15 m apart, from 1.2 m to 6 m below the floor (world 27) |
 | Mark on the back of the Listener | Twelve strokes of 0.05 m, 0.015 m apart, in groups with a pitch of 0.1 m: a row of about 0.23 m, with its centre 1.2 m above the floor (world 30) |
 | Chalk drawing of the plate | 1.2 m by 0.6 m on the north wall of the first room, with its centre 1.4 m above the floor and 2 m from the west wall (world 31) |
+| Listening bore | A flat square of 0.5 m on the floor of the Listening Chamber, with a hole of 0.06 m and twelve cuts of 0.04 m on a ring of 0.3 m. Six points of dust rise 0.3 m above it (world 36) |
 | Bore in the plug | A round hole of 0.06 m, 0.15 m above the floor, with a ring of dust of 0.2 m below it (world 33) |
 | Rolled sheet | A dark grey cylinder, 0.25 m long and 0.04 m thick, on the south curb. Its east end is 0.2 m west of the ring (world 29) |
 | Brass map tube | 0.3 m long and 0.05 m thick, with a cap at each end, on the south curb. Its west end is 0.2 m east of the ring (world 25) |

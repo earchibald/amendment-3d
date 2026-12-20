@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2915,4 +2915,111 @@ test('world 35: while the look is open, the mouse and the arrow keys turn the gl
   assert.equal(play(W, true)[0], play(O, true)[0]);
   assert.deepEqual(play(W, true)[1], { pan: 0, creak: 0.3 });
   assert.deepEqual(play(W, false), play(O, false));
+});
+
+test('world 36: the listening bore is at the first place of the Listener, and the adventurer can listen there after the Listener walked away', async () => {
+  const W = await import('../worlds/36/core.js'), O = await import('../worlds/35/core.js');
+  const { run, face, take, toLantern } = w5(W);
+  const bore = W.MAP.objects.find(o => o.id === 'bore'), actor = W.MAP.actors[0], room = W.MAP.floors.find(f => f.id === 'chamber');
+  // The place: the first place of the Listener, 0.8 m from the west wall and 0.8 m from the north wall, level with the floor. It is not solid.
+  assert.deepEqual([bore.x, bore.z, bore.y, +(bore.x - room.x0).toFixed(2), +(bore.z - room.z0).toFixed(2)], [actor.x, actor.z, 0, 0.8, 0.8]);
+  assert.equal(W.MAP.solids.some(s => s.id === 'bore'), false);
+  // The numbers: a square of 0.5 m, a bore of 0.06 m, twelve cuts of 0.04 m in a ring of 0.3 m, six dust points that rise 0.3 m.
+  assert.deepEqual([bore.size, bore.hole, bore.ring, bore.cuts, bore.cut, bore.dust, bore.rise], [0.5, 0.06, 0.3, 12, 0.04, 6, 0.3]);
+  assert.ok(bore.ring / 2 + bore.cut / 2 < bore.size / 2 && bore.ring / 2 - bore.cut / 2 > bore.hole / 2, 'the cuts are between the bore and the edge of the square');
+  assert.deepEqual([bore.use, bore.range, bore.prompt, bore.stop, bore.duck, bore.fade], ['listen', 1.5, 'F: Listen', 'F: Stop listening', 0.3, 0.3]);
+  assert.deepEqual(bore.clear, { actor: 'listener', far: 1 });
+  assert.deepEqual(bore.below, { length: 7, start: 1, steps: 4, apart: 0.6, pause: 1, scratch: 0.3, clink: 0.4 });
+  // The map is that of world 35, with the bore as one more object.
+  for (const k of ['floors', 'solids', 'texts', 'props', 'plates', 'zones', 'shafts', 'actors', 'lights']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== 'bore'), O.MAP.objects);
+  // At the start of a run, the Listener stands on the bore: no text shows, also within 1.5 m. The lantern has its text at its place.
+  const A = W.create(3);
+  toLantern(A);
+  assert.equal(A.near, 'lantern');
+  Object.assign(A, { x: -1.2, z: -10.8 });
+  run(A, {});
+  assert.ok(Math.hypot(A.x - bore.x, A.z - bore.z) < bore.range);
+  assert.equal(A.near, null, 'the Listener hides the bore');
+  // With the Listener held on the plate in the first room, the bore is free: within 1.5 m, the text shows.
+  const S = atGalleryDoor(W, 'hand');
+  Object.assign(S, { x: -1.4, z: -10.9 });
+  run(S, {});
+  assert.deepEqual([S.near, W.promptOf(S, bore), S.listening], ['bore', 'F: Listen', undefined]);
+  // F starts the listening, and the text changes. The listening goes on while the adventurer stands, and a turn does not end it.
+  const rest = () => JSON.stringify([S.rope, S.listener, S.lamp, S.plate, S.gates, S.carried, S.x, S.z]);
+  const before = rest();
+  take();
+  run(S, { use: true });
+  assert.deepEqual(take('listen', 'listen-end'), [{ t: 'listen', id: 'bore' }]);
+  assert.deepEqual([S.listening, W.promptOf(S, bore), S.flags.listened], ['bore', 'F: Stop listening', true]);
+  const yaw = S.yaw;
+  run(S, { turn: 1, dyaw: 0.05 }, 30); run(S, { quarter: 1 }); run(S, {}, 60);
+  assert.ok(S.yaw !== yaw, 'the mouse, the turn keys and Q turn the adventurer as usual');
+  assert.equal(S.listening, 'bore');
+  assert.deepEqual(take('listen', 'listen-end'), []);
+  // F ends it. Then F starts it again, and a step ends it. The listening changes no other value.
+  run(S, { use: true });
+  assert.deepEqual([S.listening, W.promptOf(S, bore), take('listen', 'listen-end')], [null, 'F: Listen', [{ t: 'listen-end', id: 'bore' }]]);
+  assert.equal(rest(), before);
+  run(S, { use: true });
+  assert.equal(S.listening, 'bore');
+  run(S, { f: -1 });
+  assert.equal(S.listening, null);
+  assert.deepEqual(take('listen', 'listen-end').map(e => e.t), ['listen', 'listen-end']);
+  // The sounds from below, in one cycle of 7 seconds: four soft steps, 0.6 seconds apart, then a pause of 1 second, and a scratch. No clink before the lowering.
+  assert.deepEqual(W.heardBelow(S, bore), [{ at: 0, kind: 'step' }, { at: 0.6, kind: 'step' }, { at: 1.2, kind: 'step' }, { at: 1.8, kind: 'step' }, { at: 2.8, kind: 'scratch' }]);
+  // After the lowered lantern is out of view, one clink comes 0.4 seconds after the end of each scratch. The rest of the cycle is silence.
+  const F = afterLowering(W, w5(W)), heard = W.heardBelow(F, bore);
+  assert.deepEqual(heard.slice(0, 5), W.heardBelow(S, bore));
+  assert.deepEqual(heard[5], { at: 3.5, kind: 'clink' });
+  assert.ok(heard.every(s => s.at < bore.below.length - 3));
+  // The Listener hunts as before while the adventurer listens: with the back to it, the run ends.
+  const H = W.create(47);
+  Object.assign(H, { x: -1.4, z: -10.9 });
+  H.carried = ['lantern']; H.flags.took = true;
+  Object.assign(H.listener, { since: 2, awake: true, lit: 0.25, x: 1.5, z: -8.2 });
+  assert.equal(W.audit(H), '');
+  face(H, 315);
+  run(H, {});
+  assert.equal(H.near, 'bore');
+  take();
+  run(H, { use: true });
+  assert.equal(H.listening, 'bore');
+  run(H, {}, 120);
+  assert.equal(H.over, 'caught');
+  assert.equal(take('listen').length, 1);
+  // When the Listener comes within 1 m of the bore, the bore has no text, and a listening ends at once.
+  const N = W.create(49);
+  Object.assign(N, { x: -1.4, z: -10.9 });
+  N.carried = ['lantern']; N.flags.took = true;
+  Object.assign(N.listener, { since: 2, awake: true, lit: 0.25, locked: true, x: -2, z: 0.8 });
+  N.plate.locked = true; N.gates['slab-east'] = 3.5;
+  N.puzzle = { n: 3, dir: null, held: 0, fired: true, door: W.MAP.puzzle.grind };
+  assert.equal(W.audit(N), '');
+  run(N, {}); run(N, { use: true });
+  assert.equal(N.listening, 'bore');
+  take();
+  Object.assign(N.listener, { x: bore.x + 0.5, z: bore.z + 0.5 });
+  N.plate.locked = false; N.listener.locked = false; N.gates['slab-east'] = null;
+  W.step(N, {}, DT);
+  assert.deepEqual([N.listening, N.near], [null, null]);
+  // A run with no listening is the same as in world 35: the same inputs give the same state, with no new value.
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const walk = C => {
+    const T = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 900; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0, dpitch: Math.sin(i / 9) * 0.02 }, DT);
+    return same(T);
+  };
+  assert.equal(walk(W), walk(O));
+  const hunt = C => {
+    const T = C.create(41);
+    Object.assign(T, { x: 0, z: -8 });
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 400 && !T.over; i++) C.step(T, { f: 1, turn: Math.sin(i / 20) }, DT);
+    return same(T);
+  };
+  assert.equal(hunt(W), hunt(O));
 });

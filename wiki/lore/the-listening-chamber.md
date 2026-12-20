@@ -14,6 +14,7 @@ sources:
   - { id: notes12, resource: amendment-3d/worlds/12/notes.json }
   - { id: notes28, resource: amendment-3d/worlds/28/notes.json }
   - { id: notes30, resource: amendment-3d/worlds/30/notes.json }
+  - { id: notes36, resource: amendment-3d/worlds/36/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -49,6 +50,9 @@ canon_since: world 5
 - If it is 0.8 m or less from the adventurer while its eye is not in view, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
 - It follows through the dark passage and the stone room. It cannot go into the entrance passage.[^notes5]
 - Since world 12, a stone plate in [the stone room](/lore/the-stone-room.md) can lock it. When its centre comes within 0.5 m of the centre of the plate, the plate sinks and iron bolts hold it. Its eye changes from pale blue to dim amber. It then stands still: it does not walk, and it cannot end the run. It stays solid.[^notes12]
+- Since world 36, a listening bore of the builders is in the floor, at the first place of the Listener: a square of lighter stone with a round black bore in its middle. Twelve short straight cuts stand in a ring around the bore, as the hours of a clock. Pale dust rises from the bore. At the start of a run, the Listener stands on it and hides it.[^notes36]
+- After the Listener walked away, the adventurer can listen at the bore: "F: Listen". Each other sound goes quiet. From below come a breath of air, and again and again four soft steps of a person and a scratch of coal on stone. After the lantern is below, a small clink of brass follows each scratch. No voice plays.[^notes36]
+- The listening does not stop the Listener: it hunts as before.[^notes36]
 - While the plate holds it, it does not turn. It looks to the place where the adventurer was at the lock. The adventurer can walk around it.[^notes30]
 - Since world 30, a tally is cut into the back of its body, in the style of the builders: twelve exactly straight strokes in one row, two groups of five and two strokes, 1.2 m above the floor. It has no colour and no glow, and it shows only in the light of a lamp. The adventurer sees it while the plate holds the figure.[^notes30]
 - Since world 28, the plate lets it go in one case. When the adventurer lowers the lantern down the shaft of [the Shaft Head](/lore/the-shaft-head.md), and the lantern is out of view, two far bolts draw back 2 seconds later. The plate comes up, with no bolts, and it does not lock again in that run. The eye of the Listener is pale blue again.[^notes28]
@@ -72,6 +76,7 @@ The server cut the change text of world 5 at 1500 characters, after the words "W
 | The chalk sign | Change 9 of the player asked for a hint in the message (world 8). Claude Code made the drawing: defaults D41 to D44 |
 | The wait of 0.25 seconds, and the line of sight | Change 10 of the player (world 9). Claude Code filled the gaps: defaults D45 to D49 |
 | The plate that locks the Listener, the amber eye, the east slab | Change 12 of the player (world 12), from a suggestion of Antigravity. Claude Code filled the gaps: defaults D58 to D61 |
+| The listening bore, its twelve cuts, the listening and the sounds from below | Improvement 15 of the autonomous improvement (world 36). Claude gave the idea, and three advisors ranked it first. No player wrote it. Claude Code filled the gaps: defaults D241 to D246 |
 | The tally of twelve strokes on the back of the Listener | Improvement 9 of the autonomous improvement (world 30). Claude gave the idea, and the advisors ranked it first. No player wrote it. Claude Code filled the gaps: defaults D205 to D210 |
 | The plate that lets the Listener go after the lowering, the two limits, the low tone at the doorways, the sentence of the end screen | Improvement 7 of the autonomous improvement (world 28). Claude gave the idea, and three advisors ranked it first. No player wrote it. Claude Code filled the gaps: defaults D190 to D197 |
 
@@ -84,6 +89,9 @@ A later change can replace the second part.
 - The chalk words show that Orla Venn met the Listener and had time to write. Thus she did not take the lantern, or she took it and put it back.
 - The best way out with the lantern is to walk backward and keep the eye of the Listener on the screen. The lectern is in the way. Since world 9, the Listener follows each time that a wall hides it.
 - The rule of world 7 is nearer to the chalk words: "It walks when you do not look."
+- Since world 36 the name of the room has a reason: the Listener stands on a bore and listens to the room below. The ring of twelve cuts has the number of the plinths, and the Listener has the number twelve. Possibly the bore is its ear, or its link to the eleven that sleep.
+- The soft steps below are those of a person, and the scratch is coal on stone. Her note says "I am alive" and "I have stopped the count here". The world does not say what she writes. A reviewer saw this tension. Possibly she maps: a mapmaker draws.
+- The clink after the lowering is brass: her lantern. She has it, and she moves it.
 - The improvement text of world 28 gives one reading for the bolts: the Listener does not move while the lantern is in its place, and after the lowering the lantern has left the rooms above. Then the plate did not hold the Listener by force: the lantern did, and the plate was only the place where it agreed to stand. The world does not say this.
 - After the plate lets it go, the Listener does not leave the stone room, and it does not go back to its corner. Possibly it now guards the way out and not the lantern: the one who carries her word must pass it.
 - Her note says "you are no stone". The Listener is stone. Possibly the thing below and the Listener are of one kind, and the lowering told the one below that the lantern is there.
@@ -95,6 +103,8 @@ A later change can replace the second part.
 - Who rubbed the eye into the soot of the lantern, and why? It is the same open eye as in her chalk sign beside the words (world 18).
 - Is the Listener the thing that was in the room when she arrived?
 - What does the amber eye mean? Is the Listener asleep, held, or at rest?
+- What does the Listener listen to at its bore, and for whom? How does a bore in this floor lead to the room below?
+- What does Orla Venn write below, again and again, after she stopped her count?
 - Why do the bolts let go when the lantern is at the foot of the shaft? Who draws them back?
 - Why does the Listener stay in the stone room after that?
 - The last sheet of Orla Venn (world 29) shows eleven figures as the Listener, asleep on plinths in a round room below, and one empty plinth at the north. The Listener of these rooms has the number twelve on its back (world 30). The world does not say in words that it is the twelfth. See [the Shaft Head](/lore/the-shaft-head.md).
@@ -115,11 +125,13 @@ A later change can replace the second part.
 - The words on the wall are final. The chalk sign is a drawing, and it must stay true: its arrow points to the place where the Listener sleeps.
 - The Listener sleeps while the lantern is in its place, and a look stops it. A change can make the look harder, but the look must stay the defence.
 - A locked Listener stays locked until the run ends, with one exception: the lowering of the lantern down the shaft (world 28). Only the plate locks it, and the plate locks it one time in a run.
+- The bore is under the first place of the Listener, and the Listener hides it at the start. The sounds from below are steps of a person and coal on stone, and after the lowering a clink of brass. No voice plays, and no chisel plays: a change that adds one of these must say why.
 - The Listener has the number twelve on its back, in straight cuts. A held Listener does not turn. A change must keep the two, or the player cannot count the strokes.
 - After the plate lets it go, the Listener hunts only in the stone room, and each passage is safe. The look stays the defence. A change must not make the way from the service door to the entrance impossible.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes36]: `worlds/36/notes.json`, features W144 to W147 and defaults D241 to D246.
 [^notes30]: `worlds/30/notes.json`, features W122 to W125 and defaults D205 to D210.
 [^notes28]: `worlds/28/notes.json`, features W110 to W115 and defaults D190 to D197.
 [^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.

@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.35.0**
-- Current world: **35**
+- Current version: **0.36.0**
+- Current world: **36**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 35)
+## The world in force (world 36)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -170,10 +170,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W141 | After the lowered lantern is out of view, the left end of the strip has a second plinth of the same size, with a sleeper of the same form and one closed eye. It has 40 % of the brightness of the first one. On its front is a tally of the builders: one group of four strokes with a fifth across them, and one stroke. It is six. Its shadow goes to the lower left and is longer. Left of it, the strip is black. Between the plinths, the floor is dim, warm stone with no thing on it. | Improvement 14 |
 | W142 | The right end of the strip has the source of the light. The brass lantern stands on the floor, with a bright flame and a soft warm glow. The floor is most bright here. Behind it lies the grey bedroll, with a rolled end. It is empty. On the floor in front of the lantern is chalk from her hand, white, with no words and no arrow: an open eye with a round iris and a round pupil, which looks up at the glass, and two short strokes to its right. It is the sign of her drawing in the Shaft Head: two pulls, and an eye that is awake. | Improvement 14 |
 | W143 | The full strip flickers by 7 % at most. No figure moves. No eye of a sleeper opens. The glass does not show Orla Venn. The look has no effect on the Listener, the rope, the sheets or the end screen. The plug does not open. A run that does not turn the glass is the same as in world 34. | Improvement 14 |
+| W144 | A listening bore of the builders is in the floor of the Listening Chamber: a square of lighter stone, 0.5 m by 0.5 m, level with the floor. Its centre is 0.8 m from the west wall and 0.8 m from the north wall: the first place of the Listener. In its middle is a round black bore, 0.06 m wide. Around the bore, twelve short cuts stand in a ring of 0.3 m, as the hours of a clock: dark with a light edge, each exactly straight, 0.04 m long. Six pale dust points rise 0.3 m from the bore and fade, without end. They show with no lantern. The square is not solid and makes no shadow. At the start of a run, the Listener stands on it and hides it. | Improvement 15 |
+| W145 | Within 1.5 m of the bore, while the centre of the Listener is more than 1 m from the bore, the text "F: Listen" shows. If the lantern on the floor is also in range, the nearer thing counts. F starts the listening: each other sound of the world drops to 30 % in 0.3 seconds, and the text is "F: Stop listening". F or a step ends it, and the sounds come back in 0.3 seconds. The mouse, Q and E turn the adventurer as usual. The view does not change. The adventurer can listen again and again. | Improvement 15 |
+| W146 | While the adventurer listens, quiet sounds come from below, behind a low filter. A low breath of air plays without end. A cycle of 7 seconds starts 1 second after F: four soft steps of a person, 0.6 seconds apart, then a pause of 1 second, then a scratch of coal on stone for 0.3 seconds, and then silence. From the moment that the lowered lantern is out of view, one small clink of brass comes 0.4 seconds after each scratch. No voice plays, and no chisel plays. The world does not say in words who walks below. | Improvement 15 |
+| W147 | The listening changes no other rule. The Listener hunts as before while the adventurer listens: if its eye is not on the screen, it walks, and it can end the run. The listening does not wake it, hold it or slow it. A run with no listening is the same as in world 35. | Improvement 15 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 35)
+## Defaults (world 36)
 
 | No. | Default |
 |-----|---------|
@@ -207,7 +211,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 35 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 36 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -417,8 +421,25 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D238 | On the strip, the lantern is 60 points high with a glow of 160 points, the bedroll is 220 points long, and the chalk eye is 70 points wide. The rolled end of the bedroll is at its left. The two strokes are 13 points apart and 26 points long. The chalk lines do not move: each is drawn two times with a fixed shift. |
 | D239 | The glass shows more of the place below than world 33: two plinths, her lamp, her bedroll and her chalk. It does not show the round room as a whole, the other ten plinths or Orla Venn. The sign on the floor says that she is awake and that she knows the glass. The world does not say where she is at that moment. |
 | D240 | The plinths in the glass have six and seven strokes, side by side. With the twelve on the back of the Listener, the numbers agree with a ring of twelve plinths. The world does not say it in words. |
+| D241 | The source of world 36 is Improvement 15 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The texts "F: Listen" and "F: Stop listening" are from that text. |
+| D242 | The listening starts only while the adventurer stands, as a read does. It ends with F, with a step, or at once when the bore is not the thing in range: the Listener came within 1 m, or a different thing is nearer. A step is W, A, S, D or the arrow keys up and down. |
+| D243 | Each sound of the world goes through one level, and the listening sets that level to 30 %. The sounds from below have their own level and a low filter at 700 Hz. When the run ends or stops while the adventurer listens, the sounds of the world come back. |
+| D244 | The cycle of 7 seconds: the steps are at 0, 0.6, 1.2 and 1.8 seconds, the scratch is at 2.8 seconds, and the clink is at 3.5 seconds: 0.4 seconds after the end of the scratch. The cycle starts again each time that the listening starts. The sound has no direction. |
+| D245 | The dust of the bore does not show while the Listener stands on the bore. The sleeping Listener is solid, so the adventurer cannot stand on the square before it walks. After the plate holds it in the first room, the bore is free. |
+| D246 | A reviewer saw two tensions. Her note says that she has stopped her count, and the scratch of coal comes again and again: the world does not say what she writes. And the world does not say how a bore in this floor leads to the room below. One reading, not canon: the bore is the ear of the Listener, and the ring of twelve cuts is the ring of the plinths. |
 
-## Known properties (world 35)
+## Known properties (world 36)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 35.
+- A test checks the place and the numbers of the bore: it is at the first place of the Listener, and its cuts are between the bore and the edge of the square.
+- At the start of a run, the Listener stands on the bore, and no text shows within 1.5 m. With the Listener held on the plate, the text "F: Listen" shows.
+- F starts the listening, and the text is "F: Stop listening". A turn with the mouse, the turn keys or Q does not end it. F ends it, and a step ends it. The listening changes no value of the rope, the Listener, the lamp, the plate or the gates.
+- The sounds of one cycle are four steps, 0.6 seconds apart, and a scratch at 2.8 seconds. After the lowering, a clink comes at 3.5 seconds.
+- A free Listener ends the run of an adventurer who listens with the back to it. When the Listener comes within 1 m of the bore, the listening ends at once.
+- A run with no listening gives the same state as in world 35, with no new value: a walk of 900 steps, and a hunt.
+- No check heard a sound, and no check looked at the picture: the square in the floor, its twelve cuts and its dust. A test in Node has no sound and no canvas.
+
+The properties below are from world 35.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 34.
 - A test checks the numbers of the pan and of the strip. Each number of the middle picture is that of world 34. The second plinth has one stroke less than the first one.
@@ -680,6 +701,7 @@ The properties below are from world 17.
 | Improvement 12 | - | (no player) | The source is Improvement 12 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player look through the brass theodolite in the Survey Gallery. A bore of 0.06 m is in the stone plug, with a ring of dust below it, and the tube points at it. Near the theodolite, "F: Look through the glass" shows a round picture on a black screen. Before the lowering it is black, with a grey ring and twelve dust points. After the lantern is out of view it shows a warm patch of floor, one plinth with a sleeping figure, a long shadow, and a tally of seven on the plinth. The plug does not open, and no other rule changes. This row is a short form of the text. | 33 |
 | Improvement 13 | - | (no player) | The source is Improvement 13 of the autonomous improvement: an idea of Hermes, which the advisors ranked first with no names. Let the player add the twenty-seventh stroke to the coal tally of Orla Venn in her camp. After the read of the note in coal, the small lump of coal below the tally has the text "F: Add a stroke" within 1.5 m. F plays a quiet scratch, the lump is gone, and a new upright stroke fades in 0.03 m west of the 26th stroke. The tally then has 27 strokes for the rest of the run. No rule, ending or other text changes. This row is a short form of the text. | 34 |
 | Improvement 14 | - | (no player) | The source is Improvement 14 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the player turn the brass theodolite while the look is open. The mouse and the arrow keys left and right turn the glass, with a pan from -1 to 1, a creak of brass, and a click at each limit. The picture is a part of a strip that is 3 pictures wide. Before the lowering, the strip is black. After it: in the middle the plinth with seven strokes; to the left a second, dimmer plinth with six strokes; to the right her lantern, her empty bedroll, and a chalk eye with two strokes that looks up at the glass. The glass does not show Orla Venn. No other rule changes. This row is a short form of the text. | 35 |
+| Improvement 15 | - | (no player) | The source is Improvement 15 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Add a listening bore of the builders in the floor of the Listening Chamber, under the first place of the Listener: a square of lighter stone of 0.5 m, a black bore of 0.06 m, twelve short cuts in a ring, and dust that rises. Within 1.5 m, with the Listener more than 1 m away, "F: Listen" makes the other sounds drop to 30 %. From below come a breath of air and a cycle of 7 seconds: four soft steps and a scratch of coal. After the lantern is below, a clink of brass follows each scratch. F or a step ends the listening. The Listener hunts as before. No other rule changes. This row is a short form of the text. | 36 |
 
 ## Technical changes
 
@@ -758,3 +780,4 @@ The properties below are from world 17.
 | 0.33.0 | 33 | 1.7.0 | 2026-12-20 | Improvement 12 of the autonomous improvement (an idea of Claude): the look through the theodolite, down a bore in the plug. After the lantern is below, the glass shows one plinth with a sleeper and a tally of seven. |
 | 0.34.0 | 34 | 1.7.0 | 2026-12-20 | Improvement 13 of the autonomous improvement (an idea of Hermes): after the note in coal, the player can add the twenty-seventh stroke to the coal tally in the camp, with the small lump of coal. No rule changes. |
 | 0.35.0 | 35 | 1.7.0 | 2026-12-20 | Improvement 14 of the autonomous improvement (an idea of Claude): the glass of the theodolite turns with the mouse and the arrow keys. After the lantern is below, it shows a second plinth with six strokes, and her lamp, her empty bedroll and a chalk eye. |
+| 0.36.0 | 36 | 1.7.0 | 2026-12-20 | Improvement 15 of the autonomous improvement (an idea of Claude): a listening bore in the floor of the Listening Chamber, at the first place of the Listener. The adventurer listens there to soft steps and a scratch of coal from below. |
