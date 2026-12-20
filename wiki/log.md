@@ -1,6 +1,8 @@
 # Wiki update log
 
 ## 2026-12-19
+* **Creation**: [The Listening Chamber](/lore/the-listening-chamber.md), for world 5: the chamber, the lantern, the chalk words and the Listener. The page says which part of the rule comes from the cut change text and which part Claude Code wrote.
+* **Update**: World 5. [Orla Venn](/lore/orla-venn.md), [the stone room](/lore/the-stone-room.md), the [advisor brief](/advisor-brief.md) and [what a change can do](/implementation/what-a-change-can-do.md) follow.
 * **Update**: World 4. [Orla Venn](/lore/orla-venn.md) has the torn page. [The stone room](/lore/the-stone-room.md) has the eyes, the slab and the dark passage. The [advisor brief](/advisor-brief.md) and the implementation pages follow.
 * **Creation**: [The three sightings](/lore/the-three-sightings.md), the first puzzle.
 * **Creation**: The bundle, with the directories `topics/`, `experiments/`, `references/`, `lore/` and `implementation/`.

@@ -1,0 +1,72 @@
+---
+type: Lore
+title: The Listening Chamber
+description: The second room, at the end of the dark passage, with the lantern of Orla Venn, her chalk words, and the Listener, the first adversary.
+tags: [lore, place, adversary, lantern]
+status: stable
+generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
+sources:
+  - { id: notes5, resource: amendment-3d/worlds/5/notes.json }
+  - { id: core5, resource: amendment-3d/worlds/5/core.js }
+canon_since: world 5
+---
+
+# Canon
+
+## The chamber
+
+- The dark passage behind the slab opens into the Listening Chamber. The chamber is 6 m wide, 5 m long and 3 m high.[^notes5]
+- The passage meets the middle of its south wall. The chamber has no torch. It is as dark as the passage.[^notes5]
+
+## The lantern and the chalk words
+
+- The lantern of [Orla Venn](/lore/orla-venn.md) stands on the floor at the middle of the north wall, 0.5 m from the wall. It is a small box of 0.2 m with a warm light that reaches 3 m.[^notes5]
+- Chalk words in her hand are on the north wall above it: "It walks when you do not look. Do not turn your back. O.V."[^core5]
+- The adventurer can take the lantern with E. It is the first thing that the adventurer can carry. Its light then reaches 5 m around the adventurer.[^notes5]
+
+## The Listener
+
+- The Listener is a stone figure in the north-west corner: a box 1.7 m high with a stone ball as its head. One closed eye is carved on the head. It is the same eye as on the walls of [the stone room](/lore/the-stone-room.md).[^notes5]
+- It does not move while the lantern is in its place.[^notes5]
+- Two seconds after the adventurer takes the lantern, a low tone plays, and the eye opens and glows pale blue.[^notes5]
+- The adventurer looks at it when the compass pointer is within 30 degrees of the direction to it. Walls do not count. While the adventurer looks, it stands still and is silent.[^notes5]
+- While the adventurer does not look, it walks to the adventurer at 6 m/s, with one heavy stone step each 0.5 m. This is faster than the run of the adventurer.[^notes5]
+- If it is 0.8 m or less from the adventurer while the adventurer does not look, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
+- It follows through the dark passage and the stone room. It cannot go into the entrance passage.[^notes5]
+- A new run starts with the lantern in its place and the Listener asleep in its corner.[^notes5]
+
+# Where the rule comes from
+
+The server cut the change text of world 5 at 1500 characters, after the words "While it is not look". No copy of the full text exists. The canon above has two sources:
+
+| Part | Source |
+|---|---|
+| The chamber, the lantern, the chalk words, the figure, the take, the wake after 2 seconds, the look of 30 degrees, "stands still and is silent" | The change text of the player (an advisor wrote it) |
+| The walk at 6 m/s, the step sounds, the ending at 0.8 m, the way that it follows, the safe entrance passage | Claude Code, in the terminal session that built world 5 (default D22) |
+
+A later change can replace the second part.
+
+# Readings of the session that wrote this page (not canon)
+
+- The name is a link to the torn page: "The wall will hear you." Possibly the eyes of the stone room and the Listener are parts of one thing.
+- The pale blue of its eye is different from the orange of the wall eyes. Possibly orange is "open for you", and blue is "awake against you".
+- The chalk words show that Orla Venn met the Listener and had time to write. Thus she did not take the lantern, or she took it and put it back.
+- The best way out with the lantern is to walk backward and keep the compass pointer on the Listener. The lectern is in the way.
+
+# Open questions
+
+- Why does it wake when the lantern goes away? Does it guard the lantern, or does the light of the lantern hold it asleep?
+- Why did Orla Venn leave her lantern? Where did she go from here without a light?
+- What does the lantern do outside the chamber? It has no use other than its light now.
+- Is the Listener the thing that was in the room when she arrived?
+- Does a way go on from the chamber? It has four plain walls now.
+
+# A change must not contradict
+
+- The words on the wall are final.
+- The Listener sleeps while the lantern is in its place, and a look stops it. A change can make the look harder, but the look must stay the defence.
+- The entrance passage is safe. The adventurer can always get to the entrance.
+- The ending "caught" has no winner and no loser.
+
+[^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.
+[^core5]: `worlds/5/core.js`, `MAP.actors`, `MAP.texts`, `MAP.objects` and `ENDINGS`.

@@ -238,3 +238,109 @@ test('world 4: a wrong direction or a walk away closes the eyes', async () => {
   const page = W.MAP.objects.find(o => o.id === 'torn-page');
   assert.equal(page.text.join(' '), 'Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you.');
 });
+
+// World 5: the tools for a run with the Listener. Each step has a check of the state.
+function w5(W) {
+  const all = [];
+  const run = (S, input, n = 1) => { for (let i = 0; i < n && !S.over; i++) { all.push(...W.step(S, input, DT)); assert.equal(W.audit(S), ''); } };
+  const face = (S, deg) => { S.yaw = -deg * Math.PI / 180; };
+  // Turns the look to the Listener.
+  const stare = S => { S.yaw = Math.atan2(-(S.listener.x - S.x), -(S.listener.z - S.z)); };
+  // Walks in a straight line to a point. "look" sets the look before each step.
+  const go = (S, x, z, look, fast) => {
+    for (let i = 0; i < 900 && !S.over; i++) {
+      const dx = x - S.x, dz = z - S.z, d = Math.hypot(dx, dz);
+      if (d < 0.08) break;
+      if (look) look(S);
+      const sin = Math.sin(S.yaw), cos = Math.cos(S.yaw), k = Math.min(1, d / 0.1);
+      run(S, { f: (-sin * dx - cos * dz) / d * k, s: (cos * dx - sin * dz) / d * k, run: !!fast });
+    }
+  };
+  const take = (...types) => all.splice(0).filter(e => types.includes(e.t));
+  // Opens the north wall and goes to the lantern.
+  const toLantern = S => {
+    go(S, 0, 0.6);
+    for (const d of [90, 270, 0]) { face(S, d); run(S, {}, Math.ceil(1.5 / DT) + 1); }
+    run(S, {}, Math.ceil(3 / DT) + 1);
+    for (const [x, z] of [[1.5, 1], [1.5, -2], [0, -2.6], [0, -8], [0, -10.6]]) go(S, x, z);
+  };
+  const WAY_OUT = [[0, -8], [0, -2.6], [1.5, -2], [1.5, 1], [0, 2.5], [0, 6]];
+  return { run, face, stare, go, take, toLantern, WAY_OUT };
+}
+
+test('world 5: the adventurer takes the lantern, the Listener wakes, and a constant look brings the adventurer out', async () => {
+  const W = await import('../worlds/5/core.js');
+  const { run, stare, go, take, toLantern, WAY_OUT } = w5(W);
+  const S = W.create(3);
+  // The chamber is behind the place of the old end wall. The sleeping Listener is solid.
+  assert.equal(W.blocked(0, -7.45), false);
+  assert.equal(W.blocked(-2.2, -11.5), true);
+  toLantern(S);
+  assert.equal(S.near, 'lantern');
+  assert.deepEqual(S.carried, []);
+  // Before the take, the Listener does not move, also with no look at it.
+  S.yaw = Math.PI; run(S, {}, 90);
+  assert.deepEqual([S.listener.x, S.listener.z, S.listener.awake], [-2.2, -11.5, false]);
+  take('take', 'wake', 'step', 'over');
+  run(S, { use: true });
+  assert.deepEqual(S.carried, ['lantern']);
+  assert.equal(S.near, null);
+  assert.deepEqual(take('take', 'wake', 'step', 'over'), [{ t: 'take', id: 'lantern' }]);
+  // It wakes 2 seconds after the take.
+  stare(S); run(S, {}, Math.ceil(2 / DT) - 2);
+  assert.equal(S.listener.awake, false);
+  run(S, {}, 3);
+  assert.deepEqual(take('take', 'wake', 'step', 'over'), [{ t: 'wake', id: 'listener' }]);
+  // With the look on it, it stands still and is silent, all the way to the entrance.
+  for (const [x, z] of WAY_OUT) go(S, x, z, stare);
+  assert.equal(S.over, 'exit');
+  assert.deepEqual([S.listener.x, S.listener.z], [-2.2, -11.5]);
+  assert.deepEqual(take('step'), []);
+  // A new run starts with the lantern in its place and the Listener asleep.
+  const N = W.create(4);
+  assert.deepEqual(N.carried, []);
+  assert.deepEqual(N.listener, { x: -2.2, z: -11.5, yaw: Math.PI, since: null, awake: false, seen: false, walk: 0 });
+});
+
+test('world 5: the Listener walks when the adventurer does not look, and it ends the run', async () => {
+  const W = await import('../worlds/5/core.js');
+  const { run, face, stare, go, take, toLantern } = w5(W);
+  const S = W.create(3);
+  toLantern(S);
+  run(S, { use: true }); stare(S); run(S, {}, Math.ceil(2 / DT) + 1);
+  assert.equal(S.listener.awake, true);
+  take('step');
+  // 31 degrees from the Listener is no look: it walks. 29 degrees is a look: it stops.
+  const to = () => W.heading(Math.atan2(-(S.listener.x - S.x), -(S.listener.z - S.z)));
+  face(S, to() + 31); run(S, {}, 3);
+  const a = [S.listener.x, S.listener.z];
+  assert.ok(Math.hypot(a[0] + 2.2, a[1] + 11.5) > 0.3, 'it moved');
+  assert.ok(Math.hypot(a[0] + 2.2, a[1] + 11.5) <= 6 * 3 * DT + 1e-9, 'it moved 6 m/s at most');
+  face(S, to() + 29); run(S, {}, 30);
+  assert.deepEqual([S.listener.x, S.listener.z], a);
+  assert.equal(S.listener.seen, true);
+  // The adventurer turns the back and walks. The Listener is faster, makes step sounds, and ends the run.
+  face(S, 180); take('step'); run(S, { f: 1 }, 400);
+  assert.equal(S.over, 'caught');
+  assert.ok(take('step').length >= 1);
+  assert.ok(Math.hypot(S.listener.x - S.x, S.listener.z - S.z) <= 0.8 + 1e-9);
+  assert.ok(W.ENDINGS.caught.title);
+});
+
+test('world 5: the Listener goes around the lectern, and it does not go into the entrance passage', async () => {
+  const W = await import('../worlds/5/core.js');
+  const { run, face, stare, go, toLantern, WAY_OUT } = w5(W);
+  const S = W.create(3);
+  toLantern(S);
+  run(S, { use: true }); stare(S); run(S, {}, Math.ceil(2 / DT) + 1);
+  // The adventurer goes to the entrance passage with the look on the Listener, 1.5 m behind the doorway, and then looks away.
+  for (const [x, z] of WAY_OUT.slice(0, 5)) go(S, x, z, stare);
+  go(S, 0, 4.5, stare);
+  face(S, 180); run(S, {}, 300);
+  assert.equal(S.over, null);
+  assert.ok(S.listener.z <= 2.6 + 1e-9 && S.listener.z > 2.3, `the Listener is at z ${S.listener.z}`);
+  assert.ok(Math.abs(S.listener.x) < 0.31);
+  // The adventurer leaves.
+  go(S, 0, 6);
+  assert.equal(S.over, 'exit');
+});

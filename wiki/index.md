@@ -26,6 +26,7 @@ One page for each design subject, with the lessons from all sources.
 The canon of the world of Amendment 3D.
 
 * [Orla Venn](lore/orla-venn.md) - The mapmaker who went into the stone room one month before the first run and did not come out.
+* [The Listening Chamber](lore/the-listening-chamber.md) - The second room, at the end of the dark passage, with the lantern of Orla Venn, her chalk words, and the Listener, the first adversary.
 * [The stone room](lore/the-stone-room.md) - The first room of the world, with its entrance, torches, lectern, three stone eyes and the slab in the north wall.
 * [The three sightings](lore/the-three-sightings.md) - The first puzzle: three stone eyes that open to a look from the lectern, and the slab that sinks when the third eye opens.
 

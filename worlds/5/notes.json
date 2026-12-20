@@ -1,0 +1,269 @@
+{
+  "world": 5,
+  "version": "0.5.0",
+  "title": "The Listening Chamber",
+  "summary": "You are the apprentice of the mapmaker Orla Venn. She went into this stone room one month ago to map it, and she did not come out. Her field journal lies open on a lectern, and a torn page tells how to open the north wall. Behind the wall, a dark passage goes to the Listening Chamber. The lantern of Orla Venn stands there, and a stone figure with one closed eye stands in the corner. The entrance that you came through is to the south. A compass at the top of the view shows the direction of your look.",
+  "features": [
+    {
+      "id": "W1",
+      "html": "The world is one stone room. It is 8 m wide, 6 m long and 3 m high."
+    },
+    {
+      "id": "W2",
+      "html": "The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight."
+    },
+    {
+      "id": "W3",
+      "html": "A run starts just inside the doorway. You look into the room, and the entrance is behind you."
+    },
+    {
+      "id": "W4",
+      "html": "When you go out through the entrance, the run ends. No player wins, and no player loses."
+    },
+    {
+      "id": "W5",
+      "html": "Two torches light the room. One is in the middle of the east wall, and one is in the middle of the west wall."
+    },
+    {
+      "id": "W6",
+      "html": "After each run, you can propose one addition or one change to the world."
+    },
+    {
+      "id": "W7",
+      "html": "A stone lectern stands in the middle of the room. It is 1.1 m high. An open book lies on it, and a small warm light glows over the book."
+    },
+    {
+      "id": "W8",
+      "html": "When you come within 2 m of the lectern, a soft paper sound plays and the text \"E: Read\" shows."
+    },
+    {
+      "id": "W9",
+      "html": "<kbd>E</kbd> opens a parchment panel in the middle of the screen. <kbd>E</kbd> again closes the panel, and a movement closes it."
+    },
+    {
+      "id": "W10",
+      "html": "The panel shows the last page of the field journal of Orla Venn. The page says that the room was not empty when she arrived, and that the north wall was a door. The page ends in the middle of a sentence."
+    },
+    {
+      "id": "W11",
+      "html": "At the start of each run, one line of text shows: \"Find out what happened to Orla Venn.\""
+    },
+    {
+      "id": "W12",
+      "html": "A compass is at the top of the view during a run. It is the first instrument of the head-up display (HUD). Its marks move when you turn, and the pointer in the middle shows the direction of your look. At the start of a run, you look north."
+    },
+    {
+      "id": "W13",
+      "html": "A torn journal page lies on the floor in the north-east corner, below a small warm glow. Within 1.5 m, the text \"E: Read\" shows, and <kbd>E</kbd> opens the parchment panel. The page says: \"Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you.\""
+    },
+    {
+      "id": "W14",
+      "html": "A stone eye is carved in the middle of the east wall, the west wall and the north wall, at a height of 1.6 m. Each eye is closed at the start of a run. On the east wall and the west wall, the eye is below the torch."
+    },
+    {
+      "id": "W15",
+      "html": "The first puzzle, the three sightings: stand within 2 m of the lectern. Keep the compass pointer within 10 degrees of E for 1.5 seconds. The east eye opens and glows orange, a low stone tone plays, and the E mark of the compass becomes orange. Then do the same for W, and then for N. Each tone is higher than the one before."
+    },
+    {
+      "id": "W16",
+      "html": "If you hold a wrong direction of the three for 1.5 seconds, or go more than 2 m from the lectern, all open eyes close with a dull sound, and the order starts again. Other directions do nothing."
+    },
+    {
+      "id": "W17",
+      "html": "When the north eye opens, the view shakes a little, a grinding sound plays for 3 seconds, and a slab in the middle of the north wall sinks into the floor. The slab is 1.2 m wide and 2.2 m high. It stays open until the run ends."
+    },
+    {
+      "id": "W18",
+      "html": "Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into the Listening Chamber."
+    },
+    {
+      "id": "W19",
+      "html": "The Listening Chamber is the second room. It is 6 m wide, 5 m long and 3 m high. The dark passage meets the middle of its south wall. The chamber has no torch."
+    },
+    {
+      "id": "W20",
+      "html": "The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a small box of 0.2 m, and its warm light reaches 3 m."
+    },
+    {
+      "id": "W21",
+      "html": "Chalk words are on the north wall above the lantern, at a height of 1.4 m: \"It walks when you do not look. Do not turn your back. O.V.\""
+    },
+    {
+      "id": "W22",
+      "html": "The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It is a stone figure, 1.7 m high, with a stone ball as its head. One closed eye is carved on the head. It does not move while the lantern is in its place."
+    },
+    {
+      "id": "W23",
+      "html": "Within 1.5 m of the lantern, the text \"E: Take the lantern\" shows. <kbd>E</kbd> takes it. You now carry it: a small lantern shows at the lower right of the view, and its light reaches 5 m around you. It is the first thing that you can carry."
+    },
+    {
+      "id": "W24",
+      "html": "Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue."
+    },
+    {
+      "id": "W25",
+      "html": "You look at the Listener when the compass pointer is within 30 degrees of the direction from you to it. Walls do not count. While you look at it, it stands still and makes no sound."
+    },
+    {
+      "id": "W26",
+      "html": "While you do not look at it, the Listener walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you."
+    },
+    {
+      "id": "W27",
+      "html": "If the Listener is 0.8 m or less from you while you do not look at it, the run ends with \"The Listener reached you.\" This ending has no winner and no loser."
+    },
+    {
+      "id": "W28",
+      "html": "The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the compass pointer on the Listener. The lectern is in your way."
+    }
+  ],
+  "defaults": [
+    {
+      "id": "D1",
+      "html": "The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m."
+    },
+    {
+      "id": "D2",
+      "html": "The adventurer cannot go through a wall, the lectern or the Listener. The adventurer slides along them."
+    },
+    {
+      "id": "D3",
+      "html": "The run ends 2.3 m after the doorway, in the passage."
+    },
+    {
+      "id": "D4",
+      "html": "The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern."
+    },
+    {
+      "id": "D5",
+      "html": "The paper sound plays each time that the adventurer comes within 2 m of the lectern. It does not play when the panel opens, and it does not play at the torn page."
+    },
+    {
+      "id": "D6",
+      "html": "W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. E does not open the panel while the adventurer moves."
+    },
+    {
+      "id": "D7",
+      "html": "The start line shows for the first 8 seconds of a run, below the compass."
+    },
+    {
+      "id": "D8",
+      "html": "The north wall looks like a usual wall with a carved eye until the slab sinks."
+    },
+    {
+      "id": "D9",
+      "html": "The journal text on the lectern is a temporary text of 84 words. Claude Code wrote it from the outline, because the job could not run agy. Gemini must write the final text. The words of the torn page come from the change text of the player."
+    },
+    {
+      "id": "D10",
+      "html": "The compass is a strip, not a dial. It shows 120 degrees of the horizon, with a mark each 15 degrees and the names N, NE, E, SE, S, SW, W and NW. The mark for north is white. Orange is only for the mark of an open eye."
+    },
+    {
+      "id": "D11",
+      "html": "The compass shows always during a run, also when the journal panel is open. It does not show the entrance, the lectern or the torn page."
+    },
+    {
+      "id": "D12",
+      "html": "The HUD has only the compass. Each other instrument needs its own change."
+    },
+    {
+      "id": "D13",
+      "html": "The two torches moved to the middle of their walls, at a height of 2.3 m. Before, they were 1.2 m to the north of the middle, at 1.9 m. Thus each eye is in the middle of its wall and below its torch."
+    },
+    {
+      "id": "D14",
+      "html": "The north eye is on the slab. It sinks with the slab."
+    },
+    {
+      "id": "D15",
+      "html": "The torn page is 0.6 m from the east wall and 0.6 m from the north wall. Its glow is 0.4 m above the floor. The title of its panel is \"A torn page of the journal\"."
+    },
+    {
+      "id": "D16",
+      "html": "A look has one effect. After a sighting or a wrong look, the adventurer must look away before the same direction counts again. A direction whose eye is open does nothing."
+    },
+    {
+      "id": "D17",
+      "html": "A wrong look makes the dull sound only when an eye is open. With no open eye, a wrong look does nothing."
+    },
+    {
+      "id": "D18",
+      "html": "The puzzle also works while the adventurer moves and while a panel is open, if the adventurer is within 2 m of the lectern. Only the compass direction counts: a look up or down has no effect."
+    },
+    {
+      "id": "D19",
+      "html": "The slab blocks the adventurer until it is fully down, 3 seconds after the north eye opens. The view shakes 8 mm at most during these 3 seconds."
+    },
+    {
+      "id": "D20",
+      "html": "The passage starts behind the north wall, which is 0.3 m thick. Its walls, floor and roof are darker than the room, and it has no lamp. Its roof is 3 m high, and the opening in the wall is 2.2 m high."
+    },
+    {
+      "id": "D21",
+      "html": "After the slab opens, the three eyes stay open and the three compass marks stay orange until the run ends, also away from the lectern."
+    },
+    {
+      "id": "D22",
+      "html": "The server cut the change text of world 5 after the words \"While it is not look\". No copy of the full text exists. Claude Code wrote the rule for the time when you do not look (W26, W27, W28) and the defaults D23 to D30. An advisor wrote the part before the cut."
+    },
+    {
+      "id": "D23",
+      "html": "The Listener walks at 6 m/s. The adventurer walks at 3.2 m/s and runs at 5.2 m/s. Thus a look is the only defence when the Listener is near."
+    },
+    {
+      "id": "D24",
+      "html": "The Listener goes around walls and the lectern on the shortest way. In the dark passage, it fills the way: you cannot go past it there."
+    },
+    {
+      "id": "D25",
+      "html": "A Listener that you look at is safe to touch. It is solid, and it catches you only while you do not look at it."
+    },
+    {
+      "id": "D26",
+      "html": "The lantern cannot go back to its place, and no action puts the Listener to sleep again. A new run starts with the lantern in its place and the Listener asleep in its corner."
+    },
+    {
+      "id": "D27",
+      "html": "The Listener stops 0.4 m north of the south doorway of the stone room. In the entrance passage, 0.8 m or more from the doorway, you are safe."
+    },
+    {
+      "id": "D28",
+      "html": "The lantern has no use other than its light. The run ends in the same way with the lantern and without it."
+    },
+    {
+      "id": "D29",
+      "html": "Only the compass direction counts for a look at the Listener: a look up or down has no effect. The Listener can catch you while a journal panel is open."
+    },
+    {
+      "id": "D30",
+      "html": "The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound."
+    }
+  ],
+  "note": "The defaults fill gaps in the description of the world. A change can replace them.",
+  "controls": [
+    {
+      "term": "<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>",
+      "html": "Go forward, left, back and right."
+    },
+    {
+      "term": "Mouse",
+      "html": "Click the view, then move the mouse to look around. <kbd>Esc</kbd> gives the mouse pointer back."
+    },
+    {
+      "term": "<kbd>←</kbd> <kbd>→</kbd>",
+      "html": "Turn left and right with the keyboard. <kbd>↑</kbd> and <kbd>↓</kbd> go forward and back."
+    },
+    {
+      "term": "<kbd>Shift</kbd>",
+      "html": "Hold to run."
+    },
+    {
+      "term": "<kbd>E</kbd>",
+      "html": "Use. Near the lectern or the torn page, <kbd>E</kbd> opens the page, and <kbd>E</kbd> again closes it. Near the lantern, <kbd>E</kbd> takes it."
+    },
+    {
+      "term": "A look",
+      "html": "Near the lectern, hold the compass pointer on E, W or N for 1.5 seconds. This is a sighting. After you take the lantern, keep the compass pointer on the Listener to stop it."
+    }
+  ]
+}

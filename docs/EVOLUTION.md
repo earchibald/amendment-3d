@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.4.3**
-- Current world: **4**
+- Current version: **0.5.0**
+- Current world: **5**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it. That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 4)
+## The world in force (world 5)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -44,22 +44,32 @@ A change can replace each part of the world, but not these three points. They ar
 | W15 | The first puzzle, the three sightings: the adventurer stands within 2 m of the lectern and keeps the compass pointer within 10 degrees of E for 1.5 seconds. The east eye opens and glows orange, a low stone tone plays, and the E mark of the compass becomes orange. Then the same occurs for W, and then for N. Each tone is higher than the one before. | Change 4 |
 | W16 | If the adventurer holds a wrong direction of the three for 1.5 seconds, or goes more than 2 m from the lectern, all open eyes close with a dull sound, and the order starts again. Other directions do nothing. | Change 4 |
 | W17 | When the north eye opens, the view shakes a little, a grinding sound plays for 3 seconds, and a slab in the middle of the north wall sinks into the floor. The slab is 1.2 m wide and 2.2 m high. It stays open until the run ends. | Change 4 |
-| W18 | Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and ends at a plain wall. The adventurer can walk into it and back. | Change 4 |
+| W18 | Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into the Listening Chamber. | Change 4, change 5 |
+| W19 | The Listening Chamber is the second room. It is 6 m wide, 5 m long and 3 m high. The dark passage meets the middle of its south wall. The chamber has no torch. | Change 5 |
+| W20 | The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a small box of 0.2 m, and its warm light reaches 3 m. | Change 5 |
+| W21 | Chalk words are on the north wall above the lantern, at a height of 1.4 m: "It walks when you do not look. Do not turn your back. O.V." | Change 5 |
+| W22 | The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It is a stone figure, 1.7 m high, with a stone ball as its head. One closed eye is carved on the head. It does not move while the lantern is in its place. | Change 5 |
+| W23 | Within 1.5 m of the lantern, the text "E: Take the lantern" shows. E takes it. The adventurer now carries it: a small lantern shows at the lower right of the view, and its light reaches 5 m around you. It is the first thing that you can carry. | Change 5 |
+| W24 | Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue. | Change 5 |
+| W25 | You look at the Listener when the compass pointer is within 30 degrees of the direction from you to it. Walls do not count. While you look at it, it stands still and makes no sound. | Change 5 |
+| W26 | While you do not look at it, the Listener walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you. | Change 5 |
+| W27 | If the Listener is 0.8 m or less from you while you do not look at it, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5 |
+| W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the compass pointer on the Listener. The lectern is in your way. | Change 5 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 4)
+## Defaults (world 5)
 
 | No. | Default |
 |-----|---------|
 | D1 | The adventurer walks at 3.2 m/s and runs at 5.2 m/s. The eye height is 1.6 m. |
-| D2 | The adventurer cannot go through a wall or through the lectern. The adventurer slides along them. |
+| D2 | The adventurer cannot go through a wall, the lectern or the Listener. The adventurer slides along them. |
 | D3 | The run ends 2.3 m after the doorway, in the passage. |
 | D4 | The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern. |
 | D5 | The paper sound plays each time that the adventurer comes within 2 m of the lectern. It does not play when the panel opens, and it does not play at the torn page. |
 | D6 | W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. E does not open the panel while the adventurer moves. |
 | D7 | The start line shows for the first 8 seconds of a run, below the compass. |
-| D8 | The north wall looks like a usual wall with a carved eye until the slab sinks. No thing other than the adventurer is in the room or in the dark passage. |
+| D8 | The north wall looks like a usual wall with a carved eye until the slab sinks. |
 | D9 | The journal text on the lectern is a temporary text of 84 words. Claude Code wrote it from the outline, because the job could not run agy. Gemini must write the final text. The words of the torn page come from the change text of the player. |
 | D10 | The compass is a strip, not a dial. It shows 120 degrees of the horizon, with a mark each 15 degrees and the names N, NE, E, SE, S, SW, W and NW. The mark for north is white. Orange is only for the mark of an open eye. |
 | D11 | The compass shows always during a run, also when the journal panel is open. It does not show the entrance, the lectern or the torn page. |
@@ -73,12 +83,24 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D19 | The slab blocks the adventurer until it is fully down, 3 seconds after the north eye opens. The view shakes 8 mm at most during these 3 seconds. |
 | D20 | The passage starts behind the north wall, which is 0.3 m thick. Its walls, floor and roof are darker than the room, and it has no lamp. Its roof is 3 m high, and the opening in the wall is 2.2 m high. |
 | D21 | After the slab opens, the three eyes stay open and the three compass marks stay orange until the run ends, also away from the lectern. |
+| D22 | The server cut the change text of world 5 after the words "While it is not look". No copy of the full text exists. Claude Code wrote the rule for the time when you do not look (W26, W27, W28) and the defaults D23 to D30. An advisor wrote the part before the cut. |
+| D23 | The Listener walks at 6 m/s. The adventurer walks at 3.2 m/s and runs at 5.2 m/s. Thus a look is the only defence when the Listener is near. |
+| D24 | The Listener goes around walls and the lectern on the shortest way. In the dark passage, it fills the way: you cannot go past it there. |
+| D25 | A Listener that you look at is safe to touch. It is solid, and it catches you only while you do not look at it. |
+| D26 | The lantern cannot go back to its place, and no action puts the Listener to sleep again. A new run starts with the lantern in its place and the Listener asleep in its corner. |
+| D27 | The Listener stops 0.4 m north of the south doorway of the stone room. In the entrance passage, 0.8 m or more from the doorway, you are safe. |
+| D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
+| D29 | Only the compass direction counts for a look at the Listener: a look up or down has no effect. The Listener can catch you while a journal panel is open. |
+| D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
 
-## Known properties (world 4)
+## Known properties (world 5)
 
-- The gate bot leaves through the entrance after 1.1 s and 3.5 m. It uses the path search, and it does not solve the puzzle.
-- In 200 random walks of 30 s, about 50 leave through the entrance.
-- A test in `test/world.test.js` solves the puzzle with inputs only, walks to the end of the dark passage and leaves through the entrance.
+- The gate bot leaves through the entrance after 1.1 s and 3.5 m. It uses the path search. It does not solve the puzzle, and it does not meet the Listener.
+- In 200 random walks of 30 s, 50 leave through the entrance. No random walk gets to the chamber.
+- Three tests in `test/world.test.js` open the wall, take the lantern and meet the Listener: a constant look brings the adventurer out, a turned back ends the run with "caught", and the Listener stops before the entrance passage.
+- The world has a second ending, "caught". It has no winner and no loser.
+- A player who takes the lantern and runs at once gets to the entrance before the Listener: it wakes after 2 seconds, and the way is 17 m.
+- If the Listener stands in the dark passage and the adventurer is north of it, the adventurer must look away to let it come into the chamber, and then go around it. This is hard, but it is possible.
 - The shortest solution needs three looks of 1.5 seconds and two turns at the lectern. Then the slab needs 3 seconds.
 - The title and the text of the journal panel have 90 words together.
 
@@ -89,6 +111,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 1 | 1 | earchibald | Add a stone lectern, 1.1 m high, in the middle of the room, with an open book and a small warm light. Within 2 m, a paper sound plays and "E: Read" shows. E opens a parchment panel with the last page of the field journal of Orla Venn, at most 90 words. E again or a movement closes it. Show "Find out what happened to Orla Venn." at the start of each run. The entrance stays the same. | 2 |
 | 2 | 2 | earchibald | We should begin our HUD implementation. First: A compass! | 3 |
 | 4 | 4 | earchibald | Add the first puzzle, the three sightings. A torn journal page in the north-east corner gives the order: east, west, north. A stone eye is carved in the east wall, the west wall and the north wall. Near the lectern, a look of 1.5 seconds within 10 degrees of a direction opens its eye. A wrong direction or a distance of more than 2 m closes the eyes. The north eye opens a slab of 1.2 m by 2.2 m in the north wall. Behind it is a dark passage of 4 m that ends at a plain wall. The text that the job got stops at "The entran". | 4 |
+| 5 | 5 | earchibald | Add the next room, the Listening Chamber, with the lantern of Orla Venn and one adversary, the Listener. The chamber is 6 m wide and 5 m long, at the end of the dark passage. The lantern stands at the north wall, below chalk words of Orla Venn. E takes the lantern. Two seconds later, the Listener wakes. It stands still while the compass pointer is within 30 degrees of it. The server cut the text at this point (1500 characters). Claude Code wrote the rest of the rule: see D22. | 5 |
 
 ## Technical changes
 
@@ -113,3 +136,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.4.1 | 4 | 1.1.1 | 2026-12-19 | T3: longer change texts, and advisor prompts that ask for text only. |
 | 0.4.2 | 4 | 1.2.0 | 2026-12-19 | T4: the restart in the browser, and the version in the header. |
 | 0.4.3 | 4 | 1.2.1 | 2026-12-19 | T5: the crosshair and its preference. |
+| 0.5.0 | 5 | 1.2.1 | 2026-12-19 | Change 5: the Listening Chamber, the lantern of Orla Venn (the first carried thing), and the Listener (the first adversary and the second ending). |
