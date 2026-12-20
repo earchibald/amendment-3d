@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -3553,4 +3553,84 @@ test('world 43: the draught has a value and a direction near each opening of the
   for (let i = 0; i < 2 && B.x <= gallery.x0; i++) out = W.step(B, { f: 1 }, DT);
   for (let i = 0; i < 10 && !out.some(e => e.t === 'blow-out'); i++) { assert.equal(B.lamp.lit, !(B.x >= gallery.x0)); out = W.step(B, { f: 1 }, DT); }
   assert.ok(out.some(e => e.t === 'blow-out') && B.x >= gallery.x0 && B.lamp.lit === false);
+});
+
+test('world 44: the eye on the plate begins to open as the Listener comes near, and it is open while the plate holds the Listener', async () => {
+  const W = await import('../worlds/44/core.js'), O = await import('../worlds/43/core.js');
+  const plate = W.MAP.plates[0], E = plate.eye;
+  assert.deepEqual(E, { far: 2.5, slit: 0.6, glow: 0.35, follow: 0.1, open: 0.2 });
+  assert.deepEqual([E.slit, E.glow], [W.MAP.puzzle.lift.slit, W.MAP.puzzle.lift.glow], 'the lid is that of a wall eye');
+  // The plate and the rest of the map are those of world 43.
+  assert.deepEqual({ ...plate, eye: undefined }, { ...O.MAP.plates[0], eye: undefined });
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'objects', 'tallies', 'puzzle', 'actors', 'pits', 'footsteps', 'dying', 'gates', 'draught']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  const eye = S => { const r = W.plateEyeOf(S, plate); return [+r.lift.toFixed(4), r.open]; };
+  // A state with the Listener awake in the first room, at a distance from the centre of the plate.
+  const awake = far => {
+    const S = W.create(8);
+    Object.assign(S, { x: plate.x, z: 2.6 });
+    S.carried = ['lantern']; S.flags.took = true;
+    Object.assign(S.listener, { since: 2, awake: true, lit: 0.25, x: plate.x, z: plate.z - far });
+    S.puzzle = { n: 3, dir: null, held: 0, fired: true, door: W.MAP.puzzle.grind };
+    return S;
+  };
+  // The progress: 0 at 2.5 m and more, 1 at 0.5 m, and a straight line between the two.
+  assert.deepEqual([3, 2.5, 2, 1.5, 1, 0.5].map(d => eye(awake(d))), [[0, false], [0, false], [0.25, false], [0.5, false], [0.75, false], [1, false]]);
+  // Before the Listener wakes, the eye is shut, also when the Listener is near.
+  const asleep = awake(1);
+  Object.assign(asleep.listener, { since: null, awake: false, lit: 0 });
+  assert.deepEqual(eye(asleep), [0, false]);
+  // The adventurer on the plate does not count: only the scrape, and no lid.
+  const me = W.create(8);
+  Object.assign(me, { x: plate.x, z: plate.z });
+  const pressed = W.step(me, {}, DT);
+  assert.ok(me.plate.pressed && pressed.length >= 1 && !pressed.some(e => e.t === 'plate-lid'));
+  assert.deepEqual(eye(me), [0, false]);
+  // The Listener walks to the adventurer over the plate, while the adventurer looks down. The lid lifts with each moment, and no lid event comes.
+  const S = awake(3);
+  S.pitch = -1.2;
+  const seen = [], got = [];
+  for (let i = 0; i < 40 && !S.plate.locked && !S.over; i++) { got.push(...W.step(S, {}, DT)); assert.equal(W.audit(S), ''); seen.push(W.plateEyeOf(S, plate).lift); }
+  assert.equal(S.plate.locked, true, 'the plate locks');
+  const up = seen.slice(0, -1);
+  assert.ok(up.some(v => v > 0 && v < 0.5) && up.some(v => v > 0.5), `the lid lifts in steps: ${up.map(v => v.toFixed(2))}`);
+  assert.ok(up.every((v, i) => i === 0 || v >= up[i - 1]));
+  assert.equal(got.some(e => e.t === 'plate-lid'), false);
+  // At the lock, the eye is open, and it stays open while the plate holds the Listener.
+  assert.deepEqual(eye(S), [1, true]);
+  for (let i = 0; i < 60; i++) got.push(...W.step(S, { turn: 0.4 }, DT));
+  assert.deepEqual([eye(S), got.some(e => e.t === 'plate-lid')], [[1, true], false]);
+  // The Listener comes near the plate and goes away again: the lid sinks, and at 0 one event comes.
+  const A = awake(2);
+  Object.assign(A, { x: 3, z: -2 });
+  A.yaw = Math.atan2(-(A.listener.x - A.x), -(A.listener.z - A.z)); A.pitch = -1.3;
+  assert.ok(eye(A)[0] > 0);
+  const away = [];
+  let last = eye(A)[0], fell = 0;
+  for (let i = 0; i < 30 && !A.over; i++) { const ev = W.step(A, {}, DT), now = eye(A)[0]; away.push(now); if (ev.some(e => e.t === 'plate-lid')) { fell++; assert.ok(last > 0 && now === 0); } last = now; }
+  assert.equal(fell, 1, `one lid event: ${away}`);
+  // After the plate let the Listener go, the eye is closed, and it does not lift again in this run, also with the Listener on the plate.
+  const F = afterLowering(W, w5(W));
+  assert.deepEqual([F.plate.spent, eye(F)], [true, [0, false]]);
+  assert.ok(Math.hypot(F.listener.x - plate.x, F.listener.z - plate.z) < 0.5);
+  // The function changes no value, and no rule changes: the same inputs give the same state as in world 43, and the same events apart from the new one.
+  const before = JSON.stringify(F);
+  W.plateEyeOf(F, plate);
+  assert.equal(JSON.stringify(F), before);
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const lure = C => {
+    const T = C.create(8), list = [];
+    Object.assign(T, { x: -2, z: 2.6 });
+    T.carried = ['lantern']; T.flags.took = true;
+    Object.assign(T.listener, { since: 2, awake: true, lit: 0.25, x: 1.5, z: -1.5 });
+    T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+    for (let i = 0; i < 300 && !T.over; i++) list.push(...C.step(T, { dpitch: i < 20 ? -0.08 : 0, turn: Math.sin(i / 15) * 0.5, s: Math.sin(i / 50) * 0.4 }, DT));
+    return [same(T), JSON.stringify(list.filter(e => e.t !== 'plate-lid'))];
+  };
+  assert.deepEqual(lure(W), lure(O));
+  const tour = C => {
+    const T = atGalleryDoor(C, 'hand');
+    for (let i = 0; i < 600; i++) C.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0 }, DT);
+    return same(T);
+  };
+  assert.equal(tour(W), tour(O));
 });

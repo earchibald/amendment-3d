@@ -16,6 +16,7 @@ sources:
   - { id: notes37, resource: amendment-3d/worlds/37/notes.json }
   - { id: notes41, resource: amendment-3d/worlds/41/notes.json }
   - { id: notes42, resource: amendment-3d/worlds/42/notes.json }
+  - { id: notes44, resource: amendment-3d/worlds/44/notes.json }
 canon_since: world 1
 ---
 
@@ -50,6 +51,9 @@ canon_since: world 1
 | The footsteps of the adventurer tell the kind of the place: one echo in this room, a tight step in the entrance passage and in each doorway, and a dry step with no echo in the exit, as in open air.[^notes41] | world 41 |
 | After the plate lets the Listener go, the two torches die. When the adventurer comes back to the service door or to the north doorway, the low tone plays. Then the west torch dies with a soft hiss, and 0.7 seconds later the east torch. A red ember stays at each torch, and smoke rises. The room is then dim and cool, not black. The pale blue eye of the Listener is its strongest light. The orange wall eyes and the daylight in the south doorway still show.[^notes42] | world 42 |
 | A dead torch lights no lantern. In a run with no lowering, the torches burn to the end.[^notes42] | world 42 |
+| The carved eye on the plate begins to open as the Listener comes near it. From 2.5 m to 0.5 m between the two centres, a slit of orange grows between the lids, with a stone rasp while the Listener walks. When the Listener goes away, the lid sinks, and it shuts with a soft tick. The eye does this only while the Listener is awake and the plate can still lock.[^notes44] | world 44 |
+| While the plate holds the Listener, the eye on the plate is fully open and orange, as an open wall eye. It is the second plan of the chalk drawing of Orla Venn: the open eye is in the square. After the plate lets the Listener go, the eye is closed for the rest of the run.[^notes44] | world 44 |
+| The plate does not answer to the adventurer: a step on it gives the scrape only, and no lid.[^notes44] | world 44 |
 | A wooden door with two iron bands is in the east wall, 1.5 m north of the south wall, south of the eye and the torch. From the room, it is closed, and it has no text and no use.[^notes20] | world 20 |
 | The door is the south service door of the survey sheet. A bar holds it on the other side. The adventurer opens it from the service passage, which comes from [the Survey Gallery](/lore/the-survey-gallery.md). Then it stays open until the run ends.[^notes20] | world 20 |
 
@@ -61,6 +65,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - Who put the torches there, and who keeps them alight?
 - Why do the torches die when the Listener hunts again (world 42)? The world does not say. One reading, not canon: the room answered the adventurer with orange eyes and fire, and after the lantern went down it no longer does. A second reading, not canon: the one who keeps the torches alight is the one who lets the Listener go.
 - What is outside the entrance, other than daylight? Since world 15, the adventurer hears wind in leaves there: trees are near.
+- The eye on the plate opens for the Listener, and the wall eyes open for a look of the adventurer (world 44). Is it one thing that looks through each eye of the room? One reading, not canon: the plate waits for the Listener, as the walls wait for a look.
 - Who made the plate, and why does it hold the Listener? The same closed eye is on the plate, on the walls and on the Listener.
 - Whom does the first stroke of the tally in the entrance passage count? One reading, not canon: Orla Venn, and the second stroke is the adventurer. Then only one person came in before the adventurer. Who are "them" of her note, and did no one come with her?
 - The tally of the threshold counts a person. The strokes on the plinths and on the back of the Listener are numbers of figures. Do the builders count one thing, or more than one? One reading, not canon: they count what passes a threshold.
@@ -83,6 +88,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 - The dark passage is darker than the room and has no light of its own. A change that puts a light there must say where the light comes from.
 - Each run starts with the three eyes closed, the slab up and the plate up. The room does not remember a run.
 - The adventurer cannot lock the plate. Only the Listener is heavy enough.
+- The eye on the plate answers to the Listener only. It is open while the plate holds the Listener, and it is orange, as an eye of the room. It is a band and not the answer: it shows how near the Listener is to the plate, and not where to stand.
 - Each run starts with the two torches alight. They die only after the lowering, at the low tone, and they stay dead to the end of that run. The room with dead torches is dim, not black, and it is not "the dark" of the Draught Room rules.
 - The tally of the threshold starts each run with one stroke, and the count of the adventurer is the second. The world does not show who cuts. A change that gives the tally more strokes at the start must say who came in.
 
@@ -91,6 +97,7 @@ The paces of the journal agree with the room: 8 from east to west, 6 from south 
 [^notes37]: `worlds/37/notes.json`, features W148 to W150 and defaults D247 to D252. The source is Improvement 16 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes41]: `worlds/41/notes.json`, features W162 to W166 and defaults D270 to D276.
 [^notes42]: `worlds/42/notes.json`, features W167 to W170 and defaults D277 to D282. The source is Improvement 21 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
+[^notes44]: `worlds/44/notes.json`, features W176 to W179 and defaults D289 to D294. The source is Improvement 23 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes15]: `worlds/15/notes.json`, feature W2 and defaults D3 and D79 to D85.
 [^notes20]: `worlds/20/notes.json`, features W61 to W63 and defaults D118, D119 and D123.
 [^notes5]: `worlds/5/notes.json`, features W1 to W18, W28 and defaults D1 to D21.

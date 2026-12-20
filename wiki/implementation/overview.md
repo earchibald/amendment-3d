@@ -87,6 +87,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 41 | 0.41.0 | The steps tell the place | Footsteps that the simulation counts (`footsteps`, the event `foot`), a kind for each place (`groundOf`), and a tap with echoes in the view. The steps from below use the same tap. No rule changes. The source is Improvement 20 of the autonomous improvement. |
 | 42 | 0.42.0 | The torches die | Lamps of the map that die in a run (`dying`, `torchOut`, the event `torch-out`): a flame that fades, an ember, smoke, and a room whose own weak light and whose exposure go to those of a dark place. No rule of the Listener changes. The source is Improvement 21 of the autonomous improvement. |
 | 43 | 0.43.0 | The flame leans | A draught with a value and a direction near each opening of a room (`draught.openings`, `draughtOf`), with no new state. The flame of the carried lantern tilts, its flicker grows, and a flutter plays. No rule changes. The source is Improvement 22 of the autonomous improvement. |
+| 44 | 0.44.0 | The eye on the plate | An eye on a plate that follows the distance of an actor (`eye` of the plate, `plateEyeOf`, the event `plate-lid`), with no new state: the slit, the rasp and the tick of the wall eyes, and an open eye while the plate holds the actor. No rule changes. The source is Improvement 23 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

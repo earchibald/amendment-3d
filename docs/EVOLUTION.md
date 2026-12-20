@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.43.0**
-- Current world: **43**
+- Current version: **0.44.0**
+- Current world: **44**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 43)
+## The world in force (world 44)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -202,10 +202,14 @@ A change can replace each part of the world, but not these three points. They ar
 | W173 | A quiet flutter of the flame plays: noise through a band filter at 500 Hz, with its level pulsed 9 times each second. Its level is the value times 30 % of the hiss of W48. It has no direction. It stops when the value is 0, when the lantern is not lit, or when it is not in the hand. | Improvement 22 |
 | W174 | Where it acts. In the Draught Room, after the door starts to open, the lean starts 2.5 m west of the door, near the pedestals, and it is strongest in the east passage. The flame points back west, to the shelf with its chalk lantern. In the service passage, a lantern that a torch lit leans south in the last 4 m before the gallery doorway. In the camp, a lantern that the flint lit leans east within 1.3 m of the foot of the stair, and more on the stair. | Improvement 22 |
 | W175 | No rule changes. The draught still blows the lantern out only on the gallery floor, at once, with the hiss, the ember and the smoke. A lantern on the shelf does not lean. The Listener, the chalk, the coal, the texts for F and the entrance are as before. No text shows. | Improvement 22 |
+| W176 | The carved eye on the plate of the first room begins to open as the Listener comes near it. Its progress is (2.5 m minus the distance) divided by 2 m, from 0 to 1, with the distance on the floor plan from the centre of the Listener to the centre of the plate. So it is 0 at 2.5 m and 1 at 0.5 m, where the plate locks. It counts only while the Listener is awake (pale blue eye) and the plate can still lock. Before the Listener wakes, and after the plate let it go, the eye stays shut. | Improvement 23 |
+| W177 | The lid: a slit of orange shows between the lids of the carved eye, as on a wall eye. Its height is the progress times 60 % of the height of the open eye. Its glow, flat on the plate, and its small lamp have the progress times 35 % of the level of an open wall eye. The view follows the progress in about 0.1 seconds, up and down: when the Listener goes away, the lid sinks. While the progress is more than 0 and the Listener walks, the stone rasp of the wall eyes plays, from 300 Hz to 600 Hz with the progress. It has no direction, and it stops when the Listener stands. When the progress falls back to 0, the soft stone tick plays one time. | Improvement 23 |
+| W178 | At the clunk of the lock, the eye opens fully in 0.2 seconds and stays orange, with the glow and the bloom of an open wall eye, while the plate holds the Listener. It is the right plan of her chalk drawing (W127): the open eye is in the square. When the plate lets the Listener go (W110), the eye closes at once, and it does not lift again in this run. | Improvement 23 |
+| W179 | The step of the adventurer on the plate is as before: the scrape only, and no lid. The plate does not answer to the adventurer. What the player can do now: stand south of the plate, face the Listener, and look down at the plate. The eye of the Listener is at 1.9 m, so it leaves the screen, and the Listener walks. The lid lifts with each heavy step. If the steps come near and the lid does not lift, the Listener is not on the line of the plate. No rule changes: the 0.5 m of the lock, the 0.8 m of the catch, the speed and the field of view are as before. No text shows. The slit is not lamp-light for chalk. | Improvement 23 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 43)
+## Defaults (world 44)
 
 | No. | Default |
 |-----|---------|
@@ -239,7 +243,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 43 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 44 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -268,7 +272,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D57 | Antigravity (Gemini) wrote the change text of world 12 as a suggestion, and the player selected it. The chalk words above the door come from that text. Claude Code wrote the text "F: Press". |
 | D58 | To lock the Listener, the adventurer must bring it over the plate. It walks to the adventurer on the shortest way while the adventurer does not see its eye. A good place is directly south of the plate, at the south wall, with the back to the room: the Listener then comes over the plate from the north. The plate locks it before it can reach the adventurer, if the adventurer is more than 1.3 m from the centre of the plate. |
 | D59 | The plate locks the Listener also when the adventurer sees it, if it stands within 0.5 m of the centre. The lock comes before the catch. The plate does not lift the eye of the adventurer, and it does not stop the adventurer. |
-| D60 | The view shows a locked plate 0.08 m down in its hole, with four iron bolts at its corners. The closed eye on the plate stays closed. |
+| D60 | The view shows a locked plate 0.08 m down in its hole, with four iron bolts at its corners. Before world 44, the closed eye on the plate stayed closed. Since world 44, the eye is fully open and orange while the plate holds the Listener (W178). |
 | D61 | The slab in the chamber stops the adventurer until it is fully up, 3.5 seconds after the clunk. It stays open until the run ends. The Listener cannot go into the east passage or the Draught Room. |
 | D62 | The east passage starts at the east wall of the chamber, which is 0.3 m thick, and then goes 1.5 m. The Draught Room has the same north and south limits as the Listening Chamber. The positions of the pits use this rule: east is +x, and south is +z. |
 | D63 | The change text gives the pits a depth of 2 m and an eye that is 1.2 m lower. Thus each pit has a wooden floor 1.2 m below the floor of the room. The view shows this wooden floor and three wooden steps at the west edge. In a pit, each other edge is a wall. |
@@ -497,8 +501,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D286 | The view follows the value in a short time (about 0.2 seconds), so the flame does not jump when the door starts to slide. The lean shakes by 8 %. The lantern turns with the hand, and the lean stays in the direction of the wind in the world. The small swing of the lantern in a walk does not count for the direction. |
 | D287 | The pulse of the flutter takes its level between 10 % and 90 %, as a sine wave. The level number is set so that the mean level is the value times 30 % of the hiss. The flutter is in a lower band than the hiss, so it can sound more quiet or more loud than that number says. The ear must judge it. |
 | D288 | On the gallery floor, the lantern is out at once, so no lean shows there. In the Shaft Head no opening counts, so the value is 0 there with no rule of its own. |
+| D289 | The source of world 44 is Improvement 23 of the autonomous improvement. Claude gave the idea. Three advisors gave one idea each, and the advisors ranked this one first. No player wrote the text. |
+| D290 | The function `plateEyeOf` of the simulation gives the progress and tells when the eye is open. It reads the place of the Listener and the state of the plate only, and it adds no state. One event is new: "plate-lid", in the moment when the progress falls back to 0 with no lock. The state of a run is the same as in world 43. |
+| D291 | A reviewer saw that the Listener walks at 6 m/s: the lid goes from 0 to 1 in about 0.3 seconds when the Listener walks straight to the plate. It is a band only in looks that stop and go: look down for a moment, look up, and look down again. The numbers of the text stay. |
+| D292 | "The Listener walks" is in the view: the place of the Listener changed in the last 0.12 seconds. The rasp of the plate and the rasp of a wall eye are one sound: the larger progress of the two sets the filter. The rasp does not play at a progress of 1. |
+| D293 | At the lock, the slit grows from its height to the full height of the eye in the first 0.1 seconds, and then the open eye of the walls shows in its place. The eye on the plate is 0.72 m wide, so the Listener that stands on the plate hides only its middle. The glow and the small lamp go to the full level of an open wall eye. The small lamp makes no shadow, as that of a wall eye. |
+| D294 | After the plate let the Listener go, the Listener still stands on the plate until it walks. The eye is closed then, and no tick plays at the release: the far bolts are the sound of that moment. |
 
-## Known properties (world 43)
+## Known properties (world 44)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 43.
+- A test reads the eye with `plateEyeOf`. With the Listener awake at 3 m, 2.5 m, 2 m, 1.5 m, 1 m and 0.5 m, the progress is 0, 0, 0.25, 0.5, 0.75 and 1.
+- With the Listener asleep at 1 m, the progress is 0. With the adventurer on the plate, the plate is pressed and the progress is 0.
+- The Listener walks to an adventurer who looks down: the progress goes up in each moment, with values below and above 0.5, and then the plate locks. No lid event comes.
+- At the lock the eye is open, and it stays open while the adventurer turns.
+- The Listener goes away from the plate: the progress sinks, and one event "plate-lid" comes in the moment when it is 0.
+- After the plate let the Listener go, the eye is closed with the Listener on the plate.
+- The function changes no value. The same inputs give the same state as in world 43, and the same events apart from "plate-lid": a lure of 300 steps, and a walk of 600 steps.
+- No check looked at the picture or heard the sound: the slit flat on the plate, the open eye around the feet of the Listener, the glow, the rasp and the tick. A test in Node has no canvas and no sound.
+
+The properties below are from world 43.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 42.
 - A test reads the draught with `draughtOf`. With the door of the Draught Room closed, the room and its passage have 0. With the door 0.05 seconds into its slide, a place 2.2 m from the gallery floor has 0.45.
@@ -857,6 +879,7 @@ The properties below are from world 17.
 | Improvement 20 | - | (no player) | The source is Improvement 20 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Give the adventurer footsteps, and let each step tell the kind of place. One soft tap for each 0.75 m of real motion (0.95 m in a run): noise of 0.05 seconds at 900 Hz, at 25 % of a Listener step at 1 m, with no direction, and each second step 8 % lower. A room gives one echo after 0.09 s at 30 %. A narrow way gives one echo after 0.03 s at 50 %, at 1400 Hz. The exit gives no echo. The Shaft Head gives two echoes. Wood in a pit is a hollow knock at 220 Hz. The four steps from below at the bore use the same tap with the echo of a room. No rule changes. This row is a short form of the text. | 41 |
 | Improvement 21 | - | (no player) | The source is Improvement 21 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the two torches of the first room die when the Listener comes back to the hunt. The start is the low tone of W113 at a doorway. The west torch dies 0.5 seconds after the tone starts, and the east torch 0.7 seconds later. Each flame and light goes to 0 in 0.5 seconds, with the hiss of W48 at 50 %, a red ember of 0.03 m that stays, and eight points of smoke. The room is then a dark place: dim and cool. The eye lamp of the Listener is the strongest light. No rule of the Listener changes. A dead torch lights no lantern. A run with no lowering is as before. One flag in the state and two events. This row is a short form of the text. | 42 |
 | Improvement 22 | - | (no player) | The source is Improvement 22 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the flame of the lantern lean and flutter in the draught before the Survey Gallery blows it out. The draught value is 1 minus the distance to the nearest opening of the gallery divided by 4 m, for an opening whose way or room the adventurer is in, with no closed door between. One function, `draughtOf`, gives the value and its direction, with no new state. With the lit lantern in the hand, the flame tilts away from the opening by the value times 35 degrees, the flicker grows by the value times 18 %, and a flutter plays at 500 Hz with 9 pulses each second, at the value times 30 % of the hiss. No rule changes: the lantern still goes out only on the gallery floor. This row is a short form of the text. | 43 |
+| Improvement 23 | - | (no player) | The source is Improvement 23 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the carved eye on the plate of the first room begin to open as the Listener comes near it. The progress is (2.5 m minus the distance) divided by 2 m, only while the Listener is awake and the plate can still lock, from the two places only, with no new state. A slit of orange shows between the lids, as on a wall eye, at 60 % of the height and 35 % of the glow, and it follows the progress up and down. The stone rasp plays while the Listener walks, and the soft tick plays when the progress falls back to 0. At the lock, the eye opens fully in 0.2 seconds and stays orange. After the release it is closed. The step of the adventurer gives the scrape only. No rule changes. This row is a short form of the text. | 44 |
 
 ## Technical changes
 
@@ -943,3 +966,4 @@ The properties below are from world 17.
 | 0.41.0 | 41 | 1.7.0 | 2026-12-20 | Improvement 20 of the autonomous improvement (an idea of Claude): the footsteps of the adventurer tell the kind of the place with their echo: a room, a narrow way, the exit, the Shaft Head, or the wood of a pit. |
 | 0.42.0 | 42 | 1.7.0 | 2026-12-20 | Improvement 21 of the autonomous improvement (an idea of Claude): the two torches of the first room die after the low tone at a doorway, when the Listener hunts again. The last crossing is in the dark. |
 | 0.43.0 | 43 | 1.7.0 | 2026-12-20 | Improvement 22 of the autonomous improvement (an idea of Claude): the flame of the carried lantern leans and flutters in the draught, within 4 m of an opening of the Survey Gallery, before the gallery blows it out. |
+| 0.44.0 | 44 | 1.7.0 | 2026-12-20 | Improvement 23 of the autonomous improvement (an idea of Claude): the carved eye on the plate begins to open as the Listener comes near, with the stone rasp, and it is fully open while the plate holds the Listener. |
