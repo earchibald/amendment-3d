@@ -1,0 +1,779 @@
+// World 7: the view in the browser. It draws the map of core.js with three.js and reads the keyboard and the mouse.
+// The view decides nothing about the world. Each movement and each ending comes from step() in core.js.
+import * as THREE from '/vendor/three.module.min.js';
+import * as C from './core.js';
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+/* ---------- Textures: drawn on a canvas, so the world needs no image files ---------- */
+function canvasTexture(size, draw, repeat = true) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  draw(cv.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+// A small random generator for the textures. It is not part of the simulation.
+function noise(seed) { let s = seed; return () => { s = (Math.imul(s, 1664525) + 1013904223) | 0; return (s >>> 0) / 4294967296; }; }
+function speckle(g, size, r, n, alpha) {
+  for (let i = 0; i < n; i++) {
+    const v = Math.floor(r() * 255);
+    g.fillStyle = `rgba(${v},${v},${v},${alpha})`;
+    g.fillRect(r() * size, r() * size, 1 + r() * 3, 1 + r() * 3);
+  }
+}
+// Stone blocks in courses. One texture covers 2 m by 2 m.
+function stoneWall(g, size) {
+  const r = noise(11), rows = 5, h = size / rows;
+  g.fillStyle = '#3a3733'; g.fillRect(0, 0, size, size);
+  for (let j = 0; j < rows; j++) {
+    const cols = 3, w = size / cols, shift = (j % 2) * w / 2;
+    for (let i = -1; i <= cols; i++) {
+      const tone = 96 + Math.floor(r() * 44), warm = Math.floor(r() * 12);
+      g.fillStyle = `rgb(${tone + warm},${tone + 2},${tone - 8})`;
+      g.fillRect(i * w + shift + 4, j * h + 4, w - 8, h - 8);
+    }
+  }
+  speckle(g, size, r, 9000, 0.07);
+}
+// Flagstones. One texture covers 2 m by 2 m.
+function flagstone(g, size) {
+  const r = noise(23), n = 4, w = size / n;
+  g.fillStyle = '#2b2926'; g.fillRect(0, 0, size, size);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const tone = 78 + Math.floor(r() * 36);
+    g.fillStyle = `rgb(${tone + 6},${tone + 2},${tone - 4})`;
+    g.fillRect(i * w + 3, j * w + 3, w - 6, w - 6);
+  }
+  speckle(g, size, r, 9000, 0.08);
+}
+function ceilingStone(g, size) {
+  const r = noise(37);
+  g.fillStyle = '#4a4640'; g.fillRect(0, 0, size, size);
+  speckle(g, size, r, 14000, 0.06);
+}
+function flameSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c * 1.15, 2, c, c, c);
+  grad.addColorStop(0, 'rgba(255,244,200,1)'); grad.addColorStop(0.25, 'rgba(255,190,80,0.95)');
+  grad.addColorStop(0.6, 'rgba(255,110,20,0.35)'); grad.addColorStop(1, 'rgba(255,80,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+// A soft round glow for the light over the book.
+function glowSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c, 1, c, c, c);
+  grad.addColorStop(0, 'rgba(255,236,190,0.95)'); grad.addColorStop(0.3, 'rgba(255,200,120,0.45)'); grad.addColorStop(1, 'rgba(255,170,80,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+// The two open pages of the book, with lines of writing. The spine is in the middle.
+function bookPages(g, size) {
+  const r = noise(51);
+  g.fillStyle = '#e6d6ad'; g.fillRect(0, 0, size, size);
+  speckle(g, size, r, 2500, 0.05);
+  g.fillStyle = 'rgba(70,45,20,0.55)'; g.fillRect(size / 2 - 3, 0, 6, size);
+  g.fillStyle = 'rgba(40,26,14,0.8)';
+  for (const x0 of [size * 0.07, size * 0.56]) for (let j = 0; j < 12; j++) {
+    // The last lines of the right page are empty: the writing stops.
+    if (x0 > size / 2 && j > 7) break;
+    const w = size * (0.28 + r() * 0.09) * (x0 > size / 2 && j === 7 ? 0.5 : 1);
+    g.fillRect(x0, size * (0.1 + j * 0.07), w, 3);
+  }
+}
+// A torn page: parchment with a rough top edge and some lines of writing. The area above the tear is transparent.
+function tornPage(g, size) {
+  const r = noise(67);
+  g.clearRect(0, 0, size, size);
+  g.beginPath();
+  g.moveTo(0, size);
+  g.lineTo(0, size * 0.2);
+  for (let i = 1; i <= 12; i++) g.lineTo(size * i / 12, size * (0.08 + r() * 0.2));
+  g.lineTo(size, size);
+  g.closePath();
+  g.fillStyle = '#e2d2a8'; g.fill();
+  g.fillStyle = 'rgba(40,26,14,0.8)';
+  for (let j = 0; j < 4; j++) g.fillRect(size * 0.12, size * (0.42 + j * 0.13), size * (0.5 + r() * 0.25), 5);
+}
+// The outline of an eye, as a path. The eye is as wide as the canvas and half as high.
+function eyePath(g, size) {
+  const c = size / 2, w = size * 0.46, h = size * 0.22;
+  g.beginPath();
+  g.moveTo(c - w, c);
+  g.quadraticCurveTo(c, c - h * 2, c + w, c);
+  g.quadraticCurveTo(c, c + h * 2, c - w, c);
+  g.closePath();
+}
+// A closed eye, carved in stone: the outline, the line of the lid and short lashes. The dark line has a light edge below it.
+function eyeClosed(g, size) {
+  const c = size / 2, w = size * 0.46, h = size * 0.22;
+  g.clearRect(0, 0, size, size);
+  g.lineCap = 'round';
+  for (const [dy, style, lw] of [[3, 'rgba(190,180,165,0.55)', 5], [0, 'rgba(18,15,12,0.9)', 7]]) {
+    g.save(); g.translate(0, dy);
+    g.strokeStyle = style; g.lineWidth = lw;
+    eyePath(g, size); g.stroke();
+    g.beginPath(); g.moveTo(c - w, c); g.quadraticCurveTo(c, c + h * 1.1, c + w, c); g.stroke();
+    for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(c + i * w * 0.3, c + h * 0.62 - Math.abs(i) * h * 0.14); g.lineTo(c + i * w * 0.34, c + h * 1.0 - Math.abs(i) * h * 0.14); g.stroke(); }
+    g.restore();
+  }
+}
+// An open eye: the same outline, with an orange iris that glows and a dark pupil.
+function eyeOpen(g, size) {
+  const c = size / 2, h = size * 0.22;
+  g.clearRect(0, 0, size, size);
+  g.save();
+  eyePath(g, size); g.clip();
+  g.fillStyle = '#1a0d05'; g.fillRect(0, 0, size, size);
+  const grad = g.createRadialGradient(c, c, 2, c, c, h * 1.15);
+  grad.addColorStop(0, '#fff0b0'); grad.addColorStop(0.35, '#ff9a2a'); grad.addColorStop(1, '#b53c00');
+  g.fillStyle = grad; g.beginPath(); g.arc(c, c, h * 1.15, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#120803'; g.beginPath(); g.ellipse(c, c, h * 0.22, h * 0.7, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  g.strokeStyle = '#ff8a2a'; g.lineWidth = 6; eyePath(g, size); g.stroke();
+}
+// The open eye of the Listener: the same shape, in pale blue.
+function eyeBlue(g, size) {
+  const c = size / 2, h = size * 0.22;
+  g.clearRect(0, 0, size, size);
+  g.save();
+  eyePath(g, size); g.clip();
+  g.fillStyle = '#050a12'; g.fillRect(0, 0, size, size);
+  const grad = g.createRadialGradient(c, c, 2, c, c, h * 1.15);
+  grad.addColorStop(0, '#f2fbff'); grad.addColorStop(0.35, '#9fd0ff'); grad.addColorStop(1, '#2f6fb0');
+  g.fillStyle = grad; g.beginPath(); g.arc(c, c, h * 1.15, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#03060c'; g.beginPath(); g.ellipse(c, c, h * 0.22, h * 0.7, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  g.strokeStyle = '#a9d6ff'; g.lineWidth = 6; eyePath(g, size); g.stroke();
+}
+function frostSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c, 1, c, c, c);
+  grad.addColorStop(0, 'rgba(190,225,255,0.75)'); grad.addColorStop(0.4, 'rgba(120,180,255,0.28)'); grad.addColorStop(1, 'rgba(80,140,255,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+// Chalk words on a wall. The canvas is 4 times as wide as it is high. Each line is in the middle, and the strokes are a little rough.
+function chalkWords(lines) {
+  const cv = document.createElement('canvas');
+  cv.width = 1024; cv.height = 256;
+  const g = cv.getContext('2d'), r = noise(83);
+  g.clearRect(0, 0, 1024, 256);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const rows = lines.length, px = Math.min(64, Math.floor(230 / rows));
+  g.font = `italic ${px}px Georgia, "Times New Roman", serif`;
+  lines.forEach((text, j) => {
+    const y = 256 * (j + 0.5) / rows;
+    for (let k = 0; k < 3; k++) { g.fillStyle = `rgba(236,232,220,${0.5 + r() * 0.2})`; g.fillText(text, 512 + (r() - 0.5) * 2.4, y + (r() - 0.5) * 2.4); }
+  });
+  // Small gaps, as on chalk on rough stone.
+  g.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(0,0,0,${0.5 + r() * 0.5})`; g.fillRect(r() * 1024, r() * 256, 1 + r() * 2, 1 + r() * 2); }
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+// An orange glow for an open eye.
+function emberSprite(g, size) {
+  const c = size / 2, grad = g.createRadialGradient(c, c, 1, c, c, c);
+  grad.addColorStop(0, 'rgba(255,170,70,0.7)'); grad.addColorStop(0.4, 'rgba(255,110,20,0.28)'); grad.addColorStop(1, 'rgba(255,80,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+}
+
+// A box whose texture has the same scale on each face: "tile" metres for one texture.
+function boxGeometry(w, h, d, tile) {
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const uv = geo.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / tile, uv.getY(i) * dims[f][1] / tile); }
+  return geo;
+}
+function planeGeometry(w, d, tile) {
+  const geo = new THREE.PlaneGeometry(w, d);
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / tile, uv.getY(i) * d / tile);
+  return geo;
+}
+
+export function mount(root, api) {
+  const stage = el('div', 'stage');
+  const hint = el('p', 'hud hint');
+  const line = el('p', 'hud version');
+  // The shell gives the style of "hud hint". The view sets the other styles through the style object, which the content security policy permits.
+  const intro = el('p', 'hud hint', C.MAP.intro || '');
+  Object.assign(intro.style, { bottom: 'auto', top: '64px' });
+  // The compass: a strip at the top of the view. The marks move across it when the adventurer turns. The pointer in the middle is the direction of the look.
+  const compassDef = (C.MAP.hud || []).find(h => h.kind === 'compass');
+  const COMPASS_W = 260, POINTS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const compass = el('div', 'hud');
+  Object.assign(compass.style, {
+    left: '50%', top: '12px', transform: 'translateX(-50%)', width: COMPASS_W + 'px', maxWidth: 'calc(100% - 24px)', height: '38px', overflow: 'hidden',
+    background: 'rgba(10,8,6,.55)', border: '1px solid rgba(214,190,140,.45)', borderRadius: '6px', fontSize: '14px', color: '#e9dfc8',
+  });
+  compass.setAttribute('aria-hidden', 'true');
+  compass.hidden = true;
+  const compassMarks = [];
+  if (compassDef) {
+    const stepDeg = Math.max(5, compassDef.step || 15);
+    for (let a = 0; a < 360; a += stepDeg) {
+      const name = a % 45 === 0 ? POINTS[a / 45] : '', main = a % 90 === 0;
+      const mark = el('span');
+      Object.assign(mark.style, { position: 'absolute', left: '0', top: '0', width: '0', height: '100%' });
+      const tick = el('span');
+      Object.assign(tick.style, { position: 'absolute', left: '-1px', bottom: '0', width: '2px', height: main ? '11px' : name ? '8px' : '5px', background: 'rgba(233,223,200,.75)' });
+      mark.append(tick);
+      let label = null;
+      if (name) {
+        label = el('span', '', name);
+        Object.assign(label.style, { position: 'absolute', left: '-20px', top: '3px', width: '40px', textAlign: 'center', fontWeight: main ? '700' : '400', fontSize: main ? '15px' : '11px', lineHeight: '18px', color: main ? '#f3ead6' : 'rgba(233,223,200,.75)' });
+        mark.append(label);
+      }
+      compass.append(mark);
+      compassMarks.push({ a, mark, tick, label, lit: null });
+    }
+    const pointer = el('span');
+    Object.assign(pointer.style, { position: 'absolute', left: '50%', top: '0', width: '2px', height: '6px', marginLeft: '-1px', background: '#ffffff' });
+    compass.append(pointer);
+  }
+  function showCompass() {
+    compass.hidden = !(compassDef && running);
+    if (compass.hidden) return;
+    const w = compass.clientWidth || COMPASS_W, perDeg = w / (compassDef.span || 120), h = C.heading(S.yaw);
+    // The mark of an open eye is orange. The mark for north is white, and the other marks are pale.
+    const open = (C.MAP.puzzle ? C.MAP.puzzle.order.slice(0, S.puzzle ? S.puzzle.n : 0) : []).map(d => (C.MAP.eyes.find(e => e.dir === d) || {}).heading);
+    for (const k of compassMarks) {
+      const lit = open.includes(k.a);
+      if (k.label && k.a % 90 === 0 && lit !== k.lit) {
+        k.lit = lit;
+        k.label.style.color = lit ? '#ff8a2a' : k.a === 0 ? '#ffffff' : '#f3ead6';
+        k.label.style.textShadow = lit ? '0 0 8px #ff6a00, 0 1px 3px #000' : '';
+        k.tick.style.background = lit ? '#ff8a2a' : k.a === 0 ? '#ffffff' : 'rgba(233,223,200,.75)';
+      }
+      // The angle from the look direction to the mark, from -180 to 180. A positive angle is to the right.
+      const d = ((k.a - h + 540) % 360) - 180, x = w / 2 + d * perDeg;
+      const on = x > -20 && x < w + 20;
+      k.mark.style.display = on ? '' : 'none';
+      if (on) k.mark.style.transform = `translateX(${x.toFixed(1)}px)`;
+    }
+  }
+  const prompt = el('p', 'hud hint');
+  Object.assign(prompt.style, { bottom: '96px', fontWeight: '600' });
+  const panel = el('div', 'hud');
+  Object.assign(panel.style, {
+    left: '50%', top: '50%', transform: 'translate(-50%, -50%)', width: 'min(560px, 82%)', maxHeight: '82%', overflow: 'hidden', boxSizing: 'border-box',
+    padding: '26px 34px 20px', background: 'linear-gradient(160deg, #ecdcb2, #d9c391 70%, #c9b07c)', color: '#2e2013',
+    border: '1px solid #7a6238', borderRadius: '4px', boxShadow: '0 12px 48px rgba(0,0,0,.75), inset 0 0 46px rgba(110,78,30,.38)',
+    textShadow: 'none', fontFamily: 'Georgia, "Times New Roman", serif', fontSize: '18px', lineHeight: '1.5',
+  });
+  intro.hidden = prompt.hidden = panel.hidden = true;
+  root.replaceChildren(stage);
+  stage.append(hint, line, compass, intro, prompt, panel);
+  // Fills the panel with the title and the text of an object.
+  let panelFor = null;
+  function fillPanel(o) {
+    if (panelFor === o.id) return;
+    panelFor = o.id;
+    const title = el('p', '', o.title || '');
+    Object.assign(title.style, { margin: '0 0 12px', fontSize: '15px', fontStyle: 'italic', textAlign: 'center', borderBottom: '1px solid rgba(90,64,28,.5)', paddingBottom: '8px' });
+    const parts = (o.text || []).map(t => { const p = el('p', '', t); p.style.margin = '0 0 8px'; return p; });
+    const foot = el('p', '', 'E: Close');
+    Object.assign(foot.style, { margin: '14px 0 0', fontSize: '13px', textAlign: 'center', opacity: '0.7', fontFamily: 'system-ui, sans-serif' });
+    panel.replaceChildren(title, ...parts, foot);
+  }
+  line.textContent = `World ${C.WORLD} · version ${C.VERSION}${api.build ? ' · build ' + api.build : ''}`;
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+  catch { stage.append(el('p', 'hud fault', 'This browser cannot start WebGL. The world needs WebGL to draw.')); return { start() {}, stop() {}, prefs() {}, snapshot: () => null }; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute('aria-label', 'The view of the adventurer. Click to look around with the mouse.');
+  stage.prepend(canvas);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x07080a);
+  scene.fog = new THREE.Fog(0x07080a, 9, 30);
+  // The camera has the field of view of the map. The simulation uses the same numbers to know what the adventurer sees.
+  const camera = new THREE.PerspectiveCamera(C.MAP.view.fov, C.MAP.view.aspect, 0.05, 60);
+  camera.rotation.order = 'YXZ';
+
+  /* ---------- The map ---------- */
+  const M = C.MAP;
+  const mats = {
+    stone: new THREE.MeshStandardMaterial({ map: canvasTexture(512, stoneWall), roughness: 0.95, metalness: 0 }),
+    flagstone: new THREE.MeshStandardMaterial({ map: canvasTexture(512, flagstone), roughness: 0.9, metalness: 0 }),
+    ceiling: new THREE.MeshStandardMaterial({ map: canvasTexture(256, ceilingStone), roughness: 1, metalness: 0 }),
+    lectern: new THREE.MeshStandardMaterial({ map: canvasTexture(256, ceilingStone), color: 0xb9b2a6, roughness: 0.85, metalness: 0 }),
+  };
+  // The dark kinds have the same texture with less light. No lamp is in the passage behind the slab.
+  for (const k of ['stone', 'flagstone', 'ceiling']) { mats[k + '-dark'] = mats[k].clone(); mats[k + '-dark'].color.set(0x4a4a4a); }
+  // The meshes of the solids, by id. A door mesh moves, and an eye can be a part of a mesh.
+  const solidMesh = {}, doors = [];
+  for (const s of M.solids) {
+    const w = s.x1 - s.x0, h = s.y1 - s.y0, d = s.z1 - s.z0;
+    // The body of an actor moves. The view draws it from MAP.actors.
+    if (s.actor) continue;
+    if (s.kind === 'lectern') {
+      // A lectern has a foot, a column and a top slab. The three parts fill the height of the solid, and the foot fills its area.
+      const cx = (s.x0 + s.x1) / 2, cz = (s.z0 + s.z1) / 2, foot = 0.12, slab = 0.1;
+      for (const [pw, ph, pd, py] of [[w, foot, d, s.y0 + foot / 2], [w * 0.55, h - foot - slab, d * 0.55, s.y0 + foot + (h - foot - slab) / 2], [w, slab, d, s.y1 - slab / 2]]) {
+        const part = new THREE.Mesh(boxGeometry(pw, ph, pd, 1), mats.lectern);
+        part.position.set(cx, py, cz);
+        scene.add(part);
+      }
+      continue;
+    }
+    const mesh = new THREE.Mesh(boxGeometry(w, h, d, 2), mats[s.kind] || mats.stone);
+    mesh.position.set((s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2, (s.z0 + s.z1) / 2);
+    scene.add(mesh);
+    solidMesh[s.id] = mesh;
+    // A door sinks by its height, and 3 cm more, so that its top is below the floor.
+    if (s.door) doors.push({ mesh, y: mesh.position.y, drop: h + 0.03 });
+  }
+  for (const f of M.floors) {
+    const w = f.x1 - f.x0, d = f.z1 - f.z0, cx = (f.x0 + f.x1) / 2, cz = (f.z0 + f.z1) / 2;
+    const floor = new THREE.Mesh(planeGeometry(w, d, 2), mats[f.kind] || mats.flagstone);
+    floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0, cz);
+    const roof = new THREE.Mesh(planeGeometry(w, d, 2), mats[f.roof] || mats.ceiling);
+    roof.rotation.x = Math.PI / 2; roof.position.set(cx, M.height, cz);
+    scene.add(floor, roof);
+  }
+  scene.add(new THREE.HemisphereLight(0x93a0b8, 0x2a2622, 0.75));
+  const torches = [], glows = [];
+  const flameTex = canvasTexture(128, flameSprite, false);
+  const glowTex = canvasTexture(128, glowSprite, false);
+  const pageTex = canvasTexture(256, bookPages, false);
+  const DIR = { east: [1, 0], west: [-1, 0], north: [0, -1], south: [0, 1] };
+  for (const l of M.lights) {
+    const [fx, fz] = DIR[l.face] || [0, 0];
+    if (l.kind === 'torch') {
+      const bracket = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 0.5, 8), new THREE.MeshStandardMaterial({ color: 0x2c2118, roughness: 0.8 }));
+      bracket.position.set(l.x + fx * 0.08, l.y - 0.25, l.z + fz * 0.08);
+      bracket.rotation.z = -fx * 0.35; bracket.rotation.x = fz * 0.35;
+      const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      flame.position.set(l.x + fx * 0.17, l.y + 0.13, l.z + fz * 0.17);
+      flame.scale.set(0.42, 0.6, 1);
+      const light = new THREE.PointLight(0xffb56b, 10, 16, 1.8);
+      light.position.set(l.x + fx * 0.35, l.y + 0.2, l.z + fz * 0.35);
+      scene.add(bracket, flame, light);
+      torches.push({ light, flame, phase: torches.length * 2.3 });
+    } else if (l.kind === 'daylight') {
+      // The end of the passage is bright: the outside. A light shines into the passage from there.
+      const sky = new THREE.Mesh(new THREE.PlaneGeometry(3, M.height), new THREE.MeshBasicMaterial({ color: 0xdfeaf5, fog: false }));
+      sky.position.set(l.x, M.height / 2, l.z);
+      sky.lookAt(l.x + fx, M.height / 2, l.z + fz);
+      const sun = new THREE.PointLight(0xcfe0ff, 16, 12, 1.6);
+      sun.position.set(l.x + fx * 0.6, l.y, l.z + fz * 0.6);
+      scene.add(sky, sun);
+    } else if (l.kind === 'glow') {
+      // A small warm light with no source that the adventurer can touch.
+      const orb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      orb.position.set(l.x, l.y, l.z);
+      orb.scale.set(0.3, 0.3, 1);
+      const light = new THREE.PointLight(0xffd29a, 2.2, 4.5, 1.6);
+      light.position.set(l.x, l.y, l.z);
+      scene.add(orb, light);
+      glows.push({ light, orb, phase: glows.length * 1.9 });
+    }
+  }
+  // A lantern: a small box with a dark frame, four warm panes, a cap and a ring. Its foot is at the origin of the group.
+  function makeLantern(o) {
+    const z = o.size || 0.2, group = new THREE.Group();
+    const iron = new THREE.MeshStandardMaterial({ color: 0x1c1712, roughness: 0.7, metalness: 0.4 });
+    const pane = new THREE.MeshBasicMaterial({ color: 0xffc46a, fog: false });
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(z * 0.8, z * 0.7, z * 0.8), pane);
+    glass.position.y = z * 0.5;
+    group.add(glass);
+    for (const y of [z * 0.075, z * 0.925]) { const plate = new THREE.Mesh(new THREE.BoxGeometry(z, z * 0.15, z), iron); plate.position.y = y; group.add(plate); }
+    for (const [px, pz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const post = new THREE.Mesh(new THREE.BoxGeometry(z * 0.1, z * 0.7, z * 0.1), iron); post.position.set(px * z * 0.45, z * 0.5, pz * z * 0.45); group.add(post); }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(z * 0.22, z * 0.03, 6, 14), iron);
+    ring.position.y = z * 1.18;
+    group.add(ring);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    halo.position.y = z * 0.5; halo.scale.set(z * 3.2, z * 3.2, 1);
+    group.add(halo);
+    return { group, halo };
+  }
+  let lantern = null;
+  for (const o of M.objects || []) {
+    if (o.kind === 'page') {
+      // One page that lies flat on the floor, at a small angle to the walls.
+      const page = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.3), new THREE.MeshStandardMaterial({ map: canvasTexture(128, tornPage, false), transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }));
+      page.rotation.order = 'YXZ';
+      page.rotation.set(-Math.PI / 2, 0.5, 0);
+      page.position.set(o.x, o.y + 0.012, o.z);
+      scene.add(page);
+      continue;
+    }
+    if (o.kind === 'lantern') { lantern = makeLantern(o); lantern.def = o; lantern.group.position.set(o.x, o.y, o.z); scene.add(lantern.group); continue; }
+    if (o.kind !== 'book') continue;
+    // An open book that lies flat. The adventurer comes from the south, so the bottom of the pages is to the south.
+    const cover = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.02, 0.32), new THREE.MeshStandardMaterial({ color: 0x4a2c1a, roughness: 0.8 }));
+    cover.position.set(o.x, o.y + 0.01, o.z);
+    const pages = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.29), [0, 1, 2, 3, 4, 5].map(f => new THREE.MeshStandardMaterial(f === 2 ? { map: pageTex, roughness: 0.9 } : { color: 0xd8c79c, roughness: 0.9 })));
+    pages.position.set(o.x, o.y + 0.035, o.z);
+    scene.add(cover, pages);
+  }
+  // The eyes. Each eye is a flat carving, 0.5 m wide, 6 mm in front of its wall. It has a closed face and an open face.
+  const eyes = [];
+  const closedMat = new THREE.MeshStandardMaterial({ map: canvasTexture(256, eyeClosed, false), transparent: true, depthWrite: false, roughness: 1 });
+  const openMat = new THREE.MeshBasicMaterial({ map: canvasTexture(256, eyeOpen, false), transparent: true, depthWrite: false, fog: false });
+  const emberTex = canvasTexture(128, emberSprite, false);
+  for (const e of M.eyes || []) {
+    const [fx, fz] = DIR[e.face] || [0, 1];
+    const group = new THREE.Group();
+    group.position.set(e.x + fx * 0.006, e.y, e.z + fz * 0.006);
+    group.rotation.y = Math.atan2(fx, fz);
+    const closed = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), closedMat);
+    const open = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), openMat);
+    const ember = new THREE.Sprite(new THREE.SpriteMaterial({ map: emberTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    ember.position.set(0, 0, 0.03); ember.scale.set(0.9, 0.9, 1);
+    const light = new THREE.PointLight(0xff7a20, 0, 4, 1.6);
+    light.position.set(0, 0, 0.3);
+    open.visible = ember.visible = false;
+    group.add(closed, open, ember, light);
+    // An eye on a door is a part of the door mesh, so that it sinks with the door.
+    const host = doors.find(d => d.mesh === solidMesh[e.on]);
+    if (host) { group.position.sub(host.mesh.position); host.mesh.add(group); } else scene.add(group);
+    eyes.push({ dir: e.dir, closed, open, ember, light, level: 0 });
+  }
+
+  // The writings on the walls: a flat texture, 6 mm in front of the wall. The light of the lantern shows it.
+  for (const w of M.texts || []) {
+    const [fx, fz] = DIR[w.face] || [0, 1];
+    const words = new THREE.Mesh(new THREE.PlaneGeometry(w.width, w.width / 4), new THREE.MeshStandardMaterial({ map: chalkWords(w.lines || []), transparent: true, depthWrite: false, roughness: 1 }));
+    words.position.set(w.x + fx * 0.006, w.y, w.z + fz * 0.006);
+    words.rotation.y = Math.atan2(fx, fz);
+    scene.add(words);
+  }
+  // The actors. The Listener is a stone box with a stone ball as its head. One eye is carved on the front of the head.
+  // The front of the group is to -z, as for the camera, so the yaw of the state turns it.
+  const actors = [];
+  for (const a of M.actors || []) {
+    const group = new THREE.Group(), b = a.body, hr = a.head / 2;
+    const stone = new THREE.MeshStandardMaterial({ map: mats.ceiling.map, color: 0x8d8a86, roughness: 0.95, metalness: 0 });
+    const body = new THREE.Mesh(boxGeometry(b.w, b.h, b.d, 1), stone);
+    body.position.y = b.h / 2;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(hr, 20, 14), stone);
+    head.position.y = b.h + hr;
+    const face = new THREE.Group();
+    face.position.set(0, b.h + hr, -(hr + 0.004));
+    face.rotation.y = Math.PI;
+    const closed = new THREE.Mesh(new THREE.PlaneGeometry(hr * 1.5, hr * 1.5), closedMat);
+    const open = new THREE.Mesh(new THREE.PlaneGeometry(hr * 1.5, hr * 1.5), new THREE.MeshBasicMaterial({ map: canvasTexture(256, eyeBlue, false), transparent: true, depthWrite: false, fog: false }));
+    const frost = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTexture(128, frostSprite, false), blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    frost.position.set(0, 0, 0.03);
+    const light = new THREE.PointLight(0x9fd0ff, 0, 5, 1.6);
+    light.position.set(0, 0, 0.35);
+    open.visible = frost.visible = false;
+    face.add(closed, open, frost, light);
+    group.add(body, head, face);
+    group.position.set(a.x, 0, a.z);
+    group.rotation.y = a.yaw;
+    scene.add(group);
+    actors.push({ def: a, group, closed, open, frost, light, level: 0 });
+  }
+  // The light of the lantern. It is at the lantern on the floor, and at the adventurer after the take.
+  // The range of the light is a little more than the distance that the map gives, because the light is weak at its edge.
+  const lampLight = new THREE.PointLight(0xffc27a, 0, 4, 1.5);
+  scene.add(lampLight);
+  // The carried lantern shows at the lower right of the view. It is a part of the camera.
+  scene.add(camera);
+  let held = null;
+  if (lantern) {
+    held = makeLantern(lantern.def);
+    held.group.position.set(0.46, -0.33, -0.62);
+    held.group.scale.setScalar(0.5);
+    held.group.rotation.y = 0.5;
+    held.group.visible = false;
+    held.halo.visible = false;
+    camera.add(held.group);
+  }
+
+  /* ---------- State ---------- */
+  let S = C.create(1), running = false, prefs = { sound: true, invertY: false, ...api.prefs };
+  const keys = new Set();
+  let dyaw = 0, dpitch = 0, usePressed = false, moved = false, bob = 0, lastStep = 0;
+  const locked = () => document.pointerLockElement === canvas;
+  const showHint = () => {
+    if (!running) hint.textContent = '';
+    else if (!locked()) hint.textContent = 'Click the view to look around with the mouse.';
+    else if (!moved) hint.textContent = 'W A S D: move. Mouse: look. Shift: run. The entrance is behind you.';
+    else hint.textContent = '';
+    hint.hidden = !hint.textContent;
+  };
+  // The start line shows for the first seconds of a run. The prompt and the panel follow the state.
+  const INTRO_SECONDS = 8;
+  // An object in range wins over an exit zone, as in step().
+  const showObject = () => {
+    const o = running && S.near ? (M.objects || []).find(q => q.id === S.near) : null;
+    const zone = running && !o && S.leaving ? (M.zones || []).find(q => q.id === S.leaving) : null;
+    intro.hidden = !(running && intro.textContent && S.t < INTRO_SECONDS && !S.reading);
+    prompt.hidden = !((o || zone) && !S.reading);
+    if (o && !S.reading) prompt.textContent = o.prompt || 'E: Use';
+    else if (zone && !S.reading) prompt.textContent = C.zonePrompt(zone);
+    panel.hidden = !(o && S.reading === o.id);
+    if (o && S.reading === o.id) fillPanel(o);
+  };
+
+  showHint();
+
+  /* ---------- Sound: footsteps. A browser keeps sound off until the first click or key. ---------- */
+  let audio = null;
+  function footstep() {
+    if (!prefs.sound) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const n = Math.floor(audio.sampleRate * 0.09), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+      const src = audio.createBufferSource(), lp = audio.createBiquadFilter(), g = audio.createGain();
+      src.buffer = buf; lp.type = 'lowpass'; lp.frequency.value = 520 + Math.random() * 160; g.gain.value = 0.22;
+      src.connect(lp).connect(g).connect(audio.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+  // A soft paper sound: two short swishes of filtered noise, as when a page moves.
+  function paper() {
+    if (!prefs.sound) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const len = 0.55, n = Math.floor(audio.sampleRate * len), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) {
+        const t = i / n;
+        // The envelope has two bumps, at 25 % and at 70 % of the sound.
+        const env = Math.exp(-(((t - 0.25) / 0.12) ** 2)) + 0.7 * Math.exp(-(((t - 0.7) / 0.1) ** 2));
+        d[i] = (Math.random() * 2 - 1) * env * (0.6 + 0.4 * Math.random());
+      }
+      const src = audio.createBufferSource(), bp = audio.createBiquadFilter(), g = audio.createGain();
+      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 3400; bp.Q.value = 0.7; g.gain.value = 0.11;
+      src.connect(bp).connect(g).connect(audio.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+  // The sound context, or null when the sound is off or the device has none.
+  function ctx() {
+    if (!prefs.sound) return null;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      return audio;
+    } catch { return null; }
+  }
+  // A low stone tone for an eye that opens. The tone number n is 1, 2 or 3. Each tone is higher than the one before.
+  function stoneTone(n) {
+    const a = ctx(); if (!a) return;
+    try {
+      const f = [65.4, 87.3, 116.5][Math.max(0, Math.min(2, n - 1))], t = a.currentTime;
+      const g = a.createGain(), lp = a.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 420;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.42, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+      for (const [mult, type, vol] of [[1, 'sine', 1], [2, 'triangle', 0.35], [3.01, 'sine', 0.12]]) {
+        const o = a.createOscillator(), og = a.createGain();
+        o.type = type; o.frequency.value = f * mult; og.gain.value = vol;
+        o.connect(og).connect(lp); o.start(t); o.stop(t + 1.9);
+      }
+      lp.connect(g).connect(a.destination);
+    } catch { /* no sound on this device */ }
+  }
+  // Filtered noise with an envelope. "shape(t)" gives the level for t from 0 to 1.
+  function noiseSound(seconds, cutoff, gain, shape) {
+    const a = ctx(); if (!a) return;
+    try {
+      const n = Math.floor(a.sampleRate * seconds), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      let brown = 0;
+      for (let i = 0; i < n; i++) { brown = (brown + (Math.random() * 2 - 1) * 0.08) * 0.985; d[i] = brown * 6 * shape(i / n); }
+      const src = a.createBufferSource(), lp = a.createBiquadFilter(), g = a.createGain();
+      src.buffer = buf; lp.type = 'lowpass'; lp.frequency.value = cutoff; g.gain.value = gain;
+      src.connect(lp).connect(g).connect(a.destination); src.start();
+    } catch { /* no sound on this device */ }
+  }
+  // A dull sound for the eyes that close.
+  const dullSound = () => noiseSound(0.35, 150, 0.6, t => (1 - t) ** 3);
+  // Stone that grinds on stone, for the slab that sinks. The level goes up and down a little, many times each second. It stays below the stone tones.
+  const grindSound = seconds => noiseSound(seconds, 340, 0.1, t => Math.min(1, t * 12, (1 - t) * 6) * (0.6 + 0.12 * Math.sin(t * seconds * 57) + 0.06 * Math.sin(t * seconds * 131)));
+
+  // A short metal sound for the take of the lantern: two high tones that go away fast.
+  function clink() {
+    const a = ctx(); if (!a) return;
+    try {
+      const t = a.currentTime;
+      for (const [f, at, vol] of [[1480, 0, 0.16], [2210, 0.05, 0.1]]) {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + at); g.gain.exponentialRampToValueAtTime(vol, t + at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.4);
+        o.connect(g).connect(a.destination); o.start(t + at); o.stop(t + at + 0.45);
+      }
+    } catch { /* no sound on this device */ }
+  }
+  // The low tone when the Listener wakes: a deep tone for 2.5 seconds, with a slow beat.
+  function wakeTone() {
+    const a = ctx(); if (!a) return;
+    try {
+      const t = a.currentTime, g = a.createGain(), lp = a.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 300;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+      for (const [f, type, vol] of [[46.2, 'sine', 1], [47.4, 'sine', 0.8], [92.4, 'triangle', 0.3]]) {
+        const o = a.createOscillator(), og = a.createGain();
+        o.type = type; o.frequency.value = f; og.gain.value = vol;
+        o.connect(og).connect(lp); o.start(t); o.stop(t + 2.7);
+      }
+      lp.connect(g).connect(a.destination);
+    } catch { /* no sound on this device */ }
+  }
+  // One step of the Listener: a short, heavy stone sound. It is louder when the Listener is nearer.
+  const stoneStep = d => noiseSound(0.16, 240, Math.max(0.12, Math.min(0.9, 2.2 / Math.max(1, d))), t => (1 - t) ** 2.5);
+  // The sound when the Listener reaches the adventurer.
+  const caughtSound = () => noiseSound(0.9, 120, 1, t => (1 - t) ** 2);
+
+  /* ---------- Input ---------- */
+  const typing = e => e.target instanceof HTMLElement && e.target.matches('input, textarea, select, [contenteditable]');
+  const GAME_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight']);
+  const visible = () => !!stage.offsetParent;
+  addEventListener('keydown', e => {
+    if (!running || !visible() || typing(e) || e.metaKey || e.ctrlKey || e.altKey || !GAME_KEYS.has(e.code)) return;
+    // A button or a tab that has the focus keeps its arrow keys.
+    if (e.code.startsWith('Arrow') && e.target !== canvas && e.target !== document.body) return;
+    if (e.code === 'KeyE' && !e.repeat) usePressed = true;
+    keys.add(e.code);
+    e.preventDefault();
+  });
+  addEventListener('keyup', e => keys.delete(e.code));
+  addEventListener('blur', () => keys.clear());
+  canvas.addEventListener('click', () => { if (running && !locked() && canvas.requestPointerLock) { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } canvas.focus({ preventScroll: true }); });
+  document.addEventListener('pointerlockchange', showHint);
+  let drag = false;
+  canvas.addEventListener('pointerdown', () => { drag = true; });
+  addEventListener('pointerup', () => { drag = false; });
+  addEventListener('mousemove', e => {
+    if (!running || !(locked() || drag)) return;
+    const k = 0.0023;
+    dyaw -= e.movementX * k;
+    dpitch -= e.movementY * k * (prefs.invertY ? -1 : 1);
+  });
+
+  /* ---------- Size ---------- */
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage);
+  resize();
+
+  /* ---------- The loop ---------- */
+  let last = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!visible()) return;
+    if (running) {
+      const has = (...c) => c.some(k => keys.has(k));
+      const input = {
+        f: (has('KeyW', 'ArrowUp') ? 1 : 0) - (has('KeyS', 'ArrowDown') ? 1 : 0),
+        s: (has('KeyD') ? 1 : 0) - (has('KeyA') ? 1 : 0),
+        turn: (has('ArrowLeft') ? 1 : 0) - (has('ArrowRight') ? 1 : 0),
+        dyaw, dpitch, run: has('ShiftLeft', 'ShiftRight'), use: usePressed,
+        // The shape of the view. The simulation needs it for the left and right edges of the field of view.
+        aspect: camera.aspect,
+      };
+      dyaw = dpitch = 0; usePressed = false;
+      const before = S.dist;
+      const events = C.step(S, input, dt);
+      if (S.dist > before) {
+        if (!moved) { moved = true; showHint(); }
+        bob += S.dist - before;
+        if (S.dist - lastStep > 0.8) { lastStep = S.dist; footstep(); }
+      }
+      for (const e of events) if (e.t === 'near') {
+        const o = (M.objects || []).find(q => q.id === e.id);
+        if (o && o.sound === 'paper') paper();
+      } else if (e.t === 'eye') stoneTone(e.n);
+      else if (e.t === 'reset') dullSound();
+      else if (e.t === 'door') grindSound(M.puzzle.grind);
+      else if (e.t === 'take') clink();
+      else if (e.t === 'wake') wakeTone();
+      else if (e.t === 'step') stoneStep(e.d);
+      else if (e.t === 'over' && e.reason === 'caught') caughtSound();
+      for (const e of events) if (e.t === 'over') {
+        running = false; keys.clear();
+        if (locked()) document.exitPointerLock();
+        showHint();
+        api.end({ reason: e.reason, seconds: +S.t.toFixed(2), metres: +S.dist.toFixed(2), ending: C.ENDINGS[e.reason] || null });
+      }
+    }
+    camera.position.set(S.x, C.PLAYER.eye + Math.sin(bob * 3.6) * 0.035, S.z);
+    camera.rotation.set(S.pitch, S.yaw, 0);
+    const t = now / 1000;
+    // The puzzle. The view reads the state: the number of open eyes and the time of the slab.
+    const P = S.puzzle || { n: 0, door: 0 }, Q = M.puzzle;
+    const sink = Q ? Math.min(1, P.door / Q.grind) : 0;
+    for (const d of doors) d.mesh.position.y = d.y - d.drop * sink;
+    for (const k of eyes) {
+      const open = !!Q && Q.order.indexOf(k.dir) < P.n;
+      k.level += ((open ? 1 : 0) - k.level) * Math.min(1, dt * 6);
+      k.closed.visible = !open; k.open.visible = open; k.ember.visible = k.level > 0.02;
+      k.light.intensity = 1.6 * k.level * (0.92 + 0.08 * Math.sin(t * 2.3));
+      k.ember.scale.set(0.9 * k.level, 0.9 * k.level, 1);
+    }
+    // While the slab sinks, the view shakes a little: 8 mm at most. The shake starts small, grows and goes away.
+    if (running && sink > 0 && sink < 1) {
+      const amp = 0.008 * Math.sin(Math.PI * sink);
+      camera.position.x += (Math.random() - 0.5) * 2 * amp;
+      camera.position.y += (Math.random() - 0.5) * 2 * amp;
+      camera.rotation.z = (Math.random() - 0.5) * amp * 0.6;
+    }
+    // The lantern and its light. A taken lantern is not on the floor: it is at the lower right of the view, and its light is at the adventurer.
+    if (lantern) {
+      const carried = !!(S.carried && S.carried.includes(lantern.def.id)), f = 0.93 + 0.05 * Math.sin(t * 6.1) + 0.02 * Math.sin(t * 17.3);
+      lantern.group.visible = !carried;
+      held.group.visible = carried && running;
+      held.group.position.y = -0.33 + Math.sin(bob * 3.6) * 0.012;
+      if (carried) { lampLight.position.set(S.x, 1.25, S.z); lampLight.distance = lantern.def.carry * 1.25; lampLight.intensity = 9 * f; }
+      else { lampLight.position.set(lantern.def.x, lantern.def.y + lantern.def.size * 1.6, lantern.def.z); lampLight.distance = lantern.def.reach * 1.25; lampLight.intensity = 4.5 * f; }
+    }
+    // The actors. The view reads the place, the direction and the state of the eye.
+    for (const k of actors) {
+      const L = S.listener || {}, awake = !!L.awake;
+      k.group.position.set(Number.isFinite(L.x) ? L.x : k.def.x, 0, Number.isFinite(L.z) ? L.z : k.def.z);
+      k.group.rotation.y = Number.isFinite(L.yaw) ? L.yaw : k.def.yaw;
+      k.level += ((awake ? 1 : 0) - k.level) * Math.min(1, dt * 5);
+      k.closed.visible = !awake; k.open.visible = awake; k.frost.visible = k.level > 0.02;
+      k.light.intensity = 1.8 * k.level * (0.9 + 0.1 * Math.sin(t * 3.1));
+      k.frost.scale.set(0.7 * k.level, 0.7 * k.level, 1);
+    }
+    for (const k of torches) {
+      const f = 0.82 + 0.1 * Math.sin(t * 9 + k.phase) + 0.08 * Math.sin(t * 23.7 + k.phase * 1.7);
+      k.light.intensity = 10 * f;
+      k.flame.scale.set(0.42 * (0.9 + 0.2 * f), 0.6 * f + 0.08, 1);
+    }
+    for (const k of glows) {
+      const f = 0.9 + 0.1 * Math.sin(t * 1.7 + k.phase);
+      k.light.intensity = 2.2 * f;
+      k.orb.scale.set(0.3 * f, 0.3 * f, 1);
+    }
+    showObject();
+    showCompass();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+
+  return {
+    // Starts a run. The run has the seed that the server gave.
+    start(run) {
+      S = C.create(run.seed);
+      running = true; moved = false; bob = 0; lastStep = 0; dyaw = dpitch = 0; keys.clear();
+      showHint();
+      canvas.focus({ preventScroll: true });
+      if (canvas.requestPointerLock) { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch { /* the browser wants a click first */ } }
+    },
+    // Stops the run with no ending. The view shows the start again.
+    stop() { running = false; keys.clear(); if (locked()) document.exitPointerLock(); S = C.create(1); showHint(); showObject(); showCompass(); },
+    prefs(p) { prefs = { ...prefs, ...p }; },
+    // For checks in a browser: the state of the run now.
+    snapshot: () => ({ running, ...S }),
+    // For checks in a browser: one step with a given input.
+    debugStep(input, dt) { return C.step(S, input, dt); },
+  };
+}

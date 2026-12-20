@@ -46,6 +46,7 @@ sources:
 | 4 | 0.4.x | The three sightings | The first puzzle: a torn page, three stone eyes, a slab that sinks, a dark passage. |
 | 5 | 0.5.0 | The Listening Chamber | The second room, the lantern (the first carried thing) and the Listener (the first adversary and the second ending). |
 | 6 | 0.6.0 | Exits that ask first | Each exit asks for a confirmation. An undefined area is an exit with its own ending. |
+| 7 | 0.7.0 | The eye in view | The Listener stands still only while its eye is in the field of view. The simulation knows the field of view of the adventurer. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

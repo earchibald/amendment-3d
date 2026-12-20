@@ -8,6 +8,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 sources:
   - { id: notes5, resource: amendment-3d/worlds/5/notes.json }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
+  - { id: notes7, resource: amendment-3d/worlds/7/notes.json }
 canon_since: world 5
 ---
 
@@ -29,9 +30,11 @@ canon_since: world 5
 - The Listener is a stone figure in the north-west corner: a box 1.7 m high with a stone ball as its head. One closed eye is carved on the head. It is the same eye as on the walls of [the stone room](/lore/the-stone-room.md).[^notes5]
 - It does not move while the lantern is in its place.[^notes5]
 - Two seconds after the adventurer takes the lantern, a low tone plays, and the eye opens and glows pale blue.[^notes5]
-- The adventurer looks at it when the compass pointer is within 30 degrees of the direction to it. Walls do not count. While the adventurer looks, it stands still and is silent.[^notes5]
-- While the adventurer does not look, it walks to the adventurer at 6 m/s, with one heavy stone step each 0.5 m. This is faster than the run of the adventurer.[^notes5]
-- If it is 0.8 m or less from the adventurer while the adventurer does not look, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
+- Since world 7, the adventurer sees it when its eye is in the field of view: the eye is in the picture on the screen. Walls do not count. While the adventurer sees its eye, it stands still and is silent.[^notes7]
+- In worlds 5 and 6, the rule was different: the compass pointer had to be within 30 degrees of the direction to it. Change 8 of the player removed that rule.[^notes5]
+- A look at the floor or at the roof can take the eye out of the view. The eye is 1.9 m above the floor.[^notes7]
+- While its eye is not in view, it walks to the adventurer at 6 m/s, with one heavy stone step each 0.5 m. This is faster than the run of the adventurer.[^notes5]
+- If it is 0.8 m or less from the adventurer while its eye is not in view, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
 - It follows through the dark passage and the stone room. It cannot go into the entrance passage.[^notes5]
 - A new run starts with the lantern in its place and the Listener asleep in its corner.[^notes5]
 
@@ -43,6 +46,7 @@ The server cut the change text of world 5 at 1500 characters, after the words "W
 |---|---|
 | The chamber, the lantern, the chalk words, the figure, the take, the wake after 2 seconds, the look of 30 degrees, "stands still and is silent" | The change text of the player (an advisor wrote it) |
 | The walk at 6 m/s, the step sounds, the ending at 0.8 m, the way that it follows, the safe entrance passage | Claude Code, in the terminal session that built world 5 (default D22) |
+| The eye in the field of view in place of the look of 30 degrees | Change 8 of the player (world 7). Claude Code filled the gaps: defaults D37 to D40 |
 
 A later change can replace the second part.
 
@@ -51,7 +55,8 @@ A later change can replace the second part.
 - The name is a link to the torn page: "The wall will hear you." Possibly the eyes of the stone room and the Listener are parts of one thing.
 - The pale blue of its eye is different from the orange of the wall eyes. Possibly orange is "open for you", and blue is "awake against you".
 - The chalk words show that Orla Venn met the Listener and had time to write. Thus she did not take the lantern, or she took it and put it back.
-- The best way out with the lantern is to walk backward and keep the compass pointer on the Listener. The lectern is in the way.
+- The best way out with the lantern is to walk backward and keep the eye of the Listener on the screen. The lectern is in the way.
+- The rule of world 7 is nearer to the chalk words: "It walks when you do not look."
 
 # Open questions
 
@@ -70,3 +75,4 @@ A later change can replace the second part.
 
 [^notes5]: `worlds/5/notes.json`, features W19 to W28 and defaults D22 to D30.
 [^core5]: `worlds/5/core.js`, `MAP.actors`, `MAP.texts`, `MAP.objects` and `ENDINGS`.
+[^notes7]: `worlds/7/notes.json`, features W25 to W28 and defaults D25, D29 and D37 to D40.

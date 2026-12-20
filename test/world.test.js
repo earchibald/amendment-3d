@@ -457,3 +457,87 @@ test('world 6: with the Listener awake, the adventurer waits at the exit and the
   run(S, { use: true });
   assert.equal(S.over, 'exit');
 });
+
+test('world 7: the Listener stands still only while its eye is in the field of view', async () => {
+  const W = await import('../worlds/7/core.js');
+  const { run, face, stare, take, toLantern } = w5(W);
+  const S = W.create(3);
+  toLantern(S);
+  run(S, { use: true }); stare(S); run(S, {}, Math.ceil(2 / DT) + 1);
+  assert.equal(S.listener.awake, true);
+  take('step');
+  const place = () => [S.listener.x, S.listener.z];
+  // The compass direction from the adventurer to the eye of the Listener.
+  const to = () => { const e = W.eyeOf(S.listener); return W.heading(Math.atan2(-(e.x - S.x), -(e.z - S.z))); };
+  const start = place();
+  // The eye is 1.9 m above the floor, on the front of the head.
+  assert.equal(W.eyeOf(S.listener).y, 1.9);
+  // A view of 16 to 9 is 104.5 degrees wide. The eye at 50 degrees from the middle is in view: the Listener stands still and is silent.
+  // In worlds 5 and 6, a look of more than 30 degrees away let it walk.
+  face(S, to() + 50); run(S, {}, 30);
+  assert.deepEqual(place(), start);
+  assert.equal(S.listener.seen, true);
+  face(S, to() - 50); run(S, { aspect: 16 / 9 }, 30);
+  assert.deepEqual(place(), start);
+  assert.deepEqual(take('step'), []);
+  // A narrow view of 1 to 1 is 72 degrees wide. The eye at 50 degrees is out of it: the Listener walks.
+  run(S, { aspect: 1 }, 2);
+  assert.equal(S.listener.seen, false);
+  const a = place();
+  assert.ok(Math.hypot(a[0] - start[0], a[1] - start[1]) > 0.2, 'it moved');
+  // A wide view of 21 to 9 is 119 degrees wide. The eye at 57 degrees is in it, but not in a view of 16 to 9.
+  face(S, to() + 57); run(S, { aspect: 21 / 9 }, 30);
+  assert.deepEqual(place(), a);
+  run(S, {}, 2);
+  const b = place();
+  assert.ok(Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.2, 'it moved');
+  // A wrong aspect counts as 16 to 9.
+  stare(S); run(S, {}, 5);
+  for (const aspect of [NaN, -3, 0, Infinity, 'wide', null]) { face(S, to() + 50); run(S, { aspect }, 5); assert.equal(S.listener.seen, true); }
+  assert.deepEqual(place(), b);
+  // A look down takes the eye out of the view, also when the compass pointer is on the Listener. A look back up stops it.
+  stare(S); S.pitch = -1.2; run(S, {}, 2);
+  assert.equal(S.listener.seen, false);
+  const c = place();
+  assert.ok(Math.hypot(c[0] - b[0], c[1] - b[1]) > 0.2, 'it moved');
+  stare(S); S.pitch = 0; run(S, {}, 30);
+  assert.equal(S.listener.seen, true);
+  assert.deepEqual(place(), c);
+  // The adventurer turns the back. The Listener walks, makes step sounds, and ends the run.
+  take('step');
+  S.yaw += Math.PI; run(S, {}, 400);
+  assert.equal(S.over, 'caught');
+  assert.ok(take('step').length >= 1);
+});
+
+test('world 7: with the eye in view, the adventurer gets out, and the entrance passage is safe', async () => {
+  const W = await import('../worlds/7/core.js');
+  const { run, face, stare, go, take, toLantern, WAY_OUT } = w5(W);
+  const S = W.create(3);
+  toLantern(S);
+  run(S, { use: true }); stare(S); run(S, {}, Math.ceil(2 / DT) + 1);
+  take('step');
+  // The eye stays in view all the way to the exit, also through the walls. The Listener does not move.
+  for (const [x, z] of WAY_OUT) go(S, x, z, stare);
+  assert.equal(S.over, null);
+  assert.equal(S.leaving, 'exit');
+  assert.deepEqual([S.listener.x, S.listener.z], [-2.2, -11.5]);
+  assert.deepEqual(take('step'), []);
+  // The adventurer turns the back to the room for 10 seconds. The Listener comes, but it cannot reach the exit.
+  face(S, 180); run(S, {}, 300);
+  assert.equal(S.over, null);
+  assert.ok(S.listener.z <= 2.6 + 1e-9 && S.listener.z > 2.3);
+  run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  // The pure function: a point in front is in view, and a point behind, far to the side or far above is not.
+  // The adventurer is at x 0, z 2.1 and looks north, from a height of 1.6 m.
+  const P = W.create(1);
+  assert.equal(W.inView(P, { x: 0, y: 1.6, z: -1 }), true);
+  assert.equal(W.inView(P, { x: 0, y: 1.6, z: 4 }), false, 'a point behind is not in view');
+  assert.equal(W.inView(P, { x: 1.2, y: 1.6, z: 1.13 }), true, '51 degrees to the right is in a view of 16 to 9');
+  assert.equal(W.inView(P, { x: 1.2, y: 1.6, z: 1.13 }, 1), false, '51 degrees to the right is not in a view of 1 to 1');
+  assert.equal(W.inView(P, { x: 0, y: 2.9, z: 0.1 }), true, '33 degrees up is in view');
+  assert.equal(W.inView(P, { x: 0, y: 3.3, z: 0.1 }), false, '40 degrees up is over the top edge');
+  P.pitch = 0.3;
+  assert.equal(W.inView(P, { x: 0, y: 3.3, z: 0.1 }), true, 'a look up brings the point into view');
+});

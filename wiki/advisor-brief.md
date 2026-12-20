@@ -14,7 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 - Fixed point 1: first person, with W, A, S and D.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with E, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 6): a stone room with a journal, a torn page and three stone eyes that open a slab; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; a compass on the screen. A second ending exists: the Listener reaches the adventurer.
+- The world now (world 7): a stone room with a journal, a torn page and three stone eyes that open a slab; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; a compass on the screen. A second ending exists: the Listener reaches the adventurer.
 
 # The canon in six lines
 
@@ -23,7 +23,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 - Her journal says that the room was not empty, and that the north wall is a door.
 - A torn page gives the method: stand at the book, and look east, then west, then north. See [the three sightings](/lore/the-three-sightings.md).
 - Then three stone eyes open, and a slab in the north wall sinks. A dark passage goes to [the Listening Chamber](/lore/the-listening-chamber.md), with her lantern and her chalk words: "It walks when you do not look."
-- The Listener, a stone figure with one eye, wakes when the adventurer takes the lantern. A look at it (compass pointer within 30 degrees) stops it. With no look, it walks at 6 m/s and ends the run at 0.8 m.
+- The Listener, a stone figure with one eye, wakes when the adventurer takes the lantern. It stands still only while its eye is in the field of view of the adventurer (the picture on the screen). At other times, it walks at 6 m/s and ends the run at 0.8 m.
 - Open: where she is, why she left her lantern, why the Listener wakes, what the lantern does, and if a way goes on from the chamber.
 
 # Limits of a change

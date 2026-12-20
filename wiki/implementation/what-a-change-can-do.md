@@ -9,6 +9,7 @@ sources:
   - { id: guide, resource: amendment-3d/CLAUDE.md }
   - { id: core5, resource: amendment-3d/worlds/5/core.js }
   - { id: core6, resource: amendment-3d/worlds/6/core.js }
+  - { id: core7, resource: amendment-3d/worlds/7/core.js }
 ---
 
 # Limits
@@ -22,7 +23,7 @@ sources:
 - The shell draws a crosshair in the middle of the view. A change can use "the point that the adventurer looks at" with that precision.
 - The server stores no state of the world between runs. Each run starts new. A thing that must stay from run to run needs a change to the server.
 
-# Building blocks that exist (world 6)
+# Building blocks that exist (world 7)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
@@ -30,14 +31,15 @@ sources:
 | Solid | `solids` | A box that blocks the adventurer: a wall, a lintel, the lectern.[^core5] |
 | Door | `solids`, with `door: true` | A slab that sinks into the floor. It blocks the adventurer until it is fully down. One puzzle opens it.[^core5] |
 | Object | `objects` | A thing to use with E inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page. The use `take` puts the object in the list of carried things (`S.carried`). The lantern is the only one, and the view shows it at the lower right.[^core5] |
-| Actor | `actors` | A thing that moves. The Listener is the only one: it sleeps until an object is taken, it stands still while the compass pointer is in a cone to it, and it walks on the shortest way to the adventurer with no look. It has a speed, a reach that ends the run, and a limit to the south.[^core5] |
+| Actor | `actors` | A thing that moves. The Listener is the only one: it sleeps until an object is taken, it stands still while its eye is in the field of view of the adventurer, and it walks on the shortest way to the adventurer at other times. It has a speed, a reach that ends the run, and a limit to the south.[^core7] |
+| Field of view | `view` | The angle of the view from top to bottom, and the shape of the window. The function `inView()` tells if a point is in the picture on the screen. It knows the look to the left and right, and up and down. It does not know walls: a point behind a wall is in view. The view sends the shape of its window with each step.[^core7] |
 | Writing | `texts` | Lines of chalk on a wall.[^core5] |
 | Eye | `eyes` | A carving on a wall, with a closed face and an open face that glows. It has a compass direction. It can be on a door and move with it.[^core5] |
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core5] |
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |
 | Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core5] |
 | Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "E: Leave the dungeon"), and E ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
-| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "E: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 6 has none.[^core6] |
+| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "E: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 7 has none.[^core6] |
 | Light | `lights` | A torch, daylight or a glow.[^core5] |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |
@@ -65,3 +67,4 @@ This list is a judgement of the session that wrote this page, from the code of w
 [^guide]: `CLAUDE.md` of the repository, sections "Contracts that you must keep" and "How to implement a change".
 [^core5]: `worlds/5/core.js`, `MAP`.
 [^core6]: `worlds/6/core.js`, `MAP.zones`, `zoneAt()` and `step()`.
+[^core7]: `worlds/7/core.js`, `MAP.view`, `MAP.actors`, `eyeOf()`, `inView()` and `listener()`.
