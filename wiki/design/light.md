@@ -33,6 +33,7 @@ sources:
 | Lamp | Colour | Character | Since |
 |---|---|---|---|
 | Torch | `#ffa85c` | Strong and warm, on a wall at 2.3 m. A slow random flicker of 14 %. A flame sprite. Its halo is the bloom since world 19. | world 1, new light in world 17 |
+| Eye of the Listener, with a bowed head | Pale blue `#9fd0ff` | Since world 56 the lamp is on the line of the bowed face: 0.15 m in front of the eye, and lower than the eye when the head bows. Near the adventurer, its light falls on the floor at the feet of the adventurer, and not over the head. | world 56 |
 | Eye of the Listener, on its way home | Pale blue `#9fd0ff` | 40 % of the awake strength, from the moment that the lantern is back on its plate. At the sleep the lamp goes off. Each fall of the lamp takes 0.3 s in the view. | world 53 |
 | Dead torch | Ember `#e23a12` | After the low tone at a doorway (world 42), each torch of the first room dies: the flame and the light go to 0 in 0.5 s. A red ember of 0.03 m stays, with its own light and no light on the room. Eight points of smoke rise 0.3 m. | world 42 |
 | Lantern | `#ffb060` | The light is at the flame, in the cage. A flicker of 7 %. It reaches 3 m when it stands and 5 m in the hand. | world 5, a real lamp in world 18 |

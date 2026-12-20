@@ -23,6 +23,7 @@ sources:
   - { id: notes51, resource: amendment-3d/worlds/51/notes.json }
   - { id: notes53, resource: amendment-3d/worlds/53/notes.json }
   - { id: notes55, resource: amendment-3d/worlds/55/notes.json }
+  - { id: notes56, resource: amendment-3d/worlds/56/notes.json }
   - { id: notes18, resource: amendment-3d/worlds/18/notes.json }
 canon_since: world 5
 ---
@@ -60,6 +61,7 @@ canon_since: world 5
 - Since world 9, a wall hides its eye. With no line of sight, it walks, also when the adventurer looks in its direction. It walks until the adventurer sees its eye again. In worlds 5 to 8, walls did not count.[^notes9]
 - In worlds 5 and 6, the rule was different: the compass pointer had to be within 30 degrees of the direction to it. Change 8 of the player removed that rule.[^notes5]
 - A look at the floor or at the roof can take the eye out of the view. The eye is 1.9 m above the floor.[^notes7]
+- Since world 56, the awake Listener bows its head to the adventurer: to 35 degrees down at most. Its eye, its glow and its lamp are on the bowed face. So a level look sees the eye at each distance, also at 0.5 m, where the two touch. Before, the eye was above the top of the screen there, and the Listener caught an adventurer who looked straight at it. The figure looks down at the adventurer, and its pale blue light falls at the feet of the adventurer. Asleep it has no bow, and a held Listener keeps the bow of the moment of the lock.[^notes56]
 - While its eye is not in view, it walks to the adventurer at 6 m/s, with one heavy stone step each 0.5 m. This is faster than the run of the adventurer.[^notes5]
 - Since world 38, each step has a direction. A Listener at the right of the look plays in the right ear, and one at the left plays in the left ear. A step behind the adventurer is dull and low. A step behind a wall has 60 % of its level. The steps tell where it is, and not more. No rule of the Listener changed.[^notes38]
 - If it is 0.8 m or less from the adventurer while its eye is not in view, the run ends: "The Listener reached you." This ending has no winner and no loser.[^core5]
@@ -155,6 +157,7 @@ A later change can replace the second part.
 - The entrance passage is safe. The adventurer can always get to the entrance.
 - The ending "caught" has no winner and no loser.
 
+[^notes56]: `worlds/56/notes.json`, features W215 to W217 and defaults D351 to D355. The source is Improvement 35 of the autonomous improvement: Claude gave the idea, and the advisors ranked it first.
 [^notes55]: `worlds/55/notes.json`, features W212 to W214 and defaults D346 to D350. The source is Improvement 34 of the autonomous improvement: Claude gave the idea, and it got the best rank after a draw.
 [^notes53]: `worlds/53/notes.json`, features W206 to W208 and defaults D336 to D341. The source is Improvement 32 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.
 [^notes51]: `worlds/51/notes.json`, features W200 to W202 and defaults D326 to D330. The source is Improvement 30 of the autonomous improvement: Claude gave the idea, and three advisors ranked it first.

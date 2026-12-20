@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4597,4 +4597,129 @@ test('world 55: the sleeping Listener turns its head to the last footstep in its
   };
   assert.deepEqual(tour(W), tour(O));
   assert.ok(room.x0 < actor.x && actor.x < room.x1);
+});
+
+// A state for the bow of the head: the Listener is awake in the first room, "far" metres north of the adventurer, with its face to the adventurer.
+function faceToFace(C, far, pitch = 0) {
+  const T = C.create(41);
+  Object.assign(T, { x: 2, z: 1.5, yaw: 0, pitch });
+  T.carried = ['lantern']; T.flags.took = true;
+  Object.assign(T.listener, { since: 2, awake: true, lit: 0.25, x: 2, z: 1.5 - far, yaw: Math.PI });
+  T.puzzle = { n: 3, dir: null, held: 0, fired: true, door: C.MAP.puzzle.grind };
+  // In a real run the head bows while the two come near. So the state has the bow of its distance, in a world that has the bow.
+  if (C.bowOf) T.listener.pitch = C.bowOf(T);
+  return T;
+}
+
+test('world 56: the Listener is awake 0.5 m in front of the adventurer, and a level look sees its eye for 3 seconds: it does not walk', async () => {
+  const W = await import('../worlds/56/core.js'), O = await import('../worlds/55/core.js');
+  const actor = W.MAP.actors[0];
+  assert.deepEqual(actor.bow, { down: 35, up: 0, rate: 120, back: 0.3 });
+  const S = faceToFace(W, 0.5);
+  assert.equal(W.audit(S), '');
+  const at = [S.listener.x, S.listener.z];
+  let events = [];
+  for (let i = 0; i < 90; i++) { events.push(...W.step(S, {}, DT)); assert.equal(W.audit(S), ''); assert.equal(S.listener.seen, true, `the eye is in view in moment ${i}`); }
+  // The head bows to about 31 degrees. The eye is then about 30 degrees above the middle of the level view, and the top of the screen is at 36 degrees.
+  assert.ok(Math.abs(S.listener.pitch - Math.atan2(0.3, 0.5) * 180 / Math.PI) < 1e-6 && Math.abs(S.listener.pitch - 31) < 0.1);
+  const e = W.eyeOf(S.listener), up = Math.atan2(e.y - 1.6, Math.hypot(e.x - S.x, e.z - S.z)) * 180 / Math.PI;
+  assert.ok(up > 28 && up < 33 && up < W.MAP.view.fov / 2, `the eye is ${up.toFixed(1)} degrees above the middle`);
+  assert.ok(W.sees(S, e, 16 / 9) && W.inView(S, e, 4 / 3));
+  // It does not walk, and no catch comes.
+  assert.deepEqual([[S.listener.x, S.listener.z], S.over, S.caught, events.filter(x => ['step', 'caught', 'over'].includes(x.t))], [at, null, undefined, []]);
+  // In world 55 the same place and the same look lose the eye above the screen, and the Listener catches the adventurer.
+  const P = faceToFace(O, 0.5);
+  for (let i = 0; i < 90 && !P.over; i++) O.step(P, {}, DT);
+  assert.equal(P.over, 'caught');
+  // A real walk: from 3 m, the adventurer walks straight to the Listener with a level look, until the two solids touch. The head bows on the way,
+  // the eye stays in view in each moment, and no catch comes.
+  const A = faceToFace(W, 3), bows = [];
+  for (let i = 0; i < 90; i++) { const ev = W.step(A, { f: 1 }, DT); assert.equal(W.audit(A), ''); assert.equal(A.listener.seen, true, `moment ${i}, at ${Math.hypot(A.x - A.listener.x, A.z - A.listener.z).toFixed(2)} m`); assert.equal(ev.some(x => x.t === 'caught'), false); bows.push(A.listener.pitch); }
+  const gap = Math.hypot(A.x - A.listener.x, A.z - A.listener.z);
+  assert.ok(gap < 0.62 && gap >= 0.5 - 1e-9, `the adventurer is at the figure: ${gap.toFixed(3)} m`);
+  assert.ok(bows[0] < 7 && bows[bows.length - 1] > 26 && bows.every((v, i) => i === 0 || v >= bows[i - 1] - 1e-9), 'the head bows more and more');
+  assert.equal(A.over, null);
+});
+
+test('world 56: the same place with a look 40 degrees down loses the eye, and the Listener walks', async () => {
+  const W = await import('../worlds/56/core.js');
+  const S = faceToFace(W, 0.5, -40 * Math.PI / 180);
+  const events = [];
+  for (let i = 0; i < 90 && !S.over; i++) { events.push(...W.step(S, {}, DT)); assert.equal(W.audit(S), ''); }
+  assert.equal(events.some(x => x.t === 'caught'), true, 'the Listener is within its reach and not seen: the catch starts');
+  assert.equal(S.over, 'caught');
+  // From 2 m, with the same look down, it walks first: its place changes, and then it reaches the adventurer.
+  const F = faceToFace(W, 2, -40 * Math.PI / 180), start = F.listener.z;
+  W.step(F, {}, DT); W.step(F, {}, DT);
+  assert.ok(F.listener.z > start + 0.1 && F.listener.seen === false, 'it walks to the adventurer');
+});
+
+test('world 56: the bow of the head follows the distance, the eye point and the lamp are on the line of the face, and the other states keep their rules', async () => {
+  const W = await import('../worlds/56/core.js'), O = await import('../worlds/55/core.js');
+  const actor = W.MAP.actors[0], K = actor.lamp;
+  assert.deepEqual({ ...actor, bow: undefined }, { ...O.MAP.actors[0], bow: undefined });
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'objects', 'puzzle', 'pits', 'footsteps', 'dying', 'draught', 'plates', 'tallies', 'sheet', 'gates', 'rests']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  // The numbers of the text: about 6 degrees at 3 m, 17 degrees at 1 m, and 31 degrees at 0.5 m. The limit is 35 degrees down and 0 degrees up.
+  const bow = far => +W.bowOf(faceToFace(W, far)).toFixed(1);
+  assert.deepEqual([3, 1, 0.5, 0.35].map(bow), [5.7, 16.7, 31, 35]);
+  const pit = faceToFace(W, 3);
+  assert.ok(W.bowOf({ ...pit, x: 7.6, z: -8.5, listener: { ...pit.listener, x: 7.6, z: -7.2 } }) >= 0, 'the bow is never up');
+  // With no bow, the eye point is that of world 55. With a bow, it is on the head ball: 0.2 m from the centre of the head, along the face.
+  const L = { x: 1, z: 2, yaw: 0.7, head: 0, pitch: 0 };
+  assert.deepEqual(W.eyeOf(L), O.eyeOf(L));
+  const B = { ...L, pitch: 30 }, e = W.eyeOf(B), f = W.faceOf(B);
+  assert.ok(Math.abs(Math.hypot(e.x - 1, e.y - 1.9, e.z - 2) - 0.2) < 1e-9 && Math.abs(Math.hypot(...f) - 1) < 1e-9);
+  assert.ok(Math.abs(e.y - (1.9 - 0.2 * Math.sin(Math.PI / 6))) < 1e-9 && Math.abs(f[1] + 0.5) < 1e-9);
+  // The lamp is 0.15 m in front of the eye, on the same line: lower than the eye when the head bows.
+  const S = faceToFace(W, 1);
+  for (let i = 0; i < 20; i++) W.step(S, {}, DT);
+  const eye = W.eyeOf(S.listener), lamp = W.lampOf(S), face = W.faceOf(S.listener);
+  assert.ok(Math.abs(Math.hypot(lamp.x - eye.x, lamp.y - eye.y, lamp.z - eye.z) - K.front) < 1e-9 && lamp.y < eye.y && lamp.state === 'awake');
+  for (const [n, k] of [[0, 'x'], [1, 'y'], [2, 'z']]) assert.ok(Math.abs((lamp[k] - eye[k]) - face[n] * K.front) < 1e-9);
+  // The bow follows its target at 120 degrees each second, also while the adventurer sees the eye: 4 degrees in 1/30 second.
+  const R = faceToFace(W, 3);
+  for (let i = 0; i < 10; i++) W.step(R, {}, DT);
+  const far = R.listener.pitch;
+  assert.ok(Math.abs(far - 5.7) < 0.1 && R.listener.seen === true);
+  R.listener.z = R.z - 0.6;
+  W.step(R, {}, DT);
+  assert.ok(Math.abs(R.listener.pitch - far - 4) < 1e-6 && R.listener.seen === true);
+  // At the waking, the bow goes from 0 to its target in the 0.25 seconds in which the Listener does not hunt.
+  const N = faceToFace(W, 1);
+  Object.assign(N.listener, { lit: 0, pitch: 0 });
+  const grow = [];
+  for (let i = 0; i < 8; i++) { W.step(N, {}, DT); grow.push(N.listener.pitch); }
+  assert.ok(grow.every((v, i) => i === 0 || v >= grow[i - 1]) && grow[3] > 5 && grow[3] < 12 && Math.abs(grow[7] - 16.7) < 0.1, `${grow.map(v => v.toFixed(1))}`);
+  // A Listener that the plate holds keeps its bow. A sleeping Listener has no bow, and the head turn of world 55 is as before.
+  const held = atGalleryDoor(W, 'hand');
+  held.listener.pitch = 12;
+  for (let i = 0; i < 30; i++) W.step(held, { f: 1 }, DT);
+  assert.deepEqual([held.listener.pitch, W.audit(held)], [12, '']);
+  const asleep = W.create(3);
+  assert.deepEqual([asleep.listener.pitch, W.eyeOf(asleep.listener).y], [0, 1.9]);
+  // On its way home the head bows too, and at home the bow is 0 again.
+  const H = faceToFace(W, 1);
+  Object.assign(H, { x: 0.3, z: -10.6, yaw: 0 });
+  Object.assign(H.listener, { x: -1, z: -10, pitch: 10, home: true });
+  H.carried = []; H.flags.returned = true; H.back = 2;
+  assert.equal(W.audit(H), '');
+  W.step(H, {}, DT);
+  assert.ok(H.listener.pitch > 10, 'the bow follows on the way home');
+  for (let i = 0; i < 60 && H.listener.awake; i++) W.step(H, {}, DT);
+  assert.deepEqual([H.listener.awake, H.listener.pitch], [false, 0]);
+  // At the catch, the view turns to the true place of the eye, on the bowed head.
+  const C2 = faceToFace(W, 0.7, -1.2);
+  for (let i = 0; i < 20 && !C2.caught; i++) W.step(C2, {}, DT);
+  assert.ok(C2.caught);
+  for (let i = 0; i < 12; i++) W.step(C2, {}, DT);
+  const ce = W.eyeOf(C2.listener);
+  assert.ok(Math.abs(C2.pitch - Math.atan2(ce.y - 1.6, Math.hypot(ce.x - C2.x, ce.z - C2.z))) < 1e-9 && ce.y < 1.9);
+  // A run in which the Listener is not awake and free gives the same state as in world 55, apart from the new value, and the same events.
+  const same = T => { const U = JSON.parse(JSON.stringify({ ...T, world: 0 })); delete U.listener.pitch; return JSON.stringify(U); };
+  const tour = M => {
+    const T = atGalleryDoor(M, 'hand'), list = [];
+    for (let i = 0; i < 900; i++) list.push(...M.step(T, { f: Math.sin(i / 40), s: Math.cos(i / 31) * 0.5, turn: Math.sin(i / 25), use: i % 60 === 0, quarter: i % 70 === 0 ? -1 : 0 }, DT));
+    return [same(T), JSON.stringify(list)];
+  };
+  assert.deepEqual(tour(W), tour(O));
 });

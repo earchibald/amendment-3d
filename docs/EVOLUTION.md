@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.55.0**
-- Current world: **55**
+- Current version: **0.56.0**
+- Current world: **56**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 55)
+## The world in force (world 56)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -241,10 +241,13 @@ A change can replace each part of the world, but not these three points. They ar
 | W212 | The sleeping Listener turns its head to the adventurer while the adventurer does not look. The conditions: the Listener is asleep (its eye is closed), the centre of the adventurer is on the floor of the Listening Chamber, and the adventurer does not see its eye, with the eye point on the front of the turned head. Only the head turns, about its upright axis. The body, the feet and the tally on the back do not move. The target is the direction from the centre of the Listener to the place of the last footstep of the adventurer in the chamber: it listens. The head turns at 60 degrees each second, to 100 degrees to each side of the body front at most. A turn starts only when the target is more than 5 degrees from the head. While the adventurer sees the eye, the head stands still. The eye stays closed, and the lamp stays off. | Improvement 34 |
 | W213 | While the head turns, a quiet grit of stone plays: the rasp of the wall eyes at 300 Hz, at 15 % of the level of the stone tone, with the pan of a Listener step from the start of the turn. It stops when the head stops. At the moment that a turn of more than 10 degrees stops because the adventurer sees the eye, six pale dust points fall 0.3 m from the neck and fade in 0.6 seconds. | Improvement 34 |
 | W214 | At the waking, the head goes back to the front of the body in the 0.25 seconds in which the Listener does not hunt. When the Listener sleeps again at home, its head has no turn, and its face is to the south. A held Listener does not turn its head. No rule changes: the head does not wake the Listener, and a sleeping Listener cannot walk or end the run. No text shows. | Improvement 34 |
+| W215 | The awake Listener bows its head to the adventurer: on the hunt, on its way home, and after the plate lets it go. The head ball turns about its centre, so that the face points at the eye of the adventurer. The bow is the angle of the line from the centre of the head to that eye, below the level. The limit is 35 degrees down and 0 degrees up. The bow follows its target at 120 degrees each second, also while the adventurer sees the eye. It has no sound. At 3 m the bow is about 6 degrees. At 1 m it is 17 degrees. At 0.5 m, the nearest place, it is 31 degrees. | Improvement 35 |
+| W216 | The eye point of the rule of the look is on the front of the bowed head. The eye lamp is 0.15 m in front of that point, on the same line. The carved eye, its glow and its bloom move with the face. At 0.5 m the eye is about 30 degrees above the middle of a level view, and the top of the screen is at 36 degrees. So a level look keeps the eye on the screen at each distance. A look down at the floor or at the plate still loses the eye. The stone figure looks down at the adventurer when the adventurer is near, and its pale blue light falls on the floor at the feet of the adventurer. | Improvement 35 |
+| W217 | A sleeping Listener has no bow, and its head turns to the steps as before. At the waking, the bow goes from 0 to its target in the 0.25 seconds in which the Listener does not hunt. A Listener that the plate holds keeps the bow of the moment of the lock. At home, the bow goes back to 0 while the eye closes. At the catch, the view turns to the true place of the eye. No other rule changes: the speed, the 0.8 m, the field of view, the walls that hide the eye, the steps and the plates are as before. No text shows. | Improvement 35 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 55)
+## Defaults (world 56)
 
 | No. | Default |
 |-----|---------|
@@ -272,13 +275,13 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D22 | The server cut the change text of world 5 after the words "While it is not look". No copy of the full text exists. Claude Code wrote the rule for the time when you do not look (W26, W27, W28) and the defaults D23 to D30. An advisor wrote the part before the cut. |
 | D23 | The Listener walks at 6 m/s. The adventurer walks at 3.2 m/s and runs at 5.2 m/s. Thus its eye in your view is the only defence when the Listener is near. |
 | D24 | The Listener goes around walls and the lectern on the shortest way. In the dark passage, it fills the way: you cannot go past it there. |
-| D25 | A Listener whose eye you see is safe to touch. It is solid, and it catches you only while its eye is not in your view. Its eye is at 1.9 m, above your eye. Nearer than 0.6 m, with a level look, the eye is above the top of your screen: look up a little. |
+| D25 | A Listener whose eye you see is safe to touch. It is solid, and it catches you only while its eye is not in your view. Its eye is at 1.9 m, above your eye. Since world 56 its head bows to the adventurer, so a level look sees its eye at each distance (W215). Before world 56, the eye was above the top of the screen nearer than 0.6 m. |
 | D26 | Before world 53, the lantern could not go back to its place, and no action put the Listener to sleep again. Since world 53, the lantern can go back on its small plate, and the Listener then goes home and sleeps (W206 to W208). A new run starts with the lantern in its place and the Listener asleep in its corner. |
 | D27 | The Listener stops 0.4 m north of the south doorway of the stone room. In the entrance passage, 0.8 m or more from the doorway, you are safe. |
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 55 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 56 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -598,8 +601,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D348 | The eye point of the Listener (`eyeOf`) is on the front of the turned head at each time. So the rule of the look uses the true place of the eye. In the 2 seconds between the take and the waking, the Listener is asleep, and its head can still turn. A turn in progress ends at the waking, with no dust. A footstep counts while the centre of the adventurer is on the floor of the chamber: steps in the passages and in other rooms do not count. With no footstep in the chamber, the head does not turn. |
 | D349 | A positive turn is to the left of the figure. The head and its face turn as one part in the view, and the eye lamp is a part of the face. When the adventurer leaves the chamber, a turn stops with no dust, and the head keeps its turn until the adventurer comes again. A turn that comes to its target, or that stops at the limit of 100 degrees, gives no dust. |
 | D350 | A reviewer saw two tensions. "Closed is asleep" was a rule of the style, and W22 said that the figure does not move: now a sleeper moves its head. And the head that goes back in 0.25 seconds at the waking can look like a fault. The world has the two as they are in the text. If the head at the waking looks wrong, a change can let the body turn to the head in that time. |
+| D351 | The source of world 56 is Improvement 35 of the autonomous improvement. Claude gave the idea, and the advisors ranked it first. No player wrote the text. The server cut the text in its last part, "To confirm in the next run". The rules were complete before the cut. This change removes the last sentence of D25. |
+| D352 | The state of the Listener has one new value: the bow of the head in degrees (`pitch`). The function `bowOf` gives the target of the bow, `faceOf` gives the direction of the face, and `eyeOf` gives the eye point on the bowed head. The lamp is on the line of the face, so it is lower than the eye when the head bows. |
+| D353 | The bow depends on the distance on the floor plan between the two centres, and on the height of the eye of the adventurer above the floor. The yaw of the head and of the body is as before. The head bows also while the Listener stands and the adventurer sees its eye. At the sleep at home, the simulation has the bow at 0 at once, and the view takes 0.3 seconds for it. |
+| D354 | A chase is not exactly the same as in world 55: the eye point is a little lower when the head bows, so the moment in which the adventurer sees the eye or loses it can change by a small part. A run in which the Listener sleeps, or in which a plate holds it, is the same as in world 55. |
+| D355 | The bow needs time: 31 degrees take 0.26 seconds. In a walk or a run of the adventurer to a Listener that stands, the bow is fast enough: a test walks to the figure from 3 m with a level look, and the eye is in view in each moment. If the Listener walks to the adventurer while the adventurer does not see it, and the adventurer turns to it when it is within 0.8 m, it catches the adventurer as before: the catch comes before the look. |
 
-## Known properties (world 55)
+## Known properties (world 56)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 55.
+- The first test of the text: the Listener is awake 0.5 m in front of the adventurer, with the bow of that distance, and the adventurer looks level at it for 3 seconds. Its eye is in view in each moment, it does not walk, and no catch comes. The bow is 31 degrees, and the eye is between 28 and 33 degrees above the middle of the view. In world 55, the same place and the same look end with a catch.
+- A real walk: from 3 m, the adventurer walks straight to the Listener with a level look until the solids touch. The bow goes from less than 7 degrees to more than 26 degrees, the eye is in view in each moment, and no catch comes.
+- The second test of the text: the same place with a look 40 degrees down. The catch starts, and the run ends. From 2 m with that look, the Listener walks to the adventurer.
+- The target of the bow is 5.7 degrees at 3 m, 16.7 degrees at 1 m, 31 degrees at 0.5 m, and 35 degrees at 0.35 m.
+- With no bow, the eye point is that of world 55. With a bow of 30 degrees, it is 0.2 m from the centre of the head and 0.1 m below it. The lamp is 0.15 m from the eye, on the line of the face.
+- The bow moves 4 degrees in 1/30 second, also while the adventurer sees the eye. After the waking it is at its target after 8 moments. A held Listener keeps its bow. A sleeping Listener has none. At home the bow is 0 again.
+- At the catch, the pitch of the look goes to the eye point on the bowed head.
+- A run with a held Listener gives the same state as in world 55, apart from the new value, and the same events: a walk of 900 steps.
+- No check looked at the picture: the head ball that bows about its centre with its face, the glow and the lamp. A test in Node has no canvas.
+
+The properties below are from world 55.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 54.
 - At the start of a run, the head has no turn, and the eye point is south of the centre of the figure.
@@ -1119,6 +1140,7 @@ The properties below are from world 17.
 | Improvement 32 | - | (no player) | The source is Improvement 32 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the lantern go back on its small plate in the Listening Chamber, so the Listener walks home and sleeps again. With the lantern in the hand and the Listener awake and not held, the text "F: Set the lantern back" shows within 1.5 m of the plate. The plate sinks in 2 seconds, its eye closes, and the rasp plays from 600 Hz down to 300 Hz. The Listener does not hunt from then. Its lamp goes to 40 %. While the adventurer does not see its eye, it walks home at 6 m/s. It waits if the adventurer is in its way, and the large plate cannot lock it. Within 0.1 m of its first place it sleeps, with a low tone. Then a new take wakes it as before. This replaces D26 and a sentence of W185. This row is a short form of the text. | 53 |
 | Improvement 33 | - | (no player) | The source is Improvement 33 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. Let the glass of the theodolite show her coal before the lantern is lowered. At the right end of the strip, a brass dish with a lump of coal glows blue-green, with a round glow and a dim patch of floor, and the rolled end of the bedroll shows at 25 %. At the place of the later chalk sign, the same sign is in coal: an open eye and two strokes. The middle is black, with a haze of 0 to 6 % in its right quarter. No plinth and no sleeper show before the lamp. After the lowering, the dish stays with a dull lump, and the coal sign does not show. The state has no new value. This row is a short form of the text. | 54 |
 | Improvement 34 | - | (no player) | The source is Improvement 34 of the autonomous improvement: an idea of Claude, which got the best rank after a draw between two equal ideas. Let the sleeping Listener turn its head to the adventurer while the adventurer does not look. Asleep, with the adventurer on the floor of the chamber and its eye not seen, the head turns about its upright axis to the place of the last footstep in the chamber, at 60 degrees each second, to 100 degrees to each side. A turn starts at more than 5 degrees. A quiet grit plays, with the pan of a step. When a turn of more than 10 degrees stops because of a look, six dust points fall from the neck. At the waking the head goes back in the 0.25 seconds. No rule changes. W22 changes in one sentence. This row is a short form of the text. | 55 |
+| Improvement 35 | - | (no player) | The source is Improvement 35 of the autonomous improvement: an idea of Claude, which the advisors ranked first with no names. The server cut the text in its last part. Let the awake Listener bow its head to the adventurer, so that a level look sees its eye at each distance. The head ball turns about its centre: the pitch is the angle of the line from the centre of the head to the eye of the adventurer, from 0 to 35 degrees down, and it follows at 120 degrees each second. The eye point is on the front of the pitched head, and the lamp is 0.15 m in front of it on the same line. Asleep, the pitch is 0. At the waking it goes to its target in the 0.25 seconds. A held Listener keeps its pitch. D25 loses its last sentence. Two tests: at 0.5 m a level look sees the eye for 3 seconds, and a look 40 degrees down loses it. This row is a short form of the text. | 56 |
 
 ## Technical changes
 
@@ -1218,3 +1240,4 @@ The properties below are from world 17.
 | 0.53.0 | 53 | 1.7.0 | 2026-12-20 | Improvement 32 of the autonomous improvement (an idea of Claude): the lantern can go back on its small plate in the Listening Chamber. The Listener then goes home while the adventurer does not see its eye, sleeps, and wakes again at a new take. |
 | 0.54.0 | 54 | 1.7.0 | 2026-12-20 | Improvement 33 of the autonomous improvement (an idea of Claude): before the lowering, the glass of the theodolite shows her coal at the right end of its strip: a dish that glows, the end of her bedroll, and her sign in coal. |
 | 0.55.0 | 55 | 1.7.0 | 2026-12-20 | Improvement 34 of the autonomous improvement (an idea of Claude): the sleeping Listener turns its head to the last footstep of the adventurer in its room, while the adventurer does not see its eye, with a quiet grit. A look stops the head, and dust falls from its neck. |
+| 0.56.0 | 56 | 1.7.0 | 2026-12-20 | Improvement 35 of the autonomous improvement (an idea of Claude): the awake Listener bows its head to the adventurer. The eye point and the lamp are on the bowed face, so a level look sees the eye at each distance. |
