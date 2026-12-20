@@ -181,7 +181,7 @@ export async function createApp(overrides = {}) {
     hub.send(job.userId, 'chat.tool', { job: job.id, note: `Ask ${who.name}` });
     // With no such start, an advisor can try to run a command or to write a file. It has no permission for that, and then it gives no text.
     const lead = 'You give text for the game Amendment 3D, a first-person 3D world in a web browser. Claude Code, the programmer of the game, sends this request and puts your answer in the game. '
-      + 'Give your full answer as text in this reply. Do not use a tool, do not run a command, do not read or write a file, and do not make a plan. Give the text only, with no introduction.\n\nThe request:\n\n';
+      + 'Give the text only, with no introduction.\n\nThe request:\n\n';
     const r = await agents.ask(who.id, lead + prompt, { timeoutSec: 240, task: 'write' });
     audit(db, job.userId, 'job.ask', `job ${job.id}, ${who.id}: ${r.ok ? `${r.text.length} characters` : r.error}`, c.ip);
     return r.ok ? { ok: true, agent: who.id, text: r.text.slice(0, 60000), ms: r.ms } : { code: 502, error: `${who.name} gave no text: ${r.error}` };

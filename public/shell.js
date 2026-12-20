@@ -287,7 +287,7 @@ function drawChangeInto(box, a) {
   if (!a) kids.push(h('p', { class: 'note' }, 'This run has no change.'));
   else if (a.state === 'draft') {
     kids.push(h('h3', {}, 'Change the world'), h('p', {}, 'Propose one addition or one change. Claude Code builds it, and a later run has it.'));
-    const ta = h('textarea', { id: 'change-text', maxlength: '1500', 'aria-label': 'Your change to the world', placeholder: 'For example: Put a wooden chest in the north-east corner. The key E opens it.' });
+    const ta = h('textarea', { id: 'change-text', maxlength: '6000', 'aria-label': 'Your change to the world', placeholder: 'For example: Put a wooden chest in the north-east corner. The key E opens it.' });
     ta.value = draft;
     kids.push(ta, h('div', { class: 'row' },
       h('button', { class: 'btn primary', type: 'button', 'data-k': 'queue', onclick: () => { if (ta.value.trim().length < 8) { say('Write your change first.'); ta.focus(); return; } send('propose', { text: ta.value }); } }, 'Put this change in the queue'),

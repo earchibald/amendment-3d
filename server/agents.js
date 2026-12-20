@@ -23,6 +23,9 @@ export function extractJson(text) {
   return null;
 }
 
+// The start of each prompt. An advisor has no tools. With no such start, agy can try to run a command, and then it gives no text.
+const TEXT_ONLY = 'Give your full answer as text in this reply. You have no tools here: do not run a command, do not read or write a file, do not search, and do not make a plan.\n\n';
+
 export class Agents {
   constructor(cfg) {
     this.cfg = cfg;
@@ -38,9 +41,17 @@ export class Agents {
   }
   has(id, role) { const a = this.cfg.agents[id]; return !!a && (a.roles || []).includes(role); }
 
-  // Sends one prompt to an agent. Resolves to { ok, text, error, ms }.
+  // Sends one prompt to an agent. Resolves to { ok, text, error, ms }. "tool" is true when the agent tried to use a tool.
   // "task" names the kind of work. An agent can have other arguments for a task: tasks: { <task>: { args: [...] } }.
-  ask(id, prompt, { timeoutSec, task } = {}) {
+  // An advisor that tries to use a tool gives no text. It gets one more attempt, with a start that asks for text only.
+  async ask(id, prompt, opts = {}) {
+    const r = await this.once(id, TEXT_ONLY + prompt, opts);
+    if (r.ok || !r.tool) return r;
+    const again = await this.once(id, TEXT_ONLY + 'Your last answer was empty, because you tried to use a tool. You have no tools here. Write the answer directly.\n\n' + prompt, opts);
+    return { ...again, ms: r.ms + again.ms };
+  }
+
+  once(id, prompt, { timeoutSec, task } = {}) {
     const a = this.cfg.agents[id];
     if (!a) return Promise.resolve({ ok: false, text: '', error: `Unknown agent: ${id}` });
     const args = [...((a.tasks && a.tasks[task] && a.tasks[task].args) || a.args)];
@@ -64,7 +75,7 @@ export class Agents {
         if (wrap) {
           const j = extractJson(text);
           // agy in plan mode refuses each tool. An answer with a refused tool and no text needs a prompt that asks for text only.
-          if (j && j[wrap[0]] === '' && Array.isArray(j.denied_actions) && j.denied_actions.length) return finish({ ok: false, text: '', error: `The agent tried to use a tool (${j.denied_actions.map(d => d.display_name || d.action).join(', ')}) and gave no text. Ask for text only.` });
+          if (j && j[wrap[0]] === '' && Array.isArray(j.denied_actions) && j.denied_actions.length) return finish({ ok: false, text: '', tool: true, error: `The agent tried to use a tool (${j.denied_actions.map(d => d.display_name || d.action).join(', ')}) and gave no text. Ask for text only.` });
           if (j && typeof j[wrap[0]] === 'string') { if (wrap[1](j)) return finish({ ok: false, text: '', error: String(j[wrap[0]] || j.error || `The agent reported the status ${j.status}.`).slice(0, 500) }); text = j[wrap[0]].trim(); }
         }
         if (code !== 0 && !text) return finish({ ok: false, text: '', error: (err.trim() || `The command ended with code ${code}.`).slice(-500) });

@@ -29,6 +29,14 @@ export function brief(file = BRIEF) {
 
 const strip = html => String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const clean = (s, n = 1500) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+// The text of a change. It keeps its paragraphs. A long text is cut at the end of a sentence, never in the middle of a word.
+export const TEXT_MAX = 6000, ADVISOR_MAX = 3000;
+const body = (s, n = TEXT_MAX) => {
+  const t = String(s || '').replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (t.length <= n) return t;
+  const cut = t.slice(0, n), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\n'));
+  return end > n * 0.6 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')) + ' …';
+};
 
 export const DEFAULT_OPTIONS = { autoImplement: true, advisorsOff: [] };
 export const options = db => ({ ...DEFAULT_OPTIONS, ...(getSetting(db, 'options') || {}) });
@@ -145,12 +153,13 @@ export class Changes {
           + '\nWrite one suggestion that makes the world more interesting and that a programmer can implement without more questions. '
           + 'The programmer has three.js, drawn textures and made sounds, and no image files or model files. '
           + 'The entrance must stay, and a run must still end when the adventurer goes out through it. One suggestion is one thing, not a list. Use short sentences.\n'
+          + `The proposal can have ${ADVISOR_MAX} characters at most. A shorter text is better: give the numbers that the programmer needs, and no more.\n`
           + 'Reply with one JSON object and no other text: {"proposal": "<the full text of one change>", "kind": "addition" | "change" | "removal" | "technical", "reason": "<one or two sentences>"}';
         // One advisor that fails does not stop the others.
         let r;
         try { r = await this.agents.askJson(w.agent, prompt, { timeoutSec: 150, task: 'suggest' }); } catch (e) { r = { ok: false, error: e.message }; }
         // The answer is data. The server cleans it and limits its length. An answer with no proposal text is a failure, not an empty suggestion.
-        const text = r.ok && r.json && typeof r.json.proposal === 'string' ? clean(r.json.proposal) : '';
+        const text = r.ok && r.json && typeof r.json.proposal === 'string' ? body(r.json.proposal) : '';
         const item = text.length < 8
           ? { ...w, text: '', kind: '', reason: '', error: clean(r.ok ? 'The answer holds no proposal text.' : `${r.error}${r.raw ? ` The answer started with: "${r.raw.slice(0, 200)}"` : ''}`, 500) || 'The advisor gave no answer.' }
           : { ...w, text, kind: clean(r.json.kind, 20), reason: clean(r.json.reason, 600), error: '' };
@@ -184,9 +193,9 @@ export class Changes {
   propose(userId, id, text, from = null, kind = '') {
     const a = this.get(id);
     if (!a || a.state !== 'draft') return { error: 'This change does not accept a proposal now.' };
-    text = clean(text, 4000);
+    text = body(text, TEXT_MAX + 2000);
     if (text.length < 8) return { error: 'Write the change first.' };
-    if (text.length > 1500) return { error: 'The text of a change can have 1500 characters at most.' };
+    if (text.length > TEXT_MAX) return { error: `The text of a change can have ${TEXT_MAX} characters at most.` };
     // A proposal closes the round of suggestions.
     a.text = text; a.from = from; a.kind = kind;
     a.suggestions = null; a.asking = null; this.rounds.delete(id);

@@ -144,11 +144,11 @@ test('a proposal goes into the queue; a short text does not', async () => {
   const e = await run();
   const id = e.change.id;
   assert.equal((await req('POST', `/api/v1/changes/${id}/propose`, { text: 'short' })).status, 409);
-  assert.equal((await req('POST', `/api/v1/changes/${id}/propose`, { text: 'x'.repeat(1600) })).status, 409);
+  assert.equal((await req('POST', `/api/v1/changes/${id}/propose`, { text: 'x'.repeat(6100) })).status, 409);
   const r = await req('POST', `/api/v1/changes/${id}/propose`, { text: '  Put a wooden chest\n in the north-east corner.  ' });
   assert.equal(r.status, 200);
   assert.equal(r.change.state, 'queued');
-  assert.equal(r.change.text, 'Put a wooden chest in the north-east corner.');
+  assert.equal(r.change.text, 'Put a wooden chest\nin the north-east corner.'); // the text keeps its lines
   // The option is off, so no job started.
   assert.equal(r.change.lined, false);
   assert.equal(fs.existsSync(jobsFile), false);
