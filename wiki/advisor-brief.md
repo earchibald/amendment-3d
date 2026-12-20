@@ -25,7 +25,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T18:00:00Z }
 - [Her camp](/lore/the-camp.md), below the gallery: 26 coal strokes, one for each sleep, and her flint, which lights the lantern.
 - [The Shaft Head](/lore/the-shaft-head.md), behind the camp: her rope goes down a shaft. Two pulls get an answer (a wrong number gets a hold or a swing), and hauls bring up her note: "I am alive... Do not climb... Something below counts for me. Tell them I am mapping."
 - Her chalk can go down, and her sheet comes up: a round room below. The lit lantern can go down to her, and it stays. Its light shows a tally of cuts in the shaft, not from her hand. Then the plate lets the Listener go, the torches of the stone room die, and the way out is dim.
-- Her last sheet: twelve plinths, eleven Listeners asleep. With the lantern below, the glass of her theodolite shows two sleepers, her lamp, a chalk eye that looks up, and one time a shadow. It does not show her.
+- Her last sheet: twelve plinths, eleven Listeners asleep. The glass of her theodolite shows her coal dish and a coal sign (an eye, two strokes). With the lantern below, it shows two sleepers, her lamp, a chalk eye that looks up, and one time a shadow. It does not show her.
 - Open: who cuts the tallies, who "them" are, why the plate lets the Listener go, who put the lantern on its plate. No world shows the round room.
 
 # Limits of a change

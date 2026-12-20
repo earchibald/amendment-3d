@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -4417,4 +4417,48 @@ test('world 53: the lantern goes back on its plate, the Listener walks home whil
     return [same(T), JSON.stringify(list)];
   };
   assert.deepEqual(tour(W), tour(O));
+});
+
+test('world 54: before the lowering, the strip of the glass has her coal: a haze, the end of the bedroll, the lit dish and her sign in coal', async () => {
+  const W = await import('../worlds/54/core.js'), O = await import('../worlds/53/core.js');
+  const glass = W.MAP.objects.find(o => o.id === 'glass'), K = glass.coal, old = O.MAP.objects.find(o => o.id === 'glass');
+  assert.deepEqual(K, { color: '#2fae90', dish: [40, 14], lump: 20, glow: 180, part: 0.5, patch: [260, 90], roll: 0.25, shift: 0.2, eye: 70, strokes: 2, long: 26, apart: 13, sign: 0.6, haze: 0.06, quarter: 0.25 });
+  assert.deepEqual({ ...glass, coal: undefined }, { ...old, coal: undefined });
+  for (const n of ['floors', 'solids', 'texts', 'props', 'zones', 'shafts', 'lights', 'puzzle', 'pits', 'footsteps', 'dying', 'draught', 'plates', 'tallies', 'sheet', 'gates', 'actors', 'rests']) assert.deepEqual(W.MAP[n], O.MAP[n]);
+  // Her sign in coal is the later chalk sign: an eye of the same size, and the same number of strokes. The lump fits in the dish, and the glow is wider than the two.
+  assert.deepEqual([K.eye, K.strokes], [glass.right.eye, glass.right.strokes]);
+  assert.ok(K.lump < K.dish[0] && K.dish[0] < K.glow && K.glow < K.patch[0] && K.patch[1] < K.patch[0]);
+  // The places on the strip, in points of the picture of 512 points, as the view computes them. The dish is 0.2 picture widths left of the later place of the lantern.
+  const N = glass.size, c = N / 2, lantern = c + N + 10, dish = lantern - K.shift * N, roll = c + N - glass.right.bedroll / 2 - 10, sign = c + N - 6;
+  assert.deepEqual([N, +(lantern - dish).toFixed(1), +dish.toFixed(1)], [512, 102.4, 675.6]);
+  // The rolled end of the bedroll is within the glow of the lump. The sign and the dish are in the right picture of the strip, and the haze is in the middle picture.
+  assert.ok(Math.hypot(roll - dish, (c - 2 + 13) - (c + 98 - K.dish[1] - K.lump * 0.25)) < K.glow / 2, 'the glow reaches the end of the bedroll');
+  assert.ok(dish > N && sign > N && dish - K.patch[0] / 2 > N && N * (1 - K.quarter) === 384);
+  // With a pan to the right end, the dish and the sign are in the round picture: within 256 points of its middle.
+  for (const x of [dish, sign, roll]) assert.ok(Math.abs(x - N - c) < c - 20, `${x}`);
+  // Before the lowered lantern is out of view: the strip has only her coal. No plinth and no sleeper show.
+  const S = W.create(3);
+  assert.deepEqual([W.glassOf(S), W.stripOf(S, glass)], [1, ['haze', 'bedroll-end', 'dish-lit', 'coal-sign']]);
+  const G = atGalleryDoor(W, 'hand');
+  assert.deepEqual(W.stripOf(G, glass), ['haze', 'bedroll-end', 'dish-lit', 'coal-sign']);
+  // While the lantern goes down, and while it hangs at the foot, the strip still has the coal. From the moment that it is out of view: the lantern strip, with the dull dish.
+  const F = afterLowering(W, w5(W));
+  assert.deepEqual([W.glassOf(F), W.stripOf(F, glass)], [2, ['plinth-left', 'plinth', 'bedroll', 'dish-dull', 'lantern', 'chalk-sign']]);
+  const going = { ...F, lamp: { ...F.lamp, down: { ...F.lamp.down, phase: 'hold' } } };
+  assert.deepEqual(W.stripOf(going, glass), ['haze', 'bedroll-end', 'dish-lit', 'coal-sign']);
+  assert.ok(!W.stripOf(S, glass).some(n => n.startsWith('plinth')) && !W.stripOf(F, glass).includes('coal-sign') && !W.stripOf(F, glass).includes('dish-lit'));
+  // The function changes no value, and the state has no new value: the same inputs give the same state and the same events as in world 53, with a look and a pan.
+  const before = JSON.stringify(F);
+  W.stripOf(F, glass);
+  assert.equal(JSON.stringify(F), before);
+  const same = T => JSON.stringify({ ...T, world: 0 });
+  const look = C => {
+    const T = atGalleryDoor(C, 'hand'), list = [];
+    Object.assign(T, { x: 16.2, z: -9.8 });
+    for (let i = 0; i < 300; i++) list.push(...C.step(T, { use: i === 3 || i === 200, pan: i > 10 && i < 120 ? 0.02 : 0 }, DT));
+    return [same(T), JSON.stringify(list)];
+  };
+  const a = look(W), b = look(O);
+  assert.deepEqual(a, b);
+  assert.ok(a[1].includes('"t":"open","id":"glass","picture":1') && a[1].includes('pan-stop'));
 });

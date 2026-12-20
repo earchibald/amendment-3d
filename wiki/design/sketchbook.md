@@ -127,6 +127,7 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | The far grind of the east slab has a direction and follows the look while it plays. | The grind said that a thing opened, and not where. The player often looks south at that moment. Now the ear finds the slab: a direction, not the answer. | 51 |
 | The rope answers a wrong number of pulls: a hold after one pull, a swing after three or more. | One pull got silence, and a new player went away. The chalk hint needs a lit lantern. Now the hand below answers each group, with a direction (more, or less) and not the number. | 52 |
 | The lantern goes back on its small plate, and the Listener walks home and sleeps. | A new player who woke the Listener had no retreat, and learned by the catch only. Now the plate is true in the two directions: the lantern is the weight. The way on still needs the large plate. | 53 |
+| The glass shows her coal before the lowering: a dish that glows, the end of her bedroll, and her sign in coal. | The first look through the glass was black and paid nothing. Coal glows in the dark, and she works by coal. A weak haze at the right edge tells the player to turn the glass. The plinths stay a reveal for the lantern. | 54 |
 | A floor with a level, and steps that the adventurer walks over. | A stair needs no key and no new state. The eye follows the floor, as in a pit. | 22 |
 
 # Ideas that we did not keep
@@ -222,6 +223,8 @@ A session with a headless browser can fill this part. World 17 had such a check,
 | A rope of more than one part, so that the swing has a curve. | The text says that the rope is one straight cylinder, as before. It turns about its top end. | Not built (52) |
 | A Listener that walks home with its back to the adventurer. | In the hunt it keeps its face to the adventurer. It does the same on its way home, so the rule of the eye is the same. | Not built (53) |
 | A Listener that goes home also while the adventurer sees its eye. | The text says that it goes home by its own rule. It stands while the eye is on the screen. | Not built (53) |
+| A plinth or a sleeper in the coal light of the glass. | The text says that the lantern keeps this reveal. The coal shows only her things. | Not built (54) |
+| An arrow in the glass that points to the right. | The owner does not want an arrow. A haze that grows toward the right edge does the same work. | Not built (54) |
 | A round compass dial. | A strip was the smaller and clearer form. | Not built (3) |
 | The body of the Listener hides its own eye, and the figure turns to the player. | The smaller change was that only walls hide the eye. | Not built (9) |
 | A lantern that makes no shadow. | The posts make shadows since world 18, and faint ones since world 19. | 17, removed in 18 |

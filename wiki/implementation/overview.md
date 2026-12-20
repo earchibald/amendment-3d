@@ -97,6 +97,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 51 | 0.51.0 | The grind has a direction | A sound with a direction that follows the look while it plays (`sound` of a gate, `grindSound`): a pan, a filter for front and back, a level that grows near the source, and a glide. No rule changes. The source is Improvement 30 of the autonomous improvement. |
 | 52 | 0.52.0 | The rope answers each pull | An answer to a wrong number of pulls (`wrong` of the rope, `ropeOf`, the events `rope-hold` and `rope-shake`): a hold with a tremble, and a swing of the rope about its top end. A pull ends the motion. The source is Improvement 31 of the autonomous improvement. |
 | 53 | 0.53.0 | The lantern goes back | A thing that goes back on its rest plate (the use `return`), an actor that walks home and sleeps (`home` of the actor, the event `sleep`), and a rest plate that sinks (`sinks`, the event `rest-shut`). The take wakes the actor again. The source is Improvement 32 of the autonomous improvement. |
+| 54 | 0.54.0 | Her coal in the glass | A second picture on the strip of the glass, for the time before the lowering (`coal` of the glass, `stripOf`): a dish that glows, a haze that points to it, and a sign in coal. The state has no new value. The source is Improvement 33 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 
