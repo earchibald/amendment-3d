@@ -33,7 +33,7 @@ sources:
 # Fixed points
 
 1. First person. W, A, S and D move the adventurer.
-2. The world has an entrance. The run ends when the adventurer goes out through it and confirms with E, with no winner and no loser.
+2. The world has an entrance. The run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before), with no winner and no loser.
 3. The adventurer can always get to the entrance.[^guide]
 
 # Worlds so far
@@ -50,6 +50,7 @@ sources:
 | 8 | 0.8.0 | The chalk sign | A chalk drawing beside the words of Orla Venn, an eye and an arrow, points to the Listener. |
 | 9 | 0.9.0 | The line of sight | The Listener waits 0.25 seconds after it wakes. A wall hides its eye, and then it walks. The simulation knows the line of sight. |
 | 10 | 0.10.0 | Quarter turns | Q turns 90 degrees to the left. E turns 90 degrees to the right when no text for E shows. |
+| 11 | 0.11.0 | The key F | F is the new key for "use". E always turns 90 degrees to the right. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

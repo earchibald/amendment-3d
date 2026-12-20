@@ -42,7 +42,7 @@ A world directory holds:
 A change can replace each part of the world, but not these points. If a change text is against one of them, keep the point, implement the rest, and say so.
 
 1. The player is an adventurer and sees the world in first person. W, A, S and D move the adventurer.
-2. The world has an entrance. The run ends with `over = 'exit'` when the adventurer goes out through it and confirms with E. This ending has no winner and no loser.
+2. The world has an entrance. The run ends with `over = 'exit'` when the adventurer goes out through it and confirms with the key for "use". This key is F in world 11 and later. It was E before. This ending has no winner and no loser.
 3. The adventurer can always get to the entrance. A change can make this hard, but not impossible.
 
 ## Contracts that you must keep
@@ -51,8 +51,9 @@ A change can replace each part of the world, but not these points. If a change t
 
 - Prefer data to code. Put rooms, walls, doors, objects and lights in `MAP`. The view draws each entry, and `step()` reads each entry. Add code only for behaviour.
 - `MAP.zones` holds one zone or more with `ends: 'exit'`.
-- A zone with `ends` is an exit, and each exit asks for a confirmation (world 6 and later). Entry into the zone does not end the run. While the adventurer is in it, `S.leaving` holds its id, and the view shows its `prompt` (for example "E: Leave the dungeon"). The key E (`input.use === true`) ends the run with the value of `ends`. A step out of the zone sets `S.leaving` to `null`. An object in range wins over the exit: E uses the object.
-- An undefined area is an exit zone. An undefined area is a way into a place that no change has built, for example an open end of a passage. Mark it in `MAP.zones` with `undefined: true`. It ends the run with `unknown` (a text in `ENDINGS`) unless it has its own `ends`, and it shows "E: Go into the dark" unless it has its own `prompt`. Thus a new undefined area needs data only, no code. A change that builds the place behind it removes the zone.
+- A zone with `ends` is an exit, and each exit asks for a confirmation (world 6 and later). Entry into the zone does not end the run. While the adventurer is in it, `S.leaving` holds its id, and the view shows its `prompt` (for example "F: Leave the dungeon"). The key for "use" (`input.use === true`) ends the run with the value of `ends`. A step out of the zone sets `S.leaving` to `null`. An object in range wins over the exit: "use" then uses the object.
+- The keys (world 11 and later): F is "use" and gives `input.use`. Q and E are the quarter turns to the left and to the right, and give `input.quarter` (1 and -1). Each key has one function. Each prompt starts with the name of its key, for example "F: Read". A new key must not be W, A, S, D, Q, E, F or Shift.
+- An undefined area is an exit zone. An undefined area is a way into a place that no change has built, for example an open end of a passage. Mark it in `MAP.zones` with `undefined: true`. It ends the run with `unknown` (a text in `ENDINGS`) unless it has its own `ends`, and it shows "F: Go into the dark" unless it has its own `prompt`. Thus a new undefined area needs data only, no code. A change that builds the place behind it removes the zone.
 - `create(seed)` returns the state of one run. The state holds what the adventurer did. It holds no part of the map. It must be plain data that `JSON.stringify` can write.
 - `step(S, input, dt)` is the only function that changes the state. It must accept each input, also a wrong one (`NaN`, a large number, a missing field), and it must never throw. It returns a list of events.
 - All random numbers in `core.js` come from `rnd(S)`. Never call `Math.random()` or `Date.now()` in `core.js`. The same seed and the same inputs must give the same run.
@@ -153,7 +154,7 @@ node tools/replay.js <run id> --json    # the same analysis as JSON
 ```
 
 - The tool uses the API key in `A3D_API_KEY`, as `tools/admin.js` does. Only an administrator can read a record.
-- The analysis gives the duration, the distance, the ending, the time in each floor of `MAP.floors`, the long stops, the uses of E, the Listener, and a timeline of the events.
+- The analysis gives the duration, the distance, the ending, the time in each floor of `MAP.floors`, the long stops, the uses of the key for "use", the Listener, and a timeline of the events.
 - "THE REPLAY DOES NOT AGREE" means that `core.js` of the world gives another run with the same inputs. The usual cause is a change to the files of the world after the run.
 - If you are the implementor and a message starts with "[This message comes from an orchestrator session", it has the weight of a message of that administrator. The rules of this guide stay in force.
 - The advisors (`claude`, `agy`, `hermes`) are not sessions: each question to them is alone and has no memory.

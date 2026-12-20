@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.10.0**
-- Current world: **10**
+- Current version: **0.11.0**
+- Current world: **11**
 
 ## Version scheme
 
@@ -20,26 +20,26 @@ A change can replace each part of the world, but not these three points. They ar
 | No. | Fixed point |
 |-----|-------------|
 | F1 | The player is an adventurer and sees the world in first person. |
-| F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with E. That ending has no winner and no loser. |
+| F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 10)
+## The world in force (world 11)
 
 | No. | Feature | Source |
 |-----|---------|--------|
 | W1 | The world is one stone room. It is 8 m wide, 6 m long and 3 m high. | Initial specification |
 | W2 | The entrance is a doorway in the south wall. A passage of 3 m goes from the doorway to the daylight. | Initial specification |
 | W3 | A run starts just inside the doorway. The adventurer looks into the room, and the entrance is behind. | Initial specification |
-| W4 | When the adventurer goes out through the entrance and presses E, the run ends. No player wins, and no player loses. | Initial specification, issue 1 |
+| W4 | When the adventurer goes out through the entrance and presses F, the run ends. No player wins, and no player loses. | Initial specification, issue 1 |
 | W5 | Two torches light the room. One is in the middle of the east wall, and one is in the middle of the west wall. | Initial build, change 4 |
 | W6 | After each run, the player can propose one addition or one change to the world. | Initial specification |
 | W7 | A stone lectern stands in the middle of the room. It is 1.1 m high. An open book lies on it, and a small warm light glows over the book. | Change 1 |
-| W8 | When the adventurer comes within 2 m of the lectern, a soft paper sound plays and the text "E: Read" shows. | Change 1 |
-| W9 | E opens a parchment panel in the middle of the screen. E again closes the panel, and a movement closes it. | Change 1 |
+| W8 | When the adventurer comes within 2 m of the lectern, a soft paper sound plays and the text "F: Read" shows. | Change 1 |
+| W9 | F opens a parchment panel in the middle of the screen. F again closes the panel, and a movement closes it. | Change 1 |
 | W10 | The panel shows the last page of the field journal of Orla Venn. The page says that the room was not empty when she arrived, and that the north wall was a door. The page ends in the middle of a sentence. | Change 1 |
 | W11 | At the start of each run, one line of text shows: "Find out what happened to Orla Venn." | Change 1 |
 | W12 | A compass is at the top of the view during a run. It is the first instrument of the head-up display (HUD). Its marks move when the adventurer turns, and the pointer in the middle shows the direction of the look. At the start of a run, the adventurer looks north. | Change 2 |
-| W13 | A torn journal page lies on the floor in the north-east corner, below a small warm glow. Within 1.5 m, the text "E: Read" shows, and E opens the parchment panel. The page says: "Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you." | Change 4 |
+| W13 | A torn journal page lies on the floor in the north-east corner, below a small warm glow. Within 1.5 m, the text "F: Read" shows, and F opens the parchment panel. The page says: "Stand at the book. Look east, then west, then north. Hold each look for a breath. The wall will hear you." | Change 4 |
 | W14 | A stone eye is carved in the middle of the east wall, the west wall and the north wall, at a height of 1.6 m. Each eye is closed at the start of a run. On the east wall and the west wall, the eye is below the torch. | Change 4 |
 | W15 | The first puzzle, the three sightings: the adventurer stands within 2 m of the lectern and keeps the compass pointer within 10 degrees of E for 1.5 seconds. The east eye opens and glows orange, a low stone tone plays, and the E mark of the compass becomes orange. Then the same occurs for W, and then for N. Each tone is higher than the one before. | Change 4 |
 | W16 | If the adventurer holds a wrong direction of the three for 1.5 seconds, or goes more than 2 m from the lectern, all open eyes close with a dull sound, and the order starts again. Other directions do nothing. | Change 4 |
@@ -49,19 +49,20 @@ A change can replace each part of the world, but not these three points. They ar
 | W20 | The lantern of Orla Venn stands on the floor at the middle of the north wall of the chamber, 0.5 m from the wall. It is a small box of 0.2 m, and its warm light reaches 3 m. | Change 5 |
 | W21 | Chalk words are on the north wall above the lantern, at a height of 1.4 m: "It walks when you do not look. Do not turn your back. O.V." To the left of the words is a chalk sign: an open eye, and an arrow that points left, to the corner where the Listener stands. It tells where to look when you take the lantern. | Change 5, change 9 |
 | W22 | The Listener stands in the north-west corner of the chamber, 0.8 m from each wall. It is a stone figure, 1.7 m high, with a stone ball as its head. One closed eye is carved on the head. It does not move while the lantern is in its place. | Change 5 |
-| W23 | Within 1.5 m of the lantern, the text "E: Take the lantern" shows. E takes it. The adventurer now carries it: a small lantern shows at the lower right of the view, and its light reaches 5 m around you. It is the first thing that you can carry. | Change 5 |
+| W23 | Within 1.5 m of the lantern, the text "F: Take the lantern" shows. F takes it. The adventurer now carries it: a small lantern shows at the lower right of the view, and its light reaches 5 m around you. It is the first thing that you can carry. | Change 5 |
 | W24 | Two seconds after you take the lantern, a low tone plays, and the eye of the Listener opens and glows pale blue. For 0.25 seconds after its eye opens, the Listener does not hunt: it does not walk, and it does not end the run. | Change 5, change 10 |
 | W25 | You see the Listener when its eye is in your field of view: the eye is in the picture on your screen, between the four edges, and no wall is between you and the eye. A wall hides it: then the Listener can walk, also when you look in its direction. While you see it, it stands still and makes no sound. | Change 5, change 8, change 10 |
 | W26 | The Listener moves closer only while you do not see its eye: the eye is not in your field of view, or a wall hides it. Then it walks to you at 6 m/s. This is faster than your run. Each 0.5 m, you hear one heavy stone step. A nearer step is louder. The Listener turns its eye to you. | Change 5, change 8 |
 | W27 | If the Listener is 0.8 m or less from you while you do not see its eye, the run ends with "The Listener reached you." This ending has no winner and no loser. | Change 5, change 8 |
 | W28 | The Listener follows you through the dark passage and the stone room. It cannot go into the entrance passage. To leave with the lantern, walk backward to the entrance and keep the eye of the Listener on your screen. Each time that a wall hides it, it follows until you see it again. The lectern is in your way. | Change 5, change 8, change 10 |
-| W29 | No exit ends the run at once. At the end of the entrance passage, the text "E: Leave the dungeon" shows. E ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
-| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "E: Go into the dark" shows, and E ends the run with "You went into the dark." This ending has no winner and no loser. World 10 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
-| W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise), but only when no text for E shows. When a text such as "E: Read" shows, E does what the text says. | Change 11 |
+| W29 | No exit ends the run at once. At the end of the entrance passage, the text "F: Leave the dungeon" shows. F ends the run. If the adventurer steps back out of the exit, the text goes away and the run continues. | Issue 1 |
+| W30 | An undefined area is a way into a place that no change has built, for example an open end of a passage. It is an exit too. In it, the text "F: Go into the dark" shows, and F ends the run with "You went into the dark." This ending has no winner and no loser. World 11 has no undefined area: the Listening Chamber has four plain walls. | Issue 1 |
+| W31 | Q turns the adventurer 90 degrees to the left (counterclockwise). E turns 90 degrees to the right (clockwise). The two keys turn at each place, also when a text for F shows and while a panel is open. | Change 11, owner request |
+| W32 | F is the key for "use": it reads, it takes, and it confirms an exit. Each text for it starts with "F:", for example "F: Read". When no text shows, F does nothing. | Owner request |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 10)
+## Defaults (world 11)
 
 | No. | Default |
 |-----|---------|
@@ -70,7 +71,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D3 | The exit starts 2.3 m after the doorway, in the passage. It is 0.9 m long, and the adventurer can stand in the first 0.6 m of it. |
 | D4 | The lectern is 0.6 m wide and 0.5 m deep. The 2 m are from the centre of the adventurer to the centre of the lectern. A run starts 2.1 m from the lectern. |
 | D5 | The paper sound plays each time that the adventurer comes within 2 m of the lectern. It does not play when the panel opens, and it does not play at the torn page. |
-| D6 | W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. E does not open the panel while the adventurer moves. |
+| D6 | W, A, S, D and the arrow keys up and down close the panel. A look with the mouse or a turn does not close it. F does not open the panel while the adventurer moves. |
 | D7 | The start line shows for the first 8 seconds of a run, below the compass. |
 | D8 | The north wall looks like a usual wall with a carved eye until the slab sinks. |
 | D9 | The journal text on the lectern is a temporary text of 84 words. Claude Code wrote it from the outline, because the job could not run agy. Gemini must write the final text. The words of the torn page come from the change text of the player. |
@@ -95,12 +96,12 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: E then uses the object. No exit of world 10 has an object in range. |
-| D32 | E confirms an exit only when the text already showed before the key press. E in the same moment as the step into the exit does nothing. |
-| D33 | The confirmation is the text and E. No second question follows. The text has the same place and style as the text of an object. |
-| D34 | An undefined area that has no text of its own shows "E: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
-| D35 | The Listener stops 0.4 m north of the south doorway (D27). The exit starts 3 m south of that line. Thus the Listener cannot reach the adventurer while the text "E: Leave the dungeon" shows. |
-| D36 | This change comes from GitHub issue 1 of the owner, not from a change in the queue. Claude Code wrote the texts "E: Leave the dungeon" and "E: Go into the dark", and the ending "You went into the dark." |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 11 has an object in range. |
+| D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
+| D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
+| D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
+| D35 | The Listener stops 0.4 m north of the south doorway (D27). The exit starts 3 m south of that line. Thus the Listener cannot reach the adventurer while the text "F: Leave the dungeon" shows. |
+| D36 | This change comes from GitHub issue 1 of the owner, not from a change in the queue. Claude Code wrote the texts "F: Leave the dungeon" and "F: Go into the dark", and the ending "You went into the dark." |
 | D37 | The field of view is the picture on the screen. From its top to its bottom, it is 72 degrees. Its width follows the shape of the window: 104 degrees for a window of 16 to 9. A wider window sees more to the left and to the right. |
 | D38 | The eye is in view when its centre is in the picture. The eye is on the front of the head of the Listener, 1.9 m above the floor. |
 | D39 | A wall hides the eye, and the slab hides it until it is down. The lectern is 1.1 m high and does not hide the eye, which is at 1.9 m. The dark does not hide the eye. The body of the Listener does not hide it: if you are behind the figure and its head is on your screen, you see the eye. |
@@ -114,15 +115,23 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D47 | The line of sight is a straight line from the eye of the adventurer (1.6 m) to the centre of the eye of the Listener (1.9 m). Each wall, each lintel and the slab can block it. One point of the eye counts, so the edge of a wall hides the eye at once. |
 | D48 | When a wall hides the eye and the adventurer looks in its direction, the Listener walks only until the adventurer sees its eye again. Thus it follows from corner to corner. It can catch the adventurer if it comes around a corner 0.8 m or less away. |
 | D49 | The way from the chamber to the entrance has two places where a wall hides the eye: the dark passage, and the doorway of the entrance passage. A test walks this way backward with the look to the Listener, and the adventurer gets out. |
-| D50 | E was the key for "use" before this change, and each exit needs E for its confirmation. Thus E has two functions. Near the lectern, the torn page or the lantern, and in an exit, E is "use". At each other place, E is the quarter turn to the right. Q turns at each place, also while a panel is open. |
+| D50 | E was the key for "use" before world 11. In world 10, it had two functions: "use" when a text showed, and the quarter turn to the right at each other place. The owner asked for one function for each key. Thus E is only the quarter turn to the right, and "use" has the new key F. |
 | D51 | A quarter turn is 90 degrees from the direction of the look. It does not go to the nearest compass point. |
 | D52 | A quarter turn needs 0.2 seconds. It is not a jump. The adventurer can move and look with the mouse during the turn. A second key press during a turn adds 90 degrees, and the limit is a half turn to each side. A key that the player holds gives one turn. |
 | D53 | A quarter turn changes only the compass direction. The look up or down stays. The arrow keys left and right still turn slowly. |
 | D54 | A quarter turn has no sound. It can take the eye of the Listener out of the view, and then the Listener walks. |
+| D55 | The owner asked for a new key for "use" and gave no name. Claude Code selected F: it is adjacent to D, and no other function has it. The texts of world 10 stay, with "F:" in the place of "E:". |
+| D56 | E does not close a panel now. F closes it, and a movement closes it. A quarter turn with Q or E leaves the panel open. |
 
-## Known properties (world 10)
+## Known properties (world 11)
 
-- In 200 random walks, 24 leave through the entrance. In world 9, the number was 46: a random walk presses E often, and E now turns the walker at most places.
+- World 11 comes from a request of the owner in a terminal session, not from a change in the queue. F is "use", and E is only the quarter turn to the right.
+- In 200 random walks, 46 leave through the entrance, as in world 9. In world 10, the number was 24, because "use" turned the walker at most places.
+- A test in `test/world.test.js` checks world 11: each prompt starts with "F:", "use" with no prompt does nothing, E turns near the journal and in the exit, and F opens, closes and leaves.
+- The input fields are as in world 10: `use` and `quarter`. Only the keys changed, and the view gives -1 for `quarter` when the player presses E. Thus `tools/check.js` and the input record need no change.
+- In the lines below, "E" for "use" is the key of the worlds 2 to 10. World 11 has F in its place.
+
+- In 200 random walks of world 10, 24 leave through the entrance. In world 9, the number was 46: a random walk presses E often, and E turned the walker at most places in world 10.
 - A test in `test/world.test.js` checks the quarter turns of world 10: Q and E turn 90 degrees in 0.2 seconds, E does not turn near the journal or in the exit, and Q does not close a panel.
 - The input of a step has a new field, `quarter`. The input record of a run stores each field, so `tools/replay.js` needs no change.
 
@@ -134,7 +143,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 - A test in `test/world.test.js` checks the two takes in world 8: a take with a look to the north ends with "caught", and a take with a look along the arrow leaves the Listener awake and still.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. It uses the path search. It does not solve the puzzle, and it does not meet the Listener. It presses E in the exit zone to confirm.
-- In 200 random walks of 30 s, 24 leave through the entrance. A random walk presses E in about one step of five, so some walks confirm the exit. No random walk gets to the chamber.
+- In 200 random walks of 30 s, 46 leave through the entrance. A random walk presses E in about one step of five, so some walks confirm the exit. No random walk gets to the chamber.
 - Three tests in `test/world.test.js` check the confirmation: an entry does not end the run, a step back removes the prompt, E ends the run, an undefined area ends with "unknown", and an object in range wins over an exit. The test adds the undefined areas to the map for its own time only.
 - With the Listener awake, the adventurer can wait in the exit with the back to the room. The Listener does not reach the exit.
 - Three tests in `test/world.test.js` open the wall, take the lantern and meet the Listener in world 5, with the old rule of 30 degrees: a constant look brings the adventurer out, a turned back ends the run with "caught", and the Listener stops before the entrance passage.
@@ -199,3 +208,4 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | 0.9.1 | 9 | 1.3.1 | 2026-12-19 | T8: a world selector in the top bar, with a quick button to the newest world. |
 | 0.9.2 | 9 | 1.4.0 | 2026-12-19 | T9: input telemetry for each run, and the replay tool. |
 | 0.10.0 | 10 | 1.4.0 | 2026-12-19 | Change 11: Q turns 90 degrees to the left. E turns 90 degrees to the right when no text for E shows. |
+| 0.11.0 | 11 | 1.4.0 | 2026-12-19 | Owner request: F is the new key for "use". E always turns 90 degrees to the right. |

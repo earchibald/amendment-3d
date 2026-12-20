@@ -118,7 +118,7 @@ export function replay(C, rec, seed, info = {}) {
       if (S.reading) still.panels.add(S.reading);
     }
 
-    // The uses of E, and what each did.
+    // The uses of the key for "use" (F in world 11 and later, E before), and what each did.
     if (input.use === true) {
       const kinds = { take: 'took', open: 'read', close: 'closed', over: 'ended the run' };
       const hit = ev.find(e => kinds[e.t]);
@@ -225,7 +225,7 @@ export function format(R) {
 
   line('');
   const tot = Object.entries(R.uses.totals).map(([k, n]) => `${k} ${n}`).join(', ');
-  line(`Uses of E: ${R.uses.count}${tot ? ` (${tot})` : ''}`);
+  line(`Uses of the key for "use": ${R.uses.count}${tot ? ` (${tot})` : ''}`);
   for (const x of R.uses.list) line(`  at ${x.at} s: ${x.did}, at x ${x.x}, z ${x.z} (${x.area})`);
 
   if (R.listener) {

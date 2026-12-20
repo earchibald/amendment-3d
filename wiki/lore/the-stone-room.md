@@ -28,7 +28,7 @@ canon_since: world 1
 | A slab in the middle of the north wall, 1.2 m wide and 2.2 m high, sinks into the floor when [the three sightings](/lore/the-three-sightings.md) are complete.[^notes5] | world 4 |
 | Behind the slab is a dark passage, 1.2 m wide and 4 m long. It goes north and opens into [the Listening Chamber](/lore/the-listening-chamber.md).[^notes5] | world 4, opened in world 5 |
 | After the adventurer takes the lantern in the chamber, the Listener can follow into the dark passage and into this room. It cannot go into the entrance passage.[^notes5] | world 5 |
-| At the end of the entrance passage, the text "E: Leave the dungeon" shows. The adventurer leaves only with E, and can step back.[^notes6] | world 6 |
+| At the end of the entrance passage, the text "F: Leave the dungeon" shows ("E:" before world 11). The adventurer leaves only with that key, and can step back.[^notes6] | world 6 |
 
 The paces of the journal agree with the room: 8 from east to west, 6 from south to north. Thus one pace of Orla Venn is 1 m.
 

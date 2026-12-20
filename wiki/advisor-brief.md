@@ -11,10 +11,10 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T08:00:00Z }
 
 - Amendment 3D is a first-person 3D world in a web browser. W, A, S and D move the adventurer.
 - After each run, the player proposes one change. Claude Code builds it as a new world.
-- Fixed point 1: first person, with W, A, S and D. Q turns 90 degrees to the left. E is "use" when a text for E shows, and at each other place E turns 90 degrees to the right.
-- Fixed point 2: the world has an entrance. The run ends there when the player confirms with E, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
+- Fixed point 1: first person, with W, A, S and D. Q turns 90 degrees to the left, and E turns 90 degrees to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
+- Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 10): a stone room with a journal, a torn page and three stone eyes that open a slab; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; a compass on the screen. A second ending exists: the Listener reaches the adventurer.
+- The world now (world 11): a stone room with a journal, a torn page and three stone eyes that open a slab; a dark passage; the Listening Chamber with a lantern to carry and one adversary, the Listener; a compass on the screen. A second ending exists: the Listener reaches the adventurer.
 
 # The canon in six lines
 

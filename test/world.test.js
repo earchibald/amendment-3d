@@ -742,3 +742,50 @@ test('world 10: Q makes a quarter turn to the left, and E makes one to the right
   assert.equal(S.over, 'exit');
   assert.deepEqual(take('quarter', 'over'), [{ t: 'over', reason: 'exit' }]);
 });
+
+test('world 11: F is "use", and E is a quarter turn to the right at each place', async () => {
+  const W = await import('../worlds/11/core.js');
+  const { run, face, go, take } = w5(W);
+  const near = (a, b) => Math.abs(((a - b + 540) % 360) - 180) < 1e-6;
+  const turnSteps = Math.ceil(W.PLAYER.quarter / DT) + 1;
+  // Each prompt names the key F.
+  for (const o of W.MAP.objects) if (o.prompt) assert.match(o.prompt, /^F: /);
+  for (const q of W.MAP.zones) if (W.endsOf(q)) assert.match(W.zonePrompt(q), /^F: /);
+  assert.match(W.UNDEFINED_PROMPT, /^F: /);
+  const S = W.create(3);
+  // "Use" with no prompt does nothing: no turn and no event.
+  assert.equal(S.near, null);
+  run(S, { use: true }); run(S, {}, turnSteps);
+  assert.ok(near(W.heading(S.yaw), 0));
+  assert.deepEqual(take('quarter', 'open', 'take', 'over'), []);
+  // Q turns left, and E (quarter: -1) turns right.
+  run(S, { quarter: 1 }); run(S, {}, turnSteps);
+  assert.ok(near(W.heading(S.yaw), 270));
+  run(S, { quarter: -1 }); run(S, {}, turnSteps);
+  assert.ok(near(W.heading(S.yaw), 0));
+  assert.deepEqual(take('quarter'), [{ t: 'quarter', dir: 1 }, { t: 'quarter', dir: -1 }]);
+  // Near the lectern, E turns and does not open the journal. F opens it. E turns while the panel is open, and F closes the panel.
+  go(S, 0, 0.6); face(S, 0); take('quarter', 'open', 'close');
+  assert.equal(S.near, 'journal');
+  run(S, { quarter: -1 }); run(S, {}, turnSteps);
+  assert.equal(S.reading, null);
+  assert.ok(near(W.heading(S.yaw), 90));
+  run(S, { use: true });
+  assert.equal(S.reading, 'journal');
+  run(S, { quarter: -1 }); run(S, {}, turnSteps);
+  assert.equal(S.reading, 'journal');
+  assert.ok(near(W.heading(S.yaw), 180));
+  run(S, { use: true });
+  assert.equal(S.reading, null);
+  assert.ok(near(W.heading(S.yaw), 180), 'F closes the panel and does not turn');
+  // In the exit, E turns and does not end the run. F ends it.
+  go(S, 0, 2.5); go(S, 0, 5.4); face(S, 0);
+  for (let i = 0; i < 60 && S.leaving !== 'exit'; i++) run(S, { f: -1 });
+  assert.equal(S.leaving, 'exit');
+  run(S, { quarter: -1 }); run(S, {}, turnSteps);
+  assert.equal(S.over, null);
+  assert.ok(near(W.heading(S.yaw), 90));
+  run(S, { use: true });
+  assert.equal(S.over, 'exit');
+  assert.equal(W.audit(S), '');
+});

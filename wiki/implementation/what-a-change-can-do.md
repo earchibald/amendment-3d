@@ -24,21 +24,21 @@ sources:
 - The shell draws a crosshair in the middle of the view. A change can use "the point that the adventurer looks at" with that precision.
 - The server stores no state of the world between runs. Each run starts new. A thing that must stay from run to run needs a change to the server.
 
-# The keys (world 10)
+# The keys (world 11)
 
 - W, A, S and D move. The mouse looks. Shift runs. The arrow keys turn slowly and move.
-- E is "use" when a text for E shows: read, take, leave. At each other place, E is a quarter turn to the right.
-- Q is a quarter turn to the left. A quarter turn is 90 degrees in 0.2 seconds.
-- A change that gives E a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E or Shift.
+- F is "use" when a text for F shows: read, take, leave. At each other place, F does nothing. Before world 11, E was "use".
+- Q is a quarter turn to the left, and E is a quarter turn to the right, at each place. A quarter turn is 90 degrees in 0.2 seconds.
+- A change that gives F a new use needs a text for it, as the uses that exist. A change that wants a new key must not take W, A, S, D, Q, E, F or Shift.
 
-# Building blocks that exist (world 10)
+# Building blocks that exist (world 11)
 
 | Block | In `MAP` | What it does |
 |---|---|---|
 | Floor | `floors` | A rectangle to walk on, with a kind of surface and a kind of roof. The dark kinds have less light.[^core5] |
 | Solid | `solids` | A box that blocks the adventurer: a wall, a lintel, the lectern.[^core5] |
 | Door | `solids`, with `door: true` | A slab that sinks into the floor. It blocks the adventurer until it is fully down. One puzzle opens it.[^core5] |
-| Object | `objects` | A thing to use with E inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page. The use `take` puts the object in the list of carried things (`S.carried`). The lantern is the only one, and the view shows it at the lower right.[^core5] |
+| Object | `objects` | A thing to use with F inside a range. The use `read` opens a panel with a title and a text. It can have a prompt and a sound. The kinds are a book and a page. The use `take` puts the object in the list of carried things (`S.carried`). The lantern is the only one, and the view shows it at the lower right.[^core5] |
 | Actor | `actors` | A thing that moves. The Listener is the only one: it sleeps until an object is taken, it waits a short time after it wakes (`grace`), it stands still while the adventurer sees its eye, and it walks on the shortest way to the adventurer at other times. It has a speed, a reach that ends the run, and a limit to the south.[^core9] |
 | Field of view | `view` | The angle of the view from top to bottom, and the shape of the window. The function `inView()` tells if a point is in the picture on the screen. It knows the look to the left and right, and up and down. The view sends the shape of its window with each step.[^core7] |
 | Line of sight | `solids` | The function `lineOfSight()` tells if a straight line from the eye of the adventurer to a point is free. Each solid blocks it with its full height, and a slab with the height that it has now. The function `sees()` is the two together: in the picture, and with a free line. A change can use it for each thing that reacts to a look.[^core9] |
@@ -47,8 +47,8 @@ sources:
 | Puzzle | `puzzle` | The three sightings: a place, a range, an order of directions, a tolerance in degrees, a hold time and the door that it opens. The world has one puzzle.[^core5] |
 | Slab | `solids` with `door: true` | A solid that sinks into the floor. It blocks the adventurer until it is fully down.[^core5] |
 | Eye | `eyes` | A carving on a wall that opens when the adventurer holds a look in its compass direction.[^core5] |
-| Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "E: Leave the dungeon"), and E ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
-| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "E: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 10 has none.[^core6] |
+| Zone | `zones` | A rectangle on the floor. A zone with `ends` is an exit. It does not end the run on entry: a prompt shows (`prompt`, for example "F: Leave the dungeon"), and F ends the run with the value of `ends`. A step out removes the prompt. An object in range wins over the exit.[^core6] |
+| Undefined area | `zones`, with `undefined: true` | A way into a place that no change has built, for example an open end of a passage. It is an exit with data only: it shows "F: Go into the dark" and ends the run with `unknown`, unless it has its own `prompt` or `ends`. World 11 has none.[^core6] |
 | Light | `lights` | A torch, daylight or a glow.[^core5] |
 | HUD instrument | `hud` | An instrument on the screen. The compass is the only one. Its marks for E, W and N become orange with the eyes.[^core5] |
 | Start line | `intro` | One line of text at the start of a run.[^core5] |
@@ -56,7 +56,7 @@ sources:
 
 The state of a run holds the state of the puzzle: the number of open eyes, the look that the adventurer holds, and the time of the slab. The view has sounds for a stone tone, a dull sound and a grinding sound, and a small shake of the view.
 
-The bot of the gate does not solve the puzzle. It leaves through the entrance, which is always open. It presses E in the exit zone to confirm. A test in `test/world.test.js` solves the puzzle.
+The bot of the gate does not solve the puzzle. It leaves through the entrance, which is always open. It gives "use" in the exit zone to confirm. A test in `test/world.test.js` solves the puzzle.
 
 # What is cheap and what is costly
 

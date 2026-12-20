@@ -27,7 +27,7 @@ canon_since: world 5
 - Chalk words in her hand are on the north wall above it: "It walks when you do not look. Do not turn your back. O.V."[^core5]
 - Since world 8, a chalk sign is to the west of the words, at the same height: an open eye, and an arrow that points west, to the corner of the Listener. The sign has no words.[^notes8]
 - The sign shows the safe look for the take: the adventurer turns to the Listener first, and then takes the lantern.[^notes8]
-- The adventurer can take the lantern with E. It is the first thing that the adventurer can carry. Its light then reaches 5 m around the adventurer.[^notes5]
+- The adventurer can take the lantern with the key for "use" (F from world 11). It is the first thing that the adventurer can carry. Its light then reaches 5 m around the adventurer.[^notes5]
 
 ## The Listener
 
