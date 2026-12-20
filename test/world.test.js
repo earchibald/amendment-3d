@@ -896,7 +896,7 @@ for (const n of [12, 13, 14, 15]) test(`world ${n}: the plate locks the Listener
   assert.equal(S.over, 'unknown');
 });
 
-for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
+for (const n of [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]) test(`world ${n}: the south pit is at the latch, the lantern goes back in the hand, and a new run starts closed`, async () => {
   const W = await import(`../worlds/${n}/core.js`);
   const { run, face, go, take } = w5(W);
   const R = W.PLAYER.radius;
@@ -2822,4 +2822,97 @@ test('world 34: after the note in coal, F at the lump below the tally adds the t
   // A new run starts with 26 strokes and the lump on the floor, with no text.
   const N = W.create(1);
   assert.deepEqual([W.strokeAdded(N, tally), N.flags.word], [false, undefined]);
+});
+
+test('world 35: while the look is open, the mouse and the arrow keys turn the glass and not the adventurer, with a creak and a click at each limit', async () => {
+  const W = await import('../worlds/35/core.js'), O = await import('../worlds/34/core.js');
+  const { run, take } = w5(W);
+  const glass = W.MAP.objects.find(o => o.id === 'glass'), was = O.MAP.objects.find(o => o.id === 'glass');
+  // The numbers: 600 points of the mouse are 1, an arrow key gives 0.5 each second, a creak each 0.3 seconds at most, and a strip that is 3 pictures wide.
+  assert.deepEqual(glass.pan, { span: 600, rate: 0.5, creak: 0.3, wide: 3 });
+  assert.equal(glass.foot, 'Mouse: Turn the glass · F: Close');
+  // The second plinth has six strokes and 40 % of the brightness, with a longer shadow. The right end has the lantern, the bedroll and the chalk eye with two strokes.
+  assert.deepEqual(glass.left, { tally: 6, bright: 0.4, shadow: 1.4 });
+  assert.deepEqual(glass.right, { lantern: 60, glow: 160, bedroll: 220, eye: 70, strokes: 2 });
+  assert.deepEqual([Math.floor(glass.left.tally / glass.group), glass.left.tally % glass.group, glass.tally - glass.left.tally], [1, 1, 1]);
+  // The middle of the picture is that of world 34: each of its numbers is the same. The other things of the map are the same too.
+  for (const k of Object.keys(was)) assert.deepEqual(glass[k], was[k], `the value "${k}" of the glass is as in world 34`);
+  for (const k of ['floors', 'solids', 'texts', 'props', 'plates', 'zones', 'shafts', 'actors', 'lights']) assert.deepEqual(W.MAP[k], O.MAP[k]);
+  assert.deepEqual(W.MAP.objects.filter(o => o.id !== 'glass'), O.MAP.objects.filter(o => o.id !== 'glass'));
+  // At the east end of the table. Before the look, the pan is 0, and the mouse turns the adventurer.
+  const S = atGalleryDoor(W, 'hand');
+  Object.assign(S, { x: 16.2, z: -9.8 });
+  run(S, {});
+  assert.deepEqual([S.near, W.panOf(S), S.glass], ['glass', 0, undefined]);
+  let yaw = S.yaw;
+  run(S, { dyaw: 0.2, pan: 0.5 });
+  assert.ok(Math.abs(S.yaw - yaw - 0.2) < 1e-9);
+  assert.deepEqual([W.panOf(S), take('pan', 'pan-stop')], [0, []], 'with no look, the glass does not turn');
+  // F opens the look, with the pan at 0.
+  run(S, { use: true });
+  assert.deepEqual([S.reading, W.panOf(S), W.glassOf(S)], ['glass', 0, 1]);
+  take();
+  // The mouse: 150 points to the right are a pan of 0.25. The look of the adventurer does not turn. The creak comes.
+  yaw = S.yaw;
+  run(S, { pan: 150 / glass.pan.span, dyaw: -0.345 });
+  assert.deepEqual([W.panOf(S), S.yaw, S.reading], [0.25, yaw, 'glass']);
+  assert.deepEqual(take('pan', 'pan-stop'), [{ t: 'pan', id: 'glass' }]);
+  // The right arrow key for one second: the pan goes 0.5 to the right. The creak comes at most one time each 0.3 seconds. The adventurer does not turn.
+  run(S, { turn: -1 }, Math.round(1 / DT));
+  assert.ok(Math.abs(W.panOf(S) - 0.75) < 1e-6, `the pan is ${W.panOf(S)}`);
+  assert.equal(S.yaw, yaw);
+  const creaks = take('pan', 'pan-stop');
+  assert.ok(creaks.length >= 3 && creaks.length <= 4 && creaks.every(e => e.t === 'pan'), `${creaks.length} creaks in one second`);
+  // At the right limit, the pan stops with one click. A push against the limit gives no second click and no creak.
+  run(S, { pan: 0.6 });
+  assert.equal(W.panOf(S), 1);
+  assert.deepEqual(take('pan-stop'), [{ t: 'pan-stop', id: 'glass', side: 'right' }]);
+  run(S, { pan: 0.5 }, 20); run(S, { turn: -1 }, 20);
+  assert.deepEqual([W.panOf(S), take('pan', 'pan-stop')], [1, []]);
+  // The left arrow key goes back, and a large mouse motion goes to the left limit, with its click.
+  run(S, { turn: 1 }, Math.round(1 / DT));
+  assert.ok(Math.abs(W.panOf(S) - 0.5) < 1e-6);
+  take();
+  run(S, { pan: -9 });
+  assert.equal(W.panOf(S), -1);
+  assert.deepEqual(take('pan-stop'), [{ t: 'pan-stop', id: 'glass', side: 'left' }]);
+  assert.equal(S.yaw, yaw);
+  // Q is as before: a quarter turn of the adventurer. The look stays open, and the pan does not change.
+  run(S, { quarter: 1 }); run(S, {}, 10);
+  assert.ok(Math.abs(Math.abs(S.yaw - yaw) - Math.PI / 2) < 1e-6 || Math.abs(Math.abs(S.yaw - yaw) - 1.5 * Math.PI) < 1e-6);
+  assert.deepEqual([S.reading, W.panOf(S)], ['glass', -1]);
+  // A step closes the look. Then the mouse and the arrow keys turn the adventurer again, and the glass does not turn.
+  run(S, { f: -1 });
+  assert.equal(S.reading, null);
+  yaw = S.yaw; take();
+  run(S, { turn: 1, pan: 0.3 }, 5);
+  assert.ok(S.yaw !== yaw);
+  assert.deepEqual([W.panOf(S), take('pan', 'pan-stop')], [-1, []]);
+  // Each time that the look opens, the pan starts at 0.
+  Object.assign(S, { x: 16.2, z: -9.8 });
+  run(S, {}); run(S, { use: true });
+  assert.deepEqual([S.reading, W.panOf(S)], ['glass', 0]);
+  run(S, { use: true });
+  assert.equal(W.audit(S), '');
+  // After the lowering, the look has picture 2 at each pan, and a turn of the glass changes no rule and no end text.
+  const F = afterLowering(W, w5(W)), h = w5(W);
+  Object.assign(F, { x: 16.2, z: -9.8 });
+  h.run(F, {}); h.run(F, { use: true });
+  // The time of the rolled sheet runs on in the lamp state, so the test compares the other values.
+  const rest = JSON.stringify([W.endingOf(F, 'exit'), W.endingOf(F, 'caught'), F.listener, F.plate, F.rope, F.lamp.lit, F.lamp.down.phase, F.carried]);
+  for (const pan of [-0.4, -2, 0.7, 2, -1]) { h.run(F, { pan }, 3); assert.equal(W.glassOf(F), 2); }
+  assert.equal(JSON.stringify([W.endingOf(F, 'exit'), W.endingOf(F, 'caught'), F.listener, F.plate, F.rope, F.lamp.lit, F.lamp.down.phase, F.carried]), rest);
+  assert.deepEqual([F.reading, F.over], ['glass', null]);
+  // A run that does not turn the glass is the same as in world 34, apart from the pan of 0 in the state: with a look, and with no look.
+  const play = (C, look) => {
+    const T = atGalleryDoor(C, 'hand');
+    Object.assign(T, { x: 16.2, z: -9.8 });
+    for (let i = 0; i < 400; i++) C.step(T, { use: look && (i === 3 || i === 200), f: i > 300 ? 1 : 0, turn: i > 300 ? 0.5 : 0, dyaw: i > 300 ? 0.01 : 0 }, DT);
+    assert.equal(C.audit(T), '');
+    const { glass: g, ...other } = T;
+    return [JSON.stringify({ ...other, world: 0 }), g];
+  };
+  assert.equal(play(W, true)[0], play(O, true)[0]);
+  assert.deepEqual(play(W, true)[1], { pan: 0, creak: 0.3 });
+  assert.deepEqual(play(W, false), play(O, false));
 });

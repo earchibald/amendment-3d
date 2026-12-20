@@ -116,6 +116,7 @@ The full text is: "Two pulls. Then you read my chalk, and you are no stone. I am
 - Since world 27, the adventurer can lower her lit lantern to her on the rope, after the sheet. The rope jerks two times when the lantern is at the foot. The lantern does not come back, and the end screen says: "She has her light again."
 - Since world 29, she sends up one last sheet after she has her lantern: a rolled sheet on the rope. By lamp-light she drew the round room: twelve plinths, eleven sleeping figures with one closed eye each, and the north plinth empty. Her bedroll and her lit lantern are in the middle. An adventurer who read it carries word and two maps.
 - Since world 33, her theodolite in the Survey Gallery points down a bore that she drilled in the plug. The adventurer can look through its glass. After her lantern is below, the glass shows one plinth with a sleeper in the light of her lamp.
+- Since world 35, the glass turns. To the right it shows her lamp, her empty bedroll, and her chalk on the floor: an open eye that looks up at the glass, with two short strokes. The glass does not show her.
 - The light of the lantern shows a tally of straight cuts in the shaft. Its top row ends in the four strokes of her sheet. It is not from her hand.
 
 # Open questions

@@ -14,7 +14,7 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
 - Fixed point 1: first person, with W, A, S and D. Q and E turn 90 degrees to the left and to the right. F is "use": read, take, leave. A text such as "F: Read" shows when F has an effect.
 - Fixed point 2: the world has an entrance. The run ends there when the player confirms with F, with no winner and no loser. Each exit asks first, and an undefined area (a way into a place that no change has built) is an exit too.
 - Fixed point 3: the adventurer can always get to the entrance.
-- The world now (world 34) has an entrance with daylight, four rooms in a loop, a camp and a shaft room below, and a compass. The run has two endings: the entrance and the Listener.
+- The world now (world 35) has an entrance with daylight, four rooms in a loop, a camp and a shaft room below, and a compass. The run has two endings: the entrance and the Listener.
 
 # The canon in six lines
 
@@ -29,8 +29,8 @@ generated: { by: amendment-3d/claude-fable-5-2, at: 2026-12-20T09:00:00Z }
 - The player can send her chalk down in the tube. She sends back a sheet: a round room below, a ring of twelve eyes with the north one open, and four exactly straight strokes that are not from her hand.
 - After the sheet, the player can lower the lit lantern on the rope. It does not come back. Its light shows a tally cut into the shaft, 32 rows, ending in those four strokes. As it passes, a fifth is cut. Then the plate lets the Listener go: it hunts again, in the stone room only. A catch then loses her word.
 - If the player waits at the shaft, the rope brings up her last sheet: twelve plinths in the round room, eleven Listeners asleep on them, and the north plinth empty.
-- Her theodolite in the gallery points down the bore. After the lantern is below, its glass shows one plinth with a sleeper, and seven strokes cut on its front.
-- Open: who cuts the tallies and what a stroke counts, who "them" are, why the Listener wakes, and why the plate lets it go. The glass shows one plinth: no world shows the round room.
+- Her theodolite in the gallery points down the bore, and the player can turn its glass. After the lantern is below, it shows two plinths with sleepers, with six and seven cut strokes, and her lamp, her empty bedroll and a chalk eye with two strokes. It does not show her.
+- Open: who cuts the tallies and what a stroke counts, who "them" are, why the Listener wakes, and why the plate lets it go. No world shows the round room as a whole.
 
 # Limits of a change
 

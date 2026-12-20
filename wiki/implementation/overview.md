@@ -78,6 +78,7 @@ A second path makes a world with no player (version 0.21.1). An administrator st
 | 32 | 0.32.0 | The tally counts one time | A carving that changes in a run: one stroke is cut into the shaft tally when the lowered lantern passes 2 m, with chips and a sound. The source is Improvement 11 of the autonomous improvement, an idea of Hermes. |
 | 33 | 0.33.0 | The glass of the theodolite | A thing to look through: a round picture on a black screen that changes with the state, a bore in the plug, and a theodolite that points at it. The source is Improvement 12 of the autonomous improvement. |
 | 34 | 0.34.0 | The twenty-seventh stroke | A thing to make a mark with: after the note, the lump of coal adds one stroke to the tally in the camp. No rule changes. The source is Improvement 13 of the autonomous improvement, an idea of Hermes. |
+| 35 | 0.35.0 | The glass turns | A look whose picture is a part of a strip: the mouse and the turn keys pan it, with a new input `pan`. The strip has a second plinth, the lantern, the bedroll and a chalk eye. The source is Improvement 14 of the autonomous improvement. |
 
 `docs/EVOLUTION.md` is the authority for this table.[^evolution]
 

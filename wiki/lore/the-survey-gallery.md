@@ -11,6 +11,7 @@ sources:
   - { id: notes20, resource: amendment-3d/worlds/20/notes.json }
   - { id: notes21, resource: amendment-3d/worlds/21/notes.json }
   - { id: notes33, resource: amendment-3d/worlds/33/notes.json }
+  - { id: notes35, resource: amendment-3d/worlds/35/notes.json }
 canon_since: world 16
 ---
 
@@ -66,6 +67,10 @@ canon_since: world 16
 - From the moment that the lowered lantern is out of view in [the Shaft Head](/lore/the-shaft-head.md), the glass shows a small warm patch of stone floor. One plinth stands on it, with a sleeping figure on it: a short body, a round head and one closed eye, as on her last sheet. A long shadow goes to the lower left.[^notes33]
 - On the front of the plinth is a tally of the builders with seven strokes: a group of five, and two.[^notes33]
 - This is the first look at the place below. It shows one plinth, and not the round room.
+- Since world 35, the glass turns while the look is open: the mouse and the arrow keys left and right turn it, with a creak of brass, and a click at each limit. Before the lantern is below, each direction is black.[^notes35]
+- With the lantern below, a turn to the left shows a second plinth, with less light. A sleeper of the same form is on it, and its tally has six strokes.[^notes35]
+- A turn to the right shows the source of the light: her brass lantern on the floor, lit, and her grey bedroll behind it, empty. On the floor in front of the lantern is her chalk: an open eye that looks up at the glass, and two short strokes beside it. It is the sign of her drawing in [the Shaft Head](/lore/the-shaft-head.md): two pulls, and an eye that is awake.[^notes35]
+- The glass does not show Orla Venn. No sleeper moves, and no eye of a sleeper opens.
 - In the middle of the east wall, an open archway goes 1.2 m east. In the worlds 16 to 21, an undefined area was there. Since world 22, a stair goes down from there to [the camp of Orla Venn](/lore/the-camp.md), and no text shows.[^notes16]
 
 # Where the text comes from
@@ -89,6 +94,9 @@ canon_since: world 16
 - The theodolite points at the plug. She measured the shaft before she opened it.
 - Since world 33: she did not break the seal, but she drilled a bore through it and set her glass on it. She looked before she went. With no lamp below, she saw only dust, as the adventurer does before the lowering.
 - The plinth in the glass has seven strokes, and the Listener of the rooms above has twelve on its back. Possibly each figure has the number of its plinth, as the hours of a clock. The world does not say it in words.
+- Since world 35: the chalk eye on the floor looks up at the glass. She knows that a person can look down the bore, and she drew her answer where the glass sees it. The two strokes are the signal of the rope. Possibly she says: I am awake, pull two times.
+- The plinths with six and seven strokes stand side by side. With the twelve on the back of the Listener, the numbers agree with a ring of twelve, as the hours of a clock.
+- Her bedroll below is empty when the adventurer looks. She has a second bedroll, or she took the one from her first sheet: the camp above still has its bedroll.
 - Three reviewers of Improvement 12 saw tensions. The bore strains "the seal is whole": the plug is whole apart from the bore. A straight line from this plug to a plinth of the round room is doubtful, because the Shaft Head is 12 m to the east. And the light for the picture is the lantern at the foot of that shaft. The world does not explain these. One reading: the shaft behind the plug and the shaft of the Shaft Head meet below, in or near the round room.
 
 # Open questions
@@ -97,6 +105,7 @@ canon_since: world 16
 - Did Orla Venn break the seal? The plug is closed. Since world 33 it has a bore of 0.06 m that she drilled.
 - How does the glass see a plinth of the round room from the plug of the gallery?
 - Which plinth has the number seven, and what do the numbers of the plinths mean?
+- Where is Orla Venn when the glass shows her lamp and her empty bedroll?
 - Why is the bar still on the service door? The sheet says that she will unbar it "tomorrow". The adventurer finds it barred (world 20).
 - What is behind the archway in the east wall? Answered in world 22: a stair, and her camp at its foot.
 - Why did she go down the stair, and not out through the service door? Her map has no dashes that come back.
@@ -107,6 +116,7 @@ canon_since: world 16
 - The words of the survey sheet are final.
 - No lit lantern can be in the gallery. A change that puts a light there must say why the draught does not blow it out.
 - The plug does not open. Its bore is 0.06 m wide. The glass shows the place below only after the lantern is there, and it shows one plinth with a sleeper and seven strokes. The sleeper does not move, and its eye does not open: a change that wakes it is a large step of the story.
+- The glass shows two plinths, with six and seven strokes, her lamp, her empty bedroll and her chalk eye with two strokes. It does not show Orla Venn. A change that shows her is a large step of the story: it must say so.
 - The door of the Draught Room is in its east wall, and the gallery is to the east of it.
 - The service door is barred on the side of the passage at the start of each run. The first room has no use for it. The Listener cannot go into the service passage.
 - The stair behind the east archway agrees with her map: five steps that go down. A change must keep that.
@@ -114,6 +124,7 @@ canon_since: world 16
 
 [^notes16]: `worlds/16/notes.json`, features W45 to W53 and defaults D86 to D93.
 [^notes33]: `worlds/33/notes.json`, features W131 to W136 and defaults D221 to D228.
+[^notes35]: `worlds/35/notes.json`, features W139 to W143 and defaults D234 to D240.
 [^notes20]: `worlds/20/notes.json`, features W59 to W63 and defaults D115 to D124.
 [^notes21]: `worlds/21/notes.json`, features W64 to W68 and defaults D125 to D132.
 [^core16]: `worlds/16/core.js`, `MAP.draught`, `MAP.vents`, `MAP.props`, the constant `SURVEY_SHEET` and `step()`.

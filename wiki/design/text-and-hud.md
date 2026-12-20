@@ -66,7 +66,8 @@ The game never speaks in the world. A wall, a page or a sign in the world has on
 - Since world 33, the theodolite has a look: the screen goes black, with one round picture in its middle. The width of the picture is 60 % of the height of the view. Below it is "F: Close", in the small sans-serif font of the foot of a panel.
 - The picture is a canvas of 512 points that the view draws again in each frame (`glassPicture`). It has a text for a screen reader.
 - The compass stays above the black screen. The prompt, the start line and the hint do not show. The crosshair of the shell stays.
-- F or a movement closes the look, as a panel. The mouse does not change the picture.
+- F or a step closes the look, as a panel.
+- Since world 35, the mouse (left and right) and the arrow keys left and right turn the glass while the look is open, and not the adventurer. The foot then says "Mouse: Turn the glass · F: Close". It is the first text of the view that names the mouse. The picture is a part of a strip that is 3 pictures wide. The ring and the dust do not move with the turn.
 - The picture has no words. It uses the forms that exist: the sleeping figure of her last sheet, and the tally of the builders. Its one colour of light is the colour of the lantern, `#ffb060`.
 
 # The compass

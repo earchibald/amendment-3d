@@ -4,8 +4,8 @@ This document tracks the world as it changes. Git holds the version history of t
 
 - Game: a local web service. `README.md` gives the start command.
 - Description of the world in force: `worlds/<n>/notes.json` of the active world. The World tab of the service shows it.
-- Current version: **0.34.0**
-- Current world: **34**
+- Current version: **0.35.0**
+- Current world: **35**
 
 ## Version scheme
 
@@ -23,7 +23,7 @@ A change can replace each part of the world, but not these three points. They ar
 | F2 | The world has an entrance. A run ends when the adventurer goes out through it and confirms with the key for "use" (F from world 11, E before). That ending has no winner and no loser. |
 | F3 | After a run, the player can propose one addition or one change, ask the advisors for input, and put the change in the queue. |
 
-## The world in force (world 34)
+## The world in force (world 35)
 
 | No. | Feature | Source |
 |-----|---------|--------|
@@ -165,10 +165,15 @@ A change can replace each part of the world, but not these three points. They ar
 | W136 | The look has no effect on the Listener, the rope, the sheets or the end screen. The plug does not open. A run with no look is the same as in world 32. The way out from the shaft goes past the table, so each run with a lowering passes the glass. | Improvement 12 |
 | W137 | After the read of the note "A note in coal", the small lump of coal below the tally in the camp has a text: within 1.5 m of it, "F: Add a stroke" shows. Before the note it has no text. F uses the lump at once: the adventurer does not carry it. A quiet scratch of coal on stone plays for 0.3 seconds, and the lump is gone from the floor. | Improvement 13 |
 | W138 | A new upright stroke fades in over 0.5 seconds, 0.03 m west of the 26th stroke, with the same height as the other strokes. The tally then has five groups of five and two strokes: 27. The new stroke glows blue-green as the other strokes do. It stays for the rest of the run. After the act, the place of the lump and the tally have no text. The closed chalk eye and the other strokes stay as they are. No rule, no ending and no other text changes. | Improvement 13 |
+| W139 | While the look through the glass is open, the mouse (left and right) and the arrow keys left and right turn the glass, and not the adventurer. Q and E are as before. F or a step closes the look. The glass has a pan from -1 to 1. It starts at 0 each time that the look opens. A mouse motion of 600 points is 1, and an arrow key changes the pan by 0.5 each second. At each limit, the pan stops with one short click of brass. While the pan changes, a quiet creak of brass plays, at most one each 0.3 seconds. Below the picture, the text is "Mouse: Turn the glass · F: Close". | Improvement 14 |
+| W140 | The things below are on one strip, 3 times as wide as the round picture, and the picture shows the part that the pan selects. At a pan of 0, the picture is that of world 34. The grey ring and the twelve dust points do not move with the pan. Before the lantern is lowered, the strip is black at each pan: only the click and the creak answer. | Improvement 14 |
+| W141 | After the lowered lantern is out of view, the left end of the strip has a second plinth of the same size, with a sleeper of the same form and one closed eye. It has 40 % of the brightness of the first one. On its front is a tally of the builders: one group of four strokes with a fifth across them, and one stroke. It is six. Its shadow goes to the lower left and is longer. Left of it, the strip is black. Between the plinths, the floor is dim, warm stone with no thing on it. | Improvement 14 |
+| W142 | The right end of the strip has the source of the light. The brass lantern stands on the floor, with a bright flame and a soft warm glow. The floor is most bright here. Behind it lies the grey bedroll, with a rolled end. It is empty. On the floor in front of the lantern is chalk from her hand, white, with no words and no arrow: an open eye with a round iris and a round pupil, which looks up at the glass, and two short strokes to its right. It is the sign of her drawing in the Shaft Head: two pulls, and an eye that is awake. | Improvement 14 |
+| W143 | The full strip flickers by 7 % at most. No figure moves. No eye of a sleeper opens. The glass does not show Orla Venn. The look has no effect on the Listener, the rope, the sheets or the end screen. The plug does not open. A run that does not turn the glass is the same as in world 34. | Improvement 14 |
 
 The story of the world: the adventurer is the apprentice of the mapmaker Orla Venn. She went into this room one month ago to map it, and she did not come out.
 
-## Defaults (world 34)
+## Defaults (world 35)
 
 | No. | Default |
 |-----|---------|
@@ -202,7 +207,7 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D28 | The lantern has no use other than its light. The run ends in the same way with the lantern and without it. |
 | D29 | A look up or down counts for the Listener: if you look at the floor or at the roof, its eye can go out of your view. The Listener can catch you while a journal panel is open, and a panel does not hide its eye. |
 | D30 | The chamber starts directly at the north end of the passage. Its south wall is 0.3 m thick and is on both sides of the passage. The Listener looks south before it wakes. The take of the lantern makes a short metal sound. |
-| D31 | An object in range wins over the exit: F then uses the object. No exit of world 34 has an object in range. |
+| D31 | An object in range wins over the exit: F then uses the object. No exit of world 35 has an object in range. |
 | D32 | F confirms an exit only when the text already showed before the key press. F in the same moment as the step into the exit does nothing. |
 | D33 | The confirmation is the text and F. No second question follows. The text has the same place and style as the text of an object. |
 | D34 | An undefined area that has no text of its own shows "F: Go into the dark". It ends the run with the ending "unknown", unless the map gives it another ending. The view draws nothing more for it: the dark beyond the open end is the empty scene. |
@@ -405,8 +410,26 @@ The story of the world: the adventurer is the apprentice of the mapmaker Orla Ve
 | D231 | The text says that the new stroke is "the first stroke of the next group". The 26th stroke is that first stroke already, so the new stroke is the second stroke of that group, 0.03 m past it. The result is what the text says: five groups of five and two strokes. |
 | D232 | The adventurer can add the stroke one time in a run. It needs only the read of the note, not the sheets and not the lowering. The act has no record on the end screen. |
 | D233 | Two reviewers saw a tension: a stroke of this tally is one sleep of Orla Venn, and this stroke is from the hand of the apprentice. The world does not say what the new stroke counts. One reading: the apprentice carries her count on, above, while a different hand counts for her below. This is not canon. |
+| D234 | The source of world 35 is Improvement 14 of the autonomous improvement. Claude gave the idea, and three advisors ranked it first. No player wrote the text. The server cut the text in its last part, "To confirm in the next run". Each rule of the text was complete, so Claude Code built it. The text "Mouse: Turn the glass · F: Close" is from that text. |
+| D235 | This change replaces a part of default D225: in the look, the mouse now turns the glass. The pitch of the look does not change while the look is open. The arrow keys up and down are steps, so they close the look, as W and S do. |
+| D236 | The pan is a state of the run, from -1 to 1. The view sends the mouse motion as the input "pan". The click comes one time when the pan gets to a limit, and not again while the player pushes against the limit. The pan stays in the state after the look closes, and it has no effect then. |
+| D237 | At a pan of 0, the picture is exactly that of world 34. Thus the dim floor between the plinths ends at the left edge of the middle picture, and the bright floor at the lantern starts at its right edge. A part of the floor between the patches is black. |
+| D238 | On the strip, the lantern is 60 points high with a glow of 160 points, the bedroll is 220 points long, and the chalk eye is 70 points wide. The rolled end of the bedroll is at its left. The two strokes are 13 points apart and 26 points long. The chalk lines do not move: each is drawn two times with a fixed shift. |
+| D239 | The glass shows more of the place below than world 33: two plinths, her lamp, her bedroll and her chalk. It does not show the round room as a whole, the other ten plinths or Orla Venn. The sign on the floor says that she is awake and that she knows the glass. The world does not say where she is at that moment. |
+| D240 | The plinths in the glass have six and seven strokes, side by side. With the twelve on the back of the Listener, the numbers agree with a ring of twelve plinths. The world does not say it in words. |
 
-## Known properties (world 34)
+## Known properties (world 35)
+
+- The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 34.
+- A test checks the numbers of the pan and of the strip. Each number of the middle picture is that of world 34. The second plinth has one stroke less than the first one.
+- With no look open, the mouse turns the adventurer, and the glass does not turn. In the look, a mouse motion of 150 points gives a pan of 0.25, and the adventurer does not turn. The right arrow key gives 0.5 in one second, with 3 or 4 creaks.
+- At each limit, the event "pan-stop" comes one time. A push against the limit gives no second click and no creak. A quarter turn with Q turns the adventurer, and the look stays open.
+- A step closes the look. Then the mouse and the arrow keys turn the adventurer again. Each time that the look opens, the pan is 0.
+- After the lowering, a turn of the glass changes no value of the Listener, the plate, the rope or the end texts.
+- A run with a look and no turn of the glass gives the same state as in world 34, apart from the pan of 0. A run with no look gives the same state, with no new value.
+- No check looked at the strip: a test in Node has no canvas. The second plinth, the lantern, the bedroll and the chalk eye are drawn with no look at the picture.
+
+The properties below are from world 34.
 
 - The gate bot leaves through the entrance after 1.1 s and 3.6 m. In 200 random walks, 28 leave through the entrance: the same numbers as in world 33.
 - A test checks the numbers: the lump at its old place, the first 26 strokes as in world 33, and the new stroke 0.03 m west of the 26th, on the plane of the tally. With it, the tally has five groups of five and two strokes.
@@ -656,6 +679,7 @@ The properties below are from world 17.
 | Improvement 11 | - | (no player) | The source is Improvement 11 of the autonomous improvement: an idea of Hermes, which the advisors ranked first with no names. Let the shaft tally count one time while the lantern goes down. When the foot of the lowered lantern is 2 m below the floor of the Shaft Head, one more stroke is cut across the four strokes of the top row, from the lower left to the upper right, in 0.2 seconds. A quiet chisel tap with a small scrape plays, and six pale stone chips drop 0.2 m and fade in 0.4 seconds. No text, no light, and no change to the rope, the lantern, the rows or the ending. The stroke stays for the run. This row is a short form of the text. | 32 |
 | Improvement 12 | - | (no player) | The source is Improvement 12 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. Let the player look through the brass theodolite in the Survey Gallery. A bore of 0.06 m is in the stone plug, with a ring of dust below it, and the tube points at it. Near the theodolite, "F: Look through the glass" shows a round picture on a black screen. Before the lowering it is black, with a grey ring and twelve dust points. After the lantern is out of view it shows a warm patch of floor, one plinth with a sleeping figure, a long shadow, and a tally of seven on the plinth. The plug does not open, and no other rule changes. This row is a short form of the text. | 33 |
 | Improvement 13 | - | (no player) | The source is Improvement 13 of the autonomous improvement: an idea of Hermes, which the advisors ranked first with no names. Let the player add the twenty-seventh stroke to the coal tally of Orla Venn in her camp. After the read of the note in coal, the small lump of coal below the tally has the text "F: Add a stroke" within 1.5 m. F plays a quiet scratch, the lump is gone, and a new upright stroke fades in 0.03 m west of the 26th stroke. The tally then has 27 strokes for the rest of the run. No rule, ending or other text changes. This row is a short form of the text. | 34 |
+| Improvement 14 | - | (no player) | The source is Improvement 14 of the autonomous improvement: an idea of Claude, which 3 advisors ranked first with no names. The server cut the text in its last part. Let the player turn the brass theodolite while the look is open. The mouse and the arrow keys left and right turn the glass, with a pan from -1 to 1, a creak of brass, and a click at each limit. The picture is a part of a strip that is 3 pictures wide. Before the lowering, the strip is black. After it: in the middle the plinth with seven strokes; to the left a second, dimmer plinth with six strokes; to the right her lantern, her empty bedroll, and a chalk eye with two strokes that looks up at the glass. The glass does not show Orla Venn. No other rule changes. This row is a short form of the text. | 35 |
 
 ## Technical changes
 
@@ -733,3 +757,4 @@ The properties below are from world 17.
 | 0.32.0 | 32 | 1.7.0 | 2026-12-20 | Improvement 11 of the autonomous improvement (an idea of Hermes): while the lowered lantern passes 2 m, one stroke is cut across the four strokes of the top row of the shaft tally, with a chisel tap and six chips. |
 | 0.33.0 | 33 | 1.7.0 | 2026-12-20 | Improvement 12 of the autonomous improvement (an idea of Claude): the look through the theodolite, down a bore in the plug. After the lantern is below, the glass shows one plinth with a sleeper and a tally of seven. |
 | 0.34.0 | 34 | 1.7.0 | 2026-12-20 | Improvement 13 of the autonomous improvement (an idea of Hermes): after the note in coal, the player can add the twenty-seventh stroke to the coal tally in the camp, with the small lump of coal. No rule changes. |
+| 0.35.0 | 35 | 1.7.0 | 2026-12-20 | Improvement 14 of the autonomous improvement (an idea of Claude): the glass of the theodolite turns with the mouse and the arrow keys. After the lantern is below, it shows a second plinth with six strokes, and her lamp, her empty bedroll and a chalk eye. |

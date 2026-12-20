@@ -140,6 +140,8 @@ Since world 32, one stroke of that tally is cut in a run: the stroke across the 
 
 A third use of the tally is in the picture of the glass (`glassPicture`, world 33): seven strokes of 14 points on the front of a plinth, 6 points apart, with a dark cut of 2.6 points and a light edge of 1 point. In the same picture, the sleeping figure is not a line drawing: it is a grey body and a grey ball with shade, as the model of the Listener, with a dark closed eye of three lashes.
 
+Since world 35, the strip of the glass has a second plinth with a tally of six, at 40 % of the brightness, and her chalk on the floor below: an open eye of 70 points with a round iris and a filled pupil, and two short strokes to its right. Each chalk line is drawn two times with a fixed shift, because the picture is drawn again in each frame and the chalk must not move. The lantern on the strip is 60 points high, with the parts of the model: a base, two posts, a roof and a ring.
+
 The mark on the back of the Listener (`backMark`, world 30) is the same tally at a smaller size: twelve strokes of 0.05 m in one row, on a canvas of 600 by 200 points (2000 points for each metre). Each cut is a dark line of 9 points with a light line of 3.4 points at its right side. It is on a plane of 0.3 m by 0.1 m, 0.005 m outside the back of the body, and it turns with the figure. It has no light of its own, as the tally of the shaft. It is the first carving on a thing that moves.
 
 Rules for a new carving:
